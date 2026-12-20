@@ -13,10 +13,51 @@ Plateforme institutionnelle (site public multilingue ht/fr/es/en + espace `/admi
 
 ## Conventions
 
-- Documentation et messages de commit en français ; commits au format `type(portée): description` (`feat`, `fix`, `docs`, `chore`, `test`…).
-- Branches : `feature/*` depuis `develop` ; jamais de commit direct sur `main`. Ne pas pousser sans demande explicite.
+- Documentation et messages de commit en français. Branches et commits : voir « Workflow de développement » ci-dessous.
+- Ne pas pousser sans demande explicite.
 - Backend ESM : imports relatifs en `.js`, mocks `vi.fn()`.
 - Aucun fichier `.env` réel n'est créé ni commité : seulement des `.env.example` sans valeurs secrètes.
+
+## Workflow de développement
+
+Plan, modules M0 à M9, calendrier et définition de terminé : [plan-developpement.md](docs/01-cahier-des-charges/plan-developpement.md).
+
+### Branches
+
+| Branche | Rôle | Règle |
+|---|---|---|
+| `main` | Production | Protégée. Reçoit uniquement des fusions depuis `develop` (version) ou `hotfix/*`. |
+| `develop` | Préproduction | Intégration des tâches terminées, par pull request uniquement. |
+| `feature/Mx-description` | Nouvelle fonctionnalité d'un module | Ex. `feature/M3-catalogue-publications`. |
+| `fix/Mx-description` | Correction dans un module | Ex. `fix/M5-validation-email-contact`. |
+| `hotfix/description` | Correction urgente en production | Créée depuis `main`, fusionnée dans `main` **et** `develop`. |
+| `chore/description`, `docs/description` | Organisation, outillage, documentation hors module | Ex. `chore/organisation`. |
+
+- **Une branche par tâche**, créée depuis `develop` (sauf `hotfix/*`, créée depuis `main`).
+- **Jamais de commit direct sur `main` ni sur `develop`** : tout passe par une pull request, avec la CI verte et la checklist sécurité remplie.
+- `Mx` est le numéro du module concerné (M0 à M9).
+
+### Commits — Conventional Commits
+
+Format : `type(portée): description` en français, à l'impératif ou au nominatif, sans point final.
+
+| Type | Usage | Exemple |
+|---|---|---|
+| `feat(module)` | Nouvelle fonctionnalité | `feat(M3): filtre des publications par année` |
+| `fix(module)` | Correction | `fix(M5): refuser les e-mails sans domaine` |
+| `docs` | Documentation | `docs: plan de développement et workflow Git` |
+| `chore` | Outillage, dépendances, configuration | `chore: mise à jour de vite` |
+| `test` | Tests seuls | `test(M7): accès refusé au rôle traducteur` |
+
+La portée peut aussi être une couche ou un domaine transversal (`security`, `identite`, `ci`) quand le changement ne relève d'aucun module.
+
+### Contenu d'un module
+
+**Un module = migration + RLS + module NestJS + pages React + traductions + tests.** Il livre aussi sa propre administration (routes `/admin/*` et écrans de gestion de ses contenus). Il est terminé seulement s'il respecte la « définition de terminé » du plan (§ 6) et les règles de sécurité ci-dessous.
+
+### Validation entre modules
+
+**Ne jamais passer au module suivant sans la validation explicite de l'utilisateur.** À la fin d'un module : présenter ce qui a été livré, ce qui a été vérifié, ce qui ne l'a pas été et les points ouverts, puis attendre la validation.
 
 ## Règles de sécurité obligatoires
 
