@@ -1,0 +1,157 @@
+# Threat model — PIWÈT SANTE AYITI
+
+**Version** 1.0 · décembre 2026 · branche `feature/M0-securite`
+**Références** : OWASP Top 10 (2021), OWASP ASVS 4.0.3, cahier technique V2.0 (§ 11.2, 12.1, 15.4, 16, 17).
+**Document lié** : [conception-uml-architecture-backend-securite.md](conception-uml-architecture-backend-securite.md), section « Analyse des menaces » (méthode STRIDE). Les identifiants STRIDE (S1, T3, I1…) de ce document sont repris dans la colonne « Menace » pour la traçabilité.
+
+À relire à chaque ajout de surface d'attaque (nouvelle route, nouveau bucket, nouveau rôle, nouvelle intégration) et au moins une fois par an.
+
+---
+
+## 1. Périmètre
+
+- **Inclus** : site public React, espace `/admin`, API NestJS `/api/v1`, Supabase (PostgreSQL, Auth, Storage, API REST PostgREST), fournisseur e-mail, dépôt Git et CI.
+- **Exclu** : données de santé, dossiers patients, paiement (cahier § 17.4). Les ajouter imposerait une nouvelle analyse.
+- **Principe d'architecture (§ 12.1)** : navigateur → React → API NestJS → Supabase. Le navigateur ne lit ni n'écrit aucune donnée métier directement dans Supabase. Seule l'authentification admin peut utiliser Supabase Auth depuis le navigateur, avec la clé publique (anon / publishable).
+
+## 2. Actifs à protéger
+
+| Actif | Emplacement | Propriété à protéger | Conséquence d'une compromission |
+|---|---|---|---|
+| Contenus non publiés (brouillons, révisions, archives) | Tables de contenu `status <> 'published'` et leurs traductions | Confidentialité, intégrité | Divulgation de travaux de recherche avant validation ; publication prématurée |
+| Contenus publiés | Tables de contenu `status = 'published'`, PDF publics | Intégrité, disponibilité | Fausse information de santé publique au nom de l'institution |
+| `contact_messages` | Table privée | Confidentialité | Fuite de données personnelles de partenaires (nom, e-mail, organisation, message) |
+| `newsletter_subscribers` | Table privée | Confidentialité | Fuite de la liste d'abonnés (e-mails, consentement) |
+| Comptes admin | Supabase Auth + `admin_profiles` | Confidentialité, intégrité | Prise de contrôle de la publication et des données personnelles |
+| Fichiers `private-editorial` | Bucket Storage privé | Confidentialité | Divulgation de documents internes |
+| Clé `service_role` Supabase | Variables d'environnement du backend | Confidentialité | Contournement total de la RLS : lecture et écriture de toute la base |
+| Secret / émetteur JWT, identifiants SMTP | Variables d'environnement du backend | Confidentialité | Forge de jetons admin ; envoi d'e-mails au nom de l'institution |
+| `audit_logs` | Table privée, en ajout seul | Intégrité | Perte de la preuve de « qui a fait quoi » |
+
+## 3. Surfaces d'attaque
+
+| Surface | Entrées non fiables | Accès | Contrôles attendus |
+|---|---|---|---|
+| Site public (React) | Paramètres d'URL, `locale`, slug, contenus affichés | Anonyme | Échappement React, CSP, aucune clé privilégiée dans le bundle |
+| `POST /contact` | Nom, e-mail, organisation, message | Anonyme | DTO strict, longueur max, honeypot, rate limit 5/min/IP, aucune donnée de santé |
+| `POST /newsletter/subscriptions` | E-mail, consentement | Anonyme | DTO strict, rate limit, double confirmation, réponse identique que l'e-mail existe ou non |
+| `GET /search` et listes filtrées | `q`, `category`, `year`, `page`, `limit`, `locale` | Anonyme | DTO strict, `q` ≤ 100 caractères, `limit` plafonné, requêtes paramétrées, rate limit |
+| `GET` publics (`/pages/:slug`, `/publications/:slug`…) | Slug, locale | Anonyme | Filtre `status = 'published'` côté API et RLS |
+| Espace `/admin` (React) | Formulaires, texte riche, fichiers | Personnel authentifié | Garde de navigation (confort seulement) ; la sécurité réelle est côté API |
+| API `/api/v1/admin/*` | Corps JSON, id en paramètre, jeton | JWT Supabase + rôle | Guard JWT global, RolesGuard, contrôle par id, DTO, audit |
+| Upload médias / PDF (`/admin/media`) | Fichier, nom, type MIME déclaré | Éditeur, Administrateur | Liste blanche MIME + extension + signature, taille max, bucket privé par défaut, nom régénéré |
+| Buckets Storage | URL de fichier | Public (2 buckets) / privé (1 bucket) | Policies Storage, URL signées courtes pour `private-editorial` |
+| API REST Supabase (PostgREST) `/rest/v1/*` | Requêtes directes avec la clé anon (publique par conception) | Quiconque connaît l'URL du projet | RLS sur 100 % des tables, `REVOKE` sur les tables privées, schéma `private` non exposé |
+| Supabase Auth `/auth/v1/*` | Identifiants, jetons | Public | Inscriptions désactivées, limites de tentatives, MFA |
+| Dépôt Git / CI | Code, dépendances, secrets de déploiement | Équipe | Branche protégée, revue, `npm audit`, Dependabot, scan des secrets |
+
+## 4. Échelle de risque
+
+Probabilité (P) et impact (I) notés de 1 (faible) à 3 (élevé). **Risque = P × I** :
+
+| Score | Niveau |
+|---|---|
+| 9 | **Critique** |
+| 6 | **Élevé** |
+| 3 – 4 | Moyen |
+| 1 – 2 | Faible |
+
+Le niveau est évalué **avant** contre-mesures, pour dire où l'effort doit porter en priorité.
+
+## 5. Menaces, risques et mesures
+
+| ID | Menace | Catégorie OWASP 2021 | Composant visé | Risque | P | I | Mesure préventive | Où dans le code |
+|---|---|---|---|---|---|---|---|---|
+| M01 | **Brute force / bourrage d'identifiants** sur la connexion admin (STRIDE S1) | A07 Identification and Authentication Failures | Supabase Auth | **Critique** | 3 | 3 | Limites de tentatives de Supabase Auth ; mot de passe ≥ 12 caractères ; protection contre les mots de passe divulgués (si offerte par le plan) ; MFA TOTP ; un compte nominatif par personne | Config. Supabase Auth (tableau de bord / `supabase/config.jsonc` → `auth`) ; `docs/05-architecture-securite/politique-securite.md` |
+| M02 | **Contournement de NestJS via l'API REST Supabase** avec la clé anon publique : lecture de `contact_messages`, écriture dans les contenus (STRIDE T3, I1) | A01 Broken Access Control · A05 Security Misconfiguration | PostgREST, PostgreSQL | **Élevé** | 2 | 3 | RLS activée sur toutes les tables ; aucune policy d'écriture pour `anon` / `authenticated` ; aucune lecture anonyme des tables privées ; `REVOKE ALL` sur les tables privées ; tables privées dans un schéma `private` non exposé (proposition) ; test CI qui échoue si une table n'a pas la RLS | `supabase/policies/rls/*.sql` ; `supabase/migrations/` ; workflow CI |
+| M03 | **Broken Access Control vertical** : un Éditeur ou Traducteur publie, gère les rôles ou les paramètres (STRIDE E1) | A01 Broken Access Control | API `/admin/*` | **Élevé** | 2 | 3 | Guard JWT **global** (refus par défaut) + `@Public()` explicite ; `RolesGuard` sur chaque route admin ; rôle et statut `active` **lus en base** (`admin_profiles`) à chaque requête, jamais déduits du jeton ni du frontend ; matrice de permissions | `backend/src/auth/guards/` (à créer) ; `backend/src/auth/decorators/` (à créer) ; `auth-rbac/matrice-permissions.md` |
+| M04 | **IDOR** : accès par id à un brouillon, un message ou un fichier privé sans droit sur cette ressource ; les UUID non devinables ne suffisent pas (STRIDE I3) | A01 Broken Access Control | API `GET/PATCH /admin/*/:id`, `GET /publications/:slug`, génération d'URL signées | **Élevé** | 2 | 3 | Chaque accès par id vérifie **le rôle et le statut** de la ressource ; routes publiques filtrées `status = 'published'` ; URL signées générées seulement après contrôle du droit sur le `media_assets` ; 404 (et non 403) sur une ressource non publiée côté public | Services de chaque module `backend/src/modules/*/` ; `backend/src/modules/media/` |
+| M05 | **Affectation massive** : champs non prévus dans le corps (`role`, `status`, `owner_id`, `handled_by`) (STRIDE E1) | A04 Insecure Design | API (toutes routes d'écriture) | **Élevé** | 2 | 3 | `ValidationPipe` global avec `whitelist: true` **et** `forbidNonWhitelisted: true` ; un DTO par route ; DTO de changement de statut séparé et réservé aux rôles autorisés | `backend/src/main.ts` ; `backend/src/modules/*/dto/` |
+| M06 | **Injection SQL** via `q`, filtres, slug ou fonctions SQL de recherche | A03 Injection | API → PostgreSQL | **Élevé** | 2 | 3 | Requêtes uniquement via le constructeur paramétré de `supabase-js` ; **aucune concaténation SQL** ; aucune donnée utilisateur interpolée dans les chaînes de filtre PostgREST (`.or()`, `.filter()`) ; fonctions SQL (RPC) avec paramètres typés, pas d'`EXECUTE` dynamique sur entrée utilisateur ; recherche via `websearch_to_tsquery` / `plainto_tsquery` ; DTO : `category` en enum, `year` entier borné, slug par regex | Repositories `backend/src/modules/*/` ; `backend/src/modules/search/` ; fonctions dans `supabase/migrations/` |
+| M07 | **XSS stocké** via le texte riche des contenus, un nom de fichier ou un SVG (STRIDE T2) | A03 Injection | Éditeurs admin → pages publiques | **Élevé** | 2 | 3 | Côté NestJS : `sanitize-html` avec liste blanche de balises à l'enregistrement ; côté React : échappement par défaut, **aucun `dangerouslySetInnerHTML` sans DOMPurify** ; CSP stricte via helmet ; SVG interdits à l'upload | `backend/src/common/sanitize/` (à créer) ; composant React de rendu du texte riche dans `frontend/src/components/` |
+| M08 | **XSS réfléchi / DOM** et liens `javascript:` (paramètre `q` affiché, URL de réseaux sociaux ou de profil saisies par un admin) | A03 Injection | React | Moyen | 1 | 3 | Échappement React ; URL validées côté API (`@IsUrl({ protocols: ['https'] })`) et côté rendu (seuls `http`/`https` acceptés dans `href`) ; CSP | DTO `site-settings`, `social-links`, `founder` ; `frontend/src/components/` |
+| M09 | **CSRF** sur les actions admin | A01 Broken Access Control | API `/admin/*` | Moyen | 1 | 3 | Jeton transmis dans l'en-tête `Authorization: Bearer` (pas de cookie de session) ; CORS limité aux origines connues, sans `credentials` tant qu'aucun cookie n'est utilisé ; si des cookies sont introduits : `SameSite=Strict`, `Secure`, `HttpOnly` + jeton CSRF | `backend/src/main.ts` (CORS) ; `frontend/src/services/api/` (client axios) |
+| M10 | **Spam et abus** du formulaire de contact, de l'infolettre et de la recherche (STRIDE D1, D2) | A04 Insecure Design | `POST /contact`, `POST /newsletter/subscriptions`, `GET /search` | **Élevé** | 3 | 2 | `@nestjs/throttler` par route (ex. contact et newsletter 5/min/IP, recherche 30/min/IP) en plus de la limite globale ; honeypot ; captcha activable ; double confirmation infolettre ; plafond quotidien de notifications ; `q` ≤ 100 caractères ; `limit` ≤ 50 ; `statement_timeout` côté base | `backend/src/app.module.ts` (limite globale, déjà active) ; contrôleurs `contact`, `newsletter`, `search` |
+| M11 | **Fuite de secrets** : clé `service_role`, JWT ou SMTP dans le bundle React, dans Git, dans les logs ou dans un message d'erreur (STRIDE I2) | A07 Identification and Authentication Failures (identifiants codés en dur) · A05 | Frontend, Git, logs, CI | **Élevé** | 2 | 3 | Secrets uniquement dans les variables d'environnement du backend ; seules les variables `VITE_*` non sensibles côté frontend ; `.env*` ignorés par Git (sauf `.env.example`) ; scan des secrets (gitleaks ou équivalent) en CI ; procédure de rotation | `backend/.env.example` ; `frontend/.env.example` ; `.gitignore` ; workflow CI |
+| M12 | **Sessions trop longues ou non révocables**, vol de jeton par XSS (STRIDE I4) | A07 Identification and Authentication Failures | Navigateur admin, Supabase Auth | **Élevé** | 2 | 3 | Jeton d'accès court (1 h max) ; rotation du jeton de rafraîchissement ; déconnexion après inactivité sur `/admin` ; désactivation de compte (`admin_profiles.active = false`) prise en compte à la requête suivante | Config. Supabase Auth ; `backend/src/auth/` ; `frontend/src/features/` (admin) |
+| M13 | **Inscription libre** sur Supabase Auth ou compte d'un ancien membre encore actif (STRIDE E2) | A07 Identification and Authentication Failures | Supabase Auth, `admin_profiles` | **Élevé** | 2 | 3 | Inscriptions publiques désactivées ; comptes créés sur invitation de l'Administrateur ; tout jeton sans `admin_profiles.active = true` est refusé ; revue trimestrielle des comptes | `supabase/config.jsonc` (`auth.enable_signup`) ; `backend/src/auth/` |
+| M14 | **Upload malveillant** : SVG avec script, polyglotte, faux PDF, fichier énorme, nom de fichier avec traversée de chemin (STRIDE T2, T5) | A04 Insecure Design | `/admin/media`, Storage | **Élevé** | 2 | 3 | Vérification **type MIME + extension + signature (octets magiques)** ; liste blanche : `image/webp`, `image/jpeg`, `image/png`, `application/pdf` ; taille max (images 5 Mo, PDF 20 Mo, à valider) ; nom de fichier régénéré (UUID) ; dépôt dans `private-editorial` par défaut ; servi avec `X-Content-Type-Options: nosniff` | `backend/src/modules/media/` ; `supabase/policies/storage/*.sql` ; contrainte `mime_type` dans les migrations |
+| M15 | **Exposition d'un fichier non publié** : PDF laissé dans un bucket public ou URL signée trop longue | A01 Broken Access Control | Buckets Storage | Moyen | 2 | 2 | Trois buckets (§ 15.4) ; `private-editorial` privé ; déplacement vers `public-publications` seulement à la publication ; URL signées courtes (ex. 5 min) | `backend/src/modules/media/` ; `supabase/policies/storage/*.sql` |
+| M16 | **Fuite de données** dans les réponses : champs internes (`internal_notes`, `owner_id`, e-mails d'admin), traces techniques, SQL | A01 Broken Access Control · A05 | API | Moyen | 2 | 2 | Minimisation : DTO de réponse ou sélection explicite des colonnes (jamais `select('*')` vers le public) ; filtre d'exception global avec réponses génériques ; en-tête `X-Powered-By` supprimé (helmet) | `backend/src/common/filters/` (à créer) ; services des modules |
+| M17 | **Données personnelles dans les logs** (contenu des messages, e-mails, jetons) | A09 Security Logging and Monitoring Failures | Logs NestJS, hébergeur | Moyen | 2 | 2 | Logs sans corps de requête ni contenu des messages ; e-mails masqués ; jamais d'en-tête `Authorization` journalisé | `backend/src/common/` (logger, intercepteurs) |
+| M18 | **Absence de traçabilité** des actions admin : un éditeur nie avoir publié ou supprimé (STRIDE R1) | A09 Security Logging and Monitoring Failures | `audit_logs` | Moyen | 2 | 2 | `audit_logs` (utilisateur, action, ressource, horodatage, métadonnées minimales) sur publication, archivage, suppression, changement de rôle, connexion ; table en ajout seul | `backend/src/modules/audit/` ; `supabase/policies/rls/` |
+| M19 | **Mauvaise configuration** : pas de helmet / CSP, CORS trop large, HTTP en production, variables d'environnement non validées, documentation d'API exposée en production | A05 Security Misconfiguration | Backend, hébergement | Moyen | 2 | 2 | helmet (CSP, HSTS, nosniff, frameguard) ; CORS limité à `CORS_ORIGINS` ; HTTPS obligatoire en production ; validation des variables au démarrage (schéma `ConfigModule`, refus de démarrer si une variable manque) ; Swagger désactivé en production | `backend/src/main.ts` ; `backend/src/config/` (à créer) |
+| M20 | **Dépendances vulnérables** ou paquet npm compromis (STRIDE T4) | A06 Vulnerable and Outdated Components · A08 Software and Data Integrity Failures | `package-lock.json`, CI | **Élevé** | 2 | 3 | Fichiers de verrouillage versionnés ; `npm ci` en CI ; `npm audit --audit-level=high` bloquant ; Dependabot ; nombre de dépendances limité | `.github/workflows/` ; `.github/dependabot.yml` |
+| M21 | **Contenu de santé falsifié publié** via un compte volé ou malveillant (STRIDE T1) | A04 Insecure Design | Workflow éditorial | **Élevé** | 2 | 3 | Publication réservée aux rôles autorisés (matrice) ; état `review` (à décider) ; audit ; historique des versions | `backend/src/modules/*/` ; `auth-rbac/matrice-permissions.md` |
+| M22 | **Collecte de données de santé** via le formulaire de contact (§ 17.4) | A04 Insecure Design | `POST /contact`, `contact_messages` | Moyen | 2 | 2 | Aucun champ médical ; mention visible sous le formulaire ; durée de conservation définie et purge planifiée | Formulaire `frontend/src/pages/` ; `backend/src/modules/contact/` |
+| M23 | **Déni de service applicatif** : pagination sans plafond, recherches coûteuses (STRIDE D2, D3) | A04 Insecure Design | API, PostgreSQL | Moyen | 2 | 2 | `limit` plafonné (50) ; `q` ≤ 100 caractères ; index plein texte ; cache ; `statement_timeout` | DTO de pagination partagé `backend/src/common/dto/` (à créer) |
+| M24 | **Intégrité de la chaîne de déploiement** : code non relu fusionné, secrets CI trop larges (STRIDE E4) | A08 Software and Data Integrity Failures | GitHub, CI | Moyen | 1 | 3 | Branches `main` et `develop` protégées, revue obligatoire ; modèle de PR avec checklist sécurité ; secrets par environnement ; MFA GitHub | `.github/pull_request_template.md` ; réglages du dépôt GitHub |
+| M25 | **Injection de formule** lors d'un export CSV des messages (STRIDE I7) | A03 Injection | Export admin | Faible | 1 | 2 | Préfixer par `'` les cellules commençant par `=`, `+`, `-`, `@` | `backend/src/modules/contact/` (export, si développé) |
+| M26 | **SSRF** si une future fonction importe un fichier depuis une URL | A10 Server-Side Request Forgery | API (non prévu à ce jour) | Faible | 1 | 2 | Aucune récupération d'URL arbitraire côté serveur ; si ajoutée : liste blanche de domaines, refus des IP privées | — (à réévaluer si la fonction apparaît) |
+
+### Couverture OWASP Top 10 (2021)
+
+| Catégorie | Menaces |
+|---|---|
+| A01 Broken Access Control | M02, M03, M04, M09, M15, M16 |
+| A02 Cryptographic Failures | Couvert par HTTPS obligatoire (M19) et le chiffrement géré par Supabase ; aucun chiffrement applicatif prévu |
+| A03 Injection | M06, M07, M08, M25 |
+| A04 Insecure Design | M05, M10, M14, M21, M22, M23 |
+| A05 Security Misconfiguration | M02, M11, M16, M19 |
+| A06 Vulnerable and Outdated Components | M20 |
+| A07 Identification and Authentication Failures | M01, M11, M12, M13 |
+| A08 Software and Data Integrity Failures | M20, M24 |
+| A09 Security Logging and Monitoring Failures | M17, M18 |
+| A10 Server-Side Request Forgery | M26 |
+
+## 6. Écarts constatés dans le code actuel (socle, commit `d9289a5`)
+
+À corriger dans la phase d'implémentation de M0, après validation des phases 1 à 3 :
+
+| Écart | Menace | Fichier |
+|---|---|---|
+| `ValidationPipe` sans `forbidNonWhitelisted: true` | M05 | `backend/src/main.ts` |
+| CORS avec `credentials: true` alors qu'aucun cookie n'est prévu (jetons Bearer) | M09 | `backend/src/main.ts` |
+| helmet non installé (pas de CSP ni d'en-têtes de sécurité, `X-Powered-By` présent) | M07, M16, M19 | `backend/src/main.ts` |
+| Limite globale de 100 req/min/IP, mais aucune limite renforcée sur contact, newsletter et recherche | M10 | `backend/src/app.module.ts` |
+| Aucun guard JWT global ni `RolesGuard` (aucune route protégée n'existe encore) | M03 | `backend/src/auth/` |
+| Aucun filtre d'exception global | M16 | `backend/src/common/` |
+| Variables d'environnement non validées au démarrage | M19 | `backend/src/config/` |
+| `npm audit` backend : 7 vulnérabilités (2 élevées) dans `undici`, via `@nestjs/mau` (dépendance de développement) | M20 | `backend/package.json` |
+| Inscriptions Supabase Auth : réglage à vérifier dans `supabase/config.jsonc` | M13 | `supabase/config.jsonc` |
+
+## 7. Synthèse des risques
+
+**Critique (1)**
+- M01 — Brute force / bourrage d'identifiants sur la connexion admin
+
+**Élevé (13)**
+- M02 — Contournement de NestJS via l'API REST Supabase (clé anon)
+- M03 — Broken Access Control vertical (escalade de rôle)
+- M04 — IDOR sur les ressources accédées par id
+- M05 — Affectation massive de champs protégés
+- M06 — Injection SQL
+- M07 — XSS stocké (texte riche, fichiers)
+- M10 — Spam et abus des formulaires publics et de la recherche
+- M11 — Fuite de secrets (`service_role`, JWT, SMTP)
+- M12 — Sessions trop longues ou non révocables
+- M13 — Inscription libre ou compte d'ancien membre actif
+- M14 — Upload malveillant
+- M20 — Dépendances vulnérables / chaîne d'approvisionnement
+- M21 — Contenu de santé falsifié publié
+
+**Moyen (10)**
+- M08 — XSS réfléchi / liens `javascript:`
+- M09 — CSRF
+- M15 — Exposition d'un fichier non publié
+- M16 — Fuite de données dans les réponses
+- M17 — Données personnelles dans les logs
+- M18 — Absence de traçabilité
+- M19 — Mauvaise configuration
+- M22 — Collecte de données de santé
+- M23 — Déni de service applicatif
+- M24 — Intégrité de la chaîne de déploiement
+
+**Faible (2)**
+- M25 — Injection de formule CSV
+- M26 — SSRF (fonction non prévue)

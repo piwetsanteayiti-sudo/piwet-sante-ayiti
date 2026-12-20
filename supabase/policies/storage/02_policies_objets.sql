@@ -1,0 +1,96 @@
+-- =============================================================================
+-- PIWÈT SANTE AYITI — Politiques Storage (storage.objects)
+-- Statut : BROUILLON, NON APPLIQUÉ. À intégrer dans une migration.
+-- Réf.   : cahier V2.0 § 15.4, § 17.2 ; politique-securite.md § 5.2
+--
+-- Modèle d'accès :
+--   * Écriture (upload, déplacement, suppression) : UNIQUEMENT l'API NestJS avec
+--     la clé service_role, après contrôle du rôle (Éditeur / Administrateur).
+--     → aucune politique INSERT / UPDATE / DELETE pour anon ni authenticated.
+--   * Lecture publique : les buckets `public-site-media` et `public-publications`
+--     sont déclarés `public = true`. Leurs fichiers se téléchargent par l'URL
+--     publique (/storage/v1/object/public/...), qui ne passe pas par la RLS.
+--   * Listing : aucune politique SELECT pour anon / authenticated → impossible
+--     de lister le contenu d'un bucket ou d'énumérer les noms de fichiers,
+--     y compris dans les buckets publics.
+--   * `private-editorial` : aucune lecture directe. L'API génère des URL signées
+--     de courte durée (proposition : 5 minutes) après contrôle du rôle.
+--
+-- La RLS est activée par défaut par Supabase sur storage.objects ; ne jamais la
+-- désactiver.
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. Supprimer toute politique permissive créée par erreur sur nos buckets
+--    (par exemple depuis le tableau de bord). Adapter les noms si besoin.
+-- -----------------------------------------------------------------------------
+drop policy if exists "Public Access"            on storage.objects;
+drop policy if exists "Allow public uploads"     on storage.objects;
+drop policy if exists "Authenticated can upload" on storage.objects;
+
+-- -----------------------------------------------------------------------------
+-- 2. Aucune politique n'est créée volontairement.
+--    Résultat attendu :
+--      anon          : téléchargement par URL publique des 2 buckets publics ;
+--                      aucun listing, aucune écriture, aucun accès au bucket privé.
+--      authenticated : idem anon (le personnel passe par l'API).
+--      service_role  : accès complet (API NestJS uniquement, côté serveur).
+-- -----------------------------------------------------------------------------
+
+-- -----------------------------------------------------------------------------
+-- 3. Garantie « lecture publique des fichiers publiés seulement »
+--    (public-publications) — appliquée par le processus, vérifiée en base :
+--
+--    a. Tout fichier est téléversé dans `private-editorial`.
+--    b. À la publication, l'API déplace le PDF vers `public-publications` et met
+--       à jour media_assets.bucket ; le trigger check_publication_publishable
+--       (document de conception) refuse la publication si le PDF n'y est pas.
+--    c. À la dépublication ou à l'archivage, l'API remet le PDF dans
+--       `private-editorial`.
+--    d. Contrôle de cohérence ci-dessous : doit renvoyer ZÉRO ligne.
+-- -----------------------------------------------------------------------------
+
+-- Fichiers présents dans public-publications sans publication publiée associée
+-- select o.name
+-- from storage.objects o
+-- where o.bucket_id = 'public-publications'
+--   and not exists (
+--     select 1
+--     from public.media_assets m
+--     join public.publications p on p.pdf_id = m.id
+--     where m.bucket = 'public-publications'
+--       and m.path   = o.name
+--       and p.status = 'published'
+--   );
+
+-- -----------------------------------------------------------------------------
+-- 4. Vérification : politiques existantes sur storage.objects
+--    (aucune n'est attendue pour anon / authenticated)
+-- -----------------------------------------------------------------------------
+-- select policyname, cmd, roles, qual
+-- from pg_policies
+-- where schemaname = 'storage' and tablename = 'objects';
+
+-- -----------------------------------------------------------------------------
+-- Variante plus stricte (à valider) : déclarer `public-publications` en
+-- `public = false` et ajouter la politique ci-dessous. La lecture publique
+-- devient alors vérifiée en base à chaque téléchargement, au prix de la perte
+-- de l'URL publique « CDN » (téléchargement via l'API Storage avec la clé anon).
+-- -----------------------------------------------------------------------------
+-- create policy "anon télécharge les PDF des publications publiées"
+--   on storage.objects for select to anon
+--   using (
+--     bucket_id = 'public-publications'
+--     and exists (
+--       select 1
+--       from public.media_assets m
+--       join public.publications p on p.pdf_id = m.id
+--       where m.bucket = 'public-publications'
+--         and m.path   = storage.objects.name
+--         and p.status = 'published'
+--         and p.published_at <= now()
+--     )
+--   );
+-- Remarque : cette politique exige que anon puisse lire media_assets et
+-- publications dans la sous-requête ; elle doit alors passer par une fonction
+-- SECURITY DEFINER dédiée, car media_assets n'est pas lisible par anon.
