@@ -35,6 +35,7 @@ Plan, modules M0 à M9, calendrier et définition de terminé : [plan-developpem
 
 - **Une branche par tâche**, créée depuis `develop` (sauf `hotfix/*`, créée depuis `main`).
 - **Jamais de commit direct sur `main` ni sur `develop`** : tout passe par une pull request, avec la CI verte et la checklist sécurité remplie.
+- Ces règles sont imposées par la protection des branches sur GitHub : PR obligatoire, checks `backend` et `frontend` verts, branche à jour, administrateurs inclus. Le workflow `garde-main.yml` (check `source-main`) refuse en plus toute PR vers `main` qui ne vient pas de `develop` ou de `hotfix/*`.
 - `Mx` est le numéro du module concerné (M0 à M9).
 
 ### Commits — Conventional Commits
