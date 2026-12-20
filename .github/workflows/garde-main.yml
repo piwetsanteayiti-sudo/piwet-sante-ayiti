@@ -1,0 +1,46 @@
+# Garde de main — n'accepte que les PR venant de develop ou de hotfix/*
+# Réf. : CLAUDE.md « Workflow de développement » (branches) ; threat-model.md M20
+#
+# Fichier séparé de ci.yml pour réagir aussi à « edited » : une PR ouverte vers
+# develop puis redirigée vers main déclenche alors ce contrôle. Ce check
+# (« source-main ») est exigé par la protection de la branche main.
+name: Garde main
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+
+permissions: {}
+
+concurrency:
+  group: garde-main-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  source-main:
+    name: source-main
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Vérifier la branche d'origine
+        # Valeurs passées par l'environnement, jamais interpolées dans le script :
+        # un nom de branche est une entrée non fiable (injection de commande).
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ "$HEAD_REPO" != "$REPO" ]; then
+            echo "::error::Une PR vers main doit venir de ce dépôt, pas d'un fork."
+            exit 1
+          fi
+          case "$HEAD_REF" in
+            develop|hotfix/?*)
+              echo "Branche d'origine autorisée vers main : $HEAD_REF"
+              ;;
+            *)
+              echo "::error::main n'accepte que develop ou hotfix/* (reçu : $HEAD_REF)."
+              exit 1
+              ;;
+          esac
