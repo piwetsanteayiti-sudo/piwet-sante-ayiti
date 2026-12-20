@@ -117,7 +117,7 @@ T
 
 cat > README.md <<'T'
 # PIWÈT SANTE AYITI – Plateforme institutionnelle
-Konsiltasyon · Rechèch — React.js · NestJS · Supabase PostgreSQL
+Fòmasyon · Rechèch — React.js · NestJS · Supabase PostgreSQL
 
 ```
 piwet-sante-ayiti/

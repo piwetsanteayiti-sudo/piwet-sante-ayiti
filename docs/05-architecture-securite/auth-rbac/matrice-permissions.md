@@ -1,0 +1,103 @@
+# Matrice des permissions — PIWÈT SANTE AYITI
+
+**Version** 1.0 · décembre 2026 · branche `feature/M0-securite`
+**Références** : cahier V2.0 § 11.1 à 11.3, § 16, § 17.1 ; [politique-securite.md](../politique-securite.md) ; [threat-model.md](../threat-model.md).
+
+## Règle fondamentale
+
+**Tout ce qui n'est pas explicitement autorisé dans cette matrice est refusé.** Le refus s'applique dans l'API NestJS (guard JWT global + `RolesGuard`) et en base (RLS sans politique = aucun accès). Une case vide, une ressource ou une action absente signifie **refusé**.
+
+## Rôles
+
+| Code | Rôle | Authentification | Stockage du rôle |
+|---|---|---|---|
+| **V** | Visiteur | Anonyme | — |
+| **T** | Traducteur (optionnel) | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'translator'` |
+| **E** | Éditeur | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'editor'` |
+| **A** | Administrateur | Supabase Auth + `admin_profiles.active` (+ MFA recommandé) | `admin_profiles.role = 'admin'` |
+
+Les rôles ne sont **pas hiérarchiques par héritage implicite** : chaque route déclare la liste exacte des rôles autorisés (`@Roles('admin', 'editor')`).
+
+## Actions
+
+| Action | Signification |
+|---|---|
+| Lire publié | Lire un contenu `status = 'published'` (site public ou administration) |
+| Lire brouillon | Lire un contenu `draft`, `review` ou `archived` (administration uniquement) |
+| Créer | Créer un nouvel enregistrement (état initial `draft`) |
+| Modifier | Modifier les champs non traduits et la traduction dans la langue par défaut |
+| Traduire | Créer ou modifier les traductions (`*_translations`) dans les langues ht, fr, es, en |
+| Publier | Passer à `published` (ou dépublier vers `draft`) |
+| Archiver | Passer à `archived` (retrait du site public, conservation dans l'administration) |
+| Supprimer | Suppression physique |
+
+## Matrice Ressource × Action
+
+Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = action sans objet pour cette ressource. Les numéros renvoient aux conditions sous le tableau.
+
+| Ressource | Lire publié | Lire brouillon | Créer | Modifier | Traduire | Publier | Archiver | Supprimer |
+|---|---|---|---|---|---|---|---|---|
+| Pages institutionnelles (`pages`) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A ⁽¹⁾ | A ⁽²⁾ |
+| À propos : valeurs, gouvernance | V T E A | T E A | A | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
+| Navigation (`navigation_items`) | V T E A | T E A | A | A | T E A | A | A | A ⁽²⁾ |
+| Domaines d'expertise (9) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
+| Services (8) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
+| Axes de recherche | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | A ⁽²⁾ |
+| Publications | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | A ⁽²⁾ |
+| Actualités (`news`) | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | A ⁽²⁾ |
+| Partenariats (types, axes) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | A ⁽²⁾ |
+| Fondateur (`founder_profile`) | V T E A | T E A | n/a ⁽⁵⁾ | E A | T E A | A | A | — |
+| Médias (`media_assets` + Storage) | V ⁽⁶⁾ T E A | T E A ⁽⁷⁾ | E A | E A | n/a | E A ⁽⁸⁾ | n/a | A ⁽⁹⁾ |
+| Messages de contact (`contact_messages`) | n/a | A ⁽¹⁰⁾ | V ⁽¹¹⁾ | A ⁽¹²⁾ | n/a | n/a | A | A ⁽¹³⁾ |
+| Infolettre (`newsletter_subscribers`) | n/a | A | V ⁽¹¹⁾ | A ⁽¹⁴⁾ | n/a | n/a | n/a | A ⁽¹³⁾ |
+| Paramètres (`site_settings`, `social_links`) | V T E A | A | A | A | A ⁽¹⁵⁾ | A | n/a | A |
+| Utilisateurs / rôles (`admin_profiles`) | n/a | A ⁽¹⁶⁾ | A | A ⁽¹⁷⁾ | n/a | n/a | A ⁽¹⁸⁾ | — ⁽¹⁹⁾ |
+| Journal d'audit (`audit_logs`) | n/a | A | — ⁽²⁰⁾ | — | n/a | n/a | n/a | — ⁽²¹⁾ |
+
+### Conditions
+
+1. **Publier / archiver par l'Éditeur** : le cahier (§ 11.2) laissait la règle ouverte. Décision (20/12/2026) : l'Éditeur publie les contenus institutionnels (pages, à propos, domaines, services, recherche, partenariats). Si le workflow « En révision » est activé plus tard, l'Éditeur passera le contenu en `review` et l'Administrateur publiera.
+2. **Suppression physique** : uniquement un contenu qui n'a **jamais été publié** et qui n'est référencé nulle part. Sinon, archiver (§ 15.2 : éviter les suppressions physiques).
+3. **Listes fermées** : les 9 domaines et les 8 services sont fixés par le cahier (§ 7.1, 7.2) et chargés par le seed ; seul l'Administrateur peut en ajouter.
+4. **Publications et actualités** : publication réservée à l'Administrateur, car un contenu de santé falsifié publié au nom de l'institution est le risque d'intégrité principal (menace M21). Décision du 20/12/2026. La publication d'une publication déplace son PDF vers `public-publications`.
+5. **Fondateur** : profil unique créé par le seed, jamais créé ni supprimé depuis l'interface.
+6. **Médias publiés** : le Visiteur lit les fichiers des buckets `public-site-media` et `public-publications` par leur URL publique, jamais les métadonnées de `media_assets` ni la liste des fichiers.
+7. **Fichiers privés** : `private-editorial` lu uniquement par URL signée de courte durée, générée par l'API après contrôle du rôle. Le Traducteur peut prévisualiser, pas téléverser.
+8. **Publier un média** : le déplacer de `private-editorial` vers un bucket public. Pour un PDF de publication, l'opération suit la règle de publication de la publication (condition 4).
+9. **Suppression d'un média** : uniquement s'il n'est référencé par aucun contenu (`ON DELETE RESTRICT` sur `publications.pdf_id`).
+10. **Lecture des messages** : Administrateur uniquement (décision du 20/12/2026).
+11. **Création publique** : uniquement via `POST /contact` et `POST /newsletter/subscriptions` (routes `@Public()`, rate limit renforcé, honeypot). Le Visiteur ne relit jamais ce qu'il a envoyé.
+12. **Modifier un message** : uniquement le statut (`nouveau`, `en_cours`, `traite`, `archive`), `internal_notes` et `handled_by`. Le contenu envoyé par le visiteur n'est jamais modifiable.
+13. **Suppression des données personnelles** : par la purge planifiée selon la durée de conservation, ou sur demande de la personne concernée.
+14. **Désabonnement** : le Visiteur se désabonne par un lien à jeton unique envoyé par e-mail. Ce lien n'expose aucune autre donnée. L'Administrateur peut aussi désabonner.
+15. **Paramètres traduits** (ex. slogan) : réservés à l'Administrateur, car le Traducteur n'a aucun droit sur les paramètres globaux (§ 11.2).
+16. **Profils** : l'Administrateur lit tous les profils ; chaque utilisateur peut lire **son propre** profil (rôle, état), via l'API uniquement.
+17. **Changement de rôle** : Administrateur uniquement. Personne ne modifie son propre rôle. L'API refuse de rétrograder ou de désactiver le dernier Administrateur actif. Chaque changement est audité.
+18. **Archiver un utilisateur** : le désactiver (`active = false`) et bloquer le compte Supabase Auth.
+19. **Suppression d'un utilisateur** : refusée. Un compte qui a agi reste référencé par `audit_logs` (`ON DELETE RESTRICT`).
+20. **Création d'entrées d'audit** : uniquement par l'API, automatiquement, lors des actions sensibles. Aucune saisie manuelle, aucune route d'écriture.
+21. **Journal en ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois) supprime des lignes.
+
+## Correspondance avec les routes
+
+| Routes (§ 16) | Garde |
+|---|---|
+| `GET` publics du § 16.1 | `@Public()` ; service filtré `status = 'published'` |
+| `POST /contact`, `POST /newsletter/subscriptions` | `@Public()` ; `@Throttle` renforcé |
+| `/admin/pages`, `/admin/about`, `/admin/expertise`, `/admin/services`, `/admin/partnerships` | `@Roles` selon la ligne correspondante ; route de changement de statut séparée |
+| `/admin/publications`, `/admin/news` | Idem ; `PATCH …/:id/status` vers `published` : `@Roles('admin')` |
+| `/admin/navigation`, `/admin/settings` | `@Roles('admin')` (traductions de navigation : `translator`, `editor`, `admin`) |
+| `/admin/founder` | Modification : `editor`, `admin` ; publication : `admin` |
+| `/admin/media` | `editor`, `admin` ; suppression : `admin` |
+| `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
+| `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |
+| `/admin/audit-logs` (à ajouter au § 16.2) | `@Roles('admin')`, lecture seule |
+
+## Tests d'accès refusé obligatoires
+
+Pour chaque route admin, un test e2e vérifie au minimum :
+- sans jeton → **401** ;
+- jeton valide d'un compte `active = false` → **401** ;
+- jeton d'un rôle non autorisé par cette matrice → **403** ;
+- champ non autorisé dans le corps (ex. `role`, `status`) → **400** ;
+- accès public à un contenu non publié → **404**.
