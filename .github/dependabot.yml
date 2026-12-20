@@ -1,0 +1,38 @@
+# Dependabot — mises à jour des dépendances
+# Réf. : threat-model.md M20 ; politique-securite.md § 9
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps-frontend)"
+    groups:
+      mineures-et-correctifs:
+        update-types: [minor, patch]
+
+  - package-ecosystem: npm
+    directory: /backend
+    target-branch: develop
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: "chore(deps-backend)"
+    groups:
+      mineures-et-correctifs:
+        update-types: [minor, patch]
+
+  # Actions utilisées par la CI (checkout, setup-node)
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "chore(deps-ci)"
