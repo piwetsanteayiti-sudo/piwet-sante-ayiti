@@ -5,18 +5,18 @@
 -- Réf.  : threat-model.md M02 ; conception (tests de sécurité, T3 / I1)
 -- =============================================================================
 
--- 1. Tables du schéma public sans RLS activée
+-- 1. Tables des schémas public et private sans RLS activée
 select n.nspname as schema, c.relname as table_sans_rls
 from pg_class c
 join pg_namespace n on n.oid = c.relnamespace
 where c.relkind in ('r', 'p')
-  and n.nspname = 'public'
+  and n.nspname in ('public', 'private')
   and not c.relrowsecurity;
 
 -- 2. Politiques d'écriture accordées à anon ou authenticated (interdites)
 select schemaname, tablename, policyname, cmd, roles
 from pg_policies
-where schemaname = 'public'
+where schemaname in ('public', 'private')
   and cmd in ('INSERT', 'UPDATE', 'DELETE', 'ALL')
   and roles && array['anon', 'authenticated', 'public']::name[];
 
@@ -41,7 +41,13 @@ where table_name = 'audit_logs'
   and grantee = 'service_role'
   and privilege_type in ('UPDATE', 'DELETE', 'TRUNCATE');
 
--- 6. Politiques à toute la base (using true) hors paramètres publics
+-- 6. Droits d'anon / authenticated sur le schéma private (aucun attendu)
+select r.rolname, has_schema_privilege(r.rolname, 'private', 'USAGE') as usage
+from pg_roles r
+where r.rolname in ('anon', 'authenticated')
+  and has_schema_privilege(r.rolname, 'private', 'USAGE');
+
+-- 7. Politiques à toute la base (using true) hors paramètres publics
 select schemaname, tablename, policyname
 from pg_policies
 where schemaname = 'public'

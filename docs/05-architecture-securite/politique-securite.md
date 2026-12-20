@@ -4,7 +4,7 @@
 **Références** : cahier technique V2.0 (§ 11.2, 12.1, 14.2, 15, 16, 17), OWASP ASVS 4.0.3, [threat-model.md](threat-model.md).
 **Portée** : application React, API NestJS, projet Supabase (PostgreSQL, Auth, Storage), dépôt Git et CI.
 
-Les valeurs marquées *(à valider)* sont des propositions ; elles sont reprises au § 12.
+Les décisions ouvertes ont été validées le 20 décembre 2026 (propositions par défaut retenues) ; elles sont récapitulées au § 12.
 
 Les identifiants entre crochets (ex. [M01]) renvoient aux menaces du threat model.
 
@@ -37,10 +37,10 @@ Les identifiants entre crochets (ex. [M01]) renvoient aux menaces du threat mode
 |---|---|
 | Stockage | Gérés et hachés par **Supabase Auth** (côté fournisseur). L'application ne stocke, ne transmet à un tiers ni ne **journalise** jamais un mot de passe. |
 | Longueur minimale | **12 caractères** (réglage Supabase Auth `minimum_password_length`). Pas de règle de composition imposée ; les phrases de passe sont encouragées (ASVS V2.1). |
-| Mots de passe divulgués | Activer la vérification des mots de passe compromis si le plan Supabase la propose *(à valider)*. |
+| Mots de passe divulgués | Activer la vérification des mots de passe compromis si le plan Supabase la propose (à vérifier sur le plan souscrit). |
 | Tentatives de connexion | Limites de débit de Supabase Auth conservées ou abaissées ; aucune limite n'est désactivée [M01]. |
 | Réinitialisation | Par e-mail via Supabase Auth, lien à usage unique et durée courte. Les réponses ne révèlent pas si l'adresse existe. |
-| MFA | **TOTP recommandé pour le rôle Administrateur** *(à valider : le document de conception propose de le rendre obligatoire pour tous les comptes admin)*. Lorsqu'il est exigé, l'API refuse les jetons de niveau `aal1` sur les routes concernées. |
+| MFA | **TOTP recommandé pour le rôle Administrateur** (décision du 20/12/2026 ; elle remplace la proposition du document de conception, qui le rendait obligatoire pour tous les comptes admin). Lorsqu'il est exigé, l'API refuse les jetons de niveau `aal1` sur les routes concernées. |
 
 ## 4. Rôles et autorisations
 
@@ -62,7 +62,7 @@ Niveaux :
 
 ### 5.1 Tables (§ 15.1)
 
-| Table(s) | Niveau | Lecture anonyme | Lecture personnel | Conservation *(à valider)* |
+| Table(s) | Niveau | Lecture anonyme | Lecture personnel | Conservation |
 |---|---|---|---|---|
 | `site_settings` | Public | Oui | Tous rôles | Illimitée |
 | `social_links` | Public | Oui, si `visible` | Tous rôles | Illimitée |
@@ -83,7 +83,7 @@ Niveaux :
 | `admin_profiles` | **Confidentiel** | **Jamais** | Administrateur ; chaque utilisateur lit sa propre ligne | Durée du compte (désactivé, jamais supprimé s'il a agi) |
 | `audit_logs` | **Confidentiel** | **Jamais** | Administrateur, lecture seule | 12 mois |
 
-Proposition du document de conception *(à valider)* : placer `contact_messages`, `newsletter_subscribers`, `admin_profiles` et `audit_logs` dans un schéma `private`, non exposé par l'API REST de Supabase [M02].
+Décision (20/12/2026) : `contact_messages`, `newsletter_subscribers`, `admin_profiles` et `audit_logs` sont placées dans un schéma `private` sur lequel `anon` et `authenticated` n'ont aucun droit (`USAGE` retiré), en plus de la RLS et des `REVOKE` par table [M02]. Si le backend y accède avec supabase-js, le schéma doit être ajouté aux schémas exposés de l'API ; l'absence de droits reste alors la protection (voir `supabase/policies/rls/02_donnees_confidentielles.sql`).
 
 ### 5.2 Buckets Storage (§ 15.4)
 
@@ -101,9 +101,9 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 
 | Règle | Valeur |
 |---|---|
-| Jeton d'accès | Durée courte : **1 heure** maximum (`jwt_expiry = 3600`) *(à valider)*. |
+| Jeton d'accès | Durée courte : **1 heure** maximum (`jwt_expiry = 3600`). |
 | Jeton de rafraîchissement | Rotation activée ; détection de réutilisation (révoque la famille de jetons). |
-| Inactivité | Déconnexion automatique de `/admin` après **30 minutes** sans activité *(à valider)*. |
+| Inactivité | Déconnexion automatique de `/admin` après **30 minutes** sans activité. |
 | Stockage côté navigateur | Jetons gérés par le client Supabase Auth ; aucun jeton dans l'URL. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. |
 | Révocation | Déconnexion de toutes les sessions d'un utilisateur via l'API d'administration Supabase (déconnexion globale ou blocage du compte). |
 | Désactivation de compte | `admin_profiles.active = false` : effet **immédiat** sur l'API, car le profil est relu à chaque requête. Le compte Supabase Auth est ensuite bloqué. Le compte n'est jamais supprimé s'il a des entrées d'audit. |
@@ -146,7 +146,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | `created_at` | Horodatage serveur (UTC) |
 | `metadata` | Minimal : ancien et nouveau statut ou rôle. **Jamais** le contenu d'un message ni de donnée personnelle |
 
-- Table en **ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois, *à valider*) supprime des lignes.
+- Table en **ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois) supprime des lignes.
 - L'écriture de l'entrée d'audit fait partie de l'opération : si elle échoue, l'opération est annulée ou signalée.
 
 ## 9. Protection des API
@@ -156,7 +156,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | Validation | `ValidationPipe` global : `whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`. Un champ inconnu → **400** [M05]. |
 | DTO | **Un DTO pour chaque route**, y compris les paramètres de chemin et de requête (slug par regex, `locale` en enum, `year` entier borné, `q` ≤ 100 caractères). DTO de création, de mise à jour et de changement de statut distincts. |
 | Guards | Guard JWT **global**. `@Public()` n'est autorisé que sur : les `GET` publics du § 16.1, `POST /contact` et `POST /newsletter/subscriptions`. `RolesGuard` + `@Roles(...)` sur chaque route admin. |
-| Rate limiting | Limite globale (`THROTTLE_TTL` / `THROTTLE_LIMIT`, aujourd'hui 100 req/min/IP). Limites renforcées *(à valider)* : `POST /contact` 5/min, `POST /newsletter/subscriptions` 5/min, `GET /search` 30/min. Dépassement → **429** [M10]. |
+| Rate limiting | Limite globale (`THROTTLE_TTL` / `THROTTLE_LIMIT`, aujourd'hui 100 req/min/IP). Limites renforcées : `POST /contact` 5/min, `POST /newsletter/subscriptions` 5/min, `GET /search` 30/min. Dépassement → **429** [M10]. |
 | Anti-robot | Honeypot sur contact et newsletter ; captcha activable si le spam persiste ; double confirmation pour l'infolettre. |
 | CORS | Origines lues dans `CORS_ORIGINS` (production et préproduction uniquement en production). `credentials: false` tant que l'authentification se fait par en-tête Bearer. |
 | En-têtes | **helmet** : CSP stricte, HSTS, `X-Content-Type-Options: nosniff`, `frame-ancestors 'none'`, suppression de `X-Powered-By`. |
@@ -165,7 +165,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | Réponses | Colonnes sélectionnées explicitement ; jamais de `select('*')` vers une route publique ; contenus publics filtrés `status = 'published'`. |
 | Contenus riches | Assainis par `sanitize-html` (liste blanche) à l'enregistrement ; affichés côté React sans `dangerouslySetInnerHTML`, ou avec DOMPurify [M07]. |
 | URL saisies | `https` uniquement (réseaux sociaux, profil du fondateur, liens de navigation externes) [M08]. |
-| Uploads | Type MIME + extension + signature ; `image/webp`, `image/jpeg`, `image/png`, `application/pdf` ; SVG refusés ; taille max (images 5 Mo, PDF 20 Mo *(à valider)*) ; nom régénéré ; dépôt dans `private-editorial` par défaut [M14]. |
+| Uploads | Type MIME + extension + signature ; `image/webp`, `image/jpeg`, `image/png`, `application/pdf` ; SVG refusés ; taille max (images 5 Mo, PDF 20 Mo) ; nom régénéré ; dépôt dans `private-editorial` par défaut [M14]. |
 | Configuration | Variables d'environnement validées au démarrage : le serveur refuse de démarrer si l'une manque ou est mal formée. HTTPS obligatoire en production. Documentation d'API désactivée en production. |
 | Dépendances | `npm audit --audit-level=high` bloquant en CI ; Dependabot ; `npm ci` [M20]. |
 
@@ -183,12 +183,14 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 - Un message qui contient malgré tout des données de santé est anonymisé ou supprimé par l'Administrateur, sans être transféré.
 - Toute évolution vers la collecte de données de santé exige un nouveau cadrage juridique, sécurité et fonctionnel, ainsi qu'une révision du threat model.
 
-## 12. Décisions à valider
+## 12. Décisions validées (20 décembre 2026)
 
-| Décision | Proposition actuelle | Source |
+Les propositions par défaut ont été retenues.
+
+| Décision | Valeur retenue | Source |
 |---|---|---|
-| MFA | Recommandé pour l'Administrateur (le document de conception propose obligatoire pour tous les comptes admin) | § 3 |
-| Longueur minimale des mots de passe | 12 caractères (le document de conception propose 14) | § 3 |
+| MFA | Recommandé pour l'Administrateur (remplace « obligatoire pour tous » du document de conception) | § 3 |
+| Longueur minimale des mots de passe | 12 caractères (remplace les 14 proposés par le document de conception) | § 3 |
 | Durée du jeton d'accès | 1 heure | § 6 |
 | Déconnexion pour inactivité | 30 minutes | § 6 |
 | Conservation des messages de contact | 24 mois | § 5.1 |

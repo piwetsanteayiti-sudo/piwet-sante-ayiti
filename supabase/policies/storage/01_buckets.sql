@@ -7,7 +7,7 @@
 -- Les tailles et types sont aussi contrôlés par l'API (type MIME + extension +
 -- signature du fichier) ; les limites des buckets sont une seconde barrière.
 -- SVG volontairement exclus (XSS stocké, menace M07 / M14).
--- Tailles proposées (à valider) : images 5 Mo, PDF 20 Mo.
+-- Tailles retenues (décision du 20/12/2026) : images 5 Mo, PDF 20 Mo.
 -- =============================================================================
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)

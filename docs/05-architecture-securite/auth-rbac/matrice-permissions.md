@@ -14,7 +14,7 @@
 | **V** | Visiteur | Anonyme | — |
 | **T** | Traducteur (optionnel) | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'translator'` |
 | **E** | Éditeur | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'editor'` |
-| **A** | Administrateur | Supabase Auth + `admin_profiles.active` (+ MFA, à valider) | `admin_profiles.role = 'admin'` |
+| **A** | Administrateur | Supabase Auth + `admin_profiles.active` (+ MFA recommandé) | `admin_profiles.role = 'admin'` |
 
 Les rôles ne sont **pas hiérarchiques par héritage implicite** : chaque route déclare la liste exacte des rôles autorisés (`@Roles('admin', 'editor')`).
 
@@ -56,16 +56,16 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 
 ### Conditions
 
-1. **Publier / archiver par l'Éditeur** : le cahier (§ 11.2) laisse la règle ouverte. Proposition : l'Éditeur publie les contenus institutionnels (pages, à propos, domaines, services, recherche, partenariats). Si le workflow « En révision » est retenu, l'Éditeur passe le contenu en `review` et l'Administrateur publie *(à valider)*.
+1. **Publier / archiver par l'Éditeur** : le cahier (§ 11.2) laissait la règle ouverte. Décision (20/12/2026) : l'Éditeur publie les contenus institutionnels (pages, à propos, domaines, services, recherche, partenariats). Si le workflow « En révision » est activé plus tard, l'Éditeur passera le contenu en `review` et l'Administrateur publiera.
 2. **Suppression physique** : uniquement un contenu qui n'a **jamais été publié** et qui n'est référencé nulle part. Sinon, archiver (§ 15.2 : éviter les suppressions physiques).
 3. **Listes fermées** : les 9 domaines et les 8 services sont fixés par le cahier (§ 7.1, 7.2) et chargés par le seed ; seul l'Administrateur peut en ajouter.
-4. **Publications et actualités** : publication réservée à l'Administrateur, car un contenu de santé falsifié publié au nom de l'institution est le risque d'intégrité principal (menace M21) *(à valider)*. La publication d'une publication déplace son PDF vers `public-publications`.
+4. **Publications et actualités** : publication réservée à l'Administrateur, car un contenu de santé falsifié publié au nom de l'institution est le risque d'intégrité principal (menace M21). Décision du 20/12/2026. La publication d'une publication déplace son PDF vers `public-publications`.
 5. **Fondateur** : profil unique créé par le seed, jamais créé ni supprimé depuis l'interface.
 6. **Médias publiés** : le Visiteur lit les fichiers des buckets `public-site-media` et `public-publications` par leur URL publique, jamais les métadonnées de `media_assets` ni la liste des fichiers.
 7. **Fichiers privés** : `private-editorial` lu uniquement par URL signée de courte durée, générée par l'API après contrôle du rôle. Le Traducteur peut prévisualiser, pas téléverser.
 8. **Publier un média** : le déplacer de `private-editorial` vers un bucket public. Pour un PDF de publication, l'opération suit la règle de publication de la publication (condition 4).
 9. **Suppression d'un média** : uniquement s'il n'est référencé par aucun contenu (`ON DELETE RESTRICT` sur `publications.pdf_id`).
-10. **Lecture des messages** : Administrateur uniquement. Ouvrir l'accès à l'Éditeur est une décision à prendre *(à valider)*.
+10. **Lecture des messages** : Administrateur uniquement (décision du 20/12/2026).
 11. **Création publique** : uniquement via `POST /contact` et `POST /newsletter/subscriptions` (routes `@Public()`, rate limit renforcé, honeypot). Le Visiteur ne relit jamais ce qu'il a envoyé.
 12. **Modifier un message** : uniquement le statut (`nouveau`, `en_cours`, `traite`, `archive`), `internal_notes` et `handled_by`. Le contenu envoyé par le visiteur n'est jamais modifiable.
 13. **Suppression des données personnelles** : par la purge planifiée selon la durée de conservation, ou sur demande de la personne concernée.
@@ -76,7 +76,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 18. **Archiver un utilisateur** : le désactiver (`active = false`) et bloquer le compte Supabase Auth.
 19. **Suppression d'un utilisateur** : refusée. Un compte qui a agi reste référencé par `audit_logs` (`ON DELETE RESTRICT`).
 20. **Création d'entrées d'audit** : uniquement par l'API, automatiquement, lors des actions sensibles. Aucune saisie manuelle, aucune route d'écriture.
-21. **Journal en ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois, à valider) supprime des lignes.
+21. **Journal en ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois) supprime des lignes.
 
 ## Correspondance avec les routes
 

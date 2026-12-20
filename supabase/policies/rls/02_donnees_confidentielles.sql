@@ -4,26 +4,49 @@
 -- Réf.   : cahier V2.0 § 17.2 ; politique-securite.md § 5.1 ;
 --          threat-model.md M02 (contournement de NestJS via PostgREST)
 --
+-- Décision du 20/12/2026 : contact_messages, newsletter_subscribers,
+-- admin_profiles et audit_logs sont créées dans le schéma `private`.
+--
 -- Règle : AUCUNE lecture ni écriture anonyme ou authentifiée directe.
---   * RLS activée et AUCUNE politique → tout accès anon / authenticated refusé.
---   * Les droits SQL sont aussi retirés (double verrou : même si une politique
---     permissive était ajoutée par erreur, la table resterait inaccessible).
+--   * Verrou 1 — schéma : anon et authenticated n'ont aucun droit USAGE sur
+--     `private` ; aucune de ses tables ne leur est atteignable.
+--   * Verrou 2 — droits SQL : REVOKE ALL sur chaque table.
+--   * Verrou 3 — RLS activée et AUCUNE politique.
 --   * Seule l'API NestJS (service_role, côté serveur) accède à ces tables,
 --     après contrôle du rôle (matrice-permissions.md).
 --
--- Option proposée (à valider, politique-securite.md § 12) : déplacer ces tables
--- dans un schéma `private` non exposé par l'API REST Supabase. Les instructions
--- ci-dessous restent valables dans ce cas (remplacer `public.` par `private.`).
+-- Accès depuis NestJS : supabase-js passe par PostgREST. Pour utiliser
+-- `supabase.schema('private')` côté serveur, ajouter `private` aux schémas
+-- exposés de l'API (supabase/config.jsonc, section api, et réglage du projet).
+-- Les verrous 1 à 3 restent alors la protection.
+-- Alternative : connexion PostgreSQL directe du backend (pilote pg) pour ces
+-- tables, sans exposer le schéma ; elle ajoute une chaîne de connexion secrète.
 -- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 0. Schéma privé
+-- -----------------------------------------------------------------------------
+create schema if not exists private;
+
+revoke all on schema private from public, anon, authenticated;
+grant usage on schema private to service_role;
+
+-- Les tables créées plus tard dans `private` n'accordent rien à anon /
+-- authenticated par défaut.
+alter default privileges in schema private revoke all on tables    from public, anon, authenticated;
+alter default privileges in schema private revoke all on sequences from public, anon, authenticated;
+alter default privileges in schema private revoke all on functions from public, anon, authenticated;
 
 -- -----------------------------------------------------------------------------
 -- 1. Données personnelles : Confidentiel
 -- -----------------------------------------------------------------------------
-alter table public.contact_messages        enable row level security;
-alter table public.newsletter_subscribers  enable row level security;
+alter table private.contact_messages        enable row level security;
+alter table private.newsletter_subscribers  enable row level security;
 
-revoke all on public.contact_messages       from anon, authenticated;
-revoke all on public.newsletter_subscribers from anon, authenticated;
+revoke all on private.contact_messages       from public, anon, authenticated;
+revoke all on private.newsletter_subscribers from public, anon, authenticated;
+grant select, insert, update, delete on private.contact_messages       to service_role;
+grant select, insert, update, delete on private.newsletter_subscribers to service_role;
 
 -- Aucune politique : POST /contact et POST /newsletter/subscriptions écrivent
 -- via l'API (service_role), jamais directement depuis le navigateur.
@@ -31,17 +54,19 @@ revoke all on public.newsletter_subscribers from anon, authenticated;
 -- -----------------------------------------------------------------------------
 -- 2. Administration et traçabilité : Confidentiel
 -- -----------------------------------------------------------------------------
-alter table public.admin_profiles  enable row level security;
-alter table public.audit_logs      enable row level security;
+alter table private.admin_profiles  enable row level security;
+alter table private.audit_logs      enable row level security;
 
-revoke all on public.admin_profiles from anon, authenticated;
-revoke all on public.audit_logs     from anon, authenticated;
+revoke all on private.admin_profiles from public, anon, authenticated;
+revoke all on private.audit_logs     from public, anon, authenticated;
+grant select, insert, update on private.admin_profiles to service_role;
+-- Droits de service_role sur audit_logs : voir 03_audit_ajout_seul.sql.
 
 -- Aucune politique : le rôle est lu par l'API à chaque requête protégée.
 -- « Chaque utilisateur lit son propre profil » passe par GET /admin/me.
 
 -- -----------------------------------------------------------------------------
--- 3. Métadonnées des médias : Interne
+-- 3. Métadonnées des médias : Interne (reste dans `public`)
 --    Les fichiers publics sont servis par Storage (buckets publics) ; les
 --    métadonnées (propriétaire, chemin des fichiers privés) ne sont pas publiques.
 -- -----------------------------------------------------------------------------

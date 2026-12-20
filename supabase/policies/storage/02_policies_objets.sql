@@ -72,7 +72,7 @@ drop policy if exists "Authenticated can upload" on storage.objects;
 -- where schemaname = 'storage' and tablename = 'objects';
 
 -- -----------------------------------------------------------------------------
--- Variante plus stricte (à valider) : déclarer `public-publications` en
+-- Variante plus stricte (NON retenue le 20/12/2026, conservée pour référence) : déclarer `public-publications` en
 -- `public = false` et ajouter la politique ci-dessous. La lecture publique
 -- devient alors vérifiée en base à chaque téléchargement, au prix de la perte
 -- de l'URL publique « CDN » (téléchargement via l'API Storage avec la clé anon).
