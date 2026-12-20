@@ -25,6 +25,11 @@ updates:
     commit-message:
       prefix: "chore(deps-backend)"
     groups:
+      # vitest et @vitest/* exigent la même version exacte : toujours ensemble,
+      # y compris pour les versions majeures (cf. PR #6 et #19).
+      # Placé en premier : une dépendance va dans le premier groupe qui correspond.
+      vitest:
+        patterns: ["vitest", "@vitest/*"]
       mineures-et-correctifs:
         update-types: [minor, patch]
 
