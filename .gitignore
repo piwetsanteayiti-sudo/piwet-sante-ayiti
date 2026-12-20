@@ -11,3 +11,6 @@ coverage/
 .supabase/
 
 .git-backup/
+
+# Archive source des livrables (contenu déjà classé dans docs/)
+docs/piwet_sante.rar
