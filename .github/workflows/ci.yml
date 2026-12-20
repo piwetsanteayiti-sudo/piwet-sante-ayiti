@@ -1,0 +1,57 @@
+# CI — lint, build et audit des dépendances
+# Réf. : threat-model.md M20, M24 ; checklist-pr.md § 10
+name: CI
+
+on:
+  pull_request:
+    branches: [develop, main]
+
+# Droits minimaux : la CI lit le code, elle n'écrit rien dans le dépôt.
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: ${{ matrix.project }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [frontend, backend]
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: ${{ matrix.project }}/package-lock.json
+
+      - name: Installer les dépendances (lockfile strict)
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        run: npm run build
+
+      - name: Tests
+        if: matrix.project == 'backend'
+        run: npm test
+
+      - name: Audit des dépendances (seuil élevé)
+        run: npm audit --audit-level=high
