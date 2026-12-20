@@ -1,5 +1,5 @@
 # PIWÈT SANTE AYITI – Plateforme institutionnelle
-Fomasyon · Rechèch — React.js · NestJS · Supabase PostgreSQL
+Fòmasyon · Rechèch — React.js · NestJS · Supabase PostgreSQL
 
 ```
 piwet-sante-ayiti/
