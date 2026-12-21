@@ -8,7 +8,7 @@ import { Pagination } from '../components/publications/Pagination.jsx'
 import { PublicationCard } from '../components/publications/PublicationCard.jsx'
 import { PublicationFilters } from '../components/publications/PublicationFilters.jsx'
 import { PublicationSearch } from '../components/publications/PublicationSearch.jsx'
-import { PAGE_SIZE, hasActiveFilters, readFilters } from '../components/publications/publication-filters.js'
+import { PAGE_SIZE, readFilters } from '../components/publications/publication-filters.js'
 import '../components/publications/publications.css'
 import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
@@ -39,6 +39,8 @@ export default function PublicationsPage() {
   if (loadedFacets && loadedFacets !== facets) setFacets(loadedFacets)
 
   const data = result.status === 'success' ? result.data : null
+  // Aucune publication publiée : ni filtres à zéro, ni recherche, seulement l'état vide.
+  const catalogEmpty = facets?.total === 0
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="nav.publications" /> }]
 
   return (
@@ -59,21 +61,21 @@ export default function PublicationsPage() {
       <div className="container page publications-page">
         <Breadcrumb items={crumbs} />
         <div className="publications-layout">
-          {facets && <PublicationFilters filters={filters} facets={facets} />}
+          {facets && !catalogEmpty && <PublicationFilters filters={filters} facets={facets} />}
 
           <div className="publications-results">
-            <PublicationSearch filters={filters} />
+            {!catalogEmpty && <PublicationSearch filters={filters} />}
             <div aria-live="polite">
               {result.status === 'loading' && <LoadingState />}
               {result.status === 'error' && <ErrorState onRetry={result.retry} />}
               {result.status === 'not-found' && <EmptyState messageKey="publications.empty" />}
-              {data && (
+              {data && !catalogEmpty && (
                 <p className="publications-count">
                   <T k="publications.count" values={{ shown: data.items.length, total: data.meta.total }} />
                 </p>
               )}
               {data && data.items.length === 0 && (
-                <EmptyState messageKey={hasActiveFilters(filters) || filters.page > 1 ? 'publications.noResults' : 'publications.empty'} />
+                <EmptyState messageKey={catalogEmpty ? 'publications.empty' : 'publications.noResults'} />
               )}
             </div>
             {data && data.items.length > 0 && (

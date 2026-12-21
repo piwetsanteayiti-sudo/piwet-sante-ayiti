@@ -163,16 +163,23 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     expect(within(nav).getByRole('link', { name: 'Suivant ›' }).getAttribute('href')).toBe('/fr/publications?year=2025&page=3')
   })
 
-  it('sans publication : état vide ; avec filtres sans résultat : message dédié', async () => {
-    fetchPublications.mockResolvedValueOnce(page([]))
+  it('sans publication : état vide seul ; avec filtres sans résultat : message dédié', async () => {
+    const none = { ...page([]), facets: { categories: [], years: [], total: 0 } }
+    fetchPublications.mockResolvedValueOnce(none)
     const { unmount } = renderCatalog('/fr/publications')
     expect(await screen.findByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: 'Pagination des publications' })).toBeNull()
+    // Ni filtres à zéro, ni recherche, ni compteur quand rien n'est publié.
+    expect(screen.queryByRole('complementary')).toBeNull()
+    expect(screen.queryByRole('searchbox')).toBeNull()
+    expect(screen.queryByText(/publication\(s\) affichée\(s\)/)).toBeNull()
     unmount()
 
     fetchPublications.mockResolvedValueOnce(page([]))
     renderCatalog('/fr/publications?q=introuvable')
     expect(await screen.findByText(/Aucune publication ne correspond à ces critères/)).toBeTruthy()
+    expect(screen.getByRole('complementary', { name: 'Filtrer les publications' })).toBeTruthy()
+    expect(screen.getByRole('searchbox').value).toBe('introuvable')
   })
 
   it('erreur réseau : message et relance', async () => {
