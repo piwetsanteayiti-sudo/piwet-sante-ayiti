@@ -19,9 +19,20 @@ export function useSiteData(locale) {
       fetchNavigation(locale, { signal }),
     ]).then(([settings, navigation]) => {
       if (signal.aborted) return
+      if (import.meta.env.DEV) {
+        for (const result of [settings, navigation]) {
+          if (result.status === 'rejected' && result.reason?.name !== 'CanceledError') {
+            console.warn(`[api] ${result.reason?.message} — version statique affichée.`)
+          }
+        }
+      }
       setState({
         settings: settings.status === 'fulfilled' ? settings.value : null,
-        navigation: navigation.status === 'fulfilled' ? navigation.value : null,
+        // Un menu vide garde le menu statique : le site reste navigable.
+        navigation:
+          navigation.status === 'fulfilled' && navigation.value.length > 0
+            ? navigation.value
+            : null,
       })
     })
     return () => controller.abort()
