@@ -8,7 +8,7 @@
 | Menu final | Rubriques séparées ou groupées | À valider | | |
 | Publications | Catalogue réel + PDF | À valider | | |
 | Actualités | Contenus réels | À valider | | |
-| Traductions | Textes HT/FR/ES/EN | À valider | | |
+| Traductions | Textes HT/FR/ES/EN | En cours : HT, ES et EN proposés par l’équipe de développement (interface, menu, contenus publiés M1-M2), à relire par des locuteurs natifs et à valider — voir `docs/04-design-ux-ui/traductions-a-fournir.md` | | 21/12/2026 (proposition) |
 | Réseaux sociaux | URL officielles | À valider | | |
 | Infolettre | Activation, fournisseur, consentement | À valider | | |
 | E-mails automatiques | Notification nouveau message | À valider | | |
