@@ -1,0 +1,60 @@
+/**
+ * Configuration publique du site. Aucune donnée sensible : tout ce fichier
+ * part dans le navigateur.
+ */
+
+/** Langues (décision B1 : préfixe /ht, /fr, /es, /en). HT par défaut, à confirmer (§ 22). */
+export const LOCALES = ['ht', 'fr', 'es', 'en']
+export const DEFAULT_LOCALE = 'ht'
+
+export function isLocale(value) {
+  return LOCALES.includes(value)
+}
+
+/**
+ * Pages publiques du § 13.4. `path` est le chemin sans préfixe de langue,
+ * identique dans les quatre langues (décision B1). `key` sert aux libellés
+ * i18n (`nav.<key>`) et aux titres de page.
+ */
+export const PAGES = [
+  { key: 'home', path: '' },
+  { key: 'about', path: 'a-propos' },
+  { key: 'expertise', path: 'expertise' },
+  { key: 'services', path: 'services' },
+  { key: 'research', path: 'recherche' },
+  { key: 'publications', path: 'publications' },
+  { key: 'partnerships', path: 'partenariats' },
+  { key: 'news', path: 'actualites' },
+  { key: 'contact', path: 'contact' },
+  { key: 'founder', path: 'fondateur' },
+]
+
+/** Chemin localisé : localizedPath('fr', 'a-propos') → '/fr/a-propos'. */
+export function localizedPath(locale, path = '') {
+  return path ? `/${locale}/${path}` : `/${locale}`
+}
+
+/**
+ * Origine publique du site, pour les URL absolues (canonical, hreflang).
+ * Variable non sensible ; à définir par environnement.
+ */
+// import.meta.env n'existe pas quand react-router.config.js charge ce fichier sous Node.
+export const SITE_URL = (import.meta.env?.VITE_SITE_URL || 'http://localhost:5173').replace(/\/$/, '')
+
+/** Clé de stockage du choix de langue (persistance navigateur, § 13.1). */
+export const LOCALE_STORAGE_KEY = 'piwet.locale'
+
+/**
+ * Coordonnées publiques par défaut (cahier § 9.4 ; téléphones confirmés le
+ * 21/12/2026), utilisées dans le HTML pré-rendu et si l'API ne répond pas.
+ * La source de vérité reste GET /site-settings (table site_settings).
+ */
+export const DEFAULT_CONTACT = {
+  email: 'piwetsanteayiti@gmail.com',
+  phones: ['+(509) 33 84 6346', '+1 (912) 915 1830'],
+}
+
+/** Lien tel: à partir d'un numéro affiché : garde « + » et les chiffres. */
+export function telHref(phone) {
+  return `tel:${phone.replace(/[^\d+]/g, '')}`
+}

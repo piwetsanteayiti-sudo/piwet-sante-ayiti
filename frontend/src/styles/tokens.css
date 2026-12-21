@@ -1,0 +1,55 @@
+/*
+ * Variables de conception — cahier § 18.1 (responsive) et § 18.2 (identité).
+ *
+ * Contrastes calculés (WCAG 2.x) le 21/12/2026 :
+ *   vert principal / blanc 5,44 (AA) · vert foncé / blanc 8,38 (AA)
+ *   rose #E83E8C / blanc 3,82 : grands textes et accents SEULEMENT
+ *   rose assombri #C2185B / blanc 5,87 (AA) : boutons à texte blanc
+ *   rose sur vert 1,42 : INTERDIT (§ 18.2)
+ *
+ * Points de rupture (les variables CSS ne fonctionnent pas dans @media :
+ * valeurs à reprendre telles quelles) :
+ *   mobile  < 768px · tablette 768px–1023px · ordinateur ≥ 1024px
+ */
+:root {
+  /* Couleurs de l'identité (§ 18.2) */
+  --color-green: #087a3e;
+  --color-green-dark: #055a2d;
+  --color-pink: #e83e8c;
+  --color-pink-strong: #c2185b;
+  --color-white: #ffffff;
+  --color-green-light: #e6f3eb;
+  --color-pink-light: #fce4ef;
+  --color-gray-light: #f3f4f6;
+  --color-text: #1f2937;
+
+  /* Usages */
+  --color-bg: var(--color-white);
+  --color-heading: var(--color-green);
+  --color-link: var(--color-green);
+  --color-link-hover: var(--color-green-dark);
+  --color-cta-bg: var(--color-pink-strong);
+  --color-cta-bg-hover: #a3134c;
+  --color-cta-text: var(--color-white);
+  --color-focus: var(--color-pink-strong);
+  --color-border: #d1d5db;
+
+  /* Typographie : sans-serif géométrique pour les titres (police à valider ;
+     pile système en attendant, aucune police chargée depuis un tiers). */
+  --font-heading: 'Montserrat', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-base: 1rem; /* 16 px minimum (§ 18.2) */
+  --line-height-base: 1.6;
+
+  /* Espacements et mise en page */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --container-max: 75rem;
+  --radius: 0.5rem;
+  --header-height: 5rem;
+}
