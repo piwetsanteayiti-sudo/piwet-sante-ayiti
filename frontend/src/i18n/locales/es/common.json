@@ -29,8 +29,9 @@
     "social": "Redes sociales"
   },
   "footer": {
+    "description": "Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano.",
     "usefulLinks": "Enlaces útiles",
-    "contact": "Contacto",
+    "contact": "Contáctenos",
     "founder": "Fundador",
     "founderLink": "Conocer el perfil del fundador",
     "email": "Correo electrónico",
@@ -118,7 +119,8 @@
     "biography": "Biografía",
     "externalProfile": "Consultar su perfil externo",
     "pending": "El perfil del fundador está en proceso de validación y se publicará próximamente.",
-    "backToAbout": "Conocer la institución"
+    "backToAbout": "Conocer la institución",
+    "portraitAlt": "Retrato de {{name}}"
   },
   "catalog": {
     "readMore": "Más información",

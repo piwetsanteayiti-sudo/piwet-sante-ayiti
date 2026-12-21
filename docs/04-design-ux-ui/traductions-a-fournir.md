@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (90 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (92 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 90 | 0 |
-| Español (ES) | 90 | 0 |
-| English (EN) | 90 | 0 |
+| Kreyòl (HT) | 92 | 0 |
+| Español (ES) | 92 | 0 |
+| English (EN) | 92 | 0 |
 
 ## Textes
 
@@ -26,7 +26,8 @@ Référence : français (90 textes). Les cellules **à fournir** sont affichées
 | `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
 | `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an. | Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano. | Multidisciplinary expertise to strengthen the Haitian health system. |
 | `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | Domèn ekspètiz sa a pa egziste oswa li poko pibliye. | Esta área de especialización no existe o aún no ha sido publicada. | This area of expertise does not exist or has not been published yet. |
-| `footer.contact` | Contact | Kontak | Contacto | Contact |
+| `footer.contact` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
+| `footer.description` | Organisation de consultation et de recherche au service du renforcement du système de santé haïtien. | Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an. | Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano. | A consulting and research organization dedicated to strengthening the Haitian health system. |
 | `footer.email` | E-mail | Imèl | Correo electrónico | Email |
 | `footer.founder` | Fondateur | Fondatè | Fundador | Founder |
 | `footer.founderLink` | Découvrir le profil du fondateur | Dekouvri pwofil fondatè a | Conocer el perfil del fundador | Discover the founder's profile |
@@ -39,6 +40,7 @@ Référence : français (90 textes). Les cellules **à fournir** sont affichées
 | `founder.externalProfile` | Consulter son profil externe | Konsilte pwofil ekstèn li | Consultar su perfil externo | View external profile |
 | `founder.eyebrow` | Fondateur de l'institution | Fondatè enstitisyon an | Fundador de la institución | Founder of the institution |
 | `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | Pwofil fondatè a ap valide kounye a, l ap pibliye byento. | El perfil del fundador está en proceso de validación y se publicará próximamente. | The founder's profile is being validated and will be published soon. |
+| `founder.portraitAlt` | Portrait de {{name}} | Pòtrè {{name}} | Retrato de {{name}} | Portrait of {{name}} |
 | `founder.profileLink` | Voir son profil complet | Wè pwofil konplè li | Ver su perfil completo | See full profile |
 | `header.contactCta` | Nous contacter | Kontakte Nou | Contáctenos | Contact us |
 | `header.homeLink` | PIWÈT SANTE AYITI, accueil | PIWÈT SANTE AYITI, akèy | PIWÈT SANTE AYITI, inicio | PIWÈT SANTE AYITI, home |
@@ -121,7 +123,8 @@ Ces textes sont servis par l’API dans la langue demandée, avec repli sur le f
 | `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |
 | `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | proposées (0004), **à relire** |
 | `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |
-| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |
+| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |
+| `founder_translations` | profil du fondateur (§ 6.2) | biographie complète | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
 

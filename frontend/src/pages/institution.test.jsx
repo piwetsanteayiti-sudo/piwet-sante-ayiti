@@ -211,6 +211,8 @@ describe('FounderPage (§ 6.2)', () => {
     expect(container.querySelector('script')).toBeNull()
     expect(container.querySelector('a[href^="javascript"]')).toBeNull()
     expect(screen.getByText('Parcours', { exact: false })).toBeTruthy()
+    const portrait = screen.getByRole('img', { name: `Portrait de ${FOUNDER.fullName}` })
+    expect(portrait.getAttribute('src')).toMatch(/fondateur-portrait-320.*\.webp/)
   })
 
   it('erreur réseau : message et relance', async () => {
