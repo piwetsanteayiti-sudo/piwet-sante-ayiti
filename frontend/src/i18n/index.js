@@ -10,9 +10,8 @@ import ht from './locales/ht/common.json'
  * i18n de l'interface commune. Ressources incluses dans le bundle et
  * initialisation synchrone : le pré-rendu produit directement le texte de
  * chaque langue. La langue active vient de l'URL (/:lang), fixée par
- * PublicLayout. Une clé absente se replie sur le français (seule langue
- * complète aujourd'hui) ; la sous-étape 4 ajoute le signalement des
- * traductions manquantes.
+ * PublicLayout. Une clé absente se replie sur le français (langue source) ;
+ * le composant <T> marque alors le texte lang="fr".
  */
 i18n.use(initReactI18next).init({
   resources: {

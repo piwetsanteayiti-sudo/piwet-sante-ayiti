@@ -1,1 +1,140 @@
-{}
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre nosotros",
+    "expertise": "Áreas de especialización",
+    "services": "Nuestros servicios",
+    "research": "Investigación",
+    "publications": "Publicaciones",
+    "partnerships": "Alianzas",
+    "news": "Noticias",
+    "contact": "Contacto",
+    "founder": "Perfil del fundador",
+    "expertiseDetail": "Área de especialización",
+    "serviceDetail": "Servicio",
+    "publicationDetail": "Publicación",
+    "newsDetail": "Noticia"
+  },
+  "header": {
+    "skipToContent": "Ir al contenido principal",
+    "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
+    "homeLink": "PIWÈT SANTE AYITI, inicio",
+    "mainNav": "Navegación principal",
+    "menuOpen": "Abrir el menú",
+    "menuClose": "Cerrar el menú",
+    "contactCta": "Contáctenos",
+    "languageSwitcher": "Elegir el idioma",
+    "search": "Buscar en el sitio",
+    "searchSoon": "La búsqueda estará disponible próximamente.",
+    "social": "Redes sociales"
+  },
+  "footer": {
+    "usefulLinks": "Enlaces útiles",
+    "contact": "Contacto",
+    "founder": "Fundador",
+    "founderLink": "Conocer el perfil del fundador",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "rights": "Todos los derechos reservados."
+  },
+  "breadcrumb": {
+    "label": "Ruta de navegación"
+  },
+  "page": {
+    "placeholder": "Contenido en preparación."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La página solicitada no existe o ha sido trasladada.",
+    "backHome": "Volver al inicio"
+  },
+  "redirect": {
+    "text": "Redirigiendo al sitio…",
+    "link": "Acceder al sitio"
+  },
+  "state": {
+    "loading": "Cargando el contenido…",
+    "error": "No se pudo cargar el contenido. Compruebe su conexión e inténtelo de nuevo.",
+    "retry": "Reintentar"
+  },
+  "home": {
+    "hero": {
+      "title": "El conocimiento para transformar la salud.",
+      "text": "Ponemos la experiencia, la investigación y la innovación al servicio del fortalecimiento del sistema de salud haitiano.",
+      "ctaServices": "Descubrir nuestros servicios",
+      "ctaPublications": "Consultar nuestras publicaciones"
+    },
+    "quickAccess": {
+      "title": "Accesos rápidos",
+      "consulting": {
+        "title": "Asesoría y consultoría",
+        "text": "Apoyo técnico y estratégico para las instituciones de salud."
+      },
+      "research": {
+        "title": "Investigación científica",
+        "text": "Estudios, análisis y generación de evidencia."
+      },
+      "training": {
+        "title": "Formación profesional",
+        "text": "Fortalecimiento de las competencias de los actores del sistema de salud."
+      },
+      "partnerships": {
+        "title": "Alianzas institucionales",
+        "text": "Colaboración para soluciones sostenibles y de alto impacto."
+      }
+    },
+    "expertise": {
+      "title": "Nuestras áreas de especialización",
+      "lead": "Nueve (9) áreas complementarias para soluciones integradas y sostenibles en salud.",
+      "empty": "Las áreas de especialización se presentarán aquí próximamente.",
+      "link": "Ver todas las áreas"
+    },
+    "publications": {
+      "title": "Publicaciones recientes",
+      "empty": "No hay publicaciones disponibles por el momento.",
+      "link": "Ver todas las publicaciones"
+    },
+    "partnership": {
+      "title": "Construyamos alianzas para la salud.",
+      "text": "Colabore con nosotros para desarrollar soluciones innovadoras, sostenibles y de alto impacto en salud en Haití.",
+      "cta": "Conviértase en nuestro socio"
+    },
+    "newsletter": {
+      "title": "Manténgase informado(a)",
+      "text": "Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones.",
+      "soon": "Suscripción disponible próximamente"
+    }
+  },
+  "about": {
+    "empty": "Los contenidos de esta página se publicarán próximamente.",
+    "valuesTitle": "Nuestros valores",
+    "governanceTitle": "Nuestra gobernanza",
+    "founderTitle": "Nuestro fundador"
+  },
+  "founder": {
+    "eyebrow": "Fundador de la institución",
+    "education": "Formación académica",
+    "profileLink": "Ver su perfil completo",
+    "biography": "Biografía",
+    "externalProfile": "Consultar su perfil externo",
+    "pending": "El perfil del fundador está en proceso de validación y se publicará próximamente.",
+    "backToAbout": "Conocer la institución"
+  },
+  "catalog": {
+    "readMore": "Más información",
+    "ctaText": "Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento."
+  },
+  "expertise": {
+    "lead": "Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano.",
+    "empty": "Las áreas de especialización se publicarán próximamente.",
+    "notFound": "Esta área de especialización no existe o aún no ha sido publicada.",
+    "backToList": "Ver todas las áreas",
+    "ctaTitle": "¿Tiene una necesidad en esta área?"
+  },
+  "services": {
+    "empty": "Los servicios se publicarán próximamente.",
+    "notFound": "Este servicio no existe o aún no ha sido publicado.",
+    "backToList": "Ver todos los servicios",
+    "ctaTitle": "¿Le interesa este servicio?"
+  }
+}

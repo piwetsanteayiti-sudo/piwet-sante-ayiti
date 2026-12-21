@@ -17,16 +17,16 @@ describe('Header', () => {
     expect(links.some((link) => link.classList.contains('button-cta'))).toBe(true)
   })
 
-  it('marque lang="fr" les libellés du menu affichés en repli', () => {
+  it('affiche le menu traduit sans marquage de repli', () => {
     renderHeader('/ht/recherche')
-    const nav = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const nav = screen.getByRole('navigation', { name: 'Navigasyon prensipal' })
     expect(within(nav).getByText('Rechèch').closest('[lang]')).toBeNull()
-    expect(within(nav).getByText('Accueil').getAttribute('lang')).toBe('fr')
+    expect(within(nav).getByText('Akèy').closest('[lang]')).toBeNull()
   })
 
   it('propose les quatre langues en conservant la page courante', () => {
     renderHeader('/ht/recherche')
-    const switcher = screen.getAllByRole('navigation', { name: 'Choisir la langue' })[0]
+    const switcher = screen.getAllByRole('navigation', { name: 'Chwazi lang' })[0]
     const hrefs = within(switcher)
       .getAllByRole('link')
       .map((link) => link.getAttribute('href'))
@@ -65,7 +65,7 @@ describe('Header', () => {
         { route: '/contact', label: 'Contact', locale: 'fr', fallback: true, children: [] },
       ],
     })
-    const nav = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const nav = screen.getByRole('navigation', { name: 'Main navigation' })
     expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
       '/en',
       '/en/contact',

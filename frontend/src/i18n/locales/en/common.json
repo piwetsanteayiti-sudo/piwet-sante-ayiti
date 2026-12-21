@@ -1,1 +1,140 @@
-{}
+{
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "expertise": "Areas of expertise",
+    "services": "Our services",
+    "research": "Research",
+    "publications": "Publications",
+    "partnerships": "Partnerships",
+    "news": "News",
+    "contact": "Contact",
+    "founder": "Founder's profile",
+    "expertiseDetail": "Area of expertise",
+    "serviceDetail": "Service",
+    "publicationDetail": "Publication",
+    "newsDetail": "News item"
+  },
+  "header": {
+    "skipToContent": "Skip to main content",
+    "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
+    "homeLink": "PIWÈT SANTE AYITI, home",
+    "mainNav": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "contactCta": "Contact us",
+    "languageSwitcher": "Choose language",
+    "search": "Search the site",
+    "searchSoon": "Search will be available soon.",
+    "social": "Social media"
+  },
+  "footer": {
+    "usefulLinks": "Useful links",
+    "contact": "Contact",
+    "founder": "Founder",
+    "founderLink": "Discover the founder's profile",
+    "email": "Email",
+    "phone": "Phone",
+    "rights": "All rights reserved."
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "page": {
+    "placeholder": "Content in preparation."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The requested page does not exist or has been moved.",
+    "backHome": "Back to home"
+  },
+  "redirect": {
+    "text": "Redirecting to the site…",
+    "link": "Go to the site"
+  },
+  "state": {
+    "loading": "Loading content…",
+    "error": "The content could not be loaded. Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "home": {
+    "hero": {
+      "title": "Knowledge to transform health.",
+      "text": "We put expertise, research and innovation at the service of strengthening the Haitian health system.",
+      "ctaServices": "Discover our services",
+      "ctaPublications": "Browse our publications"
+    },
+    "quickAccess": {
+      "title": "Quick access",
+      "consulting": {
+        "title": "Advisory and consulting",
+        "text": "Technical and strategic support for health institutions."
+      },
+      "research": {
+        "title": "Scientific research",
+        "text": "Studies, analyses and generation of evidence."
+      },
+      "training": {
+        "title": "Professional training",
+        "text": "Strengthening the skills of health system stakeholders."
+      },
+      "partnerships": {
+        "title": "Institutional partnerships",
+        "text": "Collaboration for sustainable, high-impact solutions."
+      }
+    },
+    "expertise": {
+      "title": "Our areas of expertise",
+      "lead": "Nine (9) complementary areas for integrated and sustainable health solutions.",
+      "empty": "Our areas of expertise will be presented here soon.",
+      "link": "See all areas"
+    },
+    "publications": {
+      "title": "Recent publications",
+      "empty": "No publications are available at the moment.",
+      "link": "See all publications"
+    },
+    "partnership": {
+      "title": "Let's build partnerships for health.",
+      "text": "Work with us to develop innovative, sustainable and high-impact health solutions in Haiti.",
+      "cta": "Become our partner"
+    },
+    "newsletter": {
+      "title": "Stay informed",
+      "text": "Subscribe to our newsletter to receive our news and publications.",
+      "soon": "Subscription coming soon"
+    }
+  },
+  "about": {
+    "empty": "The content of this page will be published soon.",
+    "valuesTitle": "Our values",
+    "governanceTitle": "Our governance",
+    "founderTitle": "Our founder"
+  },
+  "founder": {
+    "eyebrow": "Founder of the institution",
+    "education": "Academic background",
+    "profileLink": "See full profile",
+    "biography": "Biography",
+    "externalProfile": "View external profile",
+    "pending": "The founder's profile is being validated and will be published soon.",
+    "backToAbout": "Discover the institution"
+  },
+  "catalog": {
+    "readMore": "Learn more",
+    "ctaText": "Our team will get back to you to discuss your needs and how we can support you."
+  },
+  "expertise": {
+    "lead": "Multidisciplinary expertise to strengthen the Haitian health system.",
+    "empty": "Our areas of expertise will be published soon.",
+    "notFound": "This area of expertise does not exist or has not been published yet.",
+    "backToList": "See all areas",
+    "ctaTitle": "Need support in this area?"
+  },
+  "services": {
+    "empty": "Our services will be published soon.",
+    "notFound": "This service does not exist or has not been published yet.",
+    "backToList": "See all services",
+    "ctaTitle": "Interested in this service?"
+  }
+}
