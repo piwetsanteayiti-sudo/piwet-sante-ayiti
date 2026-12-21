@@ -50,8 +50,15 @@ jobs:
         run: npm run build
 
       - name: Tests
-        if: matrix.project == 'backend'
         run: npm test
+
+      - name: Tests e2e (API complète, accès refusé)
+        if: matrix.project == 'backend'
+        run: npm run test:e2e
+
+      - name: Traductions (erreurs bloquantes, manquants signalés)
+        if: matrix.project == 'frontend'
+        run: npm run i18n:check
 
       - name: Audit des dépendances (seuil élevé)
         run: npm audit --audit-level=high

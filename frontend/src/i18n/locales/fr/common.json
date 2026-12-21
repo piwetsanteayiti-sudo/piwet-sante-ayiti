@@ -1,0 +1,55 @@
+{
+  "nav": {
+    "home": "Accueil",
+    "about": "À propos de nous",
+    "expertise": "Domaines d'expertise",
+    "services": "Nos services",
+    "research": "Recherche",
+    "publications": "Publications",
+    "partnerships": "Partenariats",
+    "news": "Actualités",
+    "contact": "Contact",
+    "founder": "Profil du fondateur",
+    "expertiseDetail": "Domaine d'expertise",
+    "serviceDetail": "Service",
+    "publicationDetail": "Publication",
+    "newsDetail": "Actualité"
+  },
+  "header": {
+    "skipToContent": "Aller au contenu principal",
+    "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
+    "homeLink": "PIWÈT SANTE AYITI, accueil",
+    "mainNav": "Navigation principale",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "contactCta": "Nous contacter",
+    "languageSwitcher": "Choisir la langue",
+    "search": "Rechercher sur le site",
+    "searchSoon": "La recherche sera disponible prochainement.",
+    "social": "Réseaux sociaux"
+  },
+  "footer": {
+    "usefulLinks": "Liens utiles",
+    "contact": "Contact",
+    "founder": "Fondateur",
+    "founderLink": "Découvrir le profil du fondateur",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "rights": "Tous droits réservés."
+  },
+  "breadcrumb": {
+    "label": "Fil d'Ariane"
+  },
+  "page": {
+    "placeholder": "Contenu en préparation."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "text": "La page demandée n'existe pas ou a été déplacée.",
+    "backHome": "Retour à l'accueil"
+  },
+  "redirect": {
+    "text": "Redirection vers le site…",
+    "link": "Accéder au site"
+  }
+}

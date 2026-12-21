@@ -28,7 +28,7 @@ Les identifiants entre crochets (ex. [M01]) renvoient aux menaces du threat mode
 | Méthode de connexion | E-mail + mot de passe (+ MFA, § 3). Pas de connexion par fournisseur social. |
 | Comptes nominatifs | Un compte par personne, sur une adresse individuelle. Aucun compte partagé ; l'adresse institutionnelle commune ne sert pas de compte admin. |
 | Vérification du jeton par l'API | Chaque requête protégée porte `Authorization: Bearer <jeton d'accès Supabase>`. NestJS vérifie la **signature** (clés JWKS du projet), l'émetteur (`iss`), l'audience (`aud = authenticated`) et l'expiration (`exp`). |
-| Profil obligatoire | Un jeton valide ne suffit pas : l'utilisateur doit avoir une ligne `admin_profiles` avec `active = true`. Sinon : **401**. |
+| Profil obligatoire | Un jeton valide ne suffit pas : l'utilisateur doit avoir une ligne `admin_profiles` avec `is_active = true`. Sinon : **401**. |
 | Clé utilisée par le frontend | Si la page de connexion appelle Supabase Auth depuis le navigateur, elle n'utilise que l'URL du projet et la **clé publique** (anon / publishable). Cette clé ne donne accès à aucune donnée métier grâce à la RLS (§ 7). La clé `service_role` reste exclusivement dans le backend. |
 
 ## 3. Mots de passe et MFA
@@ -47,7 +47,7 @@ Les identifiants entre crochets (ex. [M01]) renvoient aux menaces du threat mode
 | Règle | Détail |
 |---|---|
 | Rôles | `admin` (Administrateur), `editor` (Éditeur), `translator` (Traducteur, optionnel). Le Visiteur est anonyme et n'a pas de rôle stocké. Droits détaillés : [auth-rbac/matrice-permissions.md](auth-rbac/matrice-permissions.md). |
-| Stockage | Table `admin_profiles` (`auth_user_id`, `role`, `active`). |
+| Stockage | Table `admin_profiles` (`user_id`, `role`, `is_active`). |
 | Lecture | Le rôle est **lu côté serveur, en base, à chaque requête protégée**. Il n'est jamais déduit du frontend, d'un paramètre de requête, du corps, ni d'une revendication modifiable du jeton [M03, M05]. |
 | Attribution | Seul l'Administrateur crée un compte, change un rôle ou désactive un compte. Un utilisateur ne peut pas modifier son propre rôle. Chaque changement est inscrit dans `audit_logs`. |
 | Contrôle par ressource | Toute route qui reçoit un id vérifie le rôle **et** le statut de la ressource visée (brouillon, publié, archivé). Un UUID non devinable ne remplace pas ce contrôle [M04]. |
@@ -106,7 +106,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | Inactivité | Déconnexion automatique de `/admin` après **30 minutes** sans activité. |
 | Stockage côté navigateur | Jetons gérés par le client Supabase Auth ; aucun jeton dans l'URL. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. |
 | Révocation | Déconnexion de toutes les sessions d'un utilisateur via l'API d'administration Supabase (déconnexion globale ou blocage du compte). |
-| Désactivation de compte | `admin_profiles.active = false` : effet **immédiat** sur l'API, car le profil est relu à chaque requête. Le compte Supabase Auth est ensuite bloqué. Le compte n'est jamais supprimé s'il a des entrées d'audit. |
+| Désactivation de compte | `admin_profiles.is_active = false` : effet **immédiat** sur l'API, car le profil est relu à chaque requête. Le compte Supabase Auth est ensuite bloqué. Le compte n'est jamais supprimé s'il a des entrées d'audit. |
 | Départ d'un membre | Désactivation le jour même ; revue trimestrielle de tous les comptes et rôles. |
 
 ## 7. Accès à la base

@@ -24,6 +24,11 @@ updates:
     open-pull-requests-limit: 10
     commit-message:
       prefix: "chore(deps-backend)"
+    ignore:
+      # @types/node suit la version majeure de Node utilisée (24 en local et en CI).
+      # Les majeures ne sont prises qu'avec un changement de version de Node (cf. PR #23).
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       # vitest et @vitest/* exigent la même version exacte : toujours ensemble,
       # y compris pour les versions majeures (cf. PR #6 et #19).

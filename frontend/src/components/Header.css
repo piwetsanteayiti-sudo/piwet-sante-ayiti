@@ -1,0 +1,224 @@
+.site-header {
+  background: var(--color-white);
+  border-bottom: 3px solid var(--color-green);
+  position: relative;
+}
+
+.header-top {
+  background: var(--color-green);
+  color: var(--color-white);
+  font-size: 0.875rem;
+}
+
+.header-top-inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: 2.25rem;
+}
+
+/* Sélecteur de langue */
+.language-switcher ul {
+  display: flex;
+  gap: var(--space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.language-switcher a {
+  display: inline-block;
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius);
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.language-switcher a:hover {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.language-switcher a[aria-current='true'] {
+  background: var(--color-white);
+  color: var(--color-green-dark);
+}
+
+.header-top .language-switcher a:focus-visible,
+.header-top .social-links a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+/* Réseaux sociaux */
+.social-links {
+  display: flex;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.social-links a {
+  display: inline-flex;
+  color: var(--color-white);
+}
+
+.social-links a:hover {
+  color: var(--color-pink-light);
+}
+
+/* Barre principale */
+.header-main {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--header-height);
+  padding-block: var(--space-2);
+}
+
+.header-logo img {
+  width: 225px;
+  height: auto;
+}
+
+.header-menu {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.main-nav > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.main-nav ul ul {
+  list-style: none;
+  padding-left: var(--space-4);
+}
+
+.main-nav a {
+  display: inline-block;
+  padding: var(--space-2) var(--space-1);
+  color: var(--color-green);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.main-nav a:hover {
+  color: var(--color-green-dark);
+  border-bottom-color: var(--color-green-dark);
+}
+
+.main-nav a.active {
+  color: var(--color-green-dark);
+  border-bottom-color: var(--color-pink);
+}
+
+.search-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-gray-light);
+  color: var(--color-text);
+}
+
+.search-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+/* Bouton hamburger : affiché sous 1024 px */
+.menu-toggle {
+  display: none;
+  margin-left: auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-green);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  cursor: pointer;
+}
+
+.menu-toggle-bars,
+.menu-toggle-bars::before,
+.menu-toggle-bars::after {
+  display: block;
+  width: 1.375rem;
+  height: 2px;
+  margin-inline: auto;
+  background: var(--color-green);
+  position: relative;
+  content: '';
+}
+
+.menu-toggle-bars::before {
+  position: absolute;
+  top: -7px;
+}
+
+.menu-toggle-bars::after {
+  position: absolute;
+  top: 7px;
+}
+
+/* Tablette et mobile (< 1024 px) : menu compact repliable */
+@media (max-width: 1023px) {
+  .menu-toggle {
+    display: inline-block;
+  }
+
+  .header-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    flex-direction: column;
+    align-items: stretch;
+    padding: var(--space-4);
+    background: var(--color-white);
+    border-bottom: 3px solid var(--color-green);
+    box-shadow: 0 8px 16px rgb(0 0 0 / 0.08);
+  }
+
+  .header-menu.is-open {
+    display: flex;
+  }
+
+  .main-nav > ul {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .main-nav a {
+    display: block;
+    padding: var(--space-3) var(--space-2);
+    border-bottom: 1px solid var(--color-gray-light);
+  }
+
+  .header-cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-logo img {
+    width: 180px;
+  }
+}

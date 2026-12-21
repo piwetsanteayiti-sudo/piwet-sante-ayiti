@@ -12,9 +12,9 @@
 | Code | Rôle | Authentification | Stockage du rôle |
 |---|---|---|---|
 | **V** | Visiteur | Anonyme | — |
-| **T** | Traducteur (optionnel) | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'translator'` |
-| **E** | Éditeur | Supabase Auth + `admin_profiles.active` | `admin_profiles.role = 'editor'` |
-| **A** | Administrateur | Supabase Auth + `admin_profiles.active` (+ MFA recommandé) | `admin_profiles.role = 'admin'` |
+| **T** | Traducteur (optionnel) | Supabase Auth + `admin_profiles.is_active` | `admin_profiles.role = 'translator'` |
+| **E** | Éditeur | Supabase Auth + `admin_profiles.is_active` | `admin_profiles.role = 'editor'` |
+| **A** | Administrateur | Supabase Auth + `admin_profiles.is_active` (+ MFA recommandé) | `admin_profiles.role = 'admin'` |
 
 Les rôles ne sont **pas hiérarchiques par héritage implicite** : chaque route déclare la liste exacte des rôles autorisés (`@Roles('admin', 'editor')`).
 

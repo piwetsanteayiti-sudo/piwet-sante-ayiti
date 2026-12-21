@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# React Router (mode framework)
+build/
+.react-router/

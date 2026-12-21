@@ -26,7 +26,7 @@
 alter table public.site_settings                  enable row level security;
 alter table public.social_links                   enable row level security;
 alter table public.navigation_items               enable row level security;
-alter table public.navigation_item_translations   enable row level security;
+alter table public.navigation_translations   enable row level security;
 alter table public.pages                          enable row level security;
 alter table public.page_translations              enable row level security;
 alter table public.institution_values             enable row level security;
@@ -56,7 +56,7 @@ alter table public.founder_translations           enable row level security;
 -- -----------------------------------------------------------------------------
 revoke insert, update, delete, truncate on
   public.site_settings, public.social_links,
-  public.navigation_items, public.navigation_item_translations,
+  public.navigation_items, public.navigation_translations,
   public.pages, public.page_translations,
   public.institution_values, public.value_translations,
   public.governance_bodies, public.governance_translations,
@@ -72,7 +72,7 @@ from anon, authenticated;
 
 revoke all on
   public.site_settings, public.social_links,
-  public.navigation_items, public.navigation_item_translations,
+  public.navigation_items, public.navigation_translations,
   public.pages, public.page_translations,
   public.institution_values, public.value_translations,
   public.governance_bodies, public.governance_translations,
@@ -88,7 +88,7 @@ from authenticated;
 
 grant select on
   public.site_settings, public.social_links,
-  public.navigation_items, public.navigation_item_translations,
+  public.navigation_items, public.navigation_translations,
   public.pages, public.page_translations,
   public.institution_values, public.value_translations,
   public.governance_bodies, public.governance_translations,
@@ -185,9 +185,9 @@ create policy "anon lit le profil du fondateur publié"
 -- -----------------------------------------------------------------------------
 -- 5. Traductions : visibles seulement si le contenu parent est visible
 -- -----------------------------------------------------------------------------
-drop policy if exists "anon lit les traductions de navigation publiées" on public.navigation_item_translations;
+drop policy if exists "anon lit les traductions de navigation publiées" on public.navigation_translations;
 create policy "anon lit les traductions de navigation publiées"
-  on public.navigation_item_translations for select to anon
+  on public.navigation_translations for select to anon
   using (exists (select 1 from public.navigation_items p
                  where p.id = item_id and p.status = 'published' and p.visible = true));
 
