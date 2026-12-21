@@ -1,0 +1,390 @@
+#!/usr/bin/env node
+/**
+ * Mode démo local — npm run dev:demo
+ *
+ * Pour voir le site avec ses contenus sans projet Supabase, sans backend
+ * NestJS et sans fichier .env :
+ *   1. PGlite (PostgreSQL en mémoire) applique les migrations de
+ *      supabase/migrations/ : les contenus affichés sont ceux des migrations ;
+ *   2. une petite API locale, en lecture seule, sert les routes publiques
+ *      GET /api/v1/... avec les mêmes formes de réponse et les mêmes règles
+ *      que le backend : contenus publiés seulement (status = 'published' et
+ *      published_at <= now()), colonnes explicites, repli sur le français
+ *      signalé (locale, fallback), 404 pour un contenu absent ou non publié ;
+ *   3. le serveur de développement est lancé avec VITE_API_URL pointant vers
+ *      cette API (variable passée au processus, aucun fichier écrit).
+ *
+ * Réservé au développement : l'API écoute sur 127.0.0.1 uniquement, ne sert
+ * aucune route d'écriture ni d'administration, et la base disparaît à l'arrêt.
+ * Elle ne remplace pas le backend : en production, le site appelle l'API
+ * NestJS (CLAUDE.md, règle 3).
+ *
+ *   npm run dev:demo                    API + site (http://localhost:5173)
+ *   npm run dev:demo -- --api-only      API seule
+ *   DEMO_API_PORT=4000 npm run dev:demo port de l'API (3999 par défaut)
+ *   npm run dev:demo -- --port 5180     options transmises à react-router dev
+ */
+import { spawn } from 'node:child_process'
+import { readFileSync, readdirSync } from 'node:fs'
+import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { PGlite } from '@electric-sql/pglite'
+import { pgcrypto } from '@electric-sql/pglite/contrib/pgcrypto'
+import { unaccent } from '@electric-sql/pglite/contrib/unaccent'
+
+const here = dirname(fileURLToPath(import.meta.url))
+const frontendDir = join(here, '..')
+const migrationsDir = join(frontendDir, '..', 'supabase', 'migrations')
+
+const LOCALES = ['ht', 'fr', 'es', 'en']
+const DEFAULT_LOCALE = 'ht'
+const FALLBACK_LOCALE = 'fr'
+const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
+const HOST = '127.0.0.1'
+const PORT = Number(process.env.DEMO_API_PORT ?? 3999)
+const NOT_FOUND = 'Ressource introuvable'
+
+// -----------------------------------------------------------------------------
+// Base de données en mémoire
+// -----------------------------------------------------------------------------
+
+async function createDatabase() {
+  const db = new PGlite({ extensions: { pgcrypto, unaccent } })
+  await db.exec(readFileSync(join(here, 'demo', 'supabase-stub.sql'), 'utf8'))
+  const files = readdirSync(migrationsDir).filter((f) => f.endsWith('.sql')).sort()
+  for (const file of files) {
+    try {
+      await db.exec(readFileSync(join(migrationsDir, file), 'utf8'))
+    } catch (error) {
+      throw new Error(`Migration ${file} : ${error.message}`, { cause: error })
+    }
+  }
+  return { db, files }
+}
+
+/** Traductions d'une ligne, en JSON : `translations(<table>, <clé>, <colonnes>)`. */
+const translations = (table, foreignKey, parent, columns) =>
+  `coalesce((select json_agg(json_build_object(${columns
+    .map((c) => `'${c}', t.${c}`)
+    .join(', ')})) from public.${table} t where t.${foreignKey} = ${parent}.id), '[]'::json)`
+
+const PUBLISHED = (alias) => `${alias}.status = 'published' and ${alias}.published_at <= now()`
+
+// -----------------------------------------------------------------------------
+// Règles du backend (backend/src/common/editorial.ts, locale.ts)
+// -----------------------------------------------------------------------------
+
+function pickTranslation(rows, requested) {
+  for (const locale of [...new Set([requested, FALLBACK_LOCALE])]) {
+    const found = rows?.find((t) => t.locale === locale)
+    if (found) return { ...found, locale, fallback: locale !== requested }
+  }
+  return null
+}
+
+class HttpError extends Error {
+  constructor(status, message) {
+    super(message)
+    this.status = status
+  }
+}
+
+const notFound = () => new HttpError(404, NOT_FOUND)
+
+function buildTree(rows, toNode) {
+  const nodes = new Map()
+  for (const row of rows) {
+    const node = toNode(row)
+    if (node) nodes.set(row.id, { node, parentId: row.parent_id })
+  }
+  const roots = []
+  for (const { node, parentId } of nodes.values()) {
+    if (parentId === null) roots.push(node)
+    else nodes.get(parentId)?.node.children.push(node)
+  }
+  return roots
+}
+
+// -----------------------------------------------------------------------------
+// Routes publiques (cahier § 16.1)
+// -----------------------------------------------------------------------------
+
+function createHandlers(db) {
+  const rows = async (sql, params = []) => (await db.query(sql, params)).rows
+
+  const pageColumns = ['locale', 'title', 'summary', 'body', 'seo_title', 'seo_description']
+  const pageSelect = `select p.slug, p.page_type,
+      ${translations('page_translations', 'page_id', 'p', pageColumns)} as translations
+    from public.pages p where ${PUBLISHED('p')}`
+
+  function toPage(row, locale) {
+    const t = pickTranslation(row.translations, locale)
+    if (!t) return null
+    return {
+      slug: row.slug,
+      type: row.page_type,
+      title: t.title,
+      summary: t.summary,
+      body: t.body,
+      seoTitle: t.seo_title,
+      seoDescription: t.seo_description,
+      locale: t.locale,
+      fallback: t.fallback,
+    }
+  }
+
+  async function page(slug, locale) {
+    const [row] = await rows(`${pageSelect} and p.slug = $1`, [slug])
+    const result = row ? toPage(row, locale) : null
+    if (!result) throw notFound()
+    return result
+  }
+
+  function catalog(table, translationTable, foreignKey, labelColumn, labelField) {
+    const select = (fields) => `select c.slug, c.icon,
+        ${translations(translationTable, foreignKey, 'c', ['locale', labelColumn, ...fields])} as translations
+      from public.${table} c where ${PUBLISHED('c')}`
+    const toEntry = (row, locale) => {
+      const t = pickTranslation(row.translations, locale)
+      if (!t) return null
+      return {
+        slug: row.slug,
+        icon: row.icon,
+        [labelField]: t[labelColumn],
+        shortDescription: t.short_description,
+        locale: t.locale,
+        fallback: t.fallback,
+      }
+    }
+    return {
+      async list(locale) {
+        const list = await rows(`${select(['short_description'])} order by c.sort_order`)
+        return list.flatMap((row) => toEntry(row, locale) ?? [])
+      },
+      async get(slug, locale) {
+        const fields = ['short_description', 'description', 'seo_title', 'seo_description']
+        const [row] = await rows(`${select(fields)} and c.slug = $1`, [slug])
+        const entry = row ? toEntry(row, locale) : null
+        if (!entry) throw notFound()
+        const t = pickTranslation(row.translations, locale)
+        return {
+          ...entry,
+          description: t.description,
+          seoTitle: t.seo_title,
+          seoDescription: t.seo_description,
+        }
+      },
+    }
+  }
+
+  const expertise = catalog('expertise_domains', 'expertise_translations', 'domain_id', 'name', 'name')
+  const services = catalog('services', 'service_translations', 'service_id', 'title', 'title')
+
+  return {
+    async 'site-settings'() {
+      const [settings] = await rows(
+        'select site_name, default_locale, email, phones from public.site_settings where singleton = true',
+      )
+      if (!settings) throw notFound()
+      const links = await rows(
+        `select network, url from public.social_links
+         where visible = true and url is not null order by sort_order`,
+      )
+      return {
+        siteName: settings.site_name,
+        defaultLocale: settings.default_locale,
+        email: settings.email,
+        phones: settings.phones,
+        socialLinks: links.filter((l) => l.url.startsWith('https://')),
+      }
+    },
+
+    async navigation(locale) {
+      const list = await rows(`select n.id, n.parent_id, n.route,
+          ${translations('navigation_translations', 'item_id', 'n', ['locale', 'label'])} as translations
+        from public.navigation_items n
+        where n.status = 'published' and n.visible = true order by n.sort_order`)
+      return buildTree(list, (row) => {
+        const t = pickTranslation(row.translations, locale)
+        if (!t) return null
+        return { route: row.route, label: t.label, locale: t.locale, fallback: t.fallback, children: [] }
+      })
+    },
+
+    page,
+
+    async about(locale) {
+      const intro = await page('a-propos', locale).catch((error) => {
+        if (error instanceof HttpError && error.status === 404) return null
+        throw error
+      })
+      const sectionRows = await rows(`${pageSelect} and p.page_type = 'about_section' order by p.sort_order`)
+      const valueRows = await rows(`select v.code, v.icon,
+          ${translations('value_translations', 'value_id', 'v', ['locale', 'label', 'description'])} as translations
+        from public.institution_values v where ${PUBLISHED('v')} order by v.sort_order`)
+      const bodyRows = await rows(`select g.id, g.parent_id, g.code,
+          ${translations('governance_translations', 'body_id', 'g', ['locale', 'name', 'role', 'description'])} as translations
+        from public.governance_bodies g where ${PUBLISHED('g')} order by g.sort_order`)
+      return {
+        intro,
+        sections: sectionRows.flatMap((row) => toPage(row, locale) ?? []),
+        values: valueRows.flatMap((row) => {
+          const t = pickTranslation(row.translations, locale)
+          if (!t) return []
+          return [{ code: row.code, icon: row.icon, label: t.label, description: t.description, locale: t.locale, fallback: t.fallback }]
+        }),
+        governance: buildTree(bodyRows, (row) => {
+          const t = pickTranslation(row.translations, locale)
+          if (!t) return null
+          return { code: row.code, name: t.name, role: t.role, description: t.description, locale: t.locale, fallback: t.fallback, children: [] }
+        }),
+      }
+    },
+
+    async founder(locale) {
+      const [row] = await rows(`select f.full_name, f.profile_url,
+          ${translations('founder_translations', 'founder_id', 'f', ['locale', 'role', 'education', 'short_bio', 'biography'])} as translations
+        from public.founder_profile f where f.singleton = true and ${PUBLISHED('f')}`)
+      const t = row ? pickTranslation(row.translations, locale) : null
+      if (!row || !t) throw notFound()
+      return {
+        fullName: row.full_name,
+        portrait: null,
+        profileUrl: row.profile_url,
+        role: t.role,
+        education: t.education,
+        shortBio: t.short_bio,
+        biography: t.biography,
+        locale: t.locale,
+        fallback: t.fallback,
+      }
+    },
+
+    expertise,
+    services,
+  }
+}
+
+// -----------------------------------------------------------------------------
+// Serveur HTTP (lecture seule, 127.0.0.1)
+// -----------------------------------------------------------------------------
+
+function parseQuery(url) {
+  const allowed = new Set(['locale'])
+  for (const key of url.searchParams.keys()) {
+    if (!allowed.has(key)) throw new HttpError(400, `property ${key} should not exist`)
+  }
+  const locale = url.searchParams.get('locale') ?? DEFAULT_LOCALE
+  if (!LOCALES.includes(locale)) {
+    throw new HttpError(400, `locale must be one of the following values: ${LOCALES.join(', ')}`)
+  }
+  return locale
+}
+
+function checkSlug(slug) {
+  if (!SLUG_PATTERN.test(slug) || slug.length > 80) throw new HttpError(400, 'slug invalide')
+  return slug
+}
+
+async function route(handlers, pathname, locale) {
+  const path = pathname.replace(/^\/api\/v1/, '')
+  let match
+  if (path === '/health') return { status: 'ok' }
+  if (path === '/site-settings') return handlers['site-settings']()
+  if (path === '/navigation') return handlers.navigation(locale)
+  if ((match = path.match(/^\/pages\/([^/]+)$/))) return handlers.page(checkSlug(match[1]), locale)
+  if (path === '/about') return handlers.about(locale)
+  if (path === '/founder') return handlers.founder(locale)
+  for (const name of ['expertise', 'services']) {
+    if (path === `/${name}`) return handlers[name].list(locale)
+    if ((match = path.match(new RegExp(`^/${name}/([^/]+)$`)))) {
+      return handlers[name].get(checkSlug(match[1]), locale)
+    }
+  }
+  throw notFound()
+}
+
+function startApi(handlers) {
+  const server = createServer(async (req, res) => {
+    // Site local seulement (localhost ou 127.0.0.1, tout port de développement).
+    const origin = req.headers.origin
+    if (origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      res.setHeader('Access-Control-Allow-Origin', origin)
+      res.setHeader('Vary', 'Origin')
+    }
+    res.setHeader('Content-Type', 'application/json; charset=utf-8')
+    res.setHeader('Cache-Control', 'no-store')
+    res.setHeader('X-Content-Type-Options', 'nosniff')
+
+    const send = (status, body) => {
+      res.statusCode = status
+      res.end(JSON.stringify(body))
+    }
+    if (req.method === 'OPTIONS') {
+      res.setHeader('Access-Control-Allow-Methods', 'GET')
+      res.setHeader('Access-Control-Allow-Headers', 'Accept')
+      res.statusCode = 204
+      return res.end()
+    }
+    if (req.method !== 'GET') return send(405, { statusCode: 405, message: 'Méthode non autorisée (démo en lecture seule)' })
+
+    const url = new URL(req.url, `http://${HOST}`)
+    try {
+      const locale = parseQuery(url)
+      send(200, await route(handlers, url.pathname, locale))
+    } catch (error) {
+      if (error instanceof HttpError) {
+        return send(error.status, { statusCode: error.status, message: error.message })
+      }
+      console.error('[démo] erreur interne :', error.message)
+      send(500, { statusCode: 500, message: 'Une erreur interne est survenue. Merci de réessayer plus tard.' })
+    }
+  })
+  return new Promise((resolve, reject) => {
+    server.once('error', reject)
+    server.listen(PORT, HOST, () => resolve(server))
+  })
+}
+
+// -----------------------------------------------------------------------------
+// Lancement
+// -----------------------------------------------------------------------------
+
+const args = process.argv.slice(2)
+const apiOnly = args.includes('--api-only')
+const devArgs = args.filter((a) => a !== '--api-only')
+
+const started = Date.now()
+const { db, files } = await createDatabase()
+let server
+try {
+  server = await startApi(createHandlers(db))
+} catch (error) {
+  console.error(`[démo] impossible d'écouter sur ${HOST}:${PORT} (${error.code ?? error.message}).`)
+  console.error('[démo] port déjà pris ? Choisir un autre port : DEMO_API_PORT=4000 npm run dev:demo')
+  process.exit(1)
+}
+const apiUrl = `http://localhost:${PORT}/api/v1`
+console.log(`[démo] ${files.length} migrations appliquées dans PGlite (${Date.now() - started} ms)`)
+console.log(`[démo] API locale en lecture seule : ${apiUrl}`)
+
+const stop = async (code = 0) => {
+  server.close()
+  await db.close().catch(() => {})
+  process.exit(code)
+}
+process.on('SIGINT', () => stop(0))
+process.on('SIGTERM', () => stop(0))
+
+if (!apiOnly) {
+  const require = createRequire(import.meta.url)
+  const bin = join(dirname(require.resolve('@react-router/dev/package.json')), 'bin.cjs')
+  const child = spawn(process.execPath, [bin, 'dev', ...devArgs], {
+    cwd: frontendDir,
+    stdio: 'inherit',
+    env: { ...process.env, VITE_API_URL: apiUrl },
+  })
+  child.on('exit', (code) => stop(code ?? 0))
+}
