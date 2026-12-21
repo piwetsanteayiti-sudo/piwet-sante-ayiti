@@ -179,6 +179,74 @@ function createHandlers(db) {
     }
   }
 
+  // Publications (M3) : mêmes fonctions SQL que l'API (search_publications,
+  // publication_facets, migration 0006). La démo n'a pas de stockage de
+  // fichiers : couverture et PDF sont toujours null.
+  const publicationColumns = (fields) => `select p.id, p.slug, p.type, p.publication_date::text as publication_date,
+      p.authors, p.keywords, p.doi, p.license,
+      ${translations('publication_translations', 'publication_id', 'p', ['locale', 'title', 'summary', ...fields])} as translations
+    from public.publications p where ${PUBLISHED('p')}`
+
+  function toPublication(row, locale) {
+    const t = pickTranslation(row.translations, locale)
+    if (!t) return null
+    return {
+      slug: row.slug,
+      type: row.type,
+      publicationDate: row.publication_date,
+      authors: row.authors,
+      title: t.title,
+      summary: t.summary,
+      cover: null,
+      pdf: null,
+      locale: t.locale,
+      fallback: t.fallback,
+    }
+  }
+
+  const publications = {
+    async list({ locale, category, year, q, page, limit }) {
+      const search = (offset, size) =>
+        rows('select id, total_count from public.search_publications($1, $2, $3, $4, $5)', [q, category, year, size, offset])
+      let found = await search((page - 1) * limit, limit)
+      let total = Number(found[0]?.total_count ?? 0)
+      if (found.length === 0 && page > 1) total = Number((await search(0, 1))[0]?.total_count ?? 0)
+      const ids = found.map((r) => r.id)
+      const details = ids.length ? await rows(`${publicationColumns([])} and p.id = any($1::uuid[])`, [ids]) : []
+      const byId = new Map(details.map((r) => [r.id, r]))
+      const facetRows = await rows('select facet, value, total from public.publication_facets()')
+      const count = (facet, value) => Number(facetRows.find((f) => f.facet === facet && f.value === value)?.total ?? 0)
+      const categories = PUBLICATION_TYPES.map((value) => ({ value, total: count('type', value) }))
+      return {
+        data: ids.flatMap((id) => (byId.has(id) ? (toPublication(byId.get(id), locale) ?? []) : [])),
+        meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+        facets: {
+          categories,
+          years: facetRows
+            .filter((f) => f.facet === 'year')
+            .map((f) => ({ value: Number(f.value), total: Number(f.total) }))
+            .sort((a, b) => b.value - a.value),
+          total: categories.reduce((sum, c) => sum + c.total, 0),
+        },
+      }
+    },
+    async get(slug, locale) {
+      const [row] = await rows(`${publicationColumns(['description', 'seo_title', 'seo_description'])} and p.slug = $1`, [slug])
+      const summary = row ? toPublication(row, locale) : null
+      if (!summary) throw notFound()
+      const t = pickTranslation(row.translations, locale)
+      return {
+        ...summary,
+        description: t.description,
+        keywords: row.keywords,
+        doi: row.doi,
+        license: row.license,
+        seoTitle: t.seo_title,
+        seoDescription: t.seo_description,
+      }
+    },
+  }
+
   const expertise = catalog('expertise_domains', 'expertise_translations', 'domain_id', 'name', 'name')
   const services = catalog('services', 'service_translations', 'service_id', 'title', 'title')
 
@@ -264,6 +332,7 @@ function createHandlers(db) {
 
     expertise,
     services,
+    publications,
   }
 }
 
@@ -271,10 +340,16 @@ function createHandlers(db) {
 // Serveur HTTP (lecture seule, 127.0.0.1)
 // -----------------------------------------------------------------------------
 
+const CATALOG_PARAMS = ['category', 'year', 'q', 'page', 'limit']
+const PUBLICATION_TYPES = ['scientific-article', 'technical-report', 'study', 'policy-brief', 'guide-tool']
+
+/** Paramètres de requête : `locale` partout, filtres du catalogue sur GET /publications seulement. */
 function parseQuery(url) {
-  const allowed = new Set(['locale'])
+  const path = url.pathname.replace(/^\/api\/v1/, '')
+  const allowed = new Set(['locale', ...(path === '/publications' ? CATALOG_PARAMS : [])])
   for (const key of url.searchParams.keys()) {
     if (!allowed.has(key)) throw new HttpError(400, `property ${key} should not exist`)
+    if (url.searchParams.getAll(key).length > 1) throw new HttpError(400, `${key} en double`)
   }
   const locale = url.searchParams.get('locale') ?? DEFAULT_LOCALE
   if (!LOCALES.includes(locale)) {
@@ -283,12 +358,37 @@ function parseQuery(url) {
   return locale
 }
 
+/** Mêmes règles que PublicationsQueryDto (backend). */
+function parseCatalogQuery(url, locale) {
+  const get = (key) => url.searchParams.get(key)
+  const integer = (key, min, max, fallback) => {
+    const raw = get(key)
+    if (raw === null) return fallback
+    const value = Number(raw)
+    if (!/^\d+$/.test(raw) || value < min || value > max) throw new HttpError(400, `${key} invalide`)
+    return value
+  }
+  const category = get('category')
+  if (category !== null && !PUBLICATION_TYPES.includes(category)) throw new HttpError(400, 'category invalide')
+  const q = get('q')?.trim() ?? ''
+  if (q.length > 100) throw new HttpError(400, 'q trop long')
+  return {
+    locale,
+    category,
+    year: integer('year', 1900, 2100, null),
+    q: q || null,
+    page: integer('page', 1, 1000, 1),
+    limit: integer('limit', 1, 50, 6),
+  }
+}
+
 function checkSlug(slug) {
   if (!SLUG_PATTERN.test(slug) || slug.length > 80) throw new HttpError(400, 'slug invalide')
   return slug
 }
 
-async function route(handlers, pathname, locale) {
+async function route(handlers, url, locale) {
+  const pathname = url.pathname
   const path = pathname.replace(/^\/api\/v1/, '')
   let match
   if (path === '/health') return { status: 'ok' }
@@ -297,6 +397,8 @@ async function route(handlers, pathname, locale) {
   if ((match = path.match(/^\/pages\/([^/]+)$/))) return handlers.page(checkSlug(match[1]), locale)
   if (path === '/about') return handlers.about(locale)
   if (path === '/founder') return handlers.founder(locale)
+  if (path === '/publications') return handlers.publications.list(parseCatalogQuery(url, locale))
+  if ((match = path.match(/^\/publications\/([^/]+)$/))) return handlers.publications.get(checkSlug(match[1]), locale)
   for (const name of ['expertise', 'services']) {
     if (path === `/${name}`) return handlers[name].list(locale)
     if ((match = path.match(new RegExp(`^/${name}/([^/]+)$`)))) {
@@ -333,7 +435,7 @@ function startApi(handlers) {
     const url = new URL(req.url, `http://${HOST}`)
     try {
       const locale = parseQuery(url)
-      send(200, await route(handlers, url.pathname, locale))
+      send(200, await route(handlers, url, locale))
     } catch (error) {
       if (error instanceof HttpError) {
         return send(error.status, { statusCode: error.status, message: error.message })

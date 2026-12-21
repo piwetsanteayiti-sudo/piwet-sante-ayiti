@@ -25,6 +25,8 @@ export interface EditorialTableConfig {
   translationColumns: string;
   /** Nom de la ressource dans le journal d'audit (ex. « pages »). */
   resource: string;
+  /** Ordre des listes d'administration (défaut : sort_order croissant). */
+  orderBy?: { column: string; ascending: boolean };
 }
 
 /** Ligne de contenu telle que lue par l'administration. */
@@ -63,12 +65,16 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     return `${columns}, ${translationTable}(${translationColumns})`;
   }
 
+  private get order(): { column: string; ascending: boolean } {
+    return this.config.orderBy ?? { column: 'sort_order', ascending: true };
+  }
+
   /** Tous les contenus (tous statuts), triés par ordre éditorial. */
   async findAll(): Promise<Row[]> {
     const { data, error } = await this.supabase
       .from(this.config.table)
       .select(this.selectWithTranslations)
-      .order('sort_order', { ascending: true })
+      .order(this.order.column, { ascending: this.order.ascending })
       .returns<Row[]>();
     if (error) throw toHttpError(error);
     return data ?? [];
@@ -86,7 +92,7 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
       .select(this.selectWithTranslations, { count: 'exact' });
     if (status) query = query.eq('status', status);
     const { data, error, count } = await query
-      .order('sort_order', { ascending: true })
+      .order(this.order.column, { ascending: this.order.ascending })
       .range(from, from + limit - 1)
       .returns<Row[]>();
     if (error) throw toHttpError(error);
