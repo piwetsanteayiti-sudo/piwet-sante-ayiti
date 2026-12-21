@@ -27,6 +27,27 @@ function flatten(object, prefix = '', out = {}) {
   return out
 }
 
+// Contenus éditoriaux en base (hors fichiers JSON) : liste tenue à jour à
+// chaque module qui ajoute des contenus traduisibles.
+const EDITORIAL_SECTION = [
+  '## Contenus éditoriaux en base de données (module M1)',
+  '',
+  'Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` ne contient que le **français** : toutes les versions HT, ES et EN sont **à fournir**, puis à saisir par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `page_translations` | `accueil` (hero) | titre, résumé | publié | **à fournir** |',
+  '| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | **à fournir** |',
+  '| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | **à fournir** |',
+  '| `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |',
+  '| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | **à fournir** |',
+  '| `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |',
+  '| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |',
+  '',
+  'Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.',
+  '',
+]
+
 const variables = (text) => [...String(text).matchAll(/{{\s*([\w.]+)\s*}}/g)].map((m) => m[1]).sort()
 
 const catalogs = Object.fromEntries(
@@ -91,6 +112,7 @@ if (markdownIndex !== -1) {
     '',
     'Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). Seuls les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) y figurent aujourd’hui.',
     '',
+    ...EDITORIAL_SECTION,
   ]
   writeFileSync(target, lines.join('\n'), 'utf8')
   console.log(`\nTableau écrit : ${target}`)

@@ -51,5 +51,73 @@
   "redirect": {
     "text": "Redirection vers le site…",
     "link": "Accéder au site"
+  },
+  "state": {
+    "loading": "Chargement du contenu…",
+    "error": "Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez.",
+    "retry": "Réessayer"
+  },
+  "home": {
+    "hero": {
+      "title": "La connaissance pour transformer la santé.",
+      "text": "Nous mettons l'expertise, la recherche et l'innovation au service du renforcement du système de santé haïtien.",
+      "ctaServices": "Découvrir nos services",
+      "ctaPublications": "Consulter nos publications"
+    },
+    "quickAccess": {
+      "title": "Accès rapides",
+      "consulting": {
+        "title": "Conseil et consultation",
+        "text": "Appui technique et stratégique pour les institutions de santé."
+      },
+      "research": {
+        "title": "Recherche scientifique",
+        "text": "Études, analyses et production de données probantes."
+      },
+      "training": {
+        "title": "Formation professionnelle",
+        "text": "Renforcement des compétences des acteurs du système de santé."
+      },
+      "partnerships": {
+        "title": "Partenariats institutionnels",
+        "text": "Collaboration pour des solutions durables et à fort impact."
+      }
+    },
+    "expertise": {
+      "title": "Nos domaines d'expertise",
+      "lead": "Neuf (9) domaines complémentaires pour des solutions intégrées et durables en santé.",
+      "empty": "Les domaines d'expertise seront présentés ici prochainement.",
+      "link": "Voir tous les domaines"
+    },
+    "publications": {
+      "title": "Publications récentes",
+      "empty": "Aucune publication n'est disponible pour le moment.",
+      "link": "Voir toutes les publications"
+    },
+    "partnership": {
+      "title": "Construisons des partenariats pour la santé.",
+      "text": "Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti.",
+      "cta": "Devenez notre partenaire"
+    },
+    "newsletter": {
+      "title": "Restez informé(e)",
+      "text": "Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications.",
+      "soon": "Inscription bientôt disponible"
+    }
+  },
+  "about": {
+    "empty": "Les contenus de cette page seront publiés prochainement.",
+    "valuesTitle": "Nos valeurs",
+    "governanceTitle": "Notre gouvernance",
+    "founderTitle": "Notre fondateur"
+  },
+  "founder": {
+    "eyebrow": "Fondateur de l'institution",
+    "education": "Formation académique",
+    "profileLink": "Voir son profil complet",
+    "biography": "Biographie",
+    "externalProfile": "Consulter son profil externe",
+    "pending": "Le profil du fondateur est en cours de validation et sera publié prochainement.",
+    "backToAbout": "Découvrir l'institution"
   }
 }

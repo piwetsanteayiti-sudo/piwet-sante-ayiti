@@ -76,3 +76,138 @@ export async function fetchSiteSettings(locale, { signal } = {}) {
 export async function fetchNavigation(locale, { signal } = {}) {
   return parseNavigation(await getJson('/navigation', { locale }, signal))
 }
+
+// -----------------------------------------------------------------------------
+// Module M1 Institution : pages, À propos, fondateur
+// -----------------------------------------------------------------------------
+
+/** Contenu absent ou non publié (réponse 404 de l'API). */
+export class ContentNotFoundError extends Error {
+  constructor(endpoint) {
+    super(`Contenu introuvable (${endpoint})`)
+    this.name = 'ContentNotFoundError'
+  }
+}
+
+const LOCALE_CODES = ['ht', 'fr', 'es', 'en']
+const optionalString = (value) => (isString(value) ? value : null)
+
+/** Langue effective d'un texte et indicateur de repli (traduction manquante). */
+function parseLocalized(data) {
+  return {
+    locale: LOCALE_CODES.includes(data.locale) ? data.locale : null,
+    fallback: data.fallback === true,
+  }
+}
+
+async function getContent(endpoint, params, signal) {
+  try {
+    return await getJson(endpoint, params, signal)
+  } catch (error) {
+    if (error?.response?.status === 404) throw new ContentNotFoundError(endpoint)
+    throw error
+  }
+}
+
+export function parsePage(data) {
+  if (!isPlainObject(data) || !isString(data.slug) || !isString(data.title)) {
+    throw new InvalidApiResponseError('/pages')
+  }
+  return {
+    slug: data.slug,
+    type: optionalString(data.type),
+    title: data.title,
+    summary: optionalString(data.summary),
+    body: optionalString(data.body),
+    seoTitle: optionalString(data.seoTitle),
+    seoDescription: optionalString(data.seoDescription),
+    ...parseLocalized(data),
+  }
+}
+
+/** Liste dont les éléments mal formés sont écartés (sans faire échouer la page). */
+function parseList(value, parseItem) {
+  if (!Array.isArray(value)) return []
+  return value.flatMap((item) => {
+    try {
+      return [parseItem(item)]
+    } catch {
+      return []
+    }
+  })
+}
+
+function parseValue(data) {
+  if (!isPlainObject(data) || !isString(data.code) || !isString(data.label)) {
+    throw new InvalidApiResponseError('/about')
+  }
+  return {
+    code: data.code,
+    icon: optionalString(data.icon),
+    label: data.label,
+    description: optionalString(data.description),
+    ...parseLocalized(data),
+  }
+}
+
+function parseGovernanceNode(data) {
+  if (!isPlainObject(data) || !isString(data.code) || !isString(data.name)) {
+    throw new InvalidApiResponseError('/about')
+  }
+  return {
+    code: data.code,
+    name: data.name,
+    role: optionalString(data.role),
+    description: optionalString(data.description),
+    children: parseList(data.children, parseGovernanceNode),
+    ...parseLocalized(data),
+  }
+}
+
+export function parseAbout(data) {
+  if (!isPlainObject(data)) throw new InvalidApiResponseError('/about')
+  let intro = null
+  try {
+    intro = data.intro ? parsePage(data.intro) : null
+  } catch {
+    intro = null
+  }
+  return {
+    intro,
+    sections: parseList(data.sections, parsePage),
+    values: parseList(data.values, parseValue),
+    governance: parseList(data.governance, parseGovernanceNode),
+  }
+}
+
+export function parseFounder(data) {
+  if (!isPlainObject(data) || !isString(data.fullName) || !isString(data.role)) {
+    throw new InvalidApiResponseError('/founder')
+  }
+  const profileUrl = optionalString(data.profileUrl)
+  return {
+    fullName: data.fullName,
+    role: data.role,
+    education: Array.isArray(data.education) ? data.education.filter(isString) : [],
+    shortBio: optionalString(data.shortBio),
+    biography: optionalString(data.biography),
+    // Lien externe : https uniquement (CLAUDE.md règle 5).
+    profileUrl: profileUrl?.startsWith('https://') ? profileUrl : null,
+    ...parseLocalized(data),
+  }
+}
+
+/** GET /pages/:slug?locale= : page publiée ; ContentNotFoundError si 404. */
+export async function fetchPage(slug, locale, { signal } = {}) {
+  return parsePage(await getContent(`/pages/${encodeURIComponent(slug)}`, { locale }, signal))
+}
+
+/** GET /about?locale= : introduction, sections, valeurs et gouvernance publiées. */
+export async function fetchAbout(locale, { signal } = {}) {
+  return parseAbout(await getContent('/about', { locale }, signal))
+}
+
+/** GET /founder?locale= : profil publié ; ContentNotFoundError tant qu'il n'est pas validé. */
+export async function fetchFounder(locale, { signal } = {}) {
+  return parseFounder(await getContent('/founder', { locale }, signal))
+}

@@ -8,7 +8,10 @@ import { RolesGuard } from './auth/roles.guard.js';
 import { validateEnv } from './config/env.validation.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
+import { AboutModule } from './modules/about/about.module.js';
+import { AuditModule } from './modules/audit/audit.module.js';
 import { ContentModule } from './modules/content/content.module.js';
+import { FounderModule } from './modules/founder/founder.module.js';
 
 @Module({
   imports: [
@@ -28,8 +31,11 @@ import { ContentModule } from './modules/content/content.module.js';
     }),
     DatabaseModule,
     AuthModule,
+    AuditModule,
     HealthModule,
     ContentModule,
+    AboutModule,
+    FounderModule,
   ],
   providers: [
     // Ordre d'exécution : limitation de débit → authentification → rôles.
