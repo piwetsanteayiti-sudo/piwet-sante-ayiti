@@ -43,12 +43,18 @@ describe('mise en forme', () => {
     expect(formatPublicationDate('2025-03-01', tr('fr'))).toBe('Mars 2025')
     expect(formatPublicationDate('2025-12-31', tr('fr'))).toBe('Décembre 2025')
     expect(formatPublicationDate(null, tr('fr'))).toBeNull()
+    expect(formatPublicationDate('2025-08-01', tr('ht'))).toBe('Out 2025')
+    expect(formatPublicationDate('2025-08-01', tr('es'))).toBe('Agosto 2025')
+    expect(formatPublicationDate('2025-08-01', tr('en'))).toBe('August 2025')
   })
 
   it('taille du fichier en Ko ou Mo', () => {
     expect(formatFileSize(245000, tr('fr'), 'fr')).toBe('239 Ko')
     expect(formatFileSize(5 * 1024 * 1024 + 300000, tr('fr'), 'fr')).toBe('5,3 Mo')
     expect(formatFileSize(null, tr('fr'), 'fr')).toBeNull()
+    expect(formatFileSize(5 * 1024 * 1024 + 300000, tr('en'), 'en')).toBe('5.3 MB')
+    expect(formatFileSize(5 * 1024 * 1024 + 300000, tr('es'), 'es')).toBe('5,3 MB')
+    expect(formatFileSize(5 * 1024 * 1024 + 300000, tr('ht'), 'ht')).toBe('5,3 Mo')
   })
 
   it('lien DOI encodé vers doi.org', () => {

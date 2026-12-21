@@ -138,5 +138,74 @@
     "notFound": "Este servicio no existe o aún no ha sido publicado.",
     "backToList": "Ver todos los servicios",
     "ctaTitle": "¿Le interesa este servicio?"
+  },
+  "research": {
+    "title": "Investigación y publicaciones",
+    "lead": "Una plataforma de producción, difusión e intercambio de conocimientos en salud pública, gestión de servicios de salud, políticas sanitarias e innovación en salud.",
+    "cta": "Consultar todas las publicaciones"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Artículo científico",
+      "technical-report": "Informe técnico",
+      "study": "Estudio de investigación",
+      "policy-brief": "Nota de política",
+      "guide-tool": "Guía y herramienta"
+    },
+    "filters": {
+      "title": "Filtrar las publicaciones",
+      "category": "Categoría",
+      "allCategories": "Todas las publicaciones",
+      "year": "Año de publicación",
+      "allYears": "Todos",
+      "reset": "Restablecer los filtros"
+    },
+    "search": {
+      "label": "Buscar una publicación",
+      "placeholder": "Buscar una publicación (título, autor, tema, palabra clave…)",
+      "submit": "Buscar"
+    },
+    "count": "{{shown}} publicación(es) mostrada(s) de {{total}}",
+    "empty": "No hay ninguna publicación disponible por el momento.",
+    "noResults": "Ninguna publicación corresponde a estos criterios. Modifique la búsqueda o restablezca los filtros.",
+    "read": "Leer",
+    "readLabel": "Leer: {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Descargar el PDF de «{{title}}»",
+    "newTab": "(nueva pestaña)",
+    "downloadPdf": "Descargar el PDF",
+    "pdfFormat": "Documento PDF, {{size}}",
+    "pdfUnavailable": "El documento PDF no está disponible.",
+    "aboutDocument": "Información sobre el documento",
+    "keywords": "Palabras clave",
+    "license": "Licencia",
+    "notFound": "Esta publicación no existe o todavía no está publicada.",
+    "backToList": "Ver todas las publicaciones",
+    "pagination": {
+      "label": "Paginación de las publicaciones",
+      "previous": "‹ Anterior",
+      "next": "Siguiente ›",
+      "page": "Página {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ]
+  },
+  "units": {
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
   }
 }

@@ -250,3 +250,45 @@ describe('ResearchPage', () => {
     expect(fetchPublications).toHaveBeenCalledWith({ locale: 'fr', limit: 3 }, expect.anything())
   })
 })
+
+describe('Publications en HT, ES et EN (sous-étape 4)', () => {
+  it('créole : libellés traduits, sans repli sur le français', async () => {
+    fetchPublications.mockResolvedValue(page(ITEMS))
+    const { container } = renderCatalog('/ht/publications')
+    await screen.findByRole('link', { name: 'Rapport Artibonite' })
+
+    expect(screen.getByRole('heading', { level: 1, name: 'Piblikasyon' })).toBeTruthy()
+    expect(screen.getByRole('complementary', { name: 'Filtre piblikasyon yo' })).toBeTruthy()
+    expect(screen.getByRole('searchbox', { name: 'Chèche yon piblikasyon' })).toBeTruthy()
+    expect(screen.getByText('2 piblikasyon afiche sou 2')).toBeTruthy()
+    expect(screen.getByText('Rapò teknik', { selector: '.publication-badge span, .publication-badge' })).toBeTruthy()
+    expect(container.textContent).toContain('Mas 2025')
+    // Aucun texte d'interface servi en français (repli marqué lang="fr").
+    const interfaceFallback = [...container.querySelectorAll('[lang="fr"]')].filter((el) => !el.closest('h2, .publication-meta'))
+    expect(interfaceFallback).toHaveLength(0)
+  })
+
+  it.each([
+    ['ht', 'Li', 'Li : Rapport Artibonite', 'Telechaje PDF « Rapport Artibonite » (239 Ko) (nouvo onglè)'],
+    ['es', 'Leer', 'Leer: Rapport Artibonite', 'Descargar el PDF de «Rapport Artibonite» (239 KB) (nueva pestaña)'],
+    ['en', 'Read', 'Read: Rapport Artibonite', 'Download PDF: Rapport Artibonite (239 KB) (opens in a new tab)'],
+  ])('%s : le nom accessible des boutons contient leur libellé visible', async (lng, read, readName, pdfName) => {
+    fetchPublications.mockResolvedValue(page(ITEMS))
+    renderCatalog(`/${lng}/publications`)
+    const readLink = await screen.findByRole('link', { name: readName })
+    expect(readLink.textContent).toBe(read)
+    const pdf = screen.getByRole('link', { name: pdfName })
+    expect(pdfName).toContain(pdf.textContent.replace('↓', '').trim())
+  })
+
+  it.each([
+    ['ht', 'Telechaje PDF'],
+    ['es', 'Descargar el PDF'],
+    ['en', 'Download PDF'],
+  ])('%s : bouton de téléchargement de la fiche, libellé visible inclus dans son nom', async (lng, visible) => {
+    fetchPublication.mockResolvedValue({ ...ITEMS[0], description: null, keywords: [], doi: null, license: null, seoTitle: null, seoDescription: null })
+    renderDetail(`/${lng}/publications/rapport-artibonite`)
+    const link = await screen.findByRole('link', { name: new RegExp(`^${visible}`) })
+    expect(link.textContent.replace('↓', '').trim()).toBe(visible)
+  })
+})

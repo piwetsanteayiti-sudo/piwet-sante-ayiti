@@ -60,6 +60,17 @@ const EDITORIAL_SECTION = [
   '',
   'Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.',
   '',
+  '## Contenus éditoriaux en base de données (module M3)',
+  '',
+  'Migration `0006_publications_medias.sql` : tables `publications` et `publication_translations`, **sans aucune publication** (aucune donnée fictive, cahier § 5.3). Chaque publication est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/publications/:id/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `publication_translations` | chaque publication | titre, résumé, description (texte riche), titre et description SEO | aucune publication | **à fournir** avec chaque publication, FR d’abord |',
+  '| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français ; traduction non prévue en M3 |',
+  '',
+  'Auteurs, mots-clés, DOI et licence ne sont pas traduits : ils sont saisis une fois, dans la langue du document. Les catégories (article scientifique, rapport technique…) sont des textes de l’interface, traduits ci-dessus.',
+  '',
 ]
 
 const variables = (text) => [...String(text).matchAll(/{{\s*([\w.]+)\s*}}/g)].map((m) => m[1]).sort()

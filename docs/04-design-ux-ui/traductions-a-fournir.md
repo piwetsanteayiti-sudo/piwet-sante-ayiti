@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (92 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (143 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 92 | 0 |
-| Español (ES) | 92 | 0 |
-| English (EN) | 92 | 0 |
+| Kreyòl (HT) | 143 | 0 |
+| Español (ES) | 143 | 0 |
+| English (EN) | 143 | 0 |
 
 ## Textes
 
@@ -21,6 +21,18 @@ Référence : français (92 textes). Les cellules **à fournir** sont affichées
 | `breadcrumb.label` | Fil d'Ariane | Chemen navigasyon | Ruta de navegación | Breadcrumb |
 | `catalog.ctaText` | Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement. | Ekip nou an ap reponn ou pou etidye bezwen ou yo ak fason nou ka akonpaye w. | Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento. | Our team will get back to you to discuss your needs and how we can support you. |
 | `catalog.readMore` | En savoir plus | Aprann plis | Más información | Learn more |
+| `date.months.0` | Janvier | Janvye | Enero | January |
+| `date.months.1` | Février | Fevriye | Febrero | February |
+| `date.months.10` | Novembre | Novanm | Noviembre | November |
+| `date.months.11` | Décembre | Desanm | Diciembre | December |
+| `date.months.2` | Mars | Mas | Marzo | March |
+| `date.months.3` | Avril | Avril | Abril | April |
+| `date.months.4` | Mai | Me | Mayo | May |
+| `date.months.5` | Juin | Jen | Junio | June |
+| `date.months.6` | Juillet | Jiyè | Julio | July |
+| `date.months.7` | Août | Out | Agosto | August |
+| `date.months.8` | Septembre | Septanm | Septiembre | September |
+| `date.months.9` | Octobre | Oktòb | Octubre | October |
 | `expertise.backToList` | Voir tous les domaines | Wè tout domèn yo | Ver todas las áreas | See all areas |
 | `expertise.ctaTitle` | Un besoin dans ce domaine ? | Ou gen yon bezwen nan domèn sa a? | ¿Tiene una necesidad en esta área? | Need support in this area? |
 | `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
@@ -97,8 +109,45 @@ Référence : français (92 textes). Les cellules **à fournir** sont affichées
 | `notFound.text` | La page demandée n'existe pas ou a été déplacée. | Paj ou mande a pa egziste oswa yo deplase l. | La página solicitada no existe o ha sido trasladada. | The requested page does not exist or has been moved. |
 | `notFound.title` | Page introuvable | Nou pa jwenn paj la | Página no encontrada | Page not found |
 | `page.placeholder` | Contenu en préparation. | N ap prepare kontni sa a. | Contenido en preparación. | Content in preparation. |
+| `publications.aboutDocument` | Informations sur le document | Enfòmasyon sou dokiman an | Información sobre el documento | About this document |
+| `publications.backToList` | Voir toutes les publications | Wè tout piblikasyon yo | Ver todas las publicaciones | View all publications |
+| `publications.count` | {{shown}} publication(s) affichée(s) sur {{total}} | {{shown}} piblikasyon afiche sou {{total}} | {{shown}} publicación(es) mostrada(s) de {{total}} | {{shown}} of {{total}} publication(s) shown |
+| `publications.downloadPdf` | Télécharger le PDF | Telechaje PDF | Descargar el PDF | Download PDF |
+| `publications.empty` | Aucune publication n'est disponible pour le moment. | Pa gen okenn piblikasyon ki disponib pou kounye a. | No hay ninguna publicación disponible por el momento. | No publications are available at the moment. |
+| `publications.filters.allCategories` | Toutes les publications | Tout piblikasyon yo | Todas las publicaciones | All publications |
+| `publications.filters.allYears` | Toutes | Tout | Todos | All |
+| `publications.filters.category` | Catégorie | Kategori | Categoría | Category |
+| `publications.filters.reset` | Réinitialiser les filtres | Retire filtè yo | Restablecer los filtros | Reset filters |
+| `publications.filters.title` | Filtrer les publications | Filtre piblikasyon yo | Filtrar las publicaciones | Filter publications |
+| `publications.filters.year` | Année de publication | Ane piblikasyon | Año de publicación | Publication year |
+| `publications.keywords` | Mots-clés | Mo kle | Palabras clave | Keywords |
+| `publications.license` | Licence | Lisans | Licencia | License |
+| `publications.newTab` | (nouvel onglet) | (nouvo onglè) | (nueva pestaña) | (opens in a new tab) |
+| `publications.noResults` | Aucune publication ne correspond à ces critères. Modifiez la recherche ou réinitialisez les filtres. | Pa gen okenn piblikasyon ki koresponn ak kritè sa yo. Chanje rechèch la oswa retire filtè yo. | Ninguna publicación corresponde a estos criterios. Modifique la búsqueda o restablezca los filtros. | No publications match these criteria. Change your search or reset the filters. |
+| `publications.notFound` | Cette publication n'existe pas ou n'est pas encore publiée. | Piblikasyon sa a pa egziste oswa li poko pibliye. | Esta publicación no existe o todavía no está publicada. | This publication does not exist or has not been published yet. |
+| `publications.pagination.label` | Pagination des publications | Paj piblikasyon yo | Paginación de las publicaciones | Publications pagination |
+| `publications.pagination.next` | Suivant › | Apre › | Siguiente › | Next › |
+| `publications.pagination.page` | Page {{page}} | Paj {{page}} | Página {{page}} | Page {{page}} |
+| `publications.pagination.previous` | ‹ Précédent | ‹ Anvan | ‹ Anterior | ‹ Previous |
+| `publications.pdf` | PDF | PDF | PDF | PDF |
+| `publications.pdfFormat` | Document PDF, {{size}} | Dokiman PDF, {{size}} | Documento PDF, {{size}} | PDF document, {{size}} |
+| `publications.pdfLabel` | Télécharger le PDF de « {{title}} » | Telechaje PDF « {{title}} » | Descargar el PDF de «{{title}}» | Download PDF: {{title}} |
+| `publications.pdfUnavailable` | Le document PDF n'est pas disponible. | Dokiman PDF la pa disponib. | El documento PDF no está disponible. | The PDF document is not available. |
+| `publications.read` | Lire | Li | Leer | Read |
+| `publications.readLabel` | Lire : {{title}} | Li : {{title}} | Leer: {{title}} | Read: {{title}} |
+| `publications.search.label` | Rechercher une publication | Chèche yon piblikasyon | Buscar una publicación | Search for a publication |
+| `publications.search.placeholder` | Rechercher une publication (titre, auteur, thème, mot-clé…) | Chèche yon piblikasyon (tit, otè, tèm, mo kle…) | Buscar una publicación (título, autor, tema, palabra clave…) | Search for a publication (title, author, topic, keyword…) |
+| `publications.search.submit` | Rechercher | Chèche | Buscar | Search |
+| `publications.types.guide-tool` | Guide et outil | Gid ak zouti | Guía y herramienta | Guide and tool |
+| `publications.types.policy-brief` | Note de politique | Nòt politik | Nota de política | Policy brief |
+| `publications.types.scientific-article` | Article scientifique | Atik syantifik | Artículo científico | Scientific article |
+| `publications.types.study` | Étude de recherche | Etid rechèch | Estudio de investigación | Research study |
+| `publications.types.technical-report` | Rapport technique | Rapò teknik | Informe técnico | Technical report |
 | `redirect.link` | Accéder au site | Ale sou sit la | Acceder al sitio | Go to the site |
 | `redirect.text` | Redirection vers le site… | N ap mennen w sou sit la… | Redirigiendo al sitio… | Redirecting to the site… |
+| `research.cta` | Consulter toutes les publications | Gade tout piblikasyon yo | Consultar todas las publicaciones | Browse all publications |
+| `research.lead` | Une plateforme de production, de diffusion et de partage de connaissances en santé publique, gestion des services de santé, politiques sanitaires et innovation en santé. | Yon platfòm pou pwodui, difize ak pataje konesans nan sante piblik, jesyon sèvis sante, politik sanitè ak inovasyon nan sante. | Una plataforma de producción, difusión e intercambio de conocimientos en salud pública, gestión de servicios de salud, políticas sanitarias e innovación en salud. | A platform for producing, disseminating and sharing knowledge in public health, health services management, health policy and health innovation. |
+| `research.title` | Recherche et publications | Rechèch ak piblikasyon | Investigación y publicaciones | Research and publications |
 | `services.backToList` | Voir tous les services | Wè tout sèvis yo | Ver todos los servicios | See all services |
 | `services.ctaTitle` | Intéressé(e) par ce service ? | Sèvis sa a enterese w? | ¿Le interesa este servicio? | Interested in this service? |
 | `services.empty` | Les services seront publiés prochainement. | Sèvis yo ap pibliye byento. | Los servicios se publicarán próximamente. | Our services will be published soon. |
@@ -106,6 +155,8 @@ Référence : français (92 textes). Les cellules **à fournir** sont affichées
 | `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | Nou pa t ka chaje kontni an. Verifye koneksyon ou, epi eseye ankò. | No se pudo cargar el contenido. Compruebe su conexión e inténtelo de nuevo. | The content could not be loaded. Check your connection and try again. |
 | `state.loading` | Chargement du contenu… | N ap chaje kontni an… | Cargando el contenido… | Loading content… |
 | `state.retry` | Réessayer | Eseye ankò | Reintentar | Try again |
+| `units.kb` | {{value}} Ko | {{value}} Ko | {{value}} KB | {{value}} KB |
+| `units.mb` | {{value}} Mo | {{value}} Mo | {{value}} MB | {{value}} MB |
 
 ## Libellés du menu en base de données
 
@@ -140,3 +191,14 @@ Migration `0003_expertise_services.sql` : noms et descriptions de référence du
 | — | introduction de la page Services | texte d’interface `services.lead` à créer | absent | **à fournir en FR d’abord** |
 
 Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.
+
+## Contenus éditoriaux en base de données (module M3)
+
+Migration `0006_publications_medias.sql` : tables `publications` et `publication_translations`, **sans aucune publication** (aucune donnée fictive, cahier § 5.3). Chaque publication est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/publications/:id/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `publication_translations` | chaque publication | titre, résumé, description (texte riche), titre et description SEO | aucune publication | **à fournir** avec chaque publication, FR d’abord |
+| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français ; traduction non prévue en M3 |
+
+Auteurs, mots-clés, DOI et licence ne sont pas traduits : ils sont saisis une fois, dans la langue du document. Les catégories (article scientifique, rapport technique…) sont des textes de l’interface, traduits ci-dessus.

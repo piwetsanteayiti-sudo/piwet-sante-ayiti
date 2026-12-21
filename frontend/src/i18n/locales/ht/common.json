@@ -138,5 +138,74 @@
     "notFound": "Sèvis sa a pa egziste oswa li poko pibliye.",
     "backToList": "Wè tout sèvis yo",
     "ctaTitle": "Sèvis sa a enterese w?"
+  },
+  "research": {
+    "title": "Rechèch ak piblikasyon",
+    "lead": "Yon platfòm pou pwodui, difize ak pataje konesans nan sante piblik, jesyon sèvis sante, politik sanitè ak inovasyon nan sante.",
+    "cta": "Gade tout piblikasyon yo"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Atik syantifik",
+      "technical-report": "Rapò teknik",
+      "study": "Etid rechèch",
+      "policy-brief": "Nòt politik",
+      "guide-tool": "Gid ak zouti"
+    },
+    "filters": {
+      "title": "Filtre piblikasyon yo",
+      "category": "Kategori",
+      "allCategories": "Tout piblikasyon yo",
+      "year": "Ane piblikasyon",
+      "allYears": "Tout",
+      "reset": "Retire filtè yo"
+    },
+    "search": {
+      "label": "Chèche yon piblikasyon",
+      "placeholder": "Chèche yon piblikasyon (tit, otè, tèm, mo kle…)",
+      "submit": "Chèche"
+    },
+    "count": "{{shown}} piblikasyon afiche sou {{total}}",
+    "empty": "Pa gen okenn piblikasyon ki disponib pou kounye a.",
+    "noResults": "Pa gen okenn piblikasyon ki koresponn ak kritè sa yo. Chanje rechèch la oswa retire filtè yo.",
+    "read": "Li",
+    "readLabel": "Li : {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Telechaje PDF « {{title}} »",
+    "newTab": "(nouvo onglè)",
+    "downloadPdf": "Telechaje PDF",
+    "pdfFormat": "Dokiman PDF, {{size}}",
+    "pdfUnavailable": "Dokiman PDF la pa disponib.",
+    "aboutDocument": "Enfòmasyon sou dokiman an",
+    "keywords": "Mo kle",
+    "license": "Lisans",
+    "notFound": "Piblikasyon sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout piblikasyon yo",
+    "pagination": {
+      "label": "Paj piblikasyon yo",
+      "previous": "‹ Anvan",
+      "next": "Apre ›",
+      "page": "Paj {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "Janvye",
+      "Fevriye",
+      "Mas",
+      "Avril",
+      "Me",
+      "Jen",
+      "Jiyè",
+      "Out",
+      "Septanm",
+      "Oktòb",
+      "Novanm",
+      "Desanm"
+    ]
+  },
+  "units": {
+    "kb": "{{value}} Ko",
+    "mb": "{{value}} Mo"
   }
 }
