@@ -22,14 +22,19 @@ Chaque module est livré complet : migration + RLS + module NestJS + pages React
 | **M8 Infolettre** *(si validée)* | Formulaire d'inscription, désabonnement | NewsletterModule (double confirmation) | `private.newsletter_subscribers` |
 | **M9 SEO & performance** | Pré-rendu ou SSR, balises meta localisées, sitemap, partage social | Cache des réponses publiques | Index de performance |
 
-### État au 20 décembre 2026
+### État au 21 décembre 2026
 
 | Élément | État |
 |---|---|
 | Initialisation React (Vite) / NestJS / Supabase CLI | Fait |
 | Préfixe `/api/v1`, `ValidationPipe`, CORS, throttler global | Fait (à durcir en M0 : voir threat-model § 6) |
-| Protocole de sécurité (threat model, politique, matrice, RLS / Storage rédigés) | Fait, validé |
-| CI (lint, build, tests, audit) et Dependabot | Fait |
+| Protocole de sécurité (threat model, politique, matrice, RLS / Storage rédigés) | Fait, validé ; SQL rédigé mais **jamais exécuté** (à valider en M0) |
+| CI (lint, build, tests, audit) — actions `checkout` et `setup-node` en v7 | Fait |
+| Dependabot (npm frontend et backend chaque semaine, actions chaque mois ; `vitest` et `@vitest/*` regroupés) | Fait |
+| Protection de `main` et `develop` : PR obligatoire, checks `backend` et `frontend`, branche à jour, administrateurs inclus | Fait |
+| Garde de `main` (`garde-main.yml`, check `source-main` exigé) : PR vers `main` depuis `develop` ou `hotfix/*` seulement | Fait |
+| Labels et issues GitHub des modules M0 à M9 (#7 à #16) | Fait |
+| Environnements (développement, préproduction) et pipeline de déploiement | À faire en M0 |
 | Le reste de M0 | À faire au Sprint 1 |
 
 ## 2. Priorisation MoSCoW
