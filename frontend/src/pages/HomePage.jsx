@@ -12,12 +12,13 @@ import {
 import { FounderCard } from '../components/institution/FounderCard.jsx'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
-import { fetchFounder, fetchPage } from '../services/api/content.js'
+import { fetchExpertiseList, fetchFounder, fetchPage } from '../services/api/content.js'
 
 /**
  * Accueil (cahier § 5). Le hero vient de la page « accueil » de l'API ;
- * domaines (M2) et publications (M3) affichent un état vide ; le bloc
- * fondateur n'apparaît que si le profil est publié (aujourd'hui « À valider »).
+ * l'aperçu des domaines liste les domaines publiés (M2) ; les publications
+ * (M3) affichent un état vide ; le bloc fondateur n'apparaît que si le profil
+ * est publié (aujourd'hui « À valider »).
  */
 export default function HomePage() {
   const { t } = useTranslation()
@@ -26,6 +27,9 @@ export default function HomePage() {
 
   const hero = useApiResource((signal) => fetchPage('accueil', locale, { signal }), [locale])
   const founder = useApiResource((signal) => fetchFounder(locale, { signal }), [locale])
+  const domains = useApiResource((signal) => fetchExpertiseList(locale, { signal }), [locale], {
+    isEmpty: (items) => items.length === 0,
+  })
 
   return (
     <>
@@ -34,7 +38,7 @@ export default function HomePage() {
 
       <HomeHero page={hero.status === 'success' ? hero.data : null} locale={locale} />
       <QuickAccess locale={locale} />
-      <ExpertisePreview locale={locale} />
+      <ExpertisePreview locale={locale} domains={domains} />
       <RecentPublications locale={locale} />
       <PartnershipBanner locale={locale} />
 

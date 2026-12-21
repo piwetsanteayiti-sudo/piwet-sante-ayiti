@@ -1,5 +1,6 @@
-import { PagePlaceholder } from '../components/PagePlaceholder.jsx'
+import { CatalogDetailPage } from '../components/catalog/CatalogPages.jsx'
 
+/** Fiche d'un domaine d'expertise (cahier § 7, § 10.3). */
 export default function ExpertiseDetailPage() {
-  return <PagePlaceholder pageKey="expertiseDetail" parent={{ key: 'expertise', path: 'expertise' }} />
+  return <CatalogDetailPage kind="expertise" />
 }

@@ -91,6 +91,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/pages` (M1) | Lecture : `translator`, `editor`, `admin` ; création, modification, `PATCH /:id/status` : `editor`, `admin` ; `PUT /:id/translations/:locale` : `translator`, `editor`, `admin` (`fr` : `editor`, `admin`) ; pas de suppression (archiver) |
 | `/admin/about` (M1) | `GET` : `translator`, `editor`, `admin` ; `POST values`, `POST governance` : `admin` ; `PATCH` (champs) et `PATCH …/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` |
 | `/admin/founder` | Lecture : `translator`, `editor`, `admin` ; modification : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /status` (publier, archiver) : `admin` ; ni création ni suppression |
+| `/admin/expertise`, `/admin/services` (M2) | Lecture : `translator`, `editor`, `admin` ; `POST` : `admin` (listes fermées, note 3) ; `PATCH /:id` : `editor`, `admin` ; `PATCH /:id/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` ; pas de suppression (archiver) |
 | `/admin/media` | `editor`, `admin` ; suppression : `admin` |
 | `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
 | `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |

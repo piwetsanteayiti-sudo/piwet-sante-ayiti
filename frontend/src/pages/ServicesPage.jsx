@@ -1,5 +1,6 @@
-import { PagePlaceholder } from '../components/PagePlaceholder.jsx'
+import { CatalogListPage } from '../components/catalog/CatalogPages.jsx'
 
+/** Services institutionnels (cahier § 7.2, § 7.3). */
 export default function ServicesPage() {
-  return <PagePlaceholder pageKey="services" />
+  return <CatalogListPage kind="services" />
 }

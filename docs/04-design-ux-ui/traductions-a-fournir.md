@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (79 textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.
+Référence : français (90 textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 6 | 73 |
-| Español (ES) | 0 | 79 |
-| English (EN) | 0 | 79 |
+| Kreyòl (HT) | 6 | 84 |
+| Español (ES) | 0 | 90 |
+| English (EN) | 0 | 90 |
 
 ## Textes
 
@@ -19,6 +19,13 @@ Référence : français (79 textes). Les cellules **à fournir** sont affichées
 | `about.governanceTitle` | Notre gouvernance | **à fournir** | **à fournir** | **à fournir** |
 | `about.valuesTitle` | Nos valeurs | **à fournir** | **à fournir** | **à fournir** |
 | `breadcrumb.label` | Fil d'Ariane | **à fournir** | **à fournir** | **à fournir** |
+| `catalog.ctaText` | Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement. | **à fournir** | **à fournir** | **à fournir** |
+| `catalog.readMore` | En savoir plus | **à fournir** | **à fournir** | **à fournir** |
+| `expertise.backToList` | Voir tous les domaines | **à fournir** | **à fournir** | **à fournir** |
+| `expertise.ctaTitle` | Un besoin dans ce domaine ? | **à fournir** | **à fournir** | **à fournir** |
+| `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
+| `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | **à fournir** | **à fournir** | **à fournir** |
+| `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | **à fournir** | **à fournir** | **à fournir** |
 | `footer.contact` | Contact | **à fournir** | **à fournir** | **à fournir** |
 | `footer.email` | E-mail | **à fournir** | **à fournir** | **à fournir** |
 | `footer.founder` | Fondateur | **à fournir** | **à fournir** | **à fournir** |
@@ -90,6 +97,10 @@ Référence : français (79 textes). Les cellules **à fournir** sont affichées
 | `page.placeholder` | Contenu en préparation. | **à fournir** | **à fournir** | **à fournir** |
 | `redirect.link` | Accéder au site | **à fournir** | **à fournir** | **à fournir** |
 | `redirect.text` | Redirection vers le site… | **à fournir** | **à fournir** | **à fournir** |
+| `services.backToList` | Voir tous les services | **à fournir** | **à fournir** | **à fournir** |
+| `services.ctaTitle` | Intéressé(e) par ce service ? | **à fournir** | **à fournir** | **à fournir** |
+| `services.empty` | Les services seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
+| `services.notFound` | Ce service n'existe pas ou n'est pas encore publié. | **à fournir** | **à fournir** | **à fournir** |
 | `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | **à fournir** | **à fournir** | **à fournir** |
 | `state.loading` | Chargement du contenu… | **à fournir** | **à fournir** | **à fournir** |
 | `state.retry` | Réessayer | **à fournir** | **à fournir** | **à fournir** |
@@ -113,3 +124,16 @@ Ces textes sont servis par l’API dans la langue demandée, avec repli sur le f
 | `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
+
+## Contenus éditoriaux en base de données (module M2)
+
+Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français** seulement et publiés. Saisie des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | **à fournir** |
+| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | **à fournir** |
+| `expertise_translations`, `service_translations` | fiches détaillées des 17 éléments | description détaillée (texte riche) | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
+| — | introduction de la page Services | texte d’interface `services.lead` à créer | absent | **à fournir en FR d’abord** |
+
+Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.

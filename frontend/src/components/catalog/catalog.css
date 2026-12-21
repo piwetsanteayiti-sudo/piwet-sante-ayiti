@@ -1,0 +1,92 @@
+/* Catalogues du module M2 : domaines d'expertise et services (§ 7.3). */
+
+.catalog-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.catalog-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.catalog-icon {
+  flex-shrink: 0;
+  color: var(--color-green);
+}
+
+/* Numéros 01 à 09 (maquette) : grand texte décoratif */
+.catalog-card__number {
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-pink-strong);
+}
+
+.catalog-card__title {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.catalog-card p {
+  margin: 0;
+}
+
+.catalog-card__more {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.catalog-card__more::after {
+  content: ' →';
+}
+
+.card--link:hover .catalog-card__more {
+  text-decoration: underline;
+}
+
+.catalog-card--compact {
+  padding: var(--space-4);
+}
+
+.catalog-card--compact .catalog-card__title {
+  font-size: 1.05rem;
+}
+
+/* Fiche détaillée */
+.catalog-detail {
+  max-width: 48rem;
+}
+
+.catalog-detail__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.catalog-detail__header h1 {
+  margin: 0;
+}
+
+.catalog-detail__lead {
+  font-size: 1.15rem;
+}
+
+.catalog-cta {
+  max-width: 48rem;
+  margin-block: var(--space-8);
+  padding: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--color-green-light);
+}
+
+.catalog-cta h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}

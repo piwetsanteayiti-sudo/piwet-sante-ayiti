@@ -211,3 +211,61 @@ export async function fetchAbout(locale, { signal } = {}) {
 export async function fetchFounder(locale, { signal } = {}) {
   return parseFounder(await getContent('/founder', { locale }, signal))
 }
+
+// -----------------------------------------------------------------------------
+// Module M2 : domaines d'expertise et services (catalogues)
+// -----------------------------------------------------------------------------
+
+/**
+ * Élément de catalogue. Le libellé s'appelle `name` (domaines) ou `title`
+ * (services) dans l'API ; il est ramené à `label` pour des cartes communes.
+ */
+function parseCatalogItem(data, labelField, endpoint) {
+  if (!isPlainObject(data) || !isString(data.slug) || !isString(data[labelField])) {
+    throw new InvalidApiResponseError(endpoint)
+  }
+  return {
+    slug: data.slug,
+    icon: optionalString(data.icon),
+    label: data[labelField],
+    shortDescription: optionalString(data.shortDescription),
+    ...parseLocalized(data),
+  }
+}
+
+function parseCatalogDetail(data, labelField, endpoint) {
+  return {
+    ...parseCatalogItem(data, labelField, endpoint),
+    description: optionalString(data.description),
+    seoTitle: optionalString(data.seoTitle),
+    seoDescription: optionalString(data.seoDescription),
+  }
+}
+
+/** Liste de catalogue : un tableau est exigé ; les éléments mal formés sont écartés. */
+export function parseCatalogList(data, labelField, endpoint) {
+  if (!Array.isArray(data)) throw new InvalidApiResponseError(endpoint)
+  return parseList(data, (item) => parseCatalogItem(item, labelField, endpoint))
+}
+
+/** GET /expertise?locale= : domaines publiés, dans l'ordre éditorial. */
+export async function fetchExpertiseList(locale, { signal } = {}) {
+  return parseCatalogList(await getContent('/expertise', { locale }, signal), 'name', '/expertise')
+}
+
+/** GET /expertise/:slug?locale= : fiche ; ContentNotFoundError si 404. */
+export async function fetchExpertise(slug, locale, { signal } = {}) {
+  const endpoint = `/expertise/${encodeURIComponent(slug)}`
+  return parseCatalogDetail(await getContent(endpoint, { locale }, signal), 'name', '/expertise')
+}
+
+/** GET /services?locale= : services publiés, dans l'ordre éditorial. */
+export async function fetchServiceList(locale, { signal } = {}) {
+  return parseCatalogList(await getContent('/services', { locale }, signal), 'title', '/services')
+}
+
+/** GET /services/:slug?locale= : fiche ; ContentNotFoundError si 404. */
+export async function fetchService(slug, locale, { signal } = {}) {
+  const endpoint = `/services/${encodeURIComponent(slug)}`
+  return parseCatalogDetail(await getContent(endpoint, { locale }, signal), 'title', '/services')
+}
