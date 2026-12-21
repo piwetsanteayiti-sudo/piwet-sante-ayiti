@@ -2,28 +2,40 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { APP_GUARD } from '@nestjs/core';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
-import { AppController } from './app.controller.js';
-import { AppService } from './app.service.js';
+import { AuthGuard } from './auth/auth.guard.js';
+import { AuthModule } from './auth/auth.module.js';
+import { RolesGuard } from './auth/roles.guard.js';
+import { validateEnv } from './config/env.validation.js';
+import { DatabaseModule } from './database/database.module.js';
+import { HealthModule } from './health/health.module.js';
+import { ContentModule } from './modules/content/content.module.js';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true }),
+    // Variables d'environnement validées au démarrage : l'application refuse
+    // de démarrer si l'une manque ou est invalide.
+    ConfigModule.forRoot({ isGlobal: true, validate: validateEnv }),
     // Limitation de débit globale : THROTTLE_LIMIT requêtes par fenêtre de
     // THROTTLE_TTL millisecondes, par adresse IP.
     ThrottlerModule.forRootAsync({
       inject: [ConfigService],
       useFactory: (config: ConfigService) => [
         {
-          ttl: Number(config.get('THROTTLE_TTL') ?? 60000),
-          limit: Number(config.get('THROTTLE_LIMIT') ?? 100),
+          ttl: config.getOrThrow<number>('THROTTLE_TTL'),
+          limit: config.getOrThrow<number>('THROTTLE_LIMIT'),
         },
       ],
     }),
+    DatabaseModule,
+    AuthModule,
+    HealthModule,
+    ContentModule,
   ],
-  controllers: [AppController],
   providers: [
-    AppService,
+    // Ordre d'exécution : limitation de débit → authentification → rôles.
     { provide: APP_GUARD, useClass: ThrottlerGuard },
+    { provide: APP_GUARD, useExisting: AuthGuard },
+    { provide: APP_GUARD, useExisting: RolesGuard },
   ],
 })
 export class AppModule {}

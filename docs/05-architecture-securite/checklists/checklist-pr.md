@@ -26,7 +26,7 @@ Un point **non applicable** se coche avec la mention « n/a » et une raison. Un
 
 - [ ] Aucune nouvelle route `@Public()` hors de la liste autorisée : `GET` publics du § 16.1, `POST /contact`, `POST /newsletter/subscriptions`.
 - [ ] Chaque route admin porte `@Roles(...)` conforme à la matrice des permissions. Si les droits changent, la matrice est mise à jour dans la même PR.
-- [ ] Le rôle et `active` sont lus en base (`admin_profiles`), jamais depuis la requête ou le frontend.
+- [ ] Le rôle et `is_active` sont lus en base (`admin_profiles`), jamais depuis la requête ou le frontend.
 - [ ] Tout accès par id vérifie le rôle **et** le statut de la ressource (IDOR).
 - [ ] La sécurité ne repose pas sur le masquage d'un élément dans React.
 

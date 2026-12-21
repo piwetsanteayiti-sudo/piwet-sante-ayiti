@@ -437,7 +437,7 @@ classDiagram
     class ElementNavigation { +String route\n+UUID parent_id\n+int ordre\n+bool visible }
     class ProfilAdmin {
         +UUID id
-        +UUID auth_user_id
+        +UUID user_id
         +Role role
         +bool actif
     }
@@ -620,9 +620,9 @@ erDiagram
     }
     ADMIN_PROFILES {
         uuid id PK
-        uuid auth_user_id UK
+        uuid user_id UK
         role_t role
-        bool active
+        bool is_active
     }
     AUDIT_LOGS {
         uuid id PK
@@ -763,7 +763,7 @@ Notation : **clé primaire** en tête, `#` = clé étrangère, `*` = unique.
 SITE_SETTINGS (id, default_locale, email, phones[], updated_at)
 SOCIAL_LINKS (id, network*, url, sort_order, visible)
 NAVIGATION_ITEMS (id, #parent_id → NAVIGATION_ITEMS, route, sort_order, visible, status)
-NAVIGATION_ITEM_TRANSLATIONS (id, #item_id → NAVIGATION_ITEMS, locale, label)
+NAVIGATION_TRANSLATIONS (id, #item_id → NAVIGATION_ITEMS, locale, label)
 
 PAGES (id, slug*, page_type, status, published_at, created_at, updated_at)
 PAGE_TRANSLATIONS (id, #page_id → PAGES, locale, title, summary, body, seo_title, seo_description)
@@ -796,11 +796,11 @@ MEDIA_ASSETS (id, bucket, path, file_name, mime_type, size_bytes, alt_text, #own
 CONTACT_MESSAGES (id, full_name, email, organisation, message, status, internal_notes,
                   #handled_by → ADMIN_PROFILES, received_at, updated_at)
 NEWSLETTER_SUBSCRIBERS (id, email*, consent, consent_at, status, subscribed_at, unsubscribed_at)
-ADMIN_PROFILES (id, auth_user_id* → auth.users, role, active, created_at)
+ADMIN_PROFILES (id, user_id* → auth.users, role, is_active, created_at, updated_at)
 AUDIT_LOGS (id, #actor_id → ADMIN_PROFILES, action, resource, resource_id, metadata, created_at)
 ```
 
-Par rapport au § 15.1 du cahier, une table est ajoutée (*proposition*) : `NAVIGATION_ITEM_TRANSLATIONS`, pour traduire les libellés du menu dans les quatre langues.
+Par rapport au § 15.1 du cahier, une table est ajoutée (*proposition*) : `NAVIGATION_TRANSLATIONS`, pour traduire les libellés du menu dans les quatre langues.
 
 ### Schéma relationnel — types et motif commun
 
@@ -850,9 +850,9 @@ create table contact_messages (
 
 create table admin_profiles (
   id           uuid primary key default gen_random_uuid(),
-  auth_user_id uuid not null unique references auth.users(id) on delete cascade,
+  user_id uuid not null unique references auth.users(id) on delete restrict,
   role         role_t not null default 'editor',
-  active       boolean not null default true,
+  is_active    boolean not null default true,
   created_at   timestamptz not null default now()
 );
 ```
@@ -873,7 +873,7 @@ Chaque relation précise son action à la suppression : la règle générale est
 | `media_assets.owner_id` | `admin_profiles` | N:1 | SET NULL | Le fichier survit au départ de son auteur |
 | `contact_messages.handled_by` | `admin_profiles` | N:1, facultatif | SET NULL | L’historique du message est conservé |
 | `audit_logs.actor_id` | `admin_profiles` | N:1 | RESTRICT | Un compte ayant agi est désactivé, jamais supprimé |
-| `admin_profiles.auth_user_id` | `auth.users` (Supabase) | 1:1 | CASCADE | Le profil suit le compte d’authentification |
+| `admin_profiles.user_id` | `auth.users` (Supabase) | 1:1 | RESTRICT | Désactiver le profil (`is_active = false`) plutôt que supprimer le compte : le lien avec `audit_logs` est conservé |
 | `navigation_items.parent_id` | `navigation_items` | N:1 réflexive | RESTRICT | Retirer d’abord les sous-menus |
 | `governance_bodies.parent_id` | `governance_bodies` | N:1 réflexive | RESTRICT | Le schéma hiérarchique reste cohérent |
 
@@ -1523,7 +1523,7 @@ Risque = probabilité × impact, chacun noté de 1 (faible) à 3 (élevé). Scor
 | D3 | Déni de service | Saturation des quotas Supabase ou de l’hébergeur | Tous | 2 | 2 | Moyen (4) | CDN devant le site ; nouveau : alertes de consommation, limites de taille de fichier, plan de montée en charge |
 | D4 | Déni de service | Perte de données (erreur humaine, compte compromis qui supprime tout) | PostgreSQL, Storage | 2 | 3 | **Élevé (6)** | Archivage au lieu de suppression ; sauvegardes 3-2-1 ; test de restauration mensuel |
 | E1 | Élévation | Un éditeur ou traducteur modifie son rôle ou des champs interdits (affectation massive) | F6, API | 2 | 3 | **Élevé (6)** | `RolesGuard` ; nouveau : `ValidationPipe` avec `whitelist` et `forbidNonWhitelisted`, rôle toujours lu en base, jamais dans la requête |
-| E2 | Élévation | Inscription libre sur Supabase Auth donnant un jeton valide | F5 | 2 | 3 | **Élevé (6)** | Nouveau : désactiver les inscriptions publiques ; comptes créés par invitation de l’Admin ; tout jeton sans `admin_profiles.active = true` est refusé |
+| E2 | Élévation | Inscription libre sur Supabase Auth donnant un jeton valide | F5 | 2 | 3 | **Élevé (6)** | Nouveau : désactiver les inscriptions publiques ; comptes créés par invitation de l’Admin ; tout jeton sans `admin_profiles.is_active = true` est refusé |
 | E3 | Élévation | Détournement du nom de domaine ou du DNS | F13 | 1 | 3 | Moyen (3) | Nouveau : MFA et verrou de transfert chez le registrar, renouvellement automatique, deux contacts administratifs |
 | E4 | Élévation | Compromission du dépôt Git ou de la CI qui déploie du code piégé | F11 | 1 | 3 | Moyen (3) | Nouveau : branche principale protégée avec revue obligatoire, MFA sur GitHub, secrets par environnement, jetons de déploiement aux droits minimaux |
 
@@ -1541,7 +1541,7 @@ Sur 24 menaces, 13 sont à risque élevé, 8 moyen et 3 faible avant contre-mesu
 
 **A3 — Bombardement du formulaire de contact.** Un robot envoie 10 000 messages en une heure ; si les notifications sont activées, la boîte Gmail est saturée et les vrais partenaires sont perdus. *Ce qui l’arrête* : limitation par IP, honeypot, captcha activable et plafond quotidien de notifications (D1) ; les messages restent consultables dans `/admin`.
 
-**A4 — Compte d’un ancien membre de l’équipe encore actif.** Un éditeur quitte l’organisation mais son compte reste ouvert. *Ce qui l’arrête* : procédure de départ (désactivation de `admin_profiles.active` le jour même) et revue trimestrielle des comptes ; tout jeton d’un compte inactif est refusé (E2).
+**A4 — Compte d’un ancien membre de l’équipe encore actif.** Un éditeur quitte l’organisation mais son compte reste ouvert. *Ce qui l’arrête* : procédure de départ (désactivation de `admin_profiles.is_active` le jour même) et revue trimestrielle des comptes ; tout jeton d’un compte inactif est refusé (E2).
 
 ### Risques résiduels acceptés
 
