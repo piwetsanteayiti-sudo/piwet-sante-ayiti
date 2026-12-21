@@ -119,7 +119,8 @@
     "biography": "Biografía",
     "externalProfile": "Consultar su perfil externo",
     "pending": "El perfil del fundador está en proceso de validación y se publicará próximamente.",
-    "backToAbout": "Conocer la institución"
+    "backToAbout": "Conocer la institución",
+    "portraitAlt": "Retrato de {{name}}"
   },
   "catalog": {
     "readMore": "Más información",

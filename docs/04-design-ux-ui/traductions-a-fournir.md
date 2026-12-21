@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (91 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (92 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 91 | 0 |
-| Español (ES) | 91 | 0 |
-| English (EN) | 91 | 0 |
+| Kreyòl (HT) | 92 | 0 |
+| Español (ES) | 92 | 0 |
+| English (EN) | 92 | 0 |
 
 ## Textes
 
@@ -40,6 +40,7 @@ Référence : français (91 textes). Les cellules **à fournir** sont affichées
 | `founder.externalProfile` | Consulter son profil externe | Konsilte pwofil ekstèn li | Consultar su perfil externo | View external profile |
 | `founder.eyebrow` | Fondateur de l'institution | Fondatè enstitisyon an | Fundador de la institución | Founder of the institution |
 | `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | Pwofil fondatè a ap valide kounye a, l ap pibliye byento. | El perfil del fundador está en proceso de validación y se publicará próximamente. | The founder's profile is being validated and will be published soon. |
+| `founder.portraitAlt` | Portrait de {{name}} | Pòtrè {{name}} | Retrato de {{name}} | Portrait of {{name}} |
 | `founder.profileLink` | Voir son profil complet | Wè pwofil konplè li | Ver su perfil completo | See full profile |
 | `header.contactCta` | Nous contacter | Kontakte Nou | Contáctenos | Contact us |
 | `header.homeLink` | PIWÈT SANTE AYITI, accueil | PIWÈT SANTE AYITI, akèy | PIWÈT SANTE AYITI, inicio | PIWÈT SANTE AYITI, home |
@@ -122,7 +123,8 @@ Ces textes sont servis par l’API dans la langue demandée, avec repli sur le f
 | `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |
 | `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | proposées (0004), **à relire** |
 | `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |
-| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |
+| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |
+| `founder_translations` | profil du fondateur (§ 6.2) | biographie complète | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
 

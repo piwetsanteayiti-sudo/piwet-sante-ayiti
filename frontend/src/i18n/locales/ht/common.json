@@ -119,7 +119,8 @@
     "biography": "Biyografi",
     "externalProfile": "Konsilte pwofil ekstèn li",
     "pending": "Pwofil fondatè a ap valide kounye a, l ap pibliye byento.",
-    "backToAbout": "Dekouvri enstitisyon an"
+    "backToAbout": "Dekouvri enstitisyon an",
+    "portraitAlt": "Pòtrè {{name}}"
   },
   "catalog": {
     "readMore": "Aprann plis",

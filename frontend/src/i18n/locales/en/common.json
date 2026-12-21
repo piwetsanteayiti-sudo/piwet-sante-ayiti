@@ -119,7 +119,8 @@
     "biography": "Biography",
     "externalProfile": "View external profile",
     "pending": "The founder's profile is being validated and will be published soon.",
-    "backToAbout": "Discover the institution"
+    "backToAbout": "Discover the institution",
+    "portraitAlt": "Portrait of {{name}}"
   },
   "catalog": {
     "readMore": "Learn more",

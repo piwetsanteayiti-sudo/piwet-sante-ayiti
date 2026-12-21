@@ -3,7 +3,7 @@
 |---|---|---|---|---|
 | Statut institutionnel | Formulation juridique officielle | À valider | | |
 | Gouvernance | Organes, hiérarchie, intitulés | À valider | | |
-| Fondateur | Nom, diplômes, photo, biographie | À valider | | |
+| Fondateur | Nom, diplômes, photo, biographie | Validé : nom, fonction, formation et présentation courte de 0002 publiés (migration 0005), portrait officiel fourni ; biographie complète et lien de profil encore à fournir | Institution (porteur du projet) | 21/12/2026 |
 | Langue par défaut | HT confirmé ? | À valider | | |
 | Menu final | Rubriques séparées ou groupées | À valider | | |
 | Publications | Catalogue réel + PDF | À valider | | |
