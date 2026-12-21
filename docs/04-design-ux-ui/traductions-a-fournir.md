@@ -202,3 +202,15 @@ Migration `0006_publications_medias.sql` : tables `publications` et `publication
 | `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français ; traduction non prévue en M3 |
 
 Auteurs, mots-clés, DOI et licence ne sont pas traduits : ils sont saisis une fois, dans la langue du document. Les catégories (article scientifique, rapport technique…) sont des textes de l’interface, traduits ci-dessus.
+
+## Contenus éditoriaux en base de données (module M5)
+
+Migration `0007_partenariats_contact.sql` : types de partenaires (§ 9.1) et axes de collaboration (§ 9.2), publiés, avec le **français** du cahier et les versions HT, ES et EN **proposées**, **à relire**. Correction par `PUT /admin/partnerships/…/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `partnership_translations` | 6 types de partenaires (§ 9.1) | nom, description | publié | proposées (0007), **à relire** |
+| `partnership_axis_translations` | 4 axes de collaboration (§ 9.2) | titre | publié | proposées (0007), **à relire** |
+| `partnership_axis_translations` | 4 axes de collaboration | description | vide (absente du cahier) | **à fournir en FR d’abord**, puis HT / ES / EN |
+
+Les messages de contact (`private.contact_messages`) ne se traduisent pas : ils sont conservés dans la langue du visiteur, enregistrée avec le message.
