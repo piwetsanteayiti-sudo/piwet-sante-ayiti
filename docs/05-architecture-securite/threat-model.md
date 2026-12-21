@@ -49,6 +49,7 @@
 | Buckets Storage | URL de fichier | Public (2 buckets) / privé (1 bucket) | Policies Storage, URL signées courtes pour `private-editorial` |
 | API REST Supabase (PostgREST) `/rest/v1/*` | Requêtes directes avec la clé anon (publique par conception) | Quiconque connaît l'URL du projet | RLS sur 100 % des tables, `REVOKE` sur les tables privées ; schéma `private` exposé à PostgREST pour l'API (service_role) mais **sans droit USAGE** pour `anon` et `authenticated` (migration 0001, vérifié par `99_verifications.sql`) |
 | Supabase Auth `/auth/v1/*` | Identifiants, jetons | Public | Inscriptions désactivées, limites de tentatives, MFA |
+| API de démonstration locale (`npm run dev:demo`, `frontend/scripts/dev-demo.mjs`) | `locale`, slug | Poste du développeur seulement | Outil de développement, jamais déployé : écoute sur `127.0.0.1` uniquement ; base PGlite en mémoire construite à partir des migrations (aucune clé, aucun `.env`, aucune connexion à Supabase) ; routes `GET` publiques seulement (autre méthode → 405) ; mêmes filtres que l'API (`status = 'published'`, `published_at <= now()`), même validation (`locale`, slug ≤ 80, autre paramètre → 400) ; requêtes paramétrées ; CORS limité à `http://localhost` et `http://127.0.0.1` ; erreurs 5xx génériques [M20 pour la dépendance `@electric-sql/pglite`, de développement seulement] |
 | Dépôt Git / CI | Code, dépendances, secrets de déploiement | Équipe | Branche protégée, revue, `npm audit`, Dependabot, scan des secrets |
 
 ## 4. Échelle de risque
