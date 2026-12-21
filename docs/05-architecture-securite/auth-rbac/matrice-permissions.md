@@ -92,7 +92,8 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/about` (M1) | `GET` : `translator`, `editor`, `admin` ; `POST values`, `POST governance` : `admin` ; `PATCH` (champs) et `PATCH …/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` |
 | `/admin/founder` | Lecture : `translator`, `editor`, `admin` ; modification : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /status` (publier, archiver) : `admin` ; ni création ni suppression |
 | `/admin/expertise`, `/admin/services` (M2) | Lecture : `translator`, `editor`, `admin` ; `POST` : `admin` (listes fermées, note 3) ; `PATCH /:id` : `editor`, `admin` ; `PATCH /:id/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` ; pas de suppression (archiver) |
-| `/admin/media` | `editor`, `admin` ; suppression : `admin` |
+| `/admin/publications` (M3) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id` : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /:id/status` : `editor`, `admin`, mais publier et dépublier (quitter `published` pour `draft` ou `review`) : `admin` seulement (note 4, contrôle dans le service selon le statut courant), archiver : `editor`, `admin` ; pas de suppression |
+| `/admin/media` (M3) | Lecture (`GET`, `GET /:id` avec URL signée d'aperçu) : `translator`, `editor`, `admin` (note 7) ; `POST` (dépôt) et `PATCH /:id` (texte alternatif seulement) : `editor`, `admin` ; `DELETE /:id` : `admin` (note 9 ; 409 si le média est relié à un contenu). Le déplacement vers un bucket public n'a pas de route : il suit la publication du contenu (note 8) |
 | `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
 | `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |
 | `/admin/audit-logs` (à ajouter au § 16.2) | `@Roles('admin')`, lecture seule |

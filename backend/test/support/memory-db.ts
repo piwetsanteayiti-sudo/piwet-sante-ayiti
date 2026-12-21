@@ -3,10 +3,13 @@ import type { FakeResult, RecordedQuery } from './fake-supabase.js';
 
 /**
  * Base en mémoire pour les tests e2e : applique réellement les filtres
- * (eq, lte, not is null), l'ordre, la pagination, les sélections imbriquées
- * de traductions et les écritures (insert, update, upsert), avec quelques
- * contraintes d'unicité. Suffisant pour vérifier les règles de l'API
- * (statut publié, rôles, audit) sans vraie base.
+ * (eq, neq, lte, in, not is null), l'ordre, la pagination, les sélections
+ * imbriquées de traductions et les écritures (insert, update, upsert,
+ * delete), avec quelques contraintes d'unicité, les clés étrangères RESTRICT
+ * des médias, le garde-fou de publication et les deux fonctions SQL du
+ * catalogue (0006). Suffisant pour vérifier les règles de l'API (statut
+ * publié, rôles, audit) sans vraie base ; les contraintes SQL elles-mêmes
+ * sont testées sur PostgreSQL.
  */
 export type Row = Record<string, unknown>;
 
@@ -19,6 +22,17 @@ const RELATIONS: Record<string, string> = {
   founder_translations: 'founder_id',
   expertise_translations: 'domain_id',
   service_translations: 'service_id',
+  publication_translations: 'publication_id',
+};
+
+/** Clés étrangères ON DELETE RESTRICT simulées (code 23503). */
+const RESTRICT: Record<string, [string, string][]> = {
+  media_assets: [
+    ['publications', 'pdf_id'],
+    ['publications', 'cover_id'],
+    ['expertise_domains', 'image_id'],
+    ['founder_profile', 'portrait_id'],
+  ],
 };
 
 /** Colonnes uniques simulées (code 23505 en cas de doublon). */
@@ -34,6 +48,9 @@ const UNIQUE: Record<string, string[][]> = {
   value_translations: [['value_id', 'locale']],
   governance_translations: [['body_id', 'locale']],
   founder_translations: [['founder_id', 'locale']],
+  publications: [['slug']],
+  publication_translations: [['publication_id', 'locale']],
+  media_assets: [['bucket', 'path']],
 };
 
 export class MemoryDb {
@@ -56,11 +73,19 @@ export class MemoryDb {
       case 'update':
         return this.write(query, () => {
           const matched = this.match(query);
-          for (const row of matched) Object.assign(row, query.payload, { updated_at: new Date().toISOString() });
+          for (const row of matched) {
+            if (query.table === 'publications') this.assertPublishable({ ...row, ...query.payload });
+            this.assertUnique(query.table, { ...row, ...query.payload, __self: row });
+            Object.assign(row, query.payload, { updated_at: new Date().toISOString() });
+          }
           return matched;
         });
       case 'upsert':
         return this.write(query, () => [this.upsert(query)]);
+      case 'delete':
+        return this.write(query, () => this.remove(query));
+      case 'rpc':
+        return this.rpc(query);
       default:
         return this.select(query);
     }
@@ -93,20 +118,90 @@ export class MemoryDb {
 
   private assertUnique(table: string, row: Row): void {
     for (const keys of UNIQUE[table] ?? []) {
-      if (this.rows(table).some((r) => r !== row && keys.every((k) => r[k] === row[k]))) {
+      const self = (row.__self as Row | undefined) ?? row;
+      if (this.rows(table).some((r) => r !== self && keys.every((k) => r[k] === row[k]))) {
         throw { code: '23505', message: 'duplicate key value violates unique constraint' };
       }
     }
   }
 
+  private remove(query: RecordedQuery): Row[] {
+    const matched = this.match(query);
+    for (const row of matched) {
+      for (const [table, column] of RESTRICT[query.table] ?? []) {
+        if (this.rows(table).some((r) => r[column] === row.id)) {
+          throw { code: '23503', message: 'update or delete violates foreign key constraint' };
+        }
+      }
+    }
+    this.tables[query.table] = this.rows(query.table).filter((row) => !matched.includes(row));
+    return matched;
+  }
+
+  /**
+   * Garde-fou de 0006 (private.check_publication_publishable) : publication
+   * refusée sans PDF public, avec une couverture privée ou sans titre FR.
+   */
+  private assertPublishable(row: Row): void {
+    if (row.status !== 'published') return;
+    const media = (id: unknown) => this.rows('media_assets').find((m) => m.id === id);
+    const pdf = media(row.pdf_id);
+    const cover = row.cover_id ? media(row.cover_id) : null;
+    const fr = this.rows('publication_translations').some((t) => t.publication_id === row.id && t.locale === 'fr');
+    if (!pdf || pdf.bucket !== 'public-publications' || (cover && cover.bucket !== 'public-site-media') || !fr) {
+      throw { code: '23514', message: 'publication : PDF absent du bucket public-publications' };
+    }
+  }
+
+  /** Fonctions SQL du catalogue (0006), simplifiées mais avec les mêmes règles. */
+  private rpc(query: RecordedQuery): FakeResult {
+    const now = new Date().toISOString();
+    const published = this.rows('publications').filter(
+      (p) => p.status === 'published' && typeof p.published_at === 'string' && p.published_at <= now,
+    );
+    const year = (p: Row) => Number(String(p.publication_date).slice(0, 4));
+    if (query.table === 'publication_facets') {
+      const count = (key: (p: Row) => string) => {
+        const totals = new Map<string, number>();
+        for (const p of published) totals.set(key(p), (totals.get(key(p)) ?? 0) + 1);
+        return [...totals].map(([value, total]) => ({ value, total }));
+      };
+      return {
+        data: [
+          ...count((p) => String(p.type)).map((f) => ({ facet: 'type', ...f })),
+          ...count((p) => String(year(p))).map((f) => ({ facet: 'year', ...f })),
+        ],
+        error: null,
+      };
+    }
+    if (query.table !== 'search_publications') throw new Error(`Fonction inconnue : ${query.table}`);
+    const { p_q, p_type, p_year, p_limit, p_offset } = query.payload as Record<string, string | number | null>;
+    const fold = (v: unknown) => (typeof v === 'string' ? v : '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = fold(p_q).trim();
+    const titles = (p: Row) => this.rows('publication_translations').filter((t) => t.publication_id === p.id).map((t) => t.title);
+    const matches = published
+      .filter((p) => !p_type || p.type === p_type)
+      .filter((p) => !p_year || year(p) === p_year)
+      .filter((p) => !q || [p.authors, ...((p.keywords as string[]) ?? []), ...titles(p)].some((v) => fold(v).includes(q)))
+      .sort((a, b) => String(b.publication_date).localeCompare(String(a.publication_date)));
+    const limit = Math.min(Math.max(Number(p_limit ?? 6), 1), 50);
+    const offset = Math.max(Number(p_offset ?? 0), 0);
+    return {
+      data: matches.slice(offset, offset + limit).map((p) => ({ id: p.id, total_count: matches.length })),
+      error: null,
+    };
+  }
+
   private match(query: RecordedQuery): Row[] {
     return this.rows(query.table).filter((row) =>
+      (query.inFilters ?? []).every(([column, values]) => values.includes(row[column])) &&
       query.filters.every(([op, column, value]) => {
         const actual = row[column];
         if (op === 'eq') return actual === value;
         if (op === 'lte') return actual !== null && actual !== undefined && String(actual as string) <= String(value as string);
+        if (op === 'neq') return actual !== value;
         if (op === 'not.is') return actual !== null && actual !== undefined;
-        return true;
+        throw new Error(`Filtre non simulé : ${op}`);
       }),
     );
   }
@@ -115,7 +210,11 @@ export class MemoryDb {
     let rows = this.match(query);
     for (const [column, ascending] of [...query.order].reverse()) {
       rows = [...rows].sort((a, b) => {
-        const diff = Number(a[column] ?? 0) - Number(b[column] ?? 0);
+        const [x, y] = [a[column], b[column]];
+        const diff =
+          typeof x === 'string' || typeof y === 'string'
+            ? (typeof x === 'string' ? x : '').localeCompare(typeof y === 'string' ? y : '')
+            : Number(x ?? 0) - Number(y ?? 0);
         return ascending ? diff : -diff;
       });
     }

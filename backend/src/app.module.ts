@@ -13,6 +13,8 @@ import { AuditModule } from './modules/audit/audit.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { ExpertiseModule } from './modules/expertise/expertise.module.js';
 import { FounderModule } from './modules/founder/founder.module.js';
+import { MediaModule } from './modules/media/media.module.js';
+import { PublicationsModule } from './modules/publications/publications.module.js';
 import { ServicesModule } from './modules/services/services.module.js';
 
 @Module({
@@ -40,6 +42,8 @@ import { ServicesModule } from './modules/services/services.module.js';
     FounderModule,
     ExpertiseModule,
     ServicesModule,
+    MediaModule,
+    PublicationsModule,
   ],
   providers: [
     // Ordre d'exécution : limitation de débit → authentification → rôles.
