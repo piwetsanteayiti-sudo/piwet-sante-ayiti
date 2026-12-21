@@ -1,0 +1,83 @@
+import { ConflictException, NotFoundException } from '@nestjs/common';
+import type { SupabaseClient } from '@supabase/supabase-js';
+import type { AuditService } from '../modules/audit/audit.service.js';
+import { EditorialStore, type EditorialRow } from './editorial-store.js';
+
+/** Client Supabase minimal : lecture d'une ligne et enregistrement des mises à jour. */
+function fakeClient(row: EditorialRow | null) {
+  const updates: Record<string, unknown>[] = [];
+  const chain = {
+    select: () => chain,
+    eq: () => chain,
+    // Copie : comme la vraie base, chaque lecture renvoie un nouvel objet.
+    maybeSingle: () => Promise.resolve({ data: row ? structuredClone(row) : null, error: null }),
+    update: (values: Record<string, unknown>) => {
+      updates.push(values);
+      if (row) Object.assign(row, values);
+      return { eq: () => Promise.resolve({ error: null }) };
+    },
+  };
+  return { client: { from: () => chain } as unknown as SupabaseClient, updates };
+}
+
+const admin = { profileId: 'p-editor', userId: 'u', role: 'editor' as const };
+const config = {
+  table: 'pages',
+  translationTable: 'page_translations',
+  foreignKey: 'page_id',
+  columns: 'id, status, published_at',
+  translationColumns: 'locale, title',
+  resource: 'pages',
+};
+
+describe('EditorialStore.setStatus', () => {
+  let record: ReturnType<typeof vi.fn>;
+  let audit: AuditService;
+
+  beforeEach(() => {
+    record = vi.fn().mockResolvedValue(undefined);
+    audit = { record } as unknown as AuditService;
+  });
+
+  const draft = (translations: { locale: string }[]): EditorialRow => ({
+    id: 'id-1',
+    status: 'draft',
+    published_at: null,
+    page_translations: translations,
+  });
+
+  it('refuse de publier sans traduction française (409), sans rien écrire', async () => {
+    const { client, updates } = fakeClient(draft([{ locale: 'ht' }]));
+    const store = new EditorialStore(client, audit, config);
+    await expect(store.setStatus(admin, 'id-1', 'published')).rejects.toBeInstanceOf(ConflictException);
+    expect(updates).toEqual([]);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it('fixe published_at à la première publication seulement et audite le changement', async () => {
+    const { client, updates } = fakeClient(draft([{ locale: 'fr' }]));
+    const store = new EditorialStore(client, audit, config);
+
+    await store.setStatus(admin, 'id-1', 'published');
+    expect(updates[0]).toEqual({ status: 'published', published_at: expect.any(String) });
+    expect(record).toHaveBeenCalledWith(admin, 'pages.status', 'pages', 'id-1', { from: 'draft', to: 'published' });
+
+    await store.setStatus(admin, 'id-1', 'draft');
+    await store.setStatus(admin, 'id-1', 'published');
+    expect(updates[2]).toEqual({ status: 'published' });
+  });
+
+  it('ne fait rien si le statut est déjà celui demandé', async () => {
+    const { client, updates } = fakeClient({ ...draft([{ locale: 'fr' }]), status: 'published', published_at: 'x' });
+    await new EditorialStore(client, audit, config).setStatus(admin, 'id-1', 'published');
+    expect(updates).toEqual([]);
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it('404 si le contenu n’existe pas', async () => {
+    const { client } = fakeClient(null);
+    await expect(new EditorialStore(client, audit, config).setStatus(admin, 'x', 'draft')).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
+});
