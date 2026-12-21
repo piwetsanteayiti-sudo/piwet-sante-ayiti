@@ -30,4 +30,12 @@ describe('useSiteData', () => {
     await waitFor(() => expect(result.current.navigation).not.toBeNull())
     expect(result.current.settings).toBeNull()
   })
+  it('garde le menu statique si l’API renvoie un menu vide', async () => {
+    fetchSiteSettings.mockResolvedValue({ email: 'a@b.org' })
+    fetchNavigation.mockResolvedValue([])
+    const { result } = renderHook(() => useSiteData('fr'))
+
+    await waitFor(() => expect(result.current.settings).not.toBeNull())
+    expect(result.current.navigation).toBeNull()
+  })
 })

@@ -1,0 +1,191 @@
+import { ConflictException, NotFoundException } from '@nestjs/common';
+import { SupabaseClient } from '@supabase/supabase-js';
+import type { AuditService } from '../modules/audit/audit.service.js';
+import {
+  NOT_FOUND_MESSAGE,
+  REFERENCE_LOCALE,
+  nowIso,
+  toHttpError,
+  type ContentStatus,
+} from './editorial.js';
+import type { Locale } from './locale.js';
+import type { AdminContext } from './request-context.js';
+
+/** Description d'un contenu éditorial et de sa table de traductions. */
+export interface EditorialTableConfig {
+  /** Table du contenu (schéma public). */
+  table: string;
+  /** Table des traductions. */
+  translationTable: string;
+  /** Colonne de la table des traductions qui pointe vers le contenu. */
+  foreignKey: string;
+  /** Colonnes du contenu renvoyées à l'administration (liste explicite). */
+  columns: string;
+  /** Colonnes des traductions renvoyées à l'administration (liste explicite). */
+  translationColumns: string;
+  /** Nom de la ressource dans le journal d'audit (ex. « pages »). */
+  resource: string;
+}
+
+/** Ligne de contenu telle que lue par l'administration. */
+export interface EditorialRow {
+  id: string;
+  status: ContentStatus;
+  published_at: string | null;
+  [column: string]: unknown;
+}
+
+export interface PageMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalPages: number;
+}
+
+/**
+ * Opérations d'administration communes aux contenus traduits : lecture (tous
+ * statuts), modification des champs non traduits, création ou modification
+ * d'une traduction, changement de statut. Chaque écriture est auditée.
+ *
+ * Les droits (rôles) sont vérifiés par les contrôleurs ; ce magasin garantit
+ * l'existence de la ressource (404), des colonnes explicites et des erreurs
+ * de base de données sans détail (toHttpError).
+ */
+export class EditorialStore<Row extends EditorialRow = EditorialRow> {
+  constructor(
+    protected readonly supabase: SupabaseClient,
+    protected readonly audit: AuditService,
+    readonly config: EditorialTableConfig,
+  ) {}
+
+  private get selectWithTranslations(): string {
+    const { columns, translationTable, translationColumns } = this.config;
+    return `${columns}, ${translationTable}(${translationColumns})`;
+  }
+
+  /** Tous les contenus (tous statuts), triés par ordre éditorial. */
+  async findAll(): Promise<Row[]> {
+    const { data, error } = await this.supabase
+      .from(this.config.table)
+      .select(this.selectWithTranslations)
+      .order('sort_order', { ascending: true })
+      .returns<Row[]>();
+    if (error) throw toHttpError(error);
+    return data ?? [];
+  }
+
+  /** Liste paginée (limit ≤ 50, contrôlé par le DTO), filtrable par statut. */
+  async findPage(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+  ): Promise<{ data: Row[]; meta: PageMeta }> {
+    const from = (page - 1) * limit;
+    let query = this.supabase
+      .from(this.config.table)
+      .select(this.selectWithTranslations, { count: 'exact' });
+    if (status) query = query.eq('status', status);
+    const { data, error, count } = await query
+      .order('sort_order', { ascending: true })
+      .range(from, from + limit - 1)
+      .returns<Row[]>();
+    if (error) throw toHttpError(error);
+    const total = count ?? 0;
+    return { data: data ?? [], meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+  }
+
+  async findById(id: string): Promise<Row> {
+    const { data, error } = await this.supabase
+      .from(this.config.table)
+      .select(this.selectWithTranslations)
+      .eq('id', id)
+      .maybeSingle<Row>();
+    if (error) throw toHttpError(error);
+    if (!data) throw new NotFoundException(NOT_FOUND_MESSAGE);
+    return data;
+  }
+
+  /** Crée un contenu à l'état initial « brouillon » (statut imposé ici). */
+  async create(admin: AdminContext, values: Record<string, unknown>): Promise<Row> {
+    const { data, error } = await this.supabase
+      .from(this.config.table)
+      .insert({ ...values, status: 'draft' })
+      .select(this.config.columns)
+      .single<Row>();
+    if (error) throw toHttpError(error);
+    await this.audit.record(admin, `${this.config.resource}.create`, this.config.resource, data.id, {
+      fields: Object.keys(values),
+    });
+    return this.findById(data.id);
+  }
+
+  /** Modifie les champs non traduits fournis (jamais le statut : route dédiée). */
+  async update(admin: AdminContext, id: string, values: Record<string, unknown>): Promise<Row> {
+    const fields = Object.keys(values);
+    if (fields.length === 0) return this.findById(id);
+    const { data, error } = await this.supabase
+      .from(this.config.table)
+      .update(values)
+      .eq('id', id)
+      .select('id')
+      .maybeSingle<{ id: string }>();
+    if (error) throw toHttpError(error);
+    if (!data) throw new NotFoundException(NOT_FOUND_MESSAGE);
+    await this.audit.record(admin, `${this.config.resource}.update`, this.config.resource, id, { fields });
+    return this.findById(id);
+  }
+
+  /** Crée ou remplace la traduction d'une langue. */
+  async upsertTranslation(
+    admin: AdminContext,
+    id: string,
+    locale: Locale,
+    values: Record<string, unknown>,
+  ): Promise<Row> {
+    await this.findById(id);
+    const { foreignKey, translationTable } = this.config;
+    const { error } = await this.supabase
+      .from(translationTable)
+      .upsert({ ...values, [foreignKey]: id, locale }, { onConflict: `${foreignKey},locale` });
+    if (error) throw toHttpError(error);
+    await this.audit.record(admin, `${this.config.resource}.translate`, this.config.resource, id, {
+      locale,
+      fields: Object.keys(values),
+    });
+    return this.findById(id);
+  }
+
+  /**
+   * Change le statut. Publier exige la traduction de référence (sinon le
+   * public ne verrait rien) et fixe published_at à la première publication.
+   * `check` permet d'ajouter une règle propre au contenu (ex. hiérarchie).
+   */
+  async setStatus(
+    admin: AdminContext,
+    id: string,
+    status: ContentStatus,
+    check?: (row: Row) => Promise<void> | void,
+  ): Promise<Row> {
+    const row = await this.findById(id);
+    if (row.status === status) return row;
+
+    if (status === 'published') {
+      const translations = row[this.config.translationTable] as { locale: Locale }[] | undefined;
+      if (!translations?.some((t) => t.locale === REFERENCE_LOCALE)) {
+        throw new ConflictException('La traduction française est requise avant publication');
+      }
+    }
+    await check?.(row);
+
+    const values: Record<string, unknown> = { status };
+    if (status === 'published' && !row.published_at) values.published_at = nowIso();
+
+    const { error } = await this.supabase.from(this.config.table).update(values).eq('id', id);
+    if (error) throw toHttpError(error);
+    await this.audit.record(admin, `${this.config.resource}.status`, this.config.resource, id, {
+      from: row.status,
+      to: status,
+    });
+    return this.findById(id);
+  }
+}

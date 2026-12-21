@@ -1,0 +1,269 @@
+/* Composants institutionnels (M1) — responsive mobile d'abord (§ 18.1). */
+
+.section {
+  padding-block: var(--space-12);
+}
+
+.section--tinted {
+  background: var(--color-green-light);
+}
+
+.section__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.section__header h2 {
+  margin: 0;
+}
+
+.section__lead {
+  max-width: 48rem;
+  margin: 0 0 var(--space-6);
+}
+
+.link-arrow {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.link-arrow::after {
+  content: ' →';
+}
+
+.link-arrow:hover {
+  text-decoration: underline;
+}
+
+/* Grille de cartes : 1 colonne (mobile), 2 (tablette), n (ordinateur) */
+.card-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .card-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .card-grid--3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .card-grid--4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.card {
+  height: 100%;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-white);
+}
+
+.card h3 {
+  font-size: 1.15rem;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
+
+/* Carte cliquable : tout le bloc est le lien, focus visible sur la carte */
+.card--link {
+  position: relative;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.card--link:hover,
+.card--link:focus-within {
+  border-color: var(--color-green);
+  box-shadow: 0 4px 14px rgb(5 90 45 / 0.12);
+}
+
+.card--link a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card--link a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+/* Histoire, mission, vision : numérotées 01, 02, 03 */
+.pillar__number {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-family: var(--font-heading);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-pink-strong);
+}
+
+/* Valeurs : icône + libellé */
+.values-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, 1fr);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .values-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1024px) {
+  .values-grid {
+    grid-template-columns: repeat(7, 1fr);
+  }
+}
+
+.value-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-2);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  text-align: center;
+  font-weight: 600;
+}
+
+.value-icon {
+  color: var(--color-green);
+}
+
+/* Nature de l'organisation */
+.nature {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1024px) {
+  .nature {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+
+/* Fondateur */
+.founder-card {
+  display: grid;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .founder-card {
+    grid-template-columns: 10rem 1fr;
+  }
+}
+
+.founder-portrait {
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-green-dark);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.founder-card__eyebrow,
+.founder-card__label {
+  margin: 0 0 var(--space-1);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-green-dark);
+}
+
+.founder-card__name {
+  margin-bottom: var(--space-1);
+}
+
+.founder-card__role {
+  margin-top: 0;
+  font-weight: 600;
+}
+
+.founder-card__education {
+  margin: 0 0 var(--space-4);
+  padding-left: 1.25rem;
+}
+
+/* Gouvernance : organigramme (listes imbriquées) */
+.governance-chart,
+.governance-chart__children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.governance-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.governance-node__box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 12rem;
+  padding: var(--space-3) var(--space-4);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius);
+  background: var(--color-white);
+  text-align: center;
+}
+
+.governance-node__box span {
+  font-size: 0.9rem;
+}
+
+.governance-chart__children {
+  display: grid;
+  gap: var(--space-4);
+  width: 100%;
+  padding-top: var(--space-4);
+  border-top: 2px solid var(--color-green-light);
+}
+
+@media (min-width: 768px) {
+  .governance-chart__children {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+}
+
+/* Texte riche */
+.rich-text > :first-child {
+  margin-top: 0;
+}
+
+.rich-text > :last-child {
+  margin-bottom: 0;
+}

@@ -1,0 +1,59 @@
+.async-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--color-gray-light);
+}
+
+.async-state p {
+  margin: 0;
+}
+
+.async-state--error {
+  background: var(--color-pink-light);
+}
+
+.async-state--empty {
+  flex-direction: column;
+  align-items: flex-start;
+  border: 1px dashed var(--color-border);
+  background: transparent;
+}
+
+.async-state__spinner {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 3px solid var(--color-green-light);
+  border-top-color: var(--color-green);
+  border-radius: 50%;
+  animation: async-spin 0.8s linear infinite;
+}
+
+@keyframes async-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Bouton secondaire : contour vert, texte vert foncé (contraste AA) */
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid var(--color-green);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-green-dark);
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button-secondary:hover {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}

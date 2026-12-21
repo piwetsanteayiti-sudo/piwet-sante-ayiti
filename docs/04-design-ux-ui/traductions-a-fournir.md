@@ -2,18 +2,22 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (39 textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.
+Référence : français (79 textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 6 | 33 |
-| Español (ES) | 0 | 39 |
-| English (EN) | 0 | 39 |
+| Kreyòl (HT) | 6 | 73 |
+| Español (ES) | 0 | 79 |
+| English (EN) | 0 | 79 |
 
 ## Textes
 
 | Clé | Français (source) | Kreyòl (HT) | Español (ES) | English (EN) |
 |---|---|---|---|---|
+| `about.empty` | Les contenus de cette page seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
+| `about.founderTitle` | Notre fondateur | **à fournir** | **à fournir** | **à fournir** |
+| `about.governanceTitle` | Notre gouvernance | **à fournir** | **à fournir** | **à fournir** |
+| `about.valuesTitle` | Nos valeurs | **à fournir** | **à fournir** | **à fournir** |
 | `breadcrumb.label` | Fil d'Ariane | **à fournir** | **à fournir** | **à fournir** |
 | `footer.contact` | Contact | **à fournir** | **à fournir** | **à fournir** |
 | `footer.email` | E-mail | **à fournir** | **à fournir** | **à fournir** |
@@ -22,6 +26,13 @@ Référence : français (39 textes). Les cellules **à fournir** sont affichées
 | `footer.phone` | Téléphone | **à fournir** | **à fournir** | **à fournir** |
 | `footer.rights` | Tous droits réservés. | **à fournir** | **à fournir** | **à fournir** |
 | `footer.usefulLinks` | Liens utiles | **à fournir** | **à fournir** | **à fournir** |
+| `founder.backToAbout` | Découvrir l'institution | **à fournir** | **à fournir** | **à fournir** |
+| `founder.biography` | Biographie | **à fournir** | **à fournir** | **à fournir** |
+| `founder.education` | Formation académique | **à fournir** | **à fournir** | **à fournir** |
+| `founder.externalProfile` | Consulter son profil externe | **à fournir** | **à fournir** | **à fournir** |
+| `founder.eyebrow` | Fondateur de l'institution | **à fournir** | **à fournir** | **à fournir** |
+| `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | **à fournir** | **à fournir** | **à fournir** |
+| `founder.profileLink` | Voir son profil complet | **à fournir** | **à fournir** | **à fournir** |
 | `header.contactCta` | Nous contacter | Kontakte Nou | **à fournir** | **à fournir** |
 | `header.homeLink` | PIWÈT SANTE AYITI, accueil | **à fournir** | **à fournir** | **à fournir** |
 | `header.languageSwitcher` | Choisir la langue | **à fournir** | **à fournir** | **à fournir** |
@@ -33,6 +44,32 @@ Référence : français (39 textes). Les cellules **à fournir** sont affichées
 | `header.searchSoon` | La recherche sera disponible prochainement. | **à fournir** | **à fournir** | **à fournir** |
 | `header.skipToContent` | Aller au contenu principal | **à fournir** | **à fournir** | **à fournir** |
 | `header.social` | Réseaux sociaux | **à fournir** | **à fournir** | **à fournir** |
+| `home.expertise.empty` | Les domaines d'expertise seront présentés ici prochainement. | **à fournir** | **à fournir** | **à fournir** |
+| `home.expertise.lead` | Neuf (9) domaines complémentaires pour des solutions intégrées et durables en santé. | **à fournir** | **à fournir** | **à fournir** |
+| `home.expertise.link` | Voir tous les domaines | **à fournir** | **à fournir** | **à fournir** |
+| `home.expertise.title` | Nos domaines d'expertise | **à fournir** | **à fournir** | **à fournir** |
+| `home.hero.ctaPublications` | Consulter nos publications | **à fournir** | **à fournir** | **à fournir** |
+| `home.hero.ctaServices` | Découvrir nos services | **à fournir** | **à fournir** | **à fournir** |
+| `home.hero.text` | Nous mettons l'expertise, la recherche et l'innovation au service du renforcement du système de santé haïtien. | **à fournir** | **à fournir** | **à fournir** |
+| `home.hero.title` | La connaissance pour transformer la santé. | **à fournir** | **à fournir** | **à fournir** |
+| `home.newsletter.soon` | Inscription bientôt disponible | **à fournir** | **à fournir** | **à fournir** |
+| `home.newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | **à fournir** | **à fournir** | **à fournir** |
+| `home.newsletter.title` | Restez informé(e) | **à fournir** | **à fournir** | **à fournir** |
+| `home.partnership.cta` | Devenez notre partenaire | **à fournir** | **à fournir** | **à fournir** |
+| `home.partnership.text` | Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti. | **à fournir** | **à fournir** | **à fournir** |
+| `home.partnership.title` | Construisons des partenariats pour la santé. | **à fournir** | **à fournir** | **à fournir** |
+| `home.publications.empty` | Aucune publication n'est disponible pour le moment. | **à fournir** | **à fournir** | **à fournir** |
+| `home.publications.link` | Voir toutes les publications | **à fournir** | **à fournir** | **à fournir** |
+| `home.publications.title` | Publications récentes | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.consulting.text` | Appui technique et stratégique pour les institutions de santé. | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.consulting.title` | Conseil et consultation | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.partnerships.text` | Collaboration pour des solutions durables et à fort impact. | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.partnerships.title` | Partenariats institutionnels | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.research.text` | Études, analyses et production de données probantes. | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.research.title` | Recherche scientifique | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.title` | Accès rapides | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.training.text` | Renforcement des compétences des acteurs du système de santé. | **à fournir** | **à fournir** | **à fournir** |
+| `home.quickAccess.training.title` | Formation professionnelle | **à fournir** | **à fournir** | **à fournir** |
 | `nav.about` | À propos de nous | **à fournir** | **à fournir** | **à fournir** |
 | `nav.contact` | Contact | Kontakte Nou | **à fournir** | **à fournir** |
 | `nav.expertise` | Domaines d'expertise | **à fournir** | **à fournir** | **à fournir** |
@@ -53,7 +90,26 @@ Référence : français (39 textes). Les cellules **à fournir** sont affichées
 | `page.placeholder` | Contenu en préparation. | **à fournir** | **à fournir** | **à fournir** |
 | `redirect.link` | Accéder au site | **à fournir** | **à fournir** | **à fournir** |
 | `redirect.text` | Redirection vers le site… | **à fournir** | **à fournir** | **à fournir** |
+| `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | **à fournir** | **à fournir** | **à fournir** |
+| `state.loading` | Chargement du contenu… | **à fournir** | **à fournir** | **à fournir** |
+| `state.retry` | Réessayer | **à fournir** | **à fournir** | **à fournir** |
 
 ## Libellés du menu en base de données
 
 Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). Seuls les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) y figurent aujourd’hui.
+
+## Contenus éditoriaux en base de données (module M1)
+
+Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` ne contient que le **français** : toutes les versions HT, ES et EN sont **à fournir**, puis à saisir par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `page_translations` | `accueil` (hero) | titre, résumé | publié | **à fournir** |
+| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | **à fournir** |
+| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | **à fournir** |
+| `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |
+| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | **à fournir** |
+| `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |
+| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |
+
+Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
