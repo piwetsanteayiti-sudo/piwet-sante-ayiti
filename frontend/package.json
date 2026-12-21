@@ -9,7 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview --outDir build/client",
     "i18n:check": "node scripts/i18n-check.mjs",
-    "i18n:report": "node scripts/i18n-check.mjs --markdown ../docs/04-design-ux-ui/traductions-a-fournir.md"
+    "i18n:report": "node scripts/i18n-check.mjs --markdown ../docs/04-design-ux-ui/traductions-a-fournir.md",
+    "test": "vitest run"
   },
   "dependencies": {
     "axios": "^1.22.0",
@@ -21,9 +22,13 @@
   },
   "devDependencies": {
     "@react-router/dev": "^8.5.5",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
     "oxlint": "^1.97.0",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "vitest": "^5.1.2"
   }
 }
