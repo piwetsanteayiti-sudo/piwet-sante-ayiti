@@ -111,3 +111,42 @@ describe('CatalogAdmin.translate', () => {
     });
   });
 });
+
+describe('Catalogue simple (partenariats)', () => {
+  const simple: CatalogConfig = {
+    table: 'partnership_types',
+    translationTable: 'partnership_translations',
+    foreignKey: 'type_id',
+    labelColumn: 'name',
+    resource: 'partnership_type',
+    variant: 'simple',
+  };
+
+  it('liste : la description courte est lue sous l’alias short_description', async () => {
+    const { client, calls } = fakeClient([
+      { slug: 'secteur-prive', icon: 'private-sector', translations: [{ locale: 'fr', label: 'Secteur privé', short_description: 'Entreprises.' }] },
+    ]);
+    const result = await new CatalogReader(client, simple).list('fr');
+    expect(calls.select).toBe('slug, icon, translations:partnership_translations(locale, label:name, short_description:description)');
+    expect(result[0]).toMatchObject({ label: 'Secteur privé', shortDescription: 'Entreprises.' });
+  });
+
+  it('traduction : libellé et description en texte brut rognés, sans champ SEO ; vide → null', async () => {
+    const row = { id: 'id-2', slug: 's', icon: 'hospitals', sort_order: 1, status: 'draft', published_at: null, updated_at: 'x', partnership_translations: [] };
+    const { client, calls } = fakeClient(row);
+    const record = vi.fn().mockResolvedValue(undefined);
+    const audit = { record } as unknown as AuditService;
+    const admin = { profileId: 'p', userId: 'u', role: 'editor' as const };
+    const catalog = new CatalogAdmin(client, audit, simple);
+
+    await catalog.translate(admin, 'id-2', 'es', { label: ' Hospitales ', description: '  <b>Centros</b> de salud  ' });
+    expect(calls.upsert).toEqual({ name: 'Hospitales', description: '<b>Centros</b> de salud', type_id: 'id-2', locale: 'es' });
+
+    await catalog.translate(admin, 'id-2', 'es', { label: 'Hospitales', description: '   ' });
+    expect(calls.upsert).toMatchObject({ description: null });
+    expect(record).toHaveBeenLastCalledWith(admin, 'partnership_type.translate', 'partnership_type', 'id-2', {
+      locale: 'es',
+      fields: ['name', 'description'],
+    });
+  });
+});

@@ -194,4 +194,20 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     });
     return this.findById(id);
   }
+
+  /**
+   * Suppression physique (matrice des permissions, note 2) : seulement un
+   * contenu qui n'a jamais été publié (published_at reste renseigné après une
+   * dépublication). Sinon 409 : il faut l'archiver. Les traductions suivent
+   * (ON DELETE CASCADE) ; une référence restante donne 409 (23503).
+   */
+  async remove(admin: AdminContext, id: string): Promise<void> {
+    const row = await this.findById(id);
+    if (row.published_at) {
+      throw new ConflictException('Un contenu déjà publié ne peut pas être supprimé : archivez-le');
+    }
+    const { error } = await this.supabase.from(this.config.table).delete().eq('id', id);
+    if (error) throw toHttpError(error);
+    await this.audit.record(admin, `${this.config.resource}.delete`, this.config.resource, id);
+  }
 }
