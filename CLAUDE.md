@@ -73,6 +73,7 @@ En cas de doute ou de conflit avec une demande, **appliquer la règle, puis sign
 - Le guard JWT est **global** : une route est protégée par défaut.
 - `@Public()` est autorisé **uniquement** sur :
   - les `GET` publics du cahier § 16.1 ;
+  - `GET /health` (réponse minimale `{status:'ok'}`, décision du 21/12/2026) ;
   - `POST /contact` ;
   - `POST /newsletter/subscriptions`.
   

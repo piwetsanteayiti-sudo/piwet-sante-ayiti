@@ -37,11 +37,13 @@
 | `POST /newsletter/subscriptions` | E-mail, consentement | Anonyme | DTO strict, rate limit, double confirmation, réponse identique que l'e-mail existe ou non |
 | `GET /search` et listes filtrées | `q`, `category`, `year`, `page`, `limit`, `locale` | Anonyme | DTO strict, `q` ≤ 100 caractères, `limit` plafonné, requêtes paramétrées, rate limit |
 | `GET` publics (`/pages/:slug`, `/publications/:slug`…) | Slug, locale | Anonyme | Filtre `status = 'published'` côté API et RLS |
+| `GET /site-settings`, `GET /navigation` (M0) | `locale` | Anonyme | DTO (`locale` ∈ ht/fr/es/en, tout autre paramètre → 400) ; colonnes explicites ; filtres `visible` / `status = 'published'` côté API ; URL sociales `https` seulement |
+| `GET /health` (M0, public par décision du 21/12/2026) | Aucune | Anonyme | Réponse minimale `{status:'ok'}` : ni version, ni état de la base, ni environnement ; limite de débit globale |
 | Espace `/admin` (React) | Formulaires, texte riche, fichiers | Personnel authentifié | Garde de navigation (confort seulement) ; la sécurité réelle est côté API |
-| API `/api/v1/admin/*` | Corps JSON, id en paramètre, jeton | JWT Supabase + rôle | Guard JWT global, RolesGuard, contrôle par id, DTO, audit |
+| API `/api/v1/admin/*` (dont `GET /admin/me`, M0) | Corps JSON, id en paramètre, jeton | JWT Supabase + rôle | Guard JWT global (signature JWKS, émetteur, audience, expiration), profil et `is_active` relus en base, RolesGuard avec refus par défaut, contrôle par id, DTO, audit |
 | Upload médias / PDF (`/admin/media`) | Fichier, nom, type MIME déclaré | Éditeur, Administrateur | Liste blanche MIME + extension + signature, taille max, bucket privé par défaut, nom régénéré |
 | Buckets Storage | URL de fichier | Public (2 buckets) / privé (1 bucket) | Policies Storage, URL signées courtes pour `private-editorial` |
-| API REST Supabase (PostgREST) `/rest/v1/*` | Requêtes directes avec la clé anon (publique par conception) | Quiconque connaît l'URL du projet | RLS sur 100 % des tables, `REVOKE` sur les tables privées, schéma `private` non exposé |
+| API REST Supabase (PostgREST) `/rest/v1/*` | Requêtes directes avec la clé anon (publique par conception) | Quiconque connaît l'URL du projet | RLS sur 100 % des tables, `REVOKE` sur les tables privées ; schéma `private` exposé à PostgREST pour l'API (service_role) mais **sans droit USAGE** pour `anon` et `authenticated` (migration 0001, vérifié par `99_verifications.sql`) |
 | Supabase Auth `/auth/v1/*` | Identifiants, jetons | Public | Inscriptions désactivées, limites de tentatives, MFA |
 | Dépôt Git / CI | Code, dépendances, secrets de déploiement | Équipe | Branche protégée, revue, `npm audit`, Dependabot, scan des secrets |
 
@@ -110,15 +112,15 @@ Le niveau est évalué **avant** contre-mesures, pour dire où l'effort doit por
 
 | Écart | Menace | Fichier |
 |---|---|---|
-| `ValidationPipe` sans `forbidNonWhitelisted: true` | M05 | `backend/src/main.ts` |
-| CORS avec `credentials: true` alors qu'aucun cookie n'est prévu (jetons Bearer) | M09 | `backend/src/main.ts` |
-| helmet non installé (pas de CSP ni d'en-têtes de sécurité, `X-Powered-By` présent) | M07, M16, M19 | `backend/src/main.ts` |
+| ~~`ValidationPipe` sans `forbidNonWhitelisted: true`~~ — **corrigé en M0** | M05 | `backend/src/app.setup.ts` |
+| ~~CORS avec `credentials: true`~~ — **corrigé en M0** (`credentials: false`, origines validées, `*` refusé) | M09 | `backend/src/app.setup.ts` |
+| ~~helmet non installé~~ — **corrigé en M0** (helmet actif, `X-Powered-By` retiré) | M07, M16, M19 | `backend/src/app.setup.ts` |
 | Limite globale de 100 req/min/IP, mais aucune limite renforcée sur contact, newsletter et recherche | M10 | `backend/src/app.module.ts` |
-| Aucun guard JWT global ni `RolesGuard` (aucune route protégée n'existe encore) | M03 | `backend/src/auth/` |
-| Aucun filtre d'exception global | M16 | `backend/src/common/` |
-| Variables d'environnement non validées au démarrage | M19 | `backend/src/config/` |
+| ~~Aucun guard JWT global ni `RolesGuard`~~ — **corrigé en M0** (AuthGuard et RolesGuard globaux, refus par défaut) | M03 | `backend/src/auth/` |
+| ~~Aucun filtre d'exception global~~ — **corrigé en M0** (5xx génériques avec `requestId`) | M16 | `backend/src/common/` |
+| ~~Variables d'environnement non validées au démarrage~~ — **corrigé en M0** | M19 | `backend/src/config/` |
 | ~~`npm audit` backend : 7 vulnérabilités (2 élevées) dans `undici`, via `@nestjs/mau`~~ — **corrigé le 20/12/2026** (`@nestjs/mau` retiré) ; restent 2 alertes faibles (`minimatch` via `@nestjs/cli`), suivies par Dependabot | M20 | `backend/package.json` |
-| Inscriptions Supabase Auth : réglage à vérifier dans `supabase/config.jsonc` | M13 | `supabase/config.jsonc` |
+| ~~Inscriptions Supabase Auth~~ — **corrigé en M0** en local (`enable_signup: false`, mots de passe de 12 caractères) ; **à reproduire sur le projet hébergé** | M13 | `supabase/config.jsonc` |
 
 ## 7. Synthèse des risques
 
