@@ -61,6 +61,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 3. **Listes fermées** : les 9 domaines et les 8 services sont fixés par le cahier (§ 7.1, 7.2) et chargés par le seed ; seul l'Administrateur peut en ajouter.
 4. **Publications et actualités** : publication réservée à l'Administrateur, car un contenu de santé falsifié publié au nom de l'institution est le risque d'intégrité principal (menace M21). Décision du 20/12/2026. La publication d'une publication déplace son PDF vers `public-publications`.
 5. **Fondateur** : profil unique créé par le seed, jamais créé ni supprimé depuis l'interface.
+5 bis. **Texte de référence (M1, à valider)** : « Modifier » couvre la traduction dans la langue de référence. Les textes sources étant en français (langue de repli), l'API réserve la traduction `fr` à l'Éditeur et à l'Administrateur ; le Traducteur gère `ht`, `es` et `en`. La langue par défaut du site (HT) reste traduisible par le Traducteur.
 6. **Médias publiés** : le Visiteur lit les fichiers des buckets `public-site-media` et `public-publications` par leur URL publique, jamais les métadonnées de `media_assets` ni la liste des fichiers.
 7. **Fichiers privés** : `private-editorial` lu uniquement par URL signée de courte durée, générée par l'API après contrôle du rôle. Le Traducteur peut prévisualiser, pas téléverser.
 8. **Publier un média** : le déplacer de `private-editorial` vers un bucket public. Pour un PDF de publication, l'opération suit la règle de publication de la publication (condition 4).
@@ -87,7 +88,9 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/pages`, `/admin/about`, `/admin/expertise`, `/admin/services`, `/admin/partnerships` | `@Roles` selon la ligne correspondante ; route de changement de statut séparée |
 | `/admin/publications`, `/admin/news` | Idem ; `PATCH …/:id/status` vers `published` : `@Roles('admin')` |
 | `/admin/navigation`, `/admin/settings` | `@Roles('admin')` (traductions de navigation : `translator`, `editor`, `admin`) |
-| `/admin/founder` | Modification : `editor`, `admin` ; publication : `admin` |
+| `/admin/pages` (M1) | Lecture : `translator`, `editor`, `admin` ; création, modification, `PATCH /:id/status` : `editor`, `admin` ; `PUT /:id/translations/:locale` : `translator`, `editor`, `admin` (`fr` : `editor`, `admin`) ; pas de suppression (archiver) |
+| `/admin/about` (M1) | `GET` : `translator`, `editor`, `admin` ; `POST values`, `POST governance` : `admin` ; `PATCH` (champs) et `PATCH …/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` |
+| `/admin/founder` | Lecture : `translator`, `editor`, `admin` ; modification : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /status` (publier, archiver) : `admin` ; ni création ni suppression |
 | `/admin/media` | `editor`, `admin` ; suppression : `admin` |
 | `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
 | `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |

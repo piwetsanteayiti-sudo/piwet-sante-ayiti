@@ -146,8 +146,11 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | `created_at` | Horodatage serveur (UTC) |
 | `metadata` | Minimal : ancien et nouveau statut ou rôle. **Jamais** le contenu d'un message ni de donnée personnelle |
 
+Actions inscrites depuis M1 (contenus institutionnels) : `<ressource>.create`, `<ressource>.update` (métadonnées : noms des champs modifiés), `<ressource>.translate` (langue et noms des champs), `<ressource>.status` (ancien et nouveau statut), pour `pages`, `institution_values`, `governance_bodies` et `founder_profile`. Les textes saisis ne sont jamais copiés dans le journal.
+
 - Table en **ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois) supprime des lignes.
 - L'écriture de l'entrée d'audit fait partie de l'opération : si elle échoue, l'opération est annulée ou signalée.
+  Implémentation M1 : l'API écrit l'entrée après la modification (PostgREST n'offre pas de transaction) ; en cas d'échec, la requête répond 500 et l'échec est journalisé. Une fonction SQL transactionnelle pourra remplacer ce mécanisme.
 
 ## 9. Protection des API
 
