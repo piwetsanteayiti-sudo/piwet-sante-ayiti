@@ -7,7 +7,9 @@
     "dev": "react-router dev",
     "build": "react-router build",
     "lint": "oxlint",
-    "preview": "vite preview --outDir build/client"
+    "preview": "vite preview --outDir build/client",
+    "i18n:check": "node scripts/i18n-check.mjs",
+    "i18n:report": "node scripts/i18n-check.mjs --markdown ../docs/04-design-ux-ui/traductions-a-fournir.md"
   },
   "dependencies": {
     "axios": "^1.22.0",

@@ -7,6 +7,7 @@ import { localizedPath } from '../config/site.js'
 import { LanguageSwitcher } from './LanguageSwitcher.jsx'
 import { navigationHref, staticNavigation } from './navigation.js'
 import { SocialLinks } from './SocialLinks.jsx'
+import { T } from '../i18n/T.jsx'
 import './Header.css'
 
 function NavItems({ items, locale }) {
@@ -62,7 +63,7 @@ export function Header({ locale, navigation, socialLinks }) {
   return (
     <header className="site-header">
       <a className="skip-link" href="#contenu">
-        {t('header.skipToContent')}
+        <T k="header.skipToContent" />
       </a>
 
       <div className="header-top">
@@ -116,7 +117,7 @@ export function Header({ locale, navigation, socialLinks }) {
           </div>
 
           <Link to={localizedPath(locale, 'contact')} className="button-cta header-cta">
-            {t('header.contactCta')}
+            <T k="header.contactCta" />
           </Link>
         </div>
       </div>

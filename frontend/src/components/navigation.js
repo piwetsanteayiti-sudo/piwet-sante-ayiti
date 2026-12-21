@@ -1,4 +1,5 @@
 import { PAGES, localizedPath } from '../config/site.js'
+import { translateWithDetails } from '../i18n/details.js'
 
 /**
  * Remplace le préfixe de langue du chemin courant : la page est conservée
@@ -17,11 +18,10 @@ export function normalizePath(pathname) {
 
 /** Menu statique (HTML pré-rendu, API indisponible) : pages du § 4.1. */
 export function staticNavigation(t) {
-  return PAGES.map((page) => ({
-    route: page.path ? `/${page.path}` : '/',
-    label: t(`nav.${page.key}`),
-    children: [],
-  }))
+  return PAGES.map((page) => {
+    const { res, usedLng } = translateWithDetails(t, `nav.${page.key}`)
+    return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
+  })
 }
 
 /** Route de l'API (« /a-propos ») → chemin localisé (« /fr/a-propos »). */

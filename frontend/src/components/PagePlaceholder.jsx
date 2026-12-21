@@ -2,6 +2,7 @@ import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { localizedPath } from '../config/site.js'
 import { Breadcrumb } from './Breadcrumb.jsx'
+import { T } from '../i18n/T.jsx'
 
 /**
  * Page temporaire (M0) : titre, fil d'Ariane et mention « en préparation ».
@@ -15,17 +16,23 @@ export function PagePlaceholder({ pageKey, parent }) {
   const isHome = pageKey === 'home'
 
   const crumbs = [
-    { label: t('nav.home'), to: localizedPath(lang) },
-    ...(parent ? [{ label: t(`nav.${parent.key}`), to: localizedPath(lang, parent.path) }] : []),
-    { label: title },
+    { label: <T k="nav.home" />, to: localizedPath(lang) },
+    ...(parent
+      ? [{ label: <T k={`nav.${parent.key}`} />, to: localizedPath(lang, parent.path) }]
+      : []),
+    { label: <T k={`nav.${pageKey}`} /> },
   ]
 
   return (
     <div className="container page">
       <title>{`${title} | PIWÈT SANTE AYITI`}</title>
       {!isHome && <Breadcrumb items={crumbs} />}
-      <h1>{title}</h1>
-      <p>{t('page.placeholder')}</p>
+      <h1>
+        <T k={`nav.${pageKey}`} />
+      </h1>
+      <p>
+        <T k="page.placeholder" />
+      </p>
     </div>
   )
 }
