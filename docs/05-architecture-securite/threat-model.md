@@ -32,7 +32,7 @@
 
 | Surface | Entrées non fiables | Accès | Contrôles attendus |
 |---|---|---|---|
-| Site public (React) | Paramètres d'URL, `locale`, slug, contenus affichés | Anonyme | Échappement React, CSP, aucune clé privilégiée dans le bundle |
+| Site public (React) | Paramètres d'URL, `locale`, slug, contenus affichés | Anonyme | Échappement React, CSP, aucune clé privilégiée dans le bundle. **M3** : filtres du catalogue lus dans l'URL (`?category=&year=&q=&page=`) et validés avant envoi (valeur invalide ignorée) ; `q` réaffiché seulement comme valeur du champ de recherche (échappé par React) ; URL de couverture et de PDF acceptées en `https` seulement (`safeFileUrl`), PDF et DOI ouverts dans un nouvel onglet avec `rel="noopener noreferrer"` ; DOI vérifié par expression régulière et encodé dans le lien `https://doi.org/…`. À prévoir au déploiement : la CSP du site devra autoriser `img-src` sur le domaine Supabase Storage du projet [M08, M19] |
 | `POST /contact` | Nom, e-mail, organisation, message | Anonyme | DTO strict, longueur max, honeypot, rate limit 5/min/IP, aucune donnée de santé |
 | `POST /newsletter/subscriptions` | E-mail, consentement | Anonyme | DTO strict, rate limit, double confirmation, réponse identique que l'e-mail existe ou non |
 | `GET /search` et listes filtrées | `q`, `category`, `year`, `page`, `limit`, `locale` | Anonyme | DTO strict, `q` ≤ 100 caractères, `limit` plafonné, requêtes paramétrées, rate limit |
