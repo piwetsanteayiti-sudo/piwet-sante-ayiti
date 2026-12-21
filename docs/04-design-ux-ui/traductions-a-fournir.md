@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (90 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (91 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 90 | 0 |
-| Español (ES) | 90 | 0 |
-| English (EN) | 90 | 0 |
+| Kreyòl (HT) | 91 | 0 |
+| Español (ES) | 91 | 0 |
+| English (EN) | 91 | 0 |
 
 ## Textes
 
@@ -26,7 +26,8 @@ Référence : français (90 textes). Les cellules **à fournir** sont affichées
 | `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
 | `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an. | Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano. | Multidisciplinary expertise to strengthen the Haitian health system. |
 | `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | Domèn ekspètiz sa a pa egziste oswa li poko pibliye. | Esta área de especialización no existe o aún no ha sido publicada. | This area of expertise does not exist or has not been published yet. |
-| `footer.contact` | Contact | Kontak | Contacto | Contact |
+| `footer.contact` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
+| `footer.description` | Organisation de consultation et de recherche au service du renforcement du système de santé haïtien. | Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an. | Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano. | A consulting and research organization dedicated to strengthening the Haitian health system. |
 | `footer.email` | E-mail | Imèl | Correo electrónico | Email |
 | `footer.founder` | Fondateur | Fondatè | Fundador | Founder |
 | `footer.founderLink` | Découvrir le profil du fondateur | Dekouvri pwofil fondatè a | Conocer el perfil del fundador | Discover the founder's profile |
