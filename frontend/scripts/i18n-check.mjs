@@ -46,6 +46,19 @@ const EDITORIAL_SECTION = [
   '',
   'Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.',
   '',
+  '## Contenus éditoriaux en base de données (module M2)',
+  '',
+  'Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français** seulement et publiés. Saisie des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | **à fournir** |',
+  '| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | **à fournir** |',
+  '| `expertise_translations`, `service_translations` | fiches détaillées des 17 éléments | description détaillée (texte riche) | vide | **à fournir en FR d’abord**, puis HT / ES / EN |',
+  '| — | introduction de la page Services | texte d’interface `services.lead` à créer | absent | **à fournir en FR d’abord** |',
+  '',
+  'Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.',
+  '',
 ]
 
 const variables = (text) => [...String(text).matchAll(/{{\s*([\w.]+)\s*}}/g)].map((m) => m[1]).sort()

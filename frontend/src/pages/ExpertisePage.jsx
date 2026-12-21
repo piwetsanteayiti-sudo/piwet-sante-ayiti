@@ -1,5 +1,6 @@
-import { PagePlaceholder } from '../components/PagePlaceholder.jsx'
+import { CatalogListPage } from '../components/catalog/CatalogPages.jsx'
 
+/** Domaines d'expertise (cahier § 7.1, § 7.3). */
 export default function ExpertisePage() {
-  return <PagePlaceholder pageKey="expertise" />
+  return <CatalogListPage kind="expertise" />
 }

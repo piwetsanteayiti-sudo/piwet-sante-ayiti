@@ -1,7 +1,9 @@
 import { Link } from 'react-router'
 import { localizedPath } from '../../config/site.js'
 import { T } from '../../i18n/T.jsx'
-import { EmptyState } from '../AsyncState.jsx'
+import { EmptyState, ErrorState, LoadingState } from '../AsyncState.jsx'
+import { CatalogCard } from '../catalog/CatalogCard.jsx'
+import '../catalog/catalog.css'
 import { contentLang } from '../institution/content-lang.js'
 import '../institution/institution.css'
 import './home.css'
@@ -38,11 +40,14 @@ export function HomeHero({ page, locale }) {
   )
 }
 
-/** Accès rapides (§ 5.1) : quatre cartes vers les pages de destination. */
+/**
+ * Accès rapides (§ 5.1) : quatre cartes vers les pages de destination ;
+ * conseil et formation mènent à la fiche du service correspondant (M2).
+ */
 const QUICK_ACCESS = [
-  { key: 'consulting', path: 'services' },
+  { key: 'consulting', path: 'services/conseil-et-consultation-technique' },
   { key: 'research', path: 'recherche' },
-  { key: 'training', path: 'services' },
+  { key: 'training', path: 'services/formation-et-renforcement-des-capacites' },
   { key: 'partnerships', path: 'partenariats' },
 ]
 
@@ -73,12 +78,12 @@ export function QuickAccess({ locale }) {
 }
 
 /**
- * Section alimentée par un module futur (domaines : M2, publications : M3).
+ * Section alimentée par un module futur (publications : M3).
  * Aucune donnée fictive (§ 5.3) : état vide explicite en attendant.
  */
-function UpcomingSection({ id, titleKey, leadKey, emptyKey, linkKey, path, locale, tinted }) {
+function UpcomingSection({ id, titleKey, emptyKey, linkKey, path, locale }) {
   return (
-    <section className={`section${tinted ? ' section--tinted' : ''}`} aria-labelledby={id}>
+    <section className="section" aria-labelledby={id}>
       <div className="container">
         <div className="section__header">
           <h2 id={id}>
@@ -88,29 +93,53 @@ function UpcomingSection({ id, titleKey, leadKey, emptyKey, linkKey, path, local
             <T k={linkKey} />
           </Link>
         </div>
-        {leadKey && (
-          <p className="section__lead">
-            <T k={leadKey} />
-          </p>
-        )}
         <EmptyState messageKey={emptyKey} />
       </div>
     </section>
   )
 }
 
-export function ExpertisePreview({ locale }) {
+/**
+ * Aperçu des domaines d'expertise (§ 5.1, M2) : les domaines publiés, nom et
+ * description courte du § 7.1, en grille compacte ; `domains` est le
+ * résultat de useApiResource (chargement, erreur, vide, succès).
+ */
+export function ExpertisePreview({ locale, domains }) {
   return (
-    <UpcomingSection
-      id="home-expertise-title"
-      titleKey="home.expertise.title"
-      leadKey="home.expertise.lead"
-      emptyKey="home.expertise.empty"
-      linkKey="home.expertise.link"
-      path="expertise"
-      locale={locale}
-      tinted
-    />
+    <section className="section section--tinted" aria-labelledby="home-expertise-title">
+      <div className="container">
+        <div className="section__header">
+          <h2 id="home-expertise-title">
+            <T k="home.expertise.title" />
+          </h2>
+          <Link to={localizedPath(locale, 'expertise')} className="link-arrow">
+            <T k="home.expertise.link" />
+          </Link>
+        </div>
+        <p className="section__lead">
+          <T k="home.expertise.lead" />
+        </p>
+        {domains.status === 'loading' && <LoadingState />}
+        {domains.status === 'error' && <ErrorState onRetry={domains.retry} />}
+        {(domains.status === 'empty' || domains.status === 'not-found') && (
+          <EmptyState messageKey="home.expertise.empty" />
+        )}
+        {domains.status === 'success' && (
+          <ul className="card-grid card-grid--3 catalog-grid">
+            {domains.data.map((entry) => (
+              <CatalogCard
+                key={entry.slug}
+                entry={entry}
+                href={localizedPath(locale, `expertise/${entry.slug}`)}
+                pageLocale={locale}
+                headingLevel={3}
+                compact
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
   )
 }
 

@@ -119,5 +119,22 @@
     "externalProfile": "Consulter son profil externe",
     "pending": "Le profil du fondateur est en cours de validation et sera publié prochainement.",
     "backToAbout": "Découvrir l'institution"
+  },
+  "catalog": {
+    "readMore": "En savoir plus",
+    "ctaText": "Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement."
+  },
+  "expertise": {
+    "lead": "Une expertise multidisciplinaire au service du renforcement du système de santé haïtien.",
+    "empty": "Les domaines d'expertise seront publiés prochainement.",
+    "notFound": "Ce domaine d'expertise n'existe pas ou n'est pas encore publié.",
+    "backToList": "Voir tous les domaines",
+    "ctaTitle": "Un besoin dans ce domaine ?"
+  },
+  "services": {
+    "empty": "Les services seront publiés prochainement.",
+    "notFound": "Ce service n'existe pas ou n'est pas encore publié.",
+    "backToList": "Voir tous les services",
+    "ctaTitle": "Intéressé(e) par ce service ?"
   }
 }
