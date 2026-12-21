@@ -1,6 +1,6 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { fetchAbout, fetchFounder, fetchPage, ContentNotFoundError } from '../services/api/content.js'
+import { fetchAbout, fetchExpertiseList, fetchFounder, fetchPage, ContentNotFoundError } from '../services/api/content.js'
 import { renderAt } from '../test/render.jsx'
 import AboutPage from './AboutPage.jsx'
 import FounderPage from './FounderPage.jsx'
@@ -11,6 +11,7 @@ vi.mock('../services/api/content.js', async (importOriginal) => ({
   fetchPage: vi.fn(),
   fetchAbout: vi.fn(),
   fetchFounder: vi.fn(),
+  fetchExpertiseList: vi.fn(),
 }))
 
 const notFound = () => Promise.reject(new ContentNotFoundError('/founder'))
@@ -55,6 +56,8 @@ const ABOUT = {
 
 beforeEach(() => {
   vi.resetAllMocks()
+  // Aperçu des domaines (M2) : aucun domaine publié par défaut.
+  fetchExpertiseList.mockResolvedValue([])
 })
 
 describe('HomePage (§ 5)', () => {
@@ -78,19 +81,19 @@ describe('HomePage (§ 5)', () => {
     expect(h1.getAttribute('lang')).toBe('fr')
   })
 
-  it('présente les 4 accès rapides, des états vides sans données fictives et l’infolettre inactive', async () => {
+  it('présente les 4 accès rapides, des états vides sans données fictives et l’infolettre inactive (aucun domaine publié)', async () => {
     fetchPage.mockRejectedValue(new Error('réseau'))
     fetchFounder.mockImplementation(notFound)
     renderAt('/fr', <HomePage />)
 
     const quick = screen.getByRole('region', { name: 'Accès rapides' })
     expect(within(quick).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
-      '/fr/services',
+      '/fr/services/conseil-et-consultation-technique',
       '/fr/recherche',
-      '/fr/services',
+      '/fr/services/formation-et-renforcement-des-capacites',
       '/fr/partenariats',
     ])
-    expect(screen.getByText("Les domaines d'expertise seront présentés ici prochainement.")).toBeTruthy()
+    expect(await screen.findByText("Les domaines d'expertise seront présentés ici prochainement.")).toBeTruthy()
     expect(screen.getByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Devenez notre partenaire' }).getAttribute('href')).toBe('/fr/partenariats')
     const newsletter = screen.getByRole('region', { name: 'Restez informé(e)' })

@@ -103,6 +103,22 @@
   inset: 0;
 }
 
+/*
+ * Focus clavier visible sur la carte entière (§ 7.3, § 18.3) : le contour
+ * passe du lien (texte du titre) à la carte qu'il recouvre. Sans :has(), le
+ * contour par défaut du lien (base.css) reste en place.
+ */
+@supports selector(:has(a:focus-visible)) {
+  .card--link:has(a:focus-visible) {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .card--link a:focus-visible {
+    outline: none;
+  }
+}
+
 /* Histoire, mission, vision : numérotées 01, 02, 03 */
 .pillar__number {
   display: block;
