@@ -1,9 +1,8 @@
-import { Body, Controller, ForbiddenException, Get, Param, Patch, Post, Put, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Put, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { Roles } from '../../auth/roles.js';
 import { IdParamDto, StatusDto, TranslationParamsDto } from '../../common/dto/params.dto.js';
-import { assertCanEditLocale } from '../../common/editorial.js';
-import type { AdminContext } from '../../common/request-context.js';
+import { assertCanEditLocale, assertCanSetStatus } from '../../common/editorial.js';
 import { AdminAboutService } from './admin-about.service.js';
 import {
   CreateGovernanceBodyDto,
@@ -13,14 +12,6 @@ import {
   UpdateValueDto,
   ValueTranslationDto,
 } from './dto/admin-about.dto.js';
-
-/**
- * Archiver une valeur ou un organe : Administrateur seulement (matrice,
- * ligne « À propos ») ; publier, dépublier : Éditeur et Administrateur.
- */
-function assertCanSetStatus(admin: AdminContext, status: StatusDto['status']): void {
-  if (status === 'archived' && admin.role !== 'admin') throw new ForbiddenException('Accès refusé');
-}
 
 /**
  * /admin/about (cahier § 16.2) : valeurs et gouvernance. Rôles : matrice,

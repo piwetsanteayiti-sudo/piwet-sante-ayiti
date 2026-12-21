@@ -57,6 +57,15 @@ export function assertCanEditLocale(admin: AdminContext, locale: Locale): void {
   }
 }
 
+/**
+ * Archiver est réservé à l'Administrateur pour les contenus dont la matrice
+ * des permissions le prévoit (À propos, domaines, services) ; publier et
+ * dépublier restent ouverts à l'Éditeur.
+ */
+export function assertCanSetStatus(admin: AdminContext, status: ContentStatus): void {
+  if (status === 'archived' && admin.role !== 'admin') throw new ForbiddenException('Accès refusé');
+}
+
 interface DatabaseError {
   code?: string;
 }

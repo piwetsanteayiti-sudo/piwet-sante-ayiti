@@ -17,11 +17,17 @@ const RELATIONS: Record<string, string> = {
   value_translations: 'value_id',
   governance_translations: 'body_id',
   founder_translations: 'founder_id',
+  expertise_translations: 'domain_id',
+  service_translations: 'service_id',
 };
 
 /** Colonnes uniques simulées (code 23505 en cas de doublon). */
 const UNIQUE: Record<string, string[][]> = {
   pages: [['slug']],
+  expertise_domains: [['slug']],
+  services: [['slug']],
+  expertise_translations: [['domain_id', 'locale']],
+  service_translations: [['service_id', 'locale']],
   institution_values: [['code']],
   governance_bodies: [['code']],
   page_translations: [['page_id', 'locale']],
@@ -129,20 +135,25 @@ export class MemoryDb {
     return { data: rows, error: null };
   }
 
-  /** Projection « col1, col2, relation(colA, colB) » comme PostgREST. */
+  /**
+   * Projection « col1, alias:col2, relation(colA), alias:relation(colB) »
+   * comme PostgREST (alias facultatifs).
+   */
   private project(row: Row, columns: string | undefined): Row {
     if (!columns) return { ...row };
     const out: Row = {};
-    const nested = /(\w+)\(([^)]*)\)/g;
-    for (const [, relation, inner] of columns.matchAll(nested)) {
+    const nested = /(?:(\w+):)?(\w+)\(([^)]*)\)/g;
+    for (const [, alias, relation, inner] of columns.matchAll(nested)) {
       const fk = RELATIONS[relation];
-      out[relation] = this.rows(relation)
+      if (!fk) throw new Error(`Relation inconnue : ${relation}`);
+      out[alias ?? relation] = this.rows(relation)
         .filter((child) => child[fk] === row.id)
         .map((child) => this.project(child, inner));
     }
     for (const column of columns.replace(nested, '').split(',').map((c) => c.trim()).filter(Boolean)) {
       if (column === '*') throw new Error('select(*) interdit dans ce projet');
-      out[column] = row[column] ?? null;
+      const [alias, source] = column.includes(':') ? column.split(':') : [column, column];
+      out[alias] = row[source] ?? null;
     }
     return out;
   }
