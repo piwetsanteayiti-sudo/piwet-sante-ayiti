@@ -80,7 +80,7 @@ En cas de doute ou de conflit avec une demande, **appliquer la règle, puis sign
 - Chaque route admin porte `@Roles(...)` avec la liste exacte des rôles de la matrice. Un rôle non listé est refusé.
 - **Un DTO class-validator par route**, pour le corps, les paramètres de chemin et les paramètres de requête. Le `ValidationPipe` global garde `whitelist: true`, `forbidNonWhitelisted: true` et `transform: true`.
 - Les champs `role`, `status`, `owner_id`, `handled_by` ne sont acceptés que dans les DTO dédiés des routes qui y sont autorisées.
-- Le rôle et `admin_profiles.active` sont **lus en base à chaque requête**. Ils ne sont jamais pris dans le frontend, le corps ou une revendication modifiable du jeton.
+- Le rôle et `admin_profiles.is_active` sont **lus en base à chaque requête**. Ils ne sont jamais pris dans le frontend, le corps ou une revendication modifiable du jeton.
 - Tout accès par id vérifie le rôle **et** le statut de la ressource. Un UUID ne protège rien.
 - Les routes publiques à risque d'abus (`/contact`, `/newsletter/subscriptions`, `/search`) ont un `@Throttle` renforcé.
 - Les listes paginées plafonnent `limit` à 50.
