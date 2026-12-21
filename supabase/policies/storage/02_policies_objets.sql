@@ -1,6 +1,7 @@
 -- =============================================================================
 -- PIWÈT SANTE AYITI — Politiques Storage (storage.objects)
--- Statut : BROUILLON, NON APPLIQUÉ. À intégrer dans une migration.
+-- Statut : INTÉGRÉ dans supabase/migrations/0006_publications_medias.sql (M3).
+--          Ce fichier reste la référence commentée.
 -- Réf.   : cahier V2.0 § 15.4, § 17.2 ; politique-securite.md § 5.2
 --
 -- Modèle d'accès :

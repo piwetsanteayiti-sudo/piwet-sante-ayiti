@@ -53,3 +53,20 @@ from pg_policies
 where schemaname = 'public'
   and qual = 'true'
   and tablename <> 'site_settings';
+
+-- 8. PDF présents dans public-publications sans publication publiée associée
+--    (M15 : un fichier non publié ne doit jamais rester public)
+select m.id, m.path
+from public.media_assets m
+where m.bucket = 'public-publications'
+  and not exists (select 1 from public.publications p
+                  where p.pdf_id = m.id and p.status = 'published');
+
+-- 9. Fonctions du schéma public exécutables par anon ou authenticated
+--    (les fonctions du catalogue sont réservées à l'API, service_role)
+select p.proname, r.rolname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+cross join (select rolname from pg_roles where rolname in ('anon', 'authenticated')) r
+where n.nspname = 'public'
+  and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
