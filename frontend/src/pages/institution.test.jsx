@@ -1,0 +1,218 @@
+import { screen, waitFor, within } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import { fetchAbout, fetchFounder, fetchPage, ContentNotFoundError } from '../services/api/content.js'
+import { renderAt } from '../test/render.jsx'
+import AboutPage from './AboutPage.jsx'
+import FounderPage from './FounderPage.jsx'
+import HomePage from './HomePage.jsx'
+
+vi.mock('../services/api/content.js', async (importOriginal) => ({
+  ...(await importOriginal()),
+  fetchPage: vi.fn(),
+  fetchAbout: vi.fn(),
+  fetchFounder: vi.fn(),
+}))
+
+const notFound = () => Promise.reject(new ContentNotFoundError('/founder'))
+
+const FOUNDER = {
+  fullName: 'Guivemy-Fédelson SIJUSTE',
+  role: 'Fondateur – Président-Directeur Général',
+  education: ['Licence en Gestion des Services de Santé', 'Master en Santé publique (en cours)'],
+  shortBio: 'Spécialiste en gestion des services de santé.',
+  biography: '<p>Parcours <script>alert(1)</script><a href="javascript:alert(1)">lien</a></p>',
+  profileUrl: null,
+  locale: 'fr',
+  fallback: false,
+}
+
+const page = (slug, title, extra = {}) => ({
+  slug,
+  type: 'about_section',
+  title,
+  summary: null,
+  body: null,
+  seoTitle: null,
+  seoDescription: null,
+  locale: 'fr',
+  fallback: false,
+  ...extra,
+})
+
+const ABOUT = {
+  intro: page('a-propos', 'À propos de nous', { type: 'about', summary: 'Découvrez Piwèt Sante Ayiti.' }),
+  sections: [
+    page('histoire', 'Notre histoire', { body: 'Piwèt Sante Ayiti est née…' }),
+    page('mission', 'Notre mission', { body: 'Contribuer au renforcement…' }),
+    page('vision', 'Notre vision', { body: 'Devenir une organisation de référence…' }),
+  ],
+  values: [
+    { code: 'equite-en-sante', icon: 'equity', label: 'Équité en santé', description: null, locale: 'fr', fallback: false },
+    { code: 'droits-humains', icon: 'rights', label: 'Respect des droits humains', description: null, locale: 'fr', fallback: false },
+  ],
+  governance: [],
+}
+
+beforeEach(() => {
+  vi.resetAllMocks()
+})
+
+describe('HomePage (§ 5)', () => {
+  it('affiche le hero de référence et ses deux CTA, même sans API', async () => {
+    fetchPage.mockRejectedValue(new Error('réseau'))
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr', <HomePage />)
+
+    expect(screen.getByRole('heading', { level: 1, name: 'La connaissance pour transformer la santé.' })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Découvrir nos services' }).getAttribute('href')).toBe('/fr/services')
+    expect(screen.getByRole('link', { name: 'Consulter nos publications' }).getAttribute('href')).toBe('/fr/publications')
+    await waitFor(() => expect(fetchPage).toHaveBeenCalledWith('accueil', 'fr', expect.anything()))
+  })
+
+  it('remplace le hero par la page « accueil » de l’API, avec lang si repli', async () => {
+    fetchPage.mockResolvedValue(page('accueil', 'Titre édité', { type: 'home', summary: 'Texte édité', locale: 'fr', fallback: true }))
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/ht', <HomePage />)
+
+    const h1 = await screen.findByRole('heading', { level: 1, name: 'Titre édité' })
+    expect(h1.getAttribute('lang')).toBe('fr')
+  })
+
+  it('présente les 4 accès rapides, des états vides sans données fictives et l’infolettre inactive', async () => {
+    fetchPage.mockRejectedValue(new Error('réseau'))
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr', <HomePage />)
+
+    const quick = screen.getByRole('region', { name: 'Accès rapides' })
+    expect(within(quick).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
+      '/fr/services',
+      '/fr/recherche',
+      '/fr/services',
+      '/fr/partenariats',
+    ])
+    expect(screen.getByText("Les domaines d'expertise seront présentés ici prochainement.")).toBeTruthy()
+    expect(screen.getByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Devenez notre partenaire' }).getAttribute('href')).toBe('/fr/partenariats')
+    const newsletter = screen.getByRole('region', { name: 'Restez informé(e)' })
+    expect(within(newsletter).queryByRole('textbox')).toBeNull()
+    expect(within(newsletter).getByText('Inscription bientôt disponible')).toBeTruthy()
+  })
+
+  it('masque le bloc fondateur tant que le profil n’est pas publié (404)', async () => {
+    fetchPage.mockRejectedValue(new Error('réseau'))
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr', <HomePage />)
+    await waitFor(() => expect(fetchFounder).toHaveBeenCalled())
+    expect(screen.queryByText(FOUNDER.fullName)).toBeNull()
+  })
+
+  it('affiche le bloc fondateur publié avec le lien vers son profil', async () => {
+    fetchPage.mockRejectedValue(new Error('réseau'))
+    fetchFounder.mockResolvedValue(FOUNDER)
+    renderAt('/fr', <HomePage />)
+
+    expect(await screen.findByRole('heading', { name: FOUNDER.fullName })).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Voir son profil complet' }).getAttribute('href')).toBe('/fr/fondateur')
+  })
+})
+
+describe('AboutPage (§ 6.1)', () => {
+  it('affiche un état de chargement accessible, puis le contenu publié', async () => {
+    fetchAbout.mockResolvedValue(ABOUT)
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr/a-propos', <AboutPage />)
+
+    expect(screen.getByRole('status').textContent).toContain('Chargement du contenu…')
+    expect(await screen.findByRole('heading', { level: 1, name: 'À propos de nous' })).toBeTruthy()
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'Notre histoire',
+      'Notre mission',
+      'Notre vision',
+      'Nos valeurs',
+    ])
+    expect(within(screen.getByRole('region', { name: 'Nos valeurs' })).getAllByRole('listitem')).toHaveLength(2)
+    // Gouvernance, nature et fondateur non publiés : masqués.
+    expect(screen.queryByRole('heading', { name: 'Notre gouvernance' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Notre fondateur' })).toBeNull()
+  })
+
+  it('affiche la gouvernance publiée en organigramme', async () => {
+    fetchAbout.mockResolvedValue({
+      ...ABOUT,
+      governance: [
+        {
+          code: 'assemblee-generale',
+          name: 'Assemblée générale',
+          role: 'Organe suprême',
+          description: null,
+          locale: 'fr',
+          fallback: false,
+          children: [
+            { code: 'conseil', name: 'Conseil d’administration', role: null, description: null, locale: 'fr', fallback: false, children: [] },
+          ],
+        },
+      ],
+    })
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr/a-propos', <AboutPage />)
+
+    const chart = await screen.findByRole('list', { name: 'Notre gouvernance' })
+    expect(within(chart).getByText('Assemblée générale')).toBeTruthy()
+    expect(within(chart).getByText('Conseil d’administration').closest('ul')).not.toBe(chart)
+  })
+
+  it('erreur : message et bouton de relance', async () => {
+    fetchAbout.mockRejectedValueOnce(new Error('réseau')).mockResolvedValueOnce(ABOUT)
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr/a-propos', <AboutPage />)
+
+    expect((await screen.findByRole('alert')).textContent).toContain("Le contenu n'a pas pu être chargé.")
+    await userEvent.setup().click(screen.getByRole('button', { name: 'Réessayer' }))
+    expect(await screen.findByRole('heading', { name: 'Notre histoire' })).toBeTruthy()
+    expect(fetchAbout).toHaveBeenCalledTimes(2)
+  })
+
+  it('vide : message explicite', async () => {
+    fetchAbout.mockResolvedValue({ intro: null, sections: [], values: [], governance: [] })
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr/a-propos', <AboutPage />)
+    expect(await screen.findByText('Les contenus de cette page seront publiés prochainement.')).toBeTruthy()
+  })
+
+  it('marque lang="fr" un texte affiché en repli sur une page créole', async () => {
+    fetchAbout.mockResolvedValue({ ...ABOUT, sections: [page('histoire', 'Notre histoire', { fallback: true })] })
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/ht/a-propos', <AboutPage />)
+    const heading = await screen.findByRole('heading', { name: 'Notre histoire' })
+    expect(heading.closest('[lang]').getAttribute('lang')).toBe('fr')
+  })
+})
+
+describe('FounderPage (§ 6.2)', () => {
+  it('profil non publié : « en cours de validation », sans données', async () => {
+    fetchFounder.mockImplementation(notFound)
+    renderAt('/fr/fondateur', <FounderPage />)
+    expect(await screen.findByText(/en cours de validation/)).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Profil du fondateur' })).toBeTruthy()
+    expect(screen.queryByText(FOUNDER.fullName)).toBeNull()
+  })
+
+  it('profil publié : nom, fonction, formation et biographie assainie', async () => {
+    fetchFounder.mockResolvedValue(FOUNDER)
+    const { container } = renderAt('/fr/fondateur', <FounderPage />)
+
+    expect(await screen.findByRole('heading', { level: 1, name: FOUNDER.fullName })).toBeTruthy()
+    expect(screen.getByText(FOUNDER.role)).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Formation académique' })).toBeTruthy()
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(expect.arrayContaining(FOUNDER.education))
+    expect(container.querySelector('script')).toBeNull()
+    expect(container.querySelector('a[href^="javascript"]')).toBeNull()
+    expect(screen.getByText('Parcours', { exact: false })).toBeTruthy()
+  })
+
+  it('erreur réseau : message et relance', async () => {
+    fetchFounder.mockRejectedValue(new Error('réseau'))
+    renderAt('/fr/fondateur', <FounderPage />)
+    expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeTruthy()
+  })
+})
