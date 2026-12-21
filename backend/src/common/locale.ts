@@ -6,13 +6,14 @@ export type Locale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: Locale = 'ht';
 
 /**
- * Dernier repli pour un libellé d'interface : le français, seule langue dont
- * les textes sont aujourd'hui complets (cahier). À revoir quand les
- * traductions HT seront fournies.
+ * Langue de repli d'un libellé : le français, seule langue dont les textes
+ * sont aujourd'hui complets (cahier). Même règle que le frontend (décision du
+ * 21/12/2026) : un visiteur ES ou EN ne voit jamais de créole mélangé au
+ * français.
  */
-export const LAST_RESORT_LOCALE: Locale = 'fr';
+export const FALLBACK_LOCALE: Locale = 'fr';
 
-/** Ordre de recherche d'une traduction : demandée, par défaut, puis repli. */
+/** Ordre de recherche d'une traduction : langue demandée, puis français. */
 export function localeFallbackChain(requested: Locale): Locale[] {
-  return [...new Set<Locale>([requested, DEFAULT_LOCALE, LAST_RESORT_LOCALE])];
+  return [...new Set<Locale>([requested, FALLBACK_LOCALE])];
 }

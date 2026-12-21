@@ -48,7 +48,7 @@ export class NavigationService {
 
 /**
  * Construit l'arbre du menu. Chaque libellé suit l'ordre : langue demandée,
- * langue par défaut, puis français. Une entrée sans aucun libellé est
+ * puis français. Une entrée sans aucun libellé est
  * ignorée (et ses enfants avec elle).
  */
 export function buildNavigationTree(

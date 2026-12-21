@@ -40,10 +40,10 @@ describe('buildNavigationTree', () => {
     expect(recherche).toMatchObject({ label: 'Rechèch', locale: 'ht', fallback: false });
   });
 
-  it('se replie sur la langue par défaut puis le français, en le signalant', () => {
+  it('se replie sur le français, en le signalant, sans passer par le créole', () => {
     const [accueil, recherche] = buildNavigationTree(rows, 'es');
     expect(accueil).toMatchObject({ label: 'Accueil', locale: 'fr', fallback: true });
-    expect(recherche).toMatchObject({ label: 'Rechèch', locale: 'ht', fallback: true });
+    expect(recherche).toMatchObject({ label: 'Recherche', locale: 'fr', fallback: true });
   });
 
   it('range les sous-menus sous leur parent', () => {
@@ -62,7 +62,7 @@ describe('buildNavigationTree', () => {
 
   it('ignore un sous-menu dont le libellé manque dans toute la chaîne de repli', () => {
     const [, recherche] = buildNavigationTree(rows, 'fr');
-    // « Publications » n'existe qu'en anglais : absent de la chaîne fr → ht → fr.
+    // « Publications » n'existe qu'en anglais : absent de la chaîne de repli (fr).
     expect(recherche.children).toEqual([]);
   });
 });
