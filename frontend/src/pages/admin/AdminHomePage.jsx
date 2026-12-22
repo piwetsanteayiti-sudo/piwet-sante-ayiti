@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router'
 import { fetchAdminDashboard } from '../../services/api/admin.js'
 
 /**
@@ -73,6 +74,9 @@ export default function AdminHomePage() {
                   ? t('dashboard.translationsCount', { count: count(current.data?.translations?.incomplete) })
                   : t('dashboard.translationsNone')}
               </p>
+              <p>
+                <Link to="/admin/traductions">{t('dashboard.seeTranslations')}</Link>
+              </p>
             </div>
             {current.data?.messages && (
               <div className="admin-card">
@@ -85,6 +89,9 @@ export default function AdminHomePage() {
                     </li>
                   ))}
                 </ul>
+                <p>
+                  <Link to="/admin/messages?status=new">{t('dashboard.seeMessages')}</Link>
+                </p>
               </div>
             )}
           </section>

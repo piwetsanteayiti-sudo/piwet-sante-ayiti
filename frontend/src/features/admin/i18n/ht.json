@@ -113,7 +113,9 @@
     "messages": "Mesaj kontak",
     "loading": "N ap chaje…",
     "error": "Nou pa t ka chaje done yo.",
-    "retry": "Eseye ankò"
+    "retry": "Eseye ankò",
+    "seeTranslations": "Wè tradiksyon ki manke yo",
+    "seeMessages": "Wè nouvo mesaj yo"
   },
   "status": {
     "draft": "Bouyon",
@@ -306,7 +308,9 @@
     "tooManyItems": "{{items}} eleman pou pi plis.",
     "itemTooLong": "Chak eleman: {{itemMax}} karaktè pou pi plis.",
     "form": "Korije chan ki make yo.",
-    "media": "Medya a pa valab : chwazi youn nan lis la."
+    "media": "Medya a pa valab : chwazi youn nan lis la.",
+    "email": "Adrès imèl la pa valab.",
+    "phone": "Nimewo a pa valab (chif, espas, +, parantèz, pwen, tirè)."
   },
   "hints": {
     "slug": "Miniskil, chif ak tirè; {{max}} karaktè pou pi plis.",
@@ -405,6 +409,94 @@
       "pdfTooLarge": "PDF la twò gwo (20 Mo pi plis).",
       "tooLarge": "Fichye a twò gwo.",
       "refused": "Fichye refize"
+    }
+  },
+  "manage": {
+    "adminOnly": "Se sèlman Administratè a ki gen aksè nan ekran sa a.",
+    "messagesIntro": "Mesaj ki rive pa fòmilè kontak la. Done pèsonèl : pa kopye yo deyò administrasyon an.",
+    "noMessages": "Pa gen mesaj.",
+    "reference": "Referans",
+    "receivedAt": "Resevwa le",
+    "sender": "Moun ki voye l",
+    "email": "Adrès imèl",
+    "organization": "Òganizasyon",
+    "subject": "Sijè",
+    "language": "Lang",
+    "handledAt": "Trete le",
+    "message": "Mesaj",
+    "messageTitle": "Mesaj {{reference}}",
+    "messageContent": "Mesaj resevwa",
+    "handling": "Tretman",
+    "internalNotes": "Nòt entèn",
+    "messageStatus": {
+      "new": "Nouvo",
+      "in_progress": "An kou",
+      "handled": "Trete",
+      "archived": "Achive"
+    },
+    "subjects": {
+      "general": "Demann jeneral",
+      "partnership": "Patenarya",
+      "technical-assistance": "Asistans teknik",
+      "other": "Lòt"
+    },
+    "deleteMessageTitle": "Efase",
+    "deleteMessageWarning": "Sèlman lè moun nan mande l : efase a definitif. Otreman, achive mesaj la ; netwayaj otomatik la ap efase l lè dire konsèvasyon an fini.",
+    "deleteMessage": "Efase mesaj sa a",
+    "deleteMessageConfirm": "Efase mesaj sa a nèt ?",
+    "searchUsers": "Chèche pa imèl oswa non",
+    "active": "Eta",
+    "yes": "Aktif",
+    "inactive": "Dezaktive",
+    "lastSignIn": "Dènye koneksyon",
+    "never": "Janm",
+    "noEmail": "(san adrès)",
+    "you": "ou",
+    "createdAt": "Kreye le",
+    "inviteTitle": "Envite yon itilizatè",
+    "inviteIntro": "Moun nan ap resevwa yon imèl pou l chwazi modpas li. Otantifikasyon doub obligatwa pou wòl Administratè.",
+    "invite": "Voye envitasyon an",
+    "accessTitle": "Wòl ak aksè",
+    "selfNotice": "Se kont pa w : ou pa ka chanje wòl pa w ni dezaktive l.",
+    "activeAccount": "Kont aktif",
+    "deactivateConfirm": "Dezaktive kont sa a ? Moun nan pap ka konekte ankò. Kont lan pa efase, li ka reaktive.",
+    "deactivateYes": "Wi, dezaktive",
+    "auditIntro": "Aksyon sansib API a anrejistre otomatikman. Jounal la pa ka modifye.",
+    "noAudit": "Pa gen antre ki koresponn.",
+    "action": "Aksyon",
+    "resource": "Tip kontni",
+    "allResources": "Tout tip",
+    "actor": "Otè",
+    "allActors": "Tout otè",
+    "system": "Sistèm",
+    "from": "Depi",
+    "to": "Jiska",
+    "date": "Dat",
+    "details": "Detay",
+    "siteTitle": "Enfòmasyon sit la",
+    "siteName": "Non sit la",
+    "defaultLocale": "Lang pa defo",
+    "publicEmail": "Imèl piblik",
+    "phones": "Telefòn",
+    "socialTitle": "Rezo sosyal",
+    "socialIntro": "Adrès https pwofil la ; si ou vide adrès la, lyen an disparèt sou sit la.",
+    "socialUrl": "Adrès pwofil la",
+    "visible": "Afiche sou sit la",
+    "saveNetwork": "Anrejistre ({{network}})",
+    "networks": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "linkedin": "LinkedIn"
+    },
+    "translationsIntro": "Kontni ki pa achive epi ki manke omwen yon lang.",
+    "content": "Kontni",
+    "missingLocales": "Lang ki manke",
+    "hints": {
+      "notes": "Se sèlman nan administrasyon an yo parèt ({{max}} karaktè pi plis).",
+      "active": "Yon kont dezaktive pa ka konekte ankò ; li rete nan jounal la.",
+      "phones": "Yon nimewo pa liy, {{max}} pi plis (egz. +509 33 84 6346)."
     }
   }
 }

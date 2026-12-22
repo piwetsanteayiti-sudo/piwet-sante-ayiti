@@ -3,10 +3,9 @@
  * seulement : l'API refuse (403) toute action d'un rôle non autorisé, quoi
  * qu'affiche le menu.
  *
- * `ready: false` : écran livré par une PR suivante de M7 (D : messages,
- * utilisateurs, journal, paramètres, traductions) ; l'entrée
- * est masquée jusque-là. `match` : préfixe d'URL qui active l'entrée (groupe
- * de contenus à onglets).
+ * `ready: false` : écran pas encore livré, entrée masquée (depuis la PR D
+ * de M7, toutes les entrées sont livrées). `match` : préfixe d'URL qui
+ * active l'entrée (groupe de contenus à onglets).
  */
 const ALL = ['admin', 'editor', 'translator']
 
@@ -20,11 +19,11 @@ export const ADMIN_MENU = [
   { key: 'news', path: '/admin/actualites', roles: ALL, ready: true },
   { key: 'partnerships', path: '/admin/partenariats/types', match: '/admin/partenariats', roles: ALL, ready: true },
   { key: 'media', path: '/admin/medias', roles: ALL, ready: true },
-  { key: 'translations', path: '/admin/traductions', roles: ALL, ready: false },
-  { key: 'messages', path: '/admin/messages', roles: ['admin'], ready: false },
-  { key: 'users', path: '/admin/utilisateurs', roles: ['admin'], ready: false },
-  { key: 'audit', path: '/admin/journal', roles: ['admin'], ready: false },
-  { key: 'settings', path: '/admin/parametres', roles: ['admin'], ready: false },
+  { key: 'translations', path: '/admin/traductions', roles: ALL, ready: true },
+  { key: 'messages', path: '/admin/messages', roles: ['admin'], ready: true },
+  { key: 'users', path: '/admin/utilisateurs', roles: ['admin'], ready: true },
+  { key: 'audit', path: '/admin/journal', roles: ['admin'], ready: true },
+  { key: 'settings', path: '/admin/parametres', roles: ['admin'], ready: true },
   { key: 'account', path: '/admin/compte', roles: ALL, ready: true },
 ]
 
