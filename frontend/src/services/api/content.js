@@ -385,6 +385,66 @@ export async function fetchPublication(slug, locale, { signal } = {}) {
 }
 
 // -----------------------------------------------------------------------------
+// Module M4 : actualités
+// -----------------------------------------------------------------------------
+
+/** Date-heure ISO 8601 renvoyée par l'API (published_at). */
+const DATETIME_PATTERN = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})$/
+const NEWS_SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+function parseNewsSummary(data) {
+  if (
+    !isPlainObject(data) ||
+    !isString(data.slug) ||
+    !NEWS_SLUG_PATTERN.test(data.slug) ||
+    !isString(data.title) ||
+    !isString(data.publishedAt) ||
+    !DATETIME_PATTERN.test(data.publishedAt)
+  ) {
+    throw new InvalidApiResponseError('/news')
+  }
+  return {
+    slug: data.slug,
+    publishedAt: data.publishedAt,
+    title: data.title,
+    summary: optionalString(data.summary),
+    cover: parseCover(data.cover),
+    ...parseLocalized(data),
+  }
+}
+
+export function parseNews(data) {
+  return {
+    ...parseNewsSummary(data),
+    body: optionalString(data.body),
+    seoTitle: optionalString(data.seoTitle),
+    seoDescription: optionalString(data.seoDescription),
+  }
+}
+
+export function parseNewsPage(data) {
+  if (!isPlainObject(data) || !Array.isArray(data.data) || !isPlainObject(data.meta)) {
+    throw new InvalidApiResponseError('/news')
+  }
+  const { page, limit, total, totalPages } = data.meta
+  if (![page, limit, total, totalPages].every(isCount)) throw new InvalidApiResponseError('/news')
+  return { items: parseList(data.data, parseNewsSummary), meta: { page, limit, total, totalPages } }
+}
+
+/** GET /news?locale&page&limit : actualités publiées, de la plus récente à la plus ancienne. */
+export async function fetchNewsList({ locale, page, limit } = {}, { signal } = {}) {
+  const params = { locale }
+  if (page && page > 1) params.page = page
+  if (limit) params.limit = limit
+  return parseNewsPage(await getContent('/news', params, signal))
+}
+
+/** GET /news/:slug?locale= : fiche ; ContentNotFoundError si 404. */
+export async function fetchNews(slug, locale, { signal } = {}) {
+  return parseNews(await getContent(`/news/${encodeURIComponent(slug)}`, { locale }, signal))
+}
+
+// -----------------------------------------------------------------------------
 // Module M5 : partenariats et formulaire de contact
 // -----------------------------------------------------------------------------
 

@@ -104,6 +104,10 @@
       "title": "Restez informé(e)",
       "text": "Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications.",
       "soon": "Inscription bientôt disponible"
+    },
+    "news": {
+      "title": "Actualités récentes",
+      "link": "Voir toutes les actualités"
     }
   },
   "about": {
@@ -202,7 +206,23 @@
       "Octobre",
       "Novembre",
       "Décembre"
-    ]
+    ],
+    "monthsInDate": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "full": "{{day}} {{month}} {{year}}",
+    "firstDay": "1er"
   },
   "units": {
     "kb": "{{value}} Ko",
@@ -283,6 +303,21 @@
         "tooLong": "Le message doit contenir au plus {{max}} caractères.",
         "invalid": "Le message contient des caractères non autorisés."
       }
+    }
+  },
+  "news": {
+    "lead": "Informations récentes, activités et annonces institutionnelles de PIWÈT SANTE AYITI.",
+    "empty": "Aucune actualité n'est disponible pour le moment.",
+    "pageEmpty": "Cette page ne contient aucune actualité.",
+    "count": "{{shown}} actualité(s) affichée(s) sur {{total}}",
+    "readMore": "Lire la suite",
+    "readLabel": "Lire la suite : {{title}}",
+    "notFound": "Cette actualité n'existe pas ou n'est pas encore publiée.",
+    "backToList": "Voir toutes les actualités",
+    "pagination": "Pagination des actualités",
+    "share": {
+      "title": "Partager cette actualité",
+      "label": "Partager sur {{network}} (nouvel onglet)"
     }
   }
 }
