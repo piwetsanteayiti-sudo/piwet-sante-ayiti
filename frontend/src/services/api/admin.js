@@ -98,3 +98,71 @@ export async function fetchAdminDashboard({ signal } = {}) {
   const { data } = await adminClient.get('/admin/dashboard', { signal })
   return data
 }
+
+// -----------------------------------------------------------------------------
+// Contenus éditoriaux (M7, PR C1). `resource` : descripteur de
+// features/admin/content/resources.js (chemins d'API fixes, jamais saisis).
+// -----------------------------------------------------------------------------
+
+const encodeId = (id) => encodeURIComponent(String(id))
+
+/** Liste paginée : { data, meta }. Paramètres déjà validés par l'appelant. */
+export async function listAdminContent(resource, params, { signal } = {}) {
+  const { data } = await adminClient.get(resource.api, { params, signal })
+  return data
+}
+
+/** Vue d'ensemble « À propos » : { values, governance } (non paginée). */
+export async function fetchAdminOverview(resource, { signal } = {}) {
+  const { data } = await adminClient.get(resource.listApi, { signal })
+  return data
+}
+
+function itemPath(resource, id) {
+  return resource.mode === 'single' ? resource.api : `${resource.api}/${encodeId(id)}`
+}
+
+export async function fetchAdminContent(resource, id, { signal } = {}) {
+  const { data } = await adminClient.get(itemPath(resource, id), { signal })
+  return data
+}
+
+export async function createAdminContent(resource, body) {
+  const { data } = await adminClient.post(resource.api, body)
+  return data
+}
+
+export async function updateAdminContent(resource, id, body) {
+  const { data } = await adminClient.patch(itemPath(resource, id), body)
+  return data
+}
+
+export async function translateAdminContent(resource, id, locale, body) {
+  const { data } = await adminClient.put(`${itemPath(resource, id)}/translations/${encodeURIComponent(locale)}`, body)
+  return data
+}
+
+/** publishedAt : actualités seulement (programmation), ISO avec fuseau. */
+export async function setAdminContentStatus(resource, id, status, publishedAt) {
+  const body = publishedAt ? { status, publishedAt } : { status }
+  const { data } = await adminClient.patch(`${itemPath(resource, id)}/status`, body)
+  return data
+}
+
+/**
+ * Message d'erreur d'une écriture : clé i18n (errors.*) et, pour un conflit
+ * (409), le message de l'API, rédigé par le backend (jamais de détail SQL).
+ */
+export function describeAdminError(error) {
+  if (error instanceof AdminForbiddenError) return { key: error.mfa ? 'errors.mfa' : 'errors.forbidden' }
+  if (error instanceof AdminUnauthorizedError) return { key: 'errors.session' }
+  const status = error?.response?.status
+  if (status === 404) return { key: 'errors.notFound' }
+  if (status === 409) {
+    const message = error.response.data?.message
+    return { key: 'errors.conflict', detail: typeof message === 'string' ? message.slice(0, 300) : null }
+  }
+  if (status === 400) return { key: 'errors.invalid' }
+  if (status === 429) return { key: 'errors.rateLimited' }
+  return { key: 'errors.generic' }
+}

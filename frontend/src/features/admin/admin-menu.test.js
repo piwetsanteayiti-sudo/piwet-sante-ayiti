@@ -20,6 +20,16 @@ describe('menu par rôle (matrice-permissions.md)', () => {
   })
 
   it('n’affiche que les écrans livrés', () => {
-    expect(keys(menuForRole('admin'))).toEqual(['dashboard', 'account'])
+    expect(keys(menuForRole('admin'))).toEqual([
+      'dashboard',
+      'pages',
+      'institution',
+      'navigation',
+      'expertise',
+      'publications',
+      'news',
+      'partnerships',
+      'account',
+    ])
   })
 })

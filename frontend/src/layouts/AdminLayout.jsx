@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
-import { Link, NavLink, Outlet } from 'react-router'
+import { Link, Outlet, useLocation } from 'react-router'
 import { AdminSessionProvider } from '../features/admin/AdminSessionProvider.jsx'
 import {
   LoginScreen,
@@ -59,16 +59,21 @@ function LanguageChoice() {
 
 function AdminNav({ role }) {
   const { t } = useTranslation()
+  const { pathname } = useLocation()
   return (
     <nav className="admin-nav" aria-label={t('nav.label')}>
       <ul>
-        {menuForRole(role).map((item) => (
-          <li key={item.key}>
-            <NavLink to={item.path} end={item.end}>
-              {t(`nav.${item.key}`)}
-            </NavLink>
-          </li>
-        ))}
+        {menuForRole(role).map((item) => {
+          const base = item.match ?? item.path
+          const active = item.end ? pathname === item.path : pathname === base || pathname.startsWith(`${base}/`)
+          return (
+            <li key={item.key}>
+              <Link to={item.path} aria-current={active ? 'page' : undefined}>
+                {t(`nav.${item.key}`)}
+              </Link>
+            </li>
+          )
+        })}
       </ul>
     </nav>
   )
