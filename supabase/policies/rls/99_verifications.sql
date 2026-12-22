@@ -126,3 +126,32 @@ where n.nspname in ('public', 'private')
   and (p.proconfig is null
        or not exists (select 1 from unnest(p.proconfig) c where c like 'search_path=%')
        or has_function_privilege('public', p.oid, 'EXECUTE'));
+
+-- 15. Tables de traductions cherchées sans champ search_vector indexé en GIN
+--     (M6, recherche globale : § 15.2, M23)
+select t.relname
+from (values ('page_translations'), ('expertise_translations'), ('service_translations'),
+             ('publication_translations'), ('news_translations')) as v(relname)
+join pg_class t on t.relname = v.relname
+join pg_namespace n on n.oid = t.relnamespace and n.nspname = 'public'
+where not exists (
+  select 1
+  from pg_index i
+  join pg_class ic on ic.oid = i.indexrelid
+  join pg_am am on am.oid = ic.relam
+  join pg_attribute a on a.attrelid = t.oid and a.attnum = any (i.indkey)
+  where i.indrelid = t.oid
+    and am.amname = 'gin'
+    and a.attname = 'search_vector'
+);
+
+-- 16. Fonctions de la recherche globale exécutables par public, anon ou
+--     authenticated (M6 : search_site, search_text et search_config réservées
+--     à service_role ; contrôle ciblé en plus des vérifications 9 et 10)
+select p.proname, r.rolname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+cross join (values ('public'), ('anon'), ('authenticated')) as r(rolname)
+where n.nspname in ('public', 'private')
+  and p.proname in ('search_site', 'search_text', 'search_config')
+  and has_function_privilege(r.rolname, p.oid, 'EXECUTE');

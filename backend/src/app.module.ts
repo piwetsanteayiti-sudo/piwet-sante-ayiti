@@ -19,6 +19,7 @@ import { MediaModule } from './modules/media/media.module.js';
 import { NewsModule } from './modules/news/news.module.js';
 import { PartnershipsModule } from './modules/partnerships/partnerships.module.js';
 import { PublicationsModule } from './modules/publications/publications.module.js';
+import { SearchModule } from './modules/search/search.module.js';
 import { ServicesModule } from './modules/services/services.module.js';
 
 @Module({
@@ -51,6 +52,7 @@ import { ServicesModule } from './modules/services/services.module.js';
     NewsModule,
     PartnershipsModule,
     ContactModule,
+    SearchModule,
     AdminModule,
   ],
   providers: [

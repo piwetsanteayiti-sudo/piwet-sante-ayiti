@@ -84,4 +84,44 @@ describe('Header', () => {
       '#contenu',
     )
   })
+
+  it('ouvre la recherche par la loupe, place le focus dans le champ et la referme par Échap', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const toggle = screen.getByRole('button', { name: 'Rechercher sur le site' })
+    expect(toggle.disabled).toBe(false)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.getElementById(toggle.getAttribute('aria-controls'))).not.toBeNull()
+
+    await user.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(screen.getByRole('button', { name: 'Fermer la recherche' })).toBe(toggle)
+    expect(document.activeElement).toBe(screen.getByRole('searchbox'))
+
+    await user.keyboard('{Escape}')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(toggle)
+  })
+
+  it('envoie la saisie vers la page de résultats de la langue courante, puis referme le panneau', async () => {
+    const user = userEvent.setup()
+    const { router } = renderHeader('/ht/expertise')
+    const toggle = screen.getByRole('button', { name: 'Chèche sou sit la' })
+    await user.click(toggle)
+    await user.type(screen.getByRole('searchbox'), '  rechèch  ')
+    await user.click(screen.getByRole('button', { name: 'Chèche' }))
+    expect(router.state.location.pathname).toBe('/ht/rechercher')
+    expect(router.state.location.search).toBe('?q=rech%C3%A8ch')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('formulaire GET vers /:lang/rechercher (fonctionne sans JavaScript), saisie limitée à 100 caractères', () => {
+    renderHeader('/es')
+    const form = screen.getByRole('search')
+    expect(form.getAttribute('method')).toBe('get')
+    expect(form.getAttribute('action')).toBe('/es/rechercher')
+    const input = within(form).getByRole('searchbox')
+    expect(input.getAttribute('name')).toBe('q')
+    expect(input.getAttribute('maxlength')).toBe('100')
+  })
 })

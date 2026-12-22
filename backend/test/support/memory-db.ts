@@ -253,6 +253,7 @@ export class MemoryDb {
         error: null,
       };
     }
+    if (query.table === 'search_site') return this.searchSite(query);
     if (query.table !== 'search_publications') throw new Error(`Fonction inconnue : ${query.table}`);
     const { p_q, p_type, p_year, p_limit, p_offset } = query.payload as Record<string, string | number | null>;
     const fold = (v: unknown) => (typeof v === 'string' ? v : '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -267,6 +268,73 @@ export class MemoryDb {
     const offset = Math.max(Number(p_offset ?? 0), 0);
     return {
       data: matches.slice(offset, offset + limit).map((p) => ({ id: p.id, total_count: matches.length })),
+      error: null,
+    };
+  }
+
+  /**
+   * public.search_site (0010), simplifiée : contenus publiés et parus, pages
+   * à route publique seulement, traduction de la langue demandée sinon
+   * française ; chaque mot (sans accents ni casse) doit figurer dans le
+   * titre, le résumé ou le corps (ou, pour une publication, les auteurs et
+   * mots-clés) ; « -mot » exclut ; limit borné à 1..20. Pas de racines ni de
+   * classement fin : ceux-là sont testés sur PostgreSQL.
+   */
+  private searchSite(query: RecordedQuery): FakeResult {
+    const { p_q, p_locale, p_type, p_limit, p_offset } = (query.payload ?? {}) as Record<string, unknown>;
+    const fold = (v: unknown) => text(v).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const words = fold(p_q).slice(0, 100).split(/\s+/).filter(Boolean);
+    const include = words.filter((w) => !w.startsWith('-'));
+    const exclude = words.filter((w) => w.startsWith('-') && w.length > 1).map((w) => w.slice(1));
+    const loc = ALL_LOCALES.includes(text(p_locale)) ? text(p_locale) : 'fr';
+    const now = new Date().toISOString();
+    const sources: [string, string, string, string, string, string][] = [
+      ['page', 'pages', 'page_translations', 'title', 'summary', 'body'],
+      ['expertise', 'expertise_domains', 'expertise_translations', 'name', 'short_description', 'description'],
+      ['service', 'services', 'service_translations', 'title', 'short_description', 'description'],
+      ['publication', 'publications', 'publication_translations', 'title', 'summary', 'description'],
+      ['news', 'news', 'news_translations', 'title', 'summary', 'body'],
+    ];
+    const found: Row[] = [];
+    if (fold(p_q).trim().length >= 2 && include.length > 0) {
+      for (const [type, table, translations, title, summary, body] of sources) {
+        const fk = RELATIONS[translations];
+        for (const c of this.rows(table)) {
+          if (c.status !== 'published' || typeof c.published_at !== 'string' || c.published_at > now) continue;
+          if (type === 'page' && !['home', 'about', 'about_section'].includes(text(c.page_type))) continue;
+          const all = this.rows(translations).filter((t) => t[fk] === c.id);
+          const t = all.find((x) => x.locale === loc) ?? all.find((x) => x.locale === 'fr');
+          if (!t) continue;
+          const haystack = fold([t[title], t[summary], text(t[body]).replace(/<[^>]*>/g, ' ')].join(' '));
+          const extra = type === 'publication' ? fold([c.authors, ...((c.keywords as string[]) ?? [])].join(' ')) : '';
+          const has = (w: string) => haystack.includes(w) || extra.includes(w);
+          if (!include.every(has) || exclude.some(has)) continue;
+          const excerpt = text(t[summary]).trim() || text(t[body]).replace(/<[^>]*>/g, ' ');
+          found.push({
+            type,
+            slug: c.slug,
+            pageType: type === 'page' ? c.page_type : null,
+            locale: t.locale,
+            title: t[title],
+            excerpt: excerpt.replace(/\s+/g, ' ').trim().slice(0, 400),
+            date: text(c.published_at),
+          });
+        }
+      }
+    }
+    const counts: Record<string, number> = {};
+    for (const f of found) counts[text(f.type)] = (counts[text(f.type)] ?? 0) + 1;
+    const filtered = found
+      .filter((f) => !p_type || f.type === p_type)
+      .sort((a, b) => text(b.date).localeCompare(text(a.date)) || text(a.slug).localeCompare(text(b.slug)));
+    const limit = Math.min(Math.max(Number(p_limit ?? 10), 1), 20);
+    const offset = Math.max(Number(p_offset ?? 0), 0);
+    return {
+      data: {
+        total: filtered.length,
+        counts,
+        results: filtered.slice(offset, offset + limit).map(({ date: _date, ...r }) => r),
+      },
       error: null,
     };
   }
