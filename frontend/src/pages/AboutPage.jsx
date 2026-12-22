@@ -96,7 +96,7 @@ function AboutContent({ about, locale }) {
           <div className="container">
             <ol className="card-grid card-grid--3">
               {pillars.map((pillar, index) => (
-                <li key={pillar.slug} className="card" lang={contentLang(pillar, locale)}>
+                <li key={pillar.slug} id={`apropos-${pillar.slug}`} className="card" lang={contentLang(pillar, locale)}>
                   <span className="pillar__number" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -130,7 +130,7 @@ function AboutContent({ about, locale }) {
       )}
 
       {nature && (
-        <section className="section" aria-labelledby="about-nature-title">
+        <section id="apropos-nature" className="section" aria-labelledby="about-nature-title">
           <div className="container nature" lang={contentLang(nature, locale)}>
             <h2 id="about-nature-title">{nature.title}</h2>
             <div>
@@ -142,7 +142,7 @@ function AboutContent({ about, locale }) {
       )}
 
       {about.governance.length > 0 && (
-        <section className="section" aria-labelledby="about-governance-title">
+        <section id="apropos-gouvernance" className="section" aria-labelledby="about-governance-title">
           <div className="container">
             <h2 id="about-governance-title" lang={contentLang(governanceIntro, locale)}>
               {governanceIntro?.title ?? <T k="about.governanceTitle" />}

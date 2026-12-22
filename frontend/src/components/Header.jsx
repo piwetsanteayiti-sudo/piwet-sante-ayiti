@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import logo360 from '../assets/piwet-sante-ayiti-logo-360.webp'
@@ -6,6 +6,8 @@ import logo720 from '../assets/piwet-sante-ayiti-logo-720.webp'
 import { localizedPath } from '../config/site.js'
 import { LanguageSwitcher } from './LanguageSwitcher.jsx'
 import { navigationHref, staticNavigation } from './navigation.js'
+import { SearchForm } from './search/SearchForm.jsx'
+import './search/search.css'
 import { SocialLinks } from './SocialLinks.jsx'
 import { T } from '../i18n/T.jsx'
 import './Header.css'
@@ -33,32 +35,49 @@ function NavItems({ items, locale }) {
 
 /**
  * En-tête (§ 4.3) : logo (nom, signature et slogan inclus dans l'image),
- * réseaux sociaux, sélecteur de langue, emplacement de recherche (M6),
- * bouton de contact ; menu hamburger sous 1024 px.
+ * réseaux sociaux, sélecteur de langue, recherche globale (M6), bouton de
+ * contact ; menu hamburger sous 1024 px. La recherche s'ouvre par la loupe
+ * au-delà de 1024 px ; dans le menu mobile, le champ est affiché directement.
  */
 export function Header({ locale, navigation, socialLinks }) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [searchOpen, setSearchOpen] = useState(false)
   const menuId = useId()
+  const searchId = useId()
+  const searchInput = useRef(null)
+  const searchToggle = useRef(null)
   const items = navigation ?? staticNavigation(t)
 
-  // Le menu mobile se referme à chaque changement de page.
+  // Le menu mobile et la recherche se referment à chaque changement de page.
   const [lastPath, setLastPath] = useState(pathname)
   if (pathname !== lastPath) {
     setLastPath(pathname)
     setMenuOpen(false)
+    setSearchOpen(false)
   }
 
-  // Échap referme le menu mobile.
+  // Échap referme la recherche (le focus revient à la loupe), puis le menu mobile.
   useEffect(() => {
-    if (!menuOpen) return undefined
+    if (!menuOpen && !searchOpen) return undefined
     const onKey = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+      if (event.key !== 'Escape') return
+      if (searchOpen) {
+        setSearchOpen(false)
+        searchToggle.current?.focus()
+      } else {
+        setMenuOpen(false)
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => document.removeEventListener('keydown', onKey)
-  }, [menuOpen])
+  }, [menuOpen, searchOpen])
+
+  // À l'ouverture, le focus va dans le champ de recherche.
+  useEffect(() => {
+    if (searchOpen) searchInput.current?.focus()
+  }, [searchOpen])
 
   return (
     <header className="site-header">
@@ -103,17 +122,29 @@ export function Header({ locale, navigation, socialLinks }) {
             <NavItems items={items} locale={locale} />
           </nav>
 
-          {/* Emplacement de la recherche globale (module M6). */}
-          <div className="header-search" role="search">
-            <button type="button" className="search-button" disabled title={t('header.searchSoon')}>
+          <div className={`header-search ${searchOpen ? 'is-open' : ''}`}>
+            <button
+              ref={searchToggle}
+              type="button"
+              className="search-button"
+              aria-expanded={searchOpen}
+              aria-controls={searchId}
+              onClick={() => setSearchOpen((open) => !open)}
+            >
               <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
                 <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" strokeWidth="2" />
                 <path d="M15.5 15.5 21 21" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
               </svg>
-              <span className="visually-hidden">
-                {t('header.search')} — {t('header.searchSoon')}
-              </span>
+              <span className="visually-hidden">{searchOpen ? t('header.searchClose') : t('header.search')}</span>
             </button>
+            <div id={searchId} className="header-search-panel">
+              <SearchForm
+                locale={locale}
+                inputRef={searchInput}
+                className="search-form header-search-form"
+                onSearch={() => setSearchOpen(false)}
+              />
+            </div>
           </div>
 
           <Link to={localizedPath(locale, 'contact')} className="button-cta header-cta">

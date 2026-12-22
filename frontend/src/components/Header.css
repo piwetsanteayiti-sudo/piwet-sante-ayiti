@@ -137,9 +137,34 @@
   color: var(--color-text);
 }
 
-.search-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
+.search-button {
+  cursor: pointer;
+}
+
+.search-button:hover,
+.search-button[aria-expanded='true'] {
+  border-color: var(--color-green);
+  color: var(--color-green-dark);
+}
+
+/* Recherche (≥ 1024 px) : panneau sous l'en-tête, ouvert par la loupe */
+.header-search-panel {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: var(--space-4);
+  z-index: 60;
+  width: min(32rem, calc(100% - 2 * var(--space-4)));
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-green);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--color-white);
+  box-shadow: 0 8px 16px rgb(0 0 0 / 0.08);
+}
+
+.header-search.is-open .header-search-panel {
+  display: block;
 }
 
 /* Bouton hamburger : affiché sous 1024 px */
@@ -214,6 +239,21 @@
 
   .header-cta {
     width: 100%;
+  }
+
+  /* Menu mobile : champ de recherche affiché directement, sans loupe */
+  .header-search .search-button {
+    display: none;
+  }
+
+  .header-search-panel,
+  .header-search.is-open .header-search-panel {
+    display: block;
+    position: static;
+    width: auto;
+    padding: var(--space-3) 0;
+    border: 0;
+    box-shadow: none;
   }
 }
 

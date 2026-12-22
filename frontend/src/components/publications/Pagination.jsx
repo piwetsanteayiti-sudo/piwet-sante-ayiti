@@ -5,12 +5,13 @@ import { filtersToSearch, pageNumbers } from './publication-filters.js'
 
 /**
  * Pagination (maquette) : « Précédent », numéros, « Suivant ». Sert au
- * catalogue des publications et à la liste des actualités (`labelKey`).
+ * catalogue des publications, à la liste des actualités et aux résultats de
+ * recherche (`labelKey`, `toSearch` pour d'autres paramètres d'URL).
  */
-export function Pagination({ filters, page, totalPages, labelKey = 'publications.pagination.label' }) {
+export function Pagination({ filters, page, totalPages, labelKey = 'publications.pagination.label', toSearch = filtersToSearch }) {
   const { t } = useTranslation()
   if (totalPages <= 1) return null
-  const to = (p) => ({ search: filtersToSearch({ ...filters, page: p }) })
+  const to = (p) => ({ search: toSearch({ ...filters, page: p }) })
 
   const step = (target, key, enabled) =>
     enabled ? (

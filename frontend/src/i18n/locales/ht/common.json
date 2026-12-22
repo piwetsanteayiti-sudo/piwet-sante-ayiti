@@ -25,7 +25,7 @@
     "contactCta": "Kontakte Nou",
     "languageSwitcher": "Chwazi lang",
     "search": "Chèche sou sit la",
-    "searchSoon": "Rechèch sou sit la ap disponib byento.",
+    "searchClose": "Fèmen rechèch la",
     "social": "Rezo sosyal"
   },
   "footer": {
@@ -318,6 +318,36 @@
     "share": {
       "title": "Pataje nouvèl sa a",
       "label": "Pataje sou {{network}} (nouvo onglè)"
+    }
+  },
+  "search": {
+    "title": "Chèche sou sit la",
+    "lead": "Jwenn yon paj, yon domèn ekspètiz, yon sèvis, yon piblikasyon oswa yon nouvèl.",
+    "label": "Chèche sou sit la",
+    "placeholder": "Mo kle, tit, otè…",
+    "submit": "Chèche",
+    "prompt": "Tape yon mo kle pou kòmanse rechèch la.",
+    "tooShort": "Tape omwen 2 karaktè.",
+    "count": "{{total}} rezilta pou « {{q}} »",
+    "empty": "Pa gen rezilta. Eseye yon lòt mo kle oswa verifye òtograf la.",
+    "pageEmpty": "Paj rezilta sa a vid.",
+    "rateLimited": "Twòp rechèch nan yon ti tan. Eseye ankò nan yon minit.",
+    "filters": "Filtre selon kalite kontni",
+    "all": "Tout",
+    "pagination": "Paj rezilta yo",
+    "types": {
+      "page": "Paj",
+      "expertise": "Domèn ekspètiz",
+      "service": "Sèvis",
+      "publication": "Piblikasyon",
+      "news": "Nouvèl"
+    },
+    "badge": {
+      "page": "Paj",
+      "expertise": "Domèn ekspètiz",
+      "service": "Sèvis",
+      "publication": "Piblikasyon",
+      "news": "Nouvèl"
     }
   }
 }

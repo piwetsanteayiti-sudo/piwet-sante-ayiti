@@ -1,4 +1,4 @@
-import { LOCALES, PAGES, localizedPath } from './src/config/site.js'
+import { LOCALES, PAGES, SEARCH_PAGE_PATH, localizedPath } from './src/config/site.js'
 
 /**
  * Pré-rendu statique (décision A1) : chaque page publique est générée en HTML
@@ -16,5 +16,8 @@ export default {
   prerender: [
     '/',
     ...LOCALES.flatMap((locale) => PAGES.map((page) => localizedPath(locale, page.path))),
+    // Page de résultats de la recherche (M6) : coquille pré-rendue, résultats
+    // chargés dans le navigateur à partir de ?q=.
+    ...LOCALES.map((locale) => localizedPath(locale, SEARCH_PAGE_PATH)),
   ],
 }
