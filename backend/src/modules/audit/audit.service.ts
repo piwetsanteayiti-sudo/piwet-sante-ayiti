@@ -11,6 +11,8 @@ export interface AuditMetadata {
   to?: string;
   /** Date de parution choisie (actualités programmées). */
   publishedAt?: string;
+  /** Réseau social modifié (paramètres). */
+  network?: string;
 }
 
 /**

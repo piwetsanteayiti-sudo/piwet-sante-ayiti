@@ -74,6 +74,14 @@ export function createFakeSupabase(resolve: Resolver) {
         query.filters.push(['lte', column, value]);
         return chain;
       },
+      gte(column: string, value: unknown) {
+        query.filters.push(['gte', column, value]);
+        return chain;
+      },
+      ilike(column: string, pattern: string) {
+        query.filters.push(['ilike', column, pattern]);
+        return chain;
+      },
       neq(column: string, value: unknown) {
         query.filters.push(['neq', column, value]);
         return chain;
@@ -114,20 +122,24 @@ export function createFakeSupabase(resolve: Resolver) {
     return chain;
   }
 
+  const rpc = (schema: string) => (fn: string, params: Record<string, unknown> = {}) => {
+    const query: RecordedQuery = { schema, table: fn, op: 'rpc', filters: [], order: [], payload: params };
+    queries.push(query);
+    const result = Promise.resolve().then(() => resolve(query));
+    // Comme supabase-js : le résultat accepte .returns<T>() avant d'être attendu.
+    return Object.assign(result, { returns: () => result });
+  };
+
   const storage = new FakeStorage();
+  const authAdmin = new FakeAuthAdmin();
   const client = {
     from: (table: string) => builder('public', table),
-    schema: (schema: string) => ({ from: (table: string) => builder(schema, table) }),
-    rpc: (fn: string, params: Record<string, unknown> = {}) => {
-      const query: RecordedQuery = { schema: 'public', table: fn, op: 'rpc', filters: [], order: [], payload: params };
-      queries.push(query);
-      const result = Promise.resolve().then(() => resolve(query));
-      // Comme supabase-js : le résultat accepte .returns<T>() avant d'être attendu.
-      return Object.assign(result, { returns: () => result });
-    },
+    schema: (schema: string) => ({ from: (table: string) => builder(schema, table), rpc: rpc(schema) }),
+    rpc: rpc('public'),
     storage: { from: (bucket: string) => storage.bucket(bucket) },
+    auth: { admin: authAdmin },
   };
-  return { client, queries, storage };
+  return { client, queries, storage, authAdmin };
 }
 
 /**
@@ -189,5 +201,51 @@ export class FakeStorage {
         data: { publicUrl: `${this.baseUrl}/storage/v1/object/public/${bucket}/${path}` },
       }),
     };
+  }
+}
+
+/**
+ * Faux Supabase Auth (API d'administration, clé service_role) : invitations,
+ * blocages et suppressions enregistrés. `onInvite` permet de créer le compte
+ * dans la base en mémoire ; `failNext` force l'échec de la prochaine
+ * opération ; `existing` simule une adresse déjà enregistrée (422).
+ */
+export class FakeAuthAdmin {
+  readonly invites: { email: string; redirectTo?: string; id: string }[] = [];
+  readonly updates: { id: string; attributes: Record<string, unknown> }[] = [];
+  readonly deletes: string[] = [];
+  readonly existing = new Set<string>();
+  readonly failNext = new Set<'invite' | 'update' | 'delete'>();
+  onInvite?: (id: string, email: string) => void;
+  private counter = 0;
+
+  private fail(op: 'invite' | 'update' | 'delete') {
+    return this.failNext.delete(op) ? { data: { user: null }, error: { status: 500, message: 'auth indisponible' } } : null;
+  }
+
+  inviteUserByEmail(email: string, options?: { redirectTo?: string }) {
+    const failed = this.fail('invite');
+    if (failed) return Promise.resolve(failed);
+    if (this.existing.has(email)) {
+      return Promise.resolve({ data: { user: null }, error: { status: 422, code: 'email_exists', message: 'already registered' } });
+    }
+    const id = `00000000-0000-4000-9000-${String(++this.counter).padStart(12, '0')}`;
+    this.invites.push({ email, redirectTo: options?.redirectTo, id });
+    this.onInvite?.(id, email);
+    return Promise.resolve({ data: { user: { id, email } }, error: null });
+  }
+
+  updateUserById(id: string, attributes: Record<string, unknown>) {
+    const failed = this.fail('update');
+    if (failed) return Promise.resolve(failed);
+    this.updates.push({ id, attributes });
+    return Promise.resolve({ data: { user: { id } }, error: null });
+  }
+
+  deleteUser(id: string) {
+    const failed = this.fail('delete');
+    if (failed) return Promise.resolve({ data: null, error: failed.error });
+    this.deletes.push(id);
+    return Promise.resolve({ data: {}, error: null });
   }
 }

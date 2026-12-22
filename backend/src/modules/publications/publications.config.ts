@@ -27,4 +27,5 @@ export const PUBLICATION_STORE: EditorialTableConfig = {
   translationColumns: 'locale, title, summary, description, seo_title, seo_description, updated_at',
   resource: 'publications',
   orderBy: { column: 'publication_date', ascending: false },
+  sortable: ['updated_at', 'created_at', 'published_at', 'publication_date', 'slug'],
 };

@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Put, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { Roles } from '../../auth/roles.js';
 import { AdminListQueryDto, IdParamDto, TranslationParamsDto } from '../../common/dto/params.dto.js';
@@ -11,7 +11,7 @@ import { CreateNewsDto, NewsStatusDto, NewsTranslationDto, UpdateNewsDto } from 
  * « Actualités » — lire : T E A ; créer, modifier : E A ; traduire : T E A
  * (texte de référence FR : E A) ; publier, programmer, dépublier : A (note 4,
  * contrôlé par le service selon le statut courant) ; archiver : E A ;
- * supprimer : A, actualité jamais publiée (note 2).
+ * pas de suppression physique : archiver (M7, § 15.2).
  */
 @Controller('admin/news')
 export class AdminNewsController {
@@ -20,7 +20,7 @@ export class AdminNewsController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: AdminListQueryDto): Promise<{ data: AdminNews[] }> {
-    return this.news.list(query.page ?? 1, query.limit ?? 20, query.status);
+    return this.news.list(query.page ?? 1, query.limit ?? 20, query.status, query);
   }
 
   @Get(':id')
@@ -52,12 +52,5 @@ export class AdminNewsController {
   @Roles('editor', 'admin')
   setStatus(@Req() req: Request, @Param() params: IdParamDto, @Body() dto: NewsStatusDto): Promise<AdminNews> {
     return this.news.setStatus(req.admin!, params.id, dto.status, dto.publishedAt);
-  }
-
-  @Delete(':id')
-  @Roles('admin')
-  @HttpCode(204)
-  remove(@Req() req: Request, @Param() params: IdParamDto): Promise<void> {
-    return this.news.remove(req.admin!, params.id);
   }
 }

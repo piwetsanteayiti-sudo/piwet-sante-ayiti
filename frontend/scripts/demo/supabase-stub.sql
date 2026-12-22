@@ -8,7 +8,14 @@ create role service_role nologin bypassrls;
 create schema extensions;
 grant usage on schema extensions to anon, authenticated, service_role;
 create schema auth;
-create table auth.users (id uuid primary key default gen_random_uuid(), email text);
+create table auth.users (
+  id uuid primary key default gen_random_uuid(), email text, last_sign_in_at timestamptz
+);
+-- Facteurs MFA (M7 : indicateur « MFA activé » de la liste des comptes)
+create table auth.mfa_factors (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users (id), status text not null default 'unverified'
+);
 grant usage on schema public to anon, authenticated, service_role;
 alter default privileges in schema public grant all on tables to anon, authenticated, service_role;
 alter default privileges in schema public grant all on functions to anon, authenticated, service_role;

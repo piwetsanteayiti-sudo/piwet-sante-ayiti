@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { CatalogAdmin, type AdminCatalogItem } from '../../common/catalog.js';
-import type { PageMeta } from '../../common/editorial-store.js';
+import type { ListOptions, PageMeta } from '../../common/editorial-store.js';
 import type { ContentStatus } from '../../common/editorial.js';
 import type { Locale } from '../../common/locale.js';
 import type { AdminContext } from '../../common/request-context.js';
@@ -19,8 +19,13 @@ export class AdminExpertiseService {
     this.catalog = new CatalogAdmin(supabase, audit, EXPERTISE_CATALOG);
   }
 
-  list(page: number, limit: number, status?: ContentStatus): Promise<{ data: AdminCatalogItem[]; meta: PageMeta }> {
-    return this.catalog.list(page, limit, status);
+  list(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+    options: ListOptions = {},
+  ): Promise<{ data: AdminCatalogItem[]; meta: PageMeta }> {
+    return this.catalog.list(page, limit, status, options);
   }
 
   get(id: string): Promise<AdminCatalogItem> {

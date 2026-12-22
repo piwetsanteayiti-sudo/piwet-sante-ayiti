@@ -14,6 +14,14 @@ export const jwtKeyResolverProvider = {
     ),
 };
 
+/** Niveau d'assurance de la session Supabase : aal2 = MFA validé. */
+export type AuthAssuranceLevel = 'aal1' | 'aal2';
+
+export interface VerifiedToken {
+  userId: string;
+  aal: AuthAssuranceLevel;
+}
+
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
@@ -33,7 +41,7 @@ export class TokenVerifierService {
   }
 
   /** @returns l'identifiant (sub) de l'utilisateur ; lève une erreur sinon. */
-  async verify(token: string): Promise<string> {
+  async verify(token: string): Promise<VerifiedToken> {
     const { payload } = await jwtVerify(token, this.keys, {
       issuer: this.issuer,
       audience: 'authenticated',
@@ -43,6 +51,7 @@ export class TokenVerifierService {
     if (typeof payload.sub !== 'string' || !UUID_PATTERN.test(payload.sub)) {
       throw new Error('Identifiant utilisateur absent ou invalide');
     }
-    return payload.sub;
+    // Revendication « aal » de Supabase Auth : toute autre valeur vaut aal1.
+    return { userId: payload.sub, aal: payload.aal === 'aal2' ? 'aal2' : 'aal1' };
   }
 }

@@ -99,3 +99,30 @@ where n.status <> 'published'
                   where o.cover_id = m.id and o.status = 'published')
   and not exists (select 1 from public.publications p
                   where p.cover_id = m.id and p.status = 'published');
+
+-- 13. Droit DELETE de service_role sur les contenus éditoriaux (M7 : aucune
+--     suppression physique, on archive ; § 15.2)
+select c.relname
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind = 'r'
+  and c.relname in ('pages', 'page_translations', 'institution_values', 'value_translations',
+                    'governance_bodies', 'governance_translations', 'navigation_items',
+                    'navigation_translations', 'expertise_domains', 'expertise_translations',
+                    'services', 'service_translations', 'publications', 'publication_translations',
+                    'news', 'news_translations', 'partnership_types', 'partnership_translations',
+                    'partnership_axes', 'partnership_axis_translations', 'founder_profile',
+                    'founder_translations')
+  and has_table_privilege('service_role', c.oid, 'DELETE');
+
+-- 14. Fonctions security definer sans search_path fixé, ou exécutables par
+--     public (élévation de privilèges ; M7 : admin_users, purge_audit_logs)
+select n.nspname, p.proname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname in ('public', 'private')
+  and p.prosecdef
+  and (p.proconfig is null
+       or not exists (select 1 from unnest(p.proconfig) c where c like 'search_path=%')
+       or has_function_privilege('public', p.oid, 'EXECUTE'));

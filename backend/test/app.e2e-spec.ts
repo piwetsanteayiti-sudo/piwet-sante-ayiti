@@ -103,9 +103,11 @@ describe('API socle M0 (e2e)', () => {
 
   async function token(
     sub: string,
-    options: { key?: CryptoKey; issuer?: string; expiresIn?: string } = {},
+    options: { key?: CryptoKey; issuer?: string; expiresIn?: string; aal?: string | null } = {},
   ) {
-    return new SignJWT({ role: 'authenticated' })
+    // aal2 par défaut (double authentification validée) ; null : revendication absente.
+    const aal = options.aal === undefined ? 'aal2' : options.aal;
+    return new SignJWT({ role: 'authenticated', ...(aal !== null && { aal }) })
       .setProtectedHeader({ alg: 'ES256', kid: 'cle-test' })
       .setSubject(sub)
       .setIssuer(options.issuer ?? ISSUER)
@@ -223,8 +225,27 @@ describe('API socle M0 (e2e)', () => {
         .set('Authorization', `Bearer ${await token(USERS.admin)}`)
         .expect(200);
       const res = await me().set('Authorization', `Bearer ${await token(USERS.editor)}`).expect(200);
-      expect(res.body).toEqual({ id: 'profil-editeur', role: 'editor' });
+      expect(res.body).toEqual({ id: 'profil-editeur', role: 'editor', displayName: null, aal: 'aal2', mfaRequired: false });
       expect(queries.some((q) => q.schema === 'private' && q.table === 'admin_profiles')).toBe(true);
+    });
+
+    describe('double authentification obligatoire pour l’Administrateur (M7)', () => {
+      const adminOnly = () => request(app.getHttpServer()).get('/api/v1/test-acces/admin-seulement');
+
+      it.each(['aal1', null, 'aal3'])('Administrateur avec aal=%s → 403 « Double authentification requise »', async (aal) => {
+        const res = await adminOnly().set('Authorization', `Bearer ${await token(USERS.admin, { aal })}`).expect(403);
+        expect(res.body.message).toBe('Double authentification requise');
+      });
+
+      it('GET /admin/me reste accessible en aal1 et indique que le code MFA est requis', async () => {
+        const res = await me().set('Authorization', `Bearer ${await token(USERS.admin, { aal: 'aal1' })}`).expect(200);
+        expect(res.body).toEqual({ id: 'profil-admin', role: 'admin', displayName: null, aal: 'aal1', mfaRequired: true });
+      });
+
+      it('l’Éditeur n’a pas besoin du code MFA', async () => {
+        const res = await me().set('Authorization', `Bearer ${await token(USERS.editor, { aal: 'aal1' })}`).expect(200);
+        expect(res.body).toMatchObject({ role: 'editor', aal: 'aal1', mfaRequired: false });
+      });
     });
 
     it('champ interdit dans la requête → 400', async () => {

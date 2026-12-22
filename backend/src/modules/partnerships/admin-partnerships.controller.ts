@@ -1,4 +1,4 @@
-import { Body, Controller, Delete, Get, HttpCode, Param, Patch, Post, Put, Query, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Post, Put, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { Roles } from '../../auth/roles.js';
 import type { AdminCatalogItem } from '../../common/catalog.js';
@@ -23,7 +23,7 @@ import {
  * Rôles : matrice-permissions.md, ligne « Partenariats (types, axes) » —
  * lire : T E A ; créer, modifier : E A ; traduire : T E A (texte de
  * référence FR : E A, note 5 bis) ; publier, dépublier, archiver : E A
- * (note 1) ; supprimer : A, seulement un élément jamais publié (note 2).
+ * (note 1) ; pas de suppression physique : archiver (M7, § 15.2).
  */
 
 /** /admin/partnerships/types (cahier § 16.2). */
@@ -34,7 +34,7 @@ export class AdminPartnershipTypesController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: AdminListQueryDto) {
-    return this.partnerships.types.list(query.page ?? 1, query.limit ?? 20, query.status);
+    return this.partnerships.types.list(query.page ?? 1, query.limit ?? 20, query.status, query);
   }
 
   @Get(':id')
@@ -74,13 +74,6 @@ export class AdminPartnershipTypesController {
   setStatus(@Req() req: Request, @Param() params: IdParamDto, @Body() dto: StatusDto): Promise<AdminCatalogItem> {
     return this.partnerships.types.setStatus(req.admin!, params.id, dto.status);
   }
-
-  @Delete(':id')
-  @Roles('admin')
-  @HttpCode(204)
-  remove(@Req() req: Request, @Param() params: IdParamDto): Promise<void> {
-    return this.partnerships.types.remove(req.admin!, params.id);
-  }
 }
 
 /** /admin/partnerships/axes (cahier § 16.2). */
@@ -91,7 +84,7 @@ export class AdminPartnershipAxesController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: AdminListQueryDto) {
-    return this.partnerships.axes.list(query.page ?? 1, query.limit ?? 20, query.status);
+    return this.partnerships.axes.list(query.page ?? 1, query.limit ?? 20, query.status, query);
   }
 
   @Get(':id')
@@ -130,12 +123,5 @@ export class AdminPartnershipAxesController {
   @Roles('editor', 'admin')
   setStatus(@Req() req: Request, @Param() params: IdParamDto, @Body() dto: StatusDto): Promise<AdminCatalogItem> {
     return this.partnerships.axes.setStatus(req.admin!, params.id, dto.status);
-  }
-
-  @Delete(':id')
-  @Roles('admin')
-  @HttpCode(204)
-  remove(@Req() req: Request, @Param() params: IdParamDto): Promise<void> {
-    return this.partnerships.axes.remove(req.admin!, params.id);
   }
 }

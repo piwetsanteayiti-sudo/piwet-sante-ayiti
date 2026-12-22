@@ -1,12 +1,16 @@
 import { randomUUID } from 'node:crypto';
 import type { NextFunction, Request, Response } from 'express';
 import type { AdminRole } from '../auth/roles.js';
+import type { AuthAssuranceLevel } from '../auth/token-verifier.service.js';
 
 /** Contexte de l'utilisateur d'administration, lu en base à chaque requête. */
 export interface AdminContext {
   profileId: string;
   userId: string;
   role: AdminRole;
+  /** Niveau d'assurance du jeton (aal2 = MFA validé), fixé par AuthGuard. */
+  aal?: AuthAssuranceLevel;
+  displayName?: string | null;
 }
 
 declare module 'express-serve-static-core' {

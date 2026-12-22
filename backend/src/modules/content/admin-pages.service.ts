@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
-import { EditorialStore, type EditorialRow, type PageMeta } from '../../common/editorial-store.js';
+import { EditorialStore, type EditorialRow, type ListOptions, type PageMeta } from '../../common/editorial-store.js';
 import type { ContentStatus } from '../../common/editorial.js';
 import type { Locale } from '../../common/locale.js';
 import type { AdminContext } from '../../common/request-context.js';
@@ -61,8 +61,13 @@ export class AdminPagesService {
     });
   }
 
-  async list(page: number, limit: number, status?: ContentStatus): Promise<{ data: AdminPage[]; meta: PageMeta }> {
-    const result = await this.store.findPage(page, limit, status);
+  async list(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+    options: ListOptions = {},
+  ): Promise<{ data: AdminPage[]; meta: PageMeta }> {
+    const result = await this.store.findPage(page, limit, status, options);
     return { data: result.data.map(toAdminPage), meta: result.meta };
   }
 

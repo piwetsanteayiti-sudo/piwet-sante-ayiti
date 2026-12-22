@@ -9,6 +9,7 @@ import { validateEnv } from './config/env.validation.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AboutModule } from './modules/about/about.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
 import { ContactModule } from './modules/contact/contact.module.js';
 import { ContentModule } from './modules/content/content.module.js';
@@ -50,6 +51,7 @@ import { ServicesModule } from './modules/services/services.module.js';
     NewsModule,
     PartnershipsModule,
     ContactModule,
+    AdminModule,
   ],
   providers: [
     // Ordre d'exécution : limitation de débit → authentification → rôles.
