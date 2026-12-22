@@ -6,8 +6,8 @@ import { canSanitize, sanitizeRichHtml } from './rich-text-sanitize.js'
  * avant tout rendu (rich-text-sanitize.js).
  */
 export function RichText({ html, className, lang }) {
-  // Sans DOM (pré-rendu sous Node), rien n'est rendu : le texte riche ne
-  // vient que de l'API, chargée dans le navigateur.
+  // Sans DOMPurify utilisable, rien n'est rendu. Au pré-rendu, DOMPurify
+  // dispose d'un DOM jsdom (entry.server.jsx) : même rendu qu'au navigateur.
   if (!html || !canSanitize()) return null
   return (
     <div className={className} lang={lang} dangerouslySetInnerHTML={{ __html: sanitizeRichHtml(html) }} />

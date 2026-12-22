@@ -18,6 +18,7 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchSearch } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
 
 /** Limite de débit de l'API atteinte (30 recherches par minute). */
 const isRateLimited = (error) => error?.response?.status === 429
@@ -46,9 +47,7 @@ export default function SearchPage() {
 
   return (
     <>
-      <title>{`${searchable ? `${q} – ` : ''}${t('search.title')} | PIWÈT SANTE AYITI`}</title>
-      <meta name="description" content={t('search.lead')} />
-      <meta name="robots" content="noindex, follow" />
+      <PageMeta title={`${searchable ? `${q} – ` : ''}${t('search.title')}`} description={t('search.lead')} noindex />
       <section className="page-intro" aria-labelledby="search-title">
         <div className="container">
           <h1 id="search-title">

@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Param, Patch, Put, Query, Req } from '@nestjs/common';
+import { Body, Controller, Get, Param, Patch, Put, Query, Req, UseInterceptors } from '@nestjs/common';
 import type { Request } from 'express';
 import { Public, Roles } from '../../auth/roles.js';
 import { LocaleParamDto, StatusDto } from '../../common/dto/params.dto.js';
@@ -8,8 +8,10 @@ import { LocaleQueryDto } from '../content/dto/locale-query.dto.js';
 import { AdminFounderService } from './admin-founder.service.js';
 import { FounderTranslationDto, UpdateFounderDto } from './dto/admin-founder.dto.js';
 import { FounderService, type FounderContent } from './founder.service.js';
+import { PublicCacheInterceptor } from '../../common/public-cache/public-cache.interceptor.js';
 
 /** GET /founder?locale= (cahier § 16.1) : profil publié, sinon 404. */
+@UseInterceptors(PublicCacheInterceptor)
 @Controller('founder')
 export class FounderController {
   constructor(private readonly founder: FounderService) {}

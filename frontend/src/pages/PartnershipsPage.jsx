@@ -11,27 +11,39 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchPartnerships } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeLocale } from '../services/api/prerender.js'
 
 const isEmpty = (data) => data.types.length === 0 && data.axes.length === 0
+
+/** Données de la page au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const locale = routeLocale(params)
+  return locale ? buildData(() => fetchPartnerships(locale)) : { data: null }
+}
+
+export const clientLoader = clientBuildData
 
 /**
  * Partenariats (cahier § 9.1, 9.2 ; maquette partenariats-contact) : types de
  * partenaires, axes de collaboration et appel à l'action « Devenir
  * partenaire » vers le formulaire, objet présélectionné.
  */
-export default function PartnershipsPage() {
+export default function PartnershipsPage({ loaderData }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const content = useApiResource((signal) => fetchPartnerships(locale, { signal }), [locale], { isEmpty })
+  const content = useApiResource((signal) => fetchPartnerships(locale, { signal }), [locale], {
+    isEmpty,
+    initial: loaderData?.data,
+  })
 
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="nav.partnerships" /> }]
   const data = content.status === 'success' ? content.data : null
 
   return (
     <div className="container page">
-      <title>{`${t('nav.partnerships')} | PIWÈT SANTE AYITI`}</title>
-      <meta name="description" content={t('partnerships.lead')} />
+      <PageMeta title={t('nav.partnerships')} description={t('partnerships.lead')} />
       <Breadcrumb items={crumbs} />
       <h1>
         <T k="nav.partnerships" />

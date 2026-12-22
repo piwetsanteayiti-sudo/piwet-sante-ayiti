@@ -8,10 +8,21 @@ import DOMPurify from 'dompurify'
 const ALLOWED_TAGS = ['p', 'br', 'strong', 'em', 'ul', 'ol', 'li', 'h2', 'h3', 'h4', 'blockquote', 'a']
 const ALLOWED_ATTR = ['href', 'rel', 'target']
 
-let hookInstalled = false
-function installLinkHook() {
-  if (hookInstalled) return
-  DOMPurify.addHook('afterSanitizeAttributes', (node) => {
+/**
+ * Instance DOMPurify utilisée : celle du navigateur, ou, pendant le pré-rendu
+ * sous Node, une instance liée à un DOM jsdom fournie par entry.server.jsx.
+ */
+let purifier = typeof window !== 'undefined' ? DOMPurify : null
+const hooked = new WeakSet()
+
+/** Pré-rendu (build) : instance DOMPurify liée à un DOM serveur. */
+export function setServerPurifier(instance) {
+  purifier = instance
+}
+
+function installLinkHook(instance) {
+  if (hooked.has(instance)) return
+  instance.addHook('afterSanitizeAttributes', (node) => {
     if (node.tagName !== 'A') return
     const href = node.getAttribute('href')
     if (href && !href.startsWith('https://')) node.removeAttribute('href')
@@ -23,13 +34,14 @@ function installLinkHook() {
       node.removeAttribute('target')
     }
   })
-  hookInstalled = true
+  hooked.add(instance)
 }
 
-/** false sans DOM (pré-rendu sous Node) : DOMPurify ne peut pas assainir. */
-export const canSanitize = () => typeof window !== 'undefined' && DOMPurify.isSupported
+/** false sans DOM utilisable : rien n'est rendu plutôt qu'un HTML non assaini. */
+export const canSanitize = () => Boolean(purifier?.isSupported)
 
 export function sanitizeRichHtml(html) {
-  installLinkHook()
-  return DOMPurify.sanitize(html, { ALLOWED_TAGS, ALLOWED_ATTR })
+  if (!canSanitize()) return ''
+  installLinkHook(purifier)
+  return purifier.sanitize(html, { ALLOWED_TAGS, ALLOWED_ATTR })
 }

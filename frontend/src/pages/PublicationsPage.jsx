@@ -14,6 +14,7 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchPublications } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
 
 /**
  * Catalogue des publications (cahier § 8, maquette « Recherche et
@@ -45,8 +46,7 @@ export default function PublicationsPage() {
 
   return (
     <>
-      <title>{`${t('nav.publications')} | PIWÈT SANTE AYITI`}</title>
-      <meta name="description" content={t('research.lead')} />
+      <PageMeta title={t('nav.publications')} description={t('research.lead')} />
       <section className="page-intro" aria-labelledby="publications-title">
         <div className="container">
           <h1 id="publications-title">
