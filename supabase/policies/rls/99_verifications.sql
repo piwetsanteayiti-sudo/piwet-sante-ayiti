@@ -86,3 +86,16 @@ from information_schema.columns
 where table_schema = 'private'
   and table_name = 'contact_messages'
   and column_name ~* '(sante|health|medic|diagnos|patient|symptom|traitement|treatment|ip_address)';
+
+-- 12. Couvertures d'actualités non publiées restées dans public-site-media
+--     (M15 : à l'archivage ou au retrait, l'API ramène la couverture dans
+--     private-editorial, sauf si un autre contenu publié l'utilise)
+select n.id as news_id, m.path
+from public.news n
+join public.media_assets m on m.id = n.cover_id
+where n.status <> 'published'
+  and m.bucket = 'public-site-media'
+  and not exists (select 1 from public.news o
+                  where o.cover_id = m.id and o.status = 'published')
+  and not exists (select 1 from public.publications p
+                  where p.cover_id = m.id and p.status = 'published');

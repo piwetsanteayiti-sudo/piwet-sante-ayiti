@@ -83,6 +83,15 @@ const EDITORIAL_SECTION = [
   '',
   'Les messages de contact (`private.contact_messages`) ne se traduisent pas : ils sont conservés dans la langue du visiteur, enregistrée avec le message.',
   '',
+  '## Contenus éditoriaux en base de données (module M4)',
+  '',
+  'Migration `0008_actualites.sql` : tables `news` et `news_translations`, **sans aucune actualité** (aucune donnée fictive, cahier § 22). Chaque actualité est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/news/:id/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `news_translations` | chaque actualité | titre, résumé, corps (texte riche), titre et description SEO | aucune actualité | **à fournir** avec chaque actualité, FR d’abord |',
+  '| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français, comme en M3 |',
+  '',
 ]
 
 const variables = (text) => [...String(text).matchAll(/{{\s*([\w.]+)\s*}}/g)].map((m) => m[1]).sort()
