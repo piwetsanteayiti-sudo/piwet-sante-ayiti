@@ -202,16 +202,6 @@
   background: var(--color-pink-light);
 }
 
-.founder-card__eyebrow,
-.founder-card__label {
-  margin: 0 0 var(--space-1);
-  font-size: 0.875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--color-green-dark);
-}
-
 .founder-card__name {
   margin-bottom: var(--space-1);
 }

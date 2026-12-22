@@ -113,13 +113,10 @@
   "about": {
     "empty": "Les contenus de cette page seront publiés prochainement.",
     "valuesTitle": "Nos valeurs",
-    "governanceTitle": "Notre gouvernance",
-    "founderTitle": "Notre fondateur"
+    "governanceTitle": "Notre gouvernance"
   },
   "founder": {
-    "eyebrow": "Fondateur de l'institution",
     "education": "Formation académique",
-    "profileLink": "Voir son profil complet",
     "biography": "Biographie",
     "externalProfile": "Consulter son profil externe",
     "pending": "Le profil du fondateur est en cours de validation et sera publié prochainement.",
