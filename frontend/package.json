@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "react-router dev",
     "dev:demo": "node scripts/dev-demo.mjs",
-    "build": "react-router build",
+    "build": "react-router build && node scripts/postbuild-seo.mjs",
     "lint": "oxlint",
     "preview": "vite preview --outDir build/client",
     "i18n:check": "node scripts/i18n-check.mjs",

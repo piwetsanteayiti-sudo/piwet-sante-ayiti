@@ -12,6 +12,7 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchNewsList } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
 
 /**
  * Actualités (cahier § 10.1) : liste paginée, de la plus récente à la plus
@@ -31,8 +32,7 @@ export default function NewsPage() {
 
   return (
     <>
-      <title>{`${t('nav.news')} | PIWÈT SANTE AYITI`}</title>
-      <meta name="description" content={t('news.lead')} />
+      <PageMeta title={t('nav.news')} description={t('news.lead')} />
       <section className="page-intro" aria-labelledby="news-title">
         <div className="container">
           <h1 id="news-title">

@@ -1,11 +1,13 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseInterceptors } from '@nestjs/common';
 import { Public } from '../../auth/roles.js';
 import { SlugParamDto } from '../../common/dto/params.dto.js';
 import { DEFAULT_LOCALE } from '../../common/locale.js';
 import { LocaleQueryDto } from '../content/dto/locale-query.dto.js';
 import { ExpertiseService, type ExpertiseDetail, type ExpertiseSummary } from './expertise.service.js';
+import { PublicCacheInterceptor } from '../../common/public-cache/public-cache.interceptor.js';
 
 /** Routes publiques des domaines d'expertise (cahier § 16.1). Lecture seule. */
+@UseInterceptors(PublicCacheInterceptor)
 @Controller('expertise')
 export class ExpertiseController {
   constructor(private readonly expertise: ExpertiseService) {}

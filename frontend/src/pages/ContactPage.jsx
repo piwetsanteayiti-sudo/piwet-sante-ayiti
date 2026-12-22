@@ -6,6 +6,7 @@ import { ContactForm } from '../components/contact/ContactForm.jsx'
 import '../components/contact/contact.css'
 import { DEFAULT_CONTACT, isLocale, localizedPath, telHref } from '../config/site.js'
 import { T } from '../i18n/T.jsx'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
 
 /**
  * Contact (cahier § 9.3, 9.4 ; maquette partenariats-contact) : formulaire,
@@ -25,8 +26,7 @@ export default function ContactPage() {
 
   return (
     <div className="container page">
-      <title>{`${t('nav.contact')} | PIWÈT SANTE AYITI`}</title>
-      <meta name="description" content={t('contact.lead')} />
+      <PageMeta title={t('nav.contact')} description={t('contact.lead')} />
       <Breadcrumb items={crumbs} />
       <h1>
         <T k="nav.contact" />

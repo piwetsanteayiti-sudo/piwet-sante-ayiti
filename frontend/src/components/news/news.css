@@ -103,6 +103,10 @@
   display: block;
   width: 100%;
   height: auto;
+  /* Place réservée avant le chargement (stabilité de la mise en page, M9),
+     même proportion que les cartes. */
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
   margin: 0 0 var(--space-6);
   border-radius: var(--radius);
 }

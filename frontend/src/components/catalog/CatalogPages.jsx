@@ -12,6 +12,7 @@ import { CatalogCard } from './CatalogCard.jsx'
 import { CatalogIcon } from './CatalogIcon.jsx'
 import { CATALOG_KINDS, cardNumber } from './catalog-kinds.js'
 import './catalog.css'
+import { PageMeta } from '../seo/PageMeta.jsx'
 
 const isEmptyList = (items) => items.length === 0
 
@@ -24,19 +25,20 @@ function usePageLocale() {
  * Liste d'un catalogue (/expertise, /services) : grille de cartes de 3
  * colonnes (ordinateur), 2 (tablette), 1 (mobile), dans l'ordre éditorial.
  */
-export function CatalogListPage({ kind }) {
+export function CatalogListPage({ kind, initial = null }) {
   const config = CATALOG_KINDS[kind]
   const { t } = useTranslation()
   const locale = usePageLocale()
   const list = useApiResource((signal) => config.fetchList(locale, { signal }), [kind, locale], {
     isEmpty: isEmptyList,
+    initial,
   })
 
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k={`nav.${config.navKey}`} /> }]
 
   return (
     <div className="container page">
-      <title>{`${t(`nav.${config.navKey}`)} | PIWÈT SANTE AYITI`}</title>
+      <PageMeta title={t(`nav.${config.navKey}`)} description={config.hasLead ? t(`${config.i18n}.lead`) : undefined} />
       <Breadcrumb items={crumbs} />
       <h1>
         <T k={`nav.${config.navKey}`} />
@@ -72,12 +74,12 @@ export function CatalogListPage({ kind }) {
  * description courte, description détaillée si fournie (texte riche assaini)
  * et appel à l'action vers le contact (§ 10.3).
  */
-export function CatalogDetailPage({ kind }) {
+export function CatalogDetailPage({ kind, initial = null }) {
   const config = CATALOG_KINDS[kind]
   const { t } = useTranslation()
   const locale = usePageLocale()
   const { slug } = useParams()
-  const item = useApiResource((signal) => config.fetchItem(slug, locale, { signal }), [kind, slug, locale])
+  const item = useApiResource((signal) => config.fetchItem(slug, locale, { signal }), [kind, slug, locale], { initial })
 
   const data = item.status === 'success' ? item.data : null
   const lang = contentLang(data, locale)
@@ -92,8 +94,7 @@ export function CatalogDetailPage({ kind }) {
 
   return (
     <div className="container page">
-      <title>{`${pageTitle} | PIWÈT SANTE AYITI`}</title>
-      {description && <meta name="description" content={description} />}
+      <PageMeta title={pageTitle} description={description} noindex={item.status === 'not-found'} />
       <Breadcrumb items={crumbs} />
 
       {item.status === 'loading' && <LoadingState />}

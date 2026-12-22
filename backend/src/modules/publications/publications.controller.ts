@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseInterceptors } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../auth/roles.js';
 import { SlugParamDto } from '../../common/dto/params.dto.js';
@@ -7,8 +7,10 @@ import { LocaleQueryDto } from '../content/dto/locale-query.dto.js';
 import { PublicationsQueryDto } from './dto/publications.dto.js';
 import { DEFAULT_PAGE_SIZE } from './publications.config.js';
 import { PublicationsService, type PublicationDetail, type PublicationsPage } from './publications.service.js';
+import { PublicCacheInterceptor } from '../../common/public-cache/public-cache.interceptor.js';
 
 /** Routes publiques des publications (cahier § 16.1). Lecture seule. */
+@UseInterceptors(PublicCacheInterceptor)
 @Controller('publications')
 export class PublicationsController {
   constructor(private readonly publications: PublicationsService) {}

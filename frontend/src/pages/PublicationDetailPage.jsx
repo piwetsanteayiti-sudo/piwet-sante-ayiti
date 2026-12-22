@@ -12,17 +12,29 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchPublication } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeEntry } from '../services/api/prerender.js'
+
+/** Données de la fiche au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const entry = routeEntry(params)
+  return entry ? buildData(() => fetchPublication(entry.slug, entry.locale)) : { data: null }
+}
+
+export const clientLoader = clientBuildData
 
 /**
  * Fiche d'une publication (cahier § 8) : catégorie, titre, date et auteurs,
  * résumé, description (texte riche assaini), mots-clés, DOI, licence et
  * téléchargement du PDF. 404 de l'API (absente ou non publiée) : message.
  */
-export default function PublicationDetailPage() {
+export default function PublicationDetailPage({ loaderData }) {
   const { t, i18n } = useTranslation()
   const { lang, slug } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const item = useApiResource((signal) => fetchPublication(slug, locale, { signal }), [slug, locale])
+  const item = useApiResource((signal) => fetchPublication(slug, locale, { signal }), [slug, locale], {
+    initial: loaderData?.data,
+  })
 
   const data = item.status === 'success' ? item.data : null
   const contentLocale = contentLang(data, locale)
@@ -38,8 +50,14 @@ export default function PublicationDetailPage() {
 
   return (
     <div className="container page">
-      <title>{`${pageTitle} | PIWÈT SANTE AYITI`}</title>
-      {description && <meta name="description" content={description} />}
+      <PageMeta
+        title={pageTitle}
+        description={description}
+        image={data?.cover ? { src: data.cover.url, alt: data.cover.alt } : null}
+        type={data ? 'article' : 'website'}
+        publishedTime={data?.publicationDate}
+        noindex={item.status === 'not-found'}
+      />
       <Breadcrumb items={crumbs} />
 
       {item.status === 'loading' && <LoadingState />}
@@ -89,7 +107,13 @@ export default function PublicationDetailPage() {
 
             <aside className="publication-detail__aside" aria-label={t('publications.aboutDocument')}>
               {data.cover && (
-                <img className="publication-detail__cover" src={data.cover.url} alt={data.cover.alt ?? ''} decoding="async" />
+                <img
+                  className="publication-detail__cover"
+                  src={data.cover.url}
+                  alt={data.cover.alt ?? ''}
+                  decoding="async"
+                  fetchPriority="high"
+                />
               )}
               {data.pdf ? (
                 <PdfLink item={data} className="button-cta publication-detail__download">

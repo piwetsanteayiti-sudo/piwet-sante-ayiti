@@ -12,6 +12,16 @@ import { SITE_URL, isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchNews } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeEntry } from '../services/api/prerender.js'
+
+/** Données de la fiche au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const entry = routeEntry(params)
+  return entry ? buildData(() => fetchNews(entry.slug, entry.locale)) : { data: null }
+}
+
+export const clientLoader = clientBuildData
 
 /**
  * Fiche d'une actualité (cahier § 10.1) : date, titre, résumé, couverture,
@@ -19,11 +29,11 @@ import { fetchNews } from '../services/api/content.js'
  * description de la page. 404 de l'API (absente, non publiée ou
  * programmée) : message et retour à la liste.
  */
-export default function NewsDetailPage() {
+export default function NewsDetailPage({ loaderData }) {
   const { t } = useTranslation()
   const { lang, slug } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const item = useApiResource((signal) => fetchNews(slug, locale, { signal }), [slug, locale])
+  const item = useApiResource((signal) => fetchNews(slug, locale, { signal }), [slug, locale], { initial: loaderData?.data })
 
   const data = item.status === 'success' ? item.data : null
   const contentLocale = contentLang(data, locale)
@@ -40,8 +50,14 @@ export default function NewsDetailPage() {
 
   return (
     <div className="container page">
-      <title>{`${pageTitle} | PIWÈT SANTE AYITI`}</title>
-      {description && <meta name="description" content={description} />}
+      <PageMeta
+        title={pageTitle}
+        description={description}
+        image={data?.cover ? { src: data.cover.url, alt: data.cover.alt } : null}
+        type={data ? 'article' : 'website'}
+        publishedTime={data?.publishedAt}
+        noindex={item.status === 'not-found'}
+      />
       <Breadcrumb items={crumbs} />
 
       {item.status === 'loading' && <LoadingState />}
@@ -71,7 +87,7 @@ export default function NewsDetailPage() {
             )}
           </header>
           {data.cover && (
-            <img className="news-detail__cover" src={data.cover.url} alt={data.cover.alt ?? ''} decoding="async" />
+            <img className="news-detail__cover" src={data.cover.url} alt={data.cover.alt ?? ''} decoding="async" fetchPriority="high" />
           )}
           <RichText html={data.body} className="rich-text" lang={contentLocale} />
           <ShareLinks pageUrl={pageUrl} title={data.title} />
