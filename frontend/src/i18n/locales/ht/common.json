@@ -113,13 +113,10 @@
   "about": {
     "empty": "Kontni paj sa a ap pibliye byento.",
     "valuesTitle": "Valè nou yo",
-    "governanceTitle": "Gouvènans nou",
-    "founderTitle": "Fondatè nou"
+    "governanceTitle": "Gouvènans nou"
   },
   "founder": {
-    "eyebrow": "Fondatè enstitisyon an",
     "education": "Fòmasyon akademik",
-    "profileLink": "Wè pwofil konplè li",
     "biography": "Biyografi",
     "externalProfile": "Konsilte pwofil ekstèn li",
     "pending": "Pwofil fondatè a ap valide kounye a, l ap pibliye byento.",

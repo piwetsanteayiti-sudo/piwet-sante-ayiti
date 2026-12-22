@@ -216,24 +216,3 @@
 .contact-social .social-links {
   color: var(--color-green);
 }
-
-.contact-founder {
-  display: flex;
-  gap: var(--space-4);
-  align-items: center;
-}
-
-.contact-founder .founder-portrait {
-  width: 5rem;
-  height: 5rem;
-  flex: none;
-}
-
-.contact-founder p {
-  margin: 0;
-}
-
-.contact-founder__name {
-  font-weight: 700;
-  color: var(--color-heading);
-}

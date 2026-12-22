@@ -3,7 +3,6 @@ import { useTranslation } from 'react-i18next'
 import { ErrorState, LoadingState } from '../components/AsyncState.jsx'
 import { Breadcrumb } from '../components/Breadcrumb.jsx'
 import { RichText } from '../components/RichText.jsx'
-import { FounderCard } from '../components/institution/FounderCard.jsx'
 import { GovernanceChart } from '../components/institution/GovernanceChart.jsx'
 import { ValueIcon } from '../components/institution/ValueIcon.jsx'
 import { contentLang } from '../components/institution/content-lang.js'
@@ -11,7 +10,7 @@ import '../components/institution/institution.css'
 import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
-import { fetchAbout, fetchFounder } from '../services/api/content.js'
+import { fetchAbout } from '../services/api/content.js'
 
 /** Sections numérotées 01, 02, 03 (maquette À propos). */
 const PILLARS = ['histoire', 'mission', 'vision']
@@ -21,8 +20,9 @@ const isAboutEmpty = (about) =>
 
 /**
  * À propos (cahier § 6.1). Seuls les contenus publiés sont affichés : la
- * nature, la gouvernance et le fondateur (« À valider ») restent masqués tant
- * que l'institution ne les a pas validés.
+ * nature et la gouvernance (« À valider ») restent masquées tant que
+ * l'institution ne les a pas validées. Le profil du fondateur n'est présenté
+ * que sur sa page dédiée (décision du 22/12/2026).
  */
 export default function AboutPage() {
   const { t } = useTranslation()
@@ -32,7 +32,6 @@ export default function AboutPage() {
   const about = useApiResource((signal) => fetchAbout(locale, { signal }), [locale], {
     isEmpty: isAboutEmpty,
   })
-  const founder = useApiResource((signal) => fetchFounder(locale, { signal }), [locale])
 
   const crumbs = [
     { label: <T k="nav.home" />, to: localizedPath(locale) },
@@ -63,22 +62,6 @@ export default function AboutPage() {
       </div>
 
       {about.status === 'success' && <AboutContent about={about.data} locale={locale} />}
-
-      {founder.status === 'success' && (
-        <section className="section section--tinted" aria-labelledby="about-founder-title">
-          <div className="container">
-            <h2 id="about-founder-title">
-              <T k="about.founderTitle" />
-            </h2>
-            <FounderCard
-              founder={founder.data}
-              pageLocale={locale}
-              profileHref={localizedPath(locale, 'fondateur')}
-              headingLevel={3}
-            />
-          </div>
-        </section>
-      )}
     </>
   )
 }

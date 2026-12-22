@@ -29,7 +29,8 @@ const FOUNDER = {
   role: 'Fondateur – Président-Directeur Général',
   education: ['Licence en Gestion des Services de Santé', 'Master en Santé publique (en cours)'],
   shortBio: 'Spécialiste en gestion des services de santé.',
-  biography: '<p>Parcours <script>alert(1)</script><a href="javascript:alert(1)">lien</a></p>',
+  biography:
+    '<p>Parcours <script>alert(1)</script><a href="javascript:alert(1)">lien</a></p><ul><li><strong>Clinique et innovation</strong> : cardiologie</li></ul>',
   profileUrl: null,
   locale: 'fr',
   fallback: false,
@@ -111,21 +112,14 @@ describe('HomePage (§ 5)', () => {
     expect(within(newsletter).getByText('Inscription bientôt disponible')).toBeTruthy()
   })
 
-  it('masque le bloc fondateur tant que le profil n’est pas publié (404)', async () => {
-    fetchPage.mockRejectedValue(new Error('réseau'))
-    fetchFounder.mockImplementation(notFound)
-    renderAt('/fr', <HomePage />)
-    await waitFor(() => expect(fetchFounder).toHaveBeenCalled())
-    expect(screen.queryByText(FOUNDER.fullName)).toBeNull()
-  })
-
-  it('affiche le bloc fondateur publié avec le lien vers son profil', async () => {
+  it('n’affiche pas le profil du fondateur : il n’est présenté que sur sa page dédiée', async () => {
     fetchPage.mockRejectedValue(new Error('réseau'))
     fetchFounder.mockResolvedValue(FOUNDER)
     renderAt('/fr', <HomePage />)
-
-    expect(await screen.findByRole('heading', { name: FOUNDER.fullName })).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Voir son profil complet' }).getAttribute('href')).toBe('/fr/fondateur')
+    await waitFor(() => expect(fetchPage).toHaveBeenCalled())
+    expect(fetchFounder).not.toHaveBeenCalled()
+    expect(screen.queryByText(FOUNDER.fullName)).toBeNull()
+    expect(screen.queryByRole('link', { name: 'Voir son profil complet' })).toBeNull()
   })
 })
 
@@ -144,7 +138,8 @@ describe('AboutPage (§ 6.1)', () => {
       'Nos valeurs',
     ])
     expect(within(screen.getByRole('region', { name: 'Nos valeurs' })).getAllByRole('listitem')).toHaveLength(2)
-    // Gouvernance, nature et fondateur non publiés : masqués.
+    // Gouvernance et nature non publiées : masquées ; fondateur jamais présenté ici (page dédiée).
+    expect(fetchFounder).not.toHaveBeenCalled()
     expect(screen.queryByRole('heading', { name: 'Notre gouvernance' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Notre fondateur' })).toBeNull()
   })
@@ -221,6 +216,7 @@ describe('FounderPage (§ 6.2)', () => {
     expect(container.querySelector('script')).toBeNull()
     expect(container.querySelector('a[href^="javascript"]')).toBeNull()
     expect(screen.getByText('Parcours', { exact: false })).toBeTruthy()
+    expect(container.querySelector('.rich-text ul li strong')?.textContent).toBe('Clinique et innovation')
     const portrait = screen.getByRole('img', { name: `Portrait de ${FOUNDER.fullName}` })
     expect(portrait.getAttribute('src')).toMatch(/fondateur-portrait-320.*\.webp/)
   })
