@@ -34,6 +34,13 @@ export default [
       route('compte', 'pages/admin/AdminAccountPage.jsx'),
       route('medias', 'pages/admin/MediaListPage.jsx'),
       route('medias/:id', 'pages/admin/MediaDetailPage.jsx'),
+      route('traductions', 'pages/admin/TranslationsPage.jsx'),
+      route('messages', 'pages/admin/MessagesListPage.jsx'),
+      route('messages/:id', 'pages/admin/MessageDetailPage.jsx'),
+      route('utilisateurs', 'pages/admin/UsersListPage.jsx'),
+      route('utilisateurs/:id', 'pages/admin/UserDetailPage.jsx'),
+      route('journal', 'pages/admin/AuditLogPage.jsx'),
+      route('parametres', 'pages/admin/SettingsPage.jsx'),
       // Contenus éditoriaux (M7, PR C1) : liste et éditeur par ressource ; l'id
       // de route désigne la ressource (useRouteResource).
       ...CONTENT_RESOURCES.flatMap((resource) =>

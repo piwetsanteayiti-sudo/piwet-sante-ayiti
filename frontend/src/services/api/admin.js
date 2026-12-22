@@ -218,3 +218,81 @@ export function describeMediaError(error) {
   }
   return describeAdminError(error)
 }
+
+// ---------------------------------------------------------------------------
+// Gestion (M7 PR D) : messages de contact, utilisateurs, journal et
+// paramètres (Administrateur) ; traductions manquantes (T E A).
+// ---------------------------------------------------------------------------
+
+/** params : { page, limit, status }. */
+export async function listContactMessages(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/contact-messages', { params, signal })
+  return data
+}
+
+export async function fetchContactMessage(id, { signal } = {}) {
+  const { data } = await adminClient.get(`/admin/contact-messages/${encodeId(id)}`, { signal })
+  return data
+}
+
+/** body : { status?, internalNotes? } (seuls champs acceptés par l'API). */
+export async function updateContactMessage(id, body) {
+  const { data } = await adminClient.patch(`/admin/contact-messages/${encodeId(id)}`, body)
+  return data
+}
+
+export async function deleteContactMessage(id) {
+  await adminClient.delete(`/admin/contact-messages/${encodeId(id)}`)
+}
+
+/** params : { page, limit, q }. */
+export async function listAdminUsers(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/users', { params, signal })
+  return data
+}
+
+export async function fetchAdminUser(id, { signal } = {}) {
+  const { data } = await adminClient.get(`/admin/users/${encodeId(id)}`, { signal })
+  return data
+}
+
+/** body : { email, role, displayName? } ; l'API envoie l'e-mail d'invitation. */
+export async function inviteAdminUser(body) {
+  const { data } = await adminClient.post('/admin/users', body)
+  return data
+}
+
+/** body : { role?, isActive?, displayName? }. */
+export async function updateAdminUser(id, body) {
+  const { data } = await adminClient.patch(`/admin/users/${encodeId(id)}`, body)
+  return data
+}
+
+/** params : { page, limit, action, resource, actorId, from, to }. */
+export async function listAuditLogs(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/audit-logs', { params, signal })
+  return data
+}
+
+export async function fetchAdminSettings({ signal } = {}) {
+  const { data } = await adminClient.get('/admin/settings', { signal })
+  return data
+}
+
+/** body : { siteName?, defaultLocale?, email?, phones? }. */
+export async function updateAdminSettings(body) {
+  const { data } = await adminClient.patch('/admin/settings', body)
+  return data
+}
+
+/** body : { url?, sortOrder?, visible? } ; url null retire le lien. */
+export async function updateSocialLink(network, body) {
+  const { data } = await adminClient.patch(`/admin/settings/social-links/${encodeURIComponent(network)}`, body)
+  return data
+}
+
+/** params : { page, limit, resource }. */
+export async function listTranslationGaps(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/translations', { params, signal })
+  return data
+}

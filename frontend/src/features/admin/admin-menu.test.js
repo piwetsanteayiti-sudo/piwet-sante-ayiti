@@ -30,6 +30,11 @@ describe('menu par rôle (matrice-permissions.md)', () => {
       'news',
       'partnerships',
       'media',
+      'translations',
+      'messages',
+      'users',
+      'audit',
+      'settings',
       'account',
     ])
   })

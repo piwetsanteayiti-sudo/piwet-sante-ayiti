@@ -113,7 +113,9 @@
     "messages": "Messages de contact",
     "loading": "Chargement…",
     "error": "Les données n’ont pas pu être chargées.",
-    "retry": "Réessayer"
+    "retry": "Réessayer",
+    "seeTranslations": "Voir les traductions manquantes",
+    "seeMessages": "Voir les nouveaux messages"
   },
   "status": {
     "draft": "Brouillon",
@@ -306,7 +308,9 @@
     "tooManyItems": "{{items}} éléments au maximum.",
     "itemTooLong": "Chaque élément : {{itemMax}} caractères au maximum.",
     "form": "Corrigez les champs signalés.",
-    "media": "Média invalide : choisissez-en un dans la liste."
+    "media": "Média invalide : choisissez-en un dans la liste.",
+    "email": "Adresse e-mail invalide.",
+    "phone": "Numéro invalide (chiffres, espaces, +, parenthèses, points, tirets)."
   },
   "hints": {
     "slug": "Minuscules, chiffres et tirets ; {{max}} caractères au maximum.",
@@ -405,6 +409,94 @@
       "pdfTooLarge": "PDF trop volumineux (20 Mo au plus).",
       "tooLarge": "Fichier trop volumineux.",
       "refused": "Fichier refusé"
+    }
+  },
+  "manage": {
+    "adminOnly": "Cet écran est réservé à l’Administrateur.",
+    "messagesIntro": "Messages reçus par le formulaire de contact. Données personnelles : à ne pas copier hors de l’administration.",
+    "noMessages": "Aucun message.",
+    "reference": "Référence",
+    "receivedAt": "Reçu le",
+    "sender": "Expéditeur",
+    "email": "Adresse e-mail",
+    "organization": "Organisation",
+    "subject": "Objet",
+    "language": "Langue",
+    "handledAt": "Traité le",
+    "message": "Message",
+    "messageTitle": "Message {{reference}}",
+    "messageContent": "Message reçu",
+    "handling": "Traitement",
+    "internalNotes": "Notes internes",
+    "messageStatus": {
+      "new": "Nouveau",
+      "in_progress": "En cours",
+      "handled": "Traité",
+      "archived": "Archivé"
+    },
+    "subjects": {
+      "general": "Demande générale",
+      "partnership": "Partenariat",
+      "technical-assistance": "Assistance technique",
+      "other": "Autre"
+    },
+    "deleteMessageTitle": "Suppression",
+    "deleteMessageWarning": "À réserver aux demandes de la personne concernée : la suppression est définitive. Sinon, archivez le message ; la purge planifiée l’effacera à la fin de sa durée de conservation.",
+    "deleteMessage": "Supprimer ce message",
+    "deleteMessageConfirm": "Supprimer définitivement ce message ?",
+    "searchUsers": "Rechercher par e-mail ou nom",
+    "active": "État",
+    "yes": "Actif",
+    "inactive": "Désactivé",
+    "lastSignIn": "Dernière connexion",
+    "never": "Jamais",
+    "noEmail": "(sans adresse)",
+    "you": "vous",
+    "createdAt": "Créé le",
+    "inviteTitle": "Inviter un utilisateur",
+    "inviteIntro": "La personne reçoit un e-mail pour choisir son mot de passe. La double authentification sera exigée pour le rôle Administrateur.",
+    "invite": "Envoyer l’invitation",
+    "accessTitle": "Rôle et accès",
+    "selfNotice": "C’est votre compte : vous ne pouvez pas modifier votre propre rôle ni le désactiver.",
+    "activeAccount": "Compte actif",
+    "deactivateConfirm": "Désactiver ce compte ? La personne ne pourra plus se connecter. Le compte n’est pas supprimé et peut être réactivé.",
+    "deactivateYes": "Oui, désactiver",
+    "auditIntro": "Actions sensibles enregistrées automatiquement par l’API. Le journal ne se modifie pas.",
+    "noAudit": "Aucune entrée ne correspond.",
+    "action": "Action",
+    "resource": "Type de contenu",
+    "allResources": "Tous les types",
+    "actor": "Auteur",
+    "allActors": "Tous les auteurs",
+    "system": "Système",
+    "from": "Du",
+    "to": "Au",
+    "date": "Date",
+    "details": "Détails",
+    "siteTitle": "Informations du site",
+    "siteName": "Nom du site",
+    "defaultLocale": "Langue par défaut",
+    "publicEmail": "E-mail public",
+    "phones": "Téléphones",
+    "socialTitle": "Réseaux sociaux",
+    "socialIntro": "Adresse https du profil ; vider l’adresse retire le lien du site.",
+    "socialUrl": "Adresse du profil",
+    "visible": "Afficher sur le site",
+    "saveNetwork": "Enregistrer ({{network}})",
+    "networks": {
+      "facebook": "Facebook",
+      "instagram": "Instagram",
+      "x": "X",
+      "tiktok": "TikTok",
+      "linkedin": "LinkedIn"
+    },
+    "translationsIntro": "Contenus non archivés auxquels il manque au moins une langue.",
+    "content": "Contenu",
+    "missingLocales": "Langues manquantes",
+    "hints": {
+      "notes": "Visibles seulement dans l’administration ({{max}} caractères au plus).",
+      "active": "Un compte désactivé ne peut plus se connecter ; il reste dans le journal.",
+      "phones": "Un numéro par ligne, {{max}} au plus (ex. +509 33 84 6346)."
     }
   }
 }

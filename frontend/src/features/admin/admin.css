@@ -761,7 +761,7 @@
   align-content: start;
   grid-template-columns: max-content 1fr;
   gap: var(--space-2) var(--space-4);
-  margin: 0;
+  margin: 0 0 var(--space-6);
 }
 
 .admin-media-facts dt {
@@ -776,4 +776,92 @@
   .admin-media-detail {
     grid-template-columns: 1fr;
   }
+}
+
+/* Gestion (M7 PR D) */
+.admin-message-body {
+  max-width: 70ch;
+  padding: var(--space-4);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--color-gray-light);
+  border-radius: var(--radius);
+}
+
+.admin-badge--msg-new {
+  background: var(--color-pink-light);
+  color: var(--color-pink-strong);
+}
+
+.admin-badge--msg-in_progress {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}
+
+.admin-badge--msg-handled {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.admin-badge--msg-archived {
+  background: var(--color-gray-light);
+  color: var(--color-text);
+}
+
+.admin-audit-details {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.admin-audit-details div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.admin-audit-details dt {
+  font-weight: 600;
+}
+
+.admin-audit-details dt::after {
+  content: ' :';
+}
+
+.admin-audit-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-social-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 8rem) auto auto;
+  gap: var(--space-3) var(--space-4);
+  align-items: end;
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-social-row h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.admin-social-row > .admin-alert {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 48rem) {
+  .admin-social-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.admin-field--check {
+  flex-wrap: wrap;
+}
+
+.admin-field--check .admin-field__hint {
+  flex-basis: 100%;
 }
