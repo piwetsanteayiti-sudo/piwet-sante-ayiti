@@ -167,7 +167,7 @@ export class MediaService {
   }
 
   // ---------------------------------------------------------------------------
-  // Utilisé par les contenus (publications)
+  // Utilisé par les contenus (publications, actualités)
   // ---------------------------------------------------------------------------
 
   /** Médias par identifiant (lecture interne, colonnes explicites). */
@@ -216,6 +216,30 @@ export class MediaService {
       throw error;
     }
     return moved;
+  }
+
+  /**
+   * Le média sert-il à un contenu publié (programmé compris), hors le contenu
+   * `except` ? Sert à ne pas ramener dans le bucket privé un fichier encore
+   * affiché ailleurs (M15). Liste : toutes les colonnes qui référencent
+   * media_assets (0006, 0008).
+   */
+  async isUsedByPublished(mediaId: string, except: { table: 'publications' | 'news'; id: string }): Promise<boolean> {
+    const references: [table: string, column: string][] = [
+      ['publications', 'pdf_id'],
+      ['publications', 'cover_id'],
+      ['news', 'cover_id'],
+      ['expertise_domains', 'image_id'],
+      ['founder_profile', 'portrait_id'],
+    ];
+    for (const [table, column] of references) {
+      let query = this.supabase.from(table).select('id').eq('status', 'published').eq(column, mediaId);
+      if (table === except.table) query = query.neq('id', except.id);
+      const { data, error } = await query.limit(1);
+      if (error) throw toHttpError(error);
+      if (data && data.length > 0) return true;
+    }
+    return false;
   }
 
   /** Ramène des fichiers dans le bucket privé (dépublication, archivage). */

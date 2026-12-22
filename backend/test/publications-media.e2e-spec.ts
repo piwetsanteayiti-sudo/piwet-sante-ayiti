@@ -491,6 +491,13 @@ describe('Module M3 — Publications et médias (e2e)', () => {
       expect(mediaRow(MEDIA.coverPublic).bucket).toBe('public-site-media');
     });
 
+    it('une couverture encore utilisée par une actualité publiée reste publique', async () => {
+      db.rows('news').push({ id: 'n1', slug: 'n', status: 'published', cover_id: MEDIA.coverPublic, published_at: PAST });
+      await http().patch(`${adm}/${ID.published}/status`).set('Authorization', await as('admin')).send({ status: 'draft' }).expect(200);
+      expect(mediaRow(MEDIA.pdfPublic).bucket).toBe('private-editorial');
+      expect(mediaRow(MEDIA.coverPublic).bucket).toBe('public-site-media');
+    });
+
     it('changer le PDF d’une publication en ligne → 409', async () => {
       await http().patch(`${adm}/${ID.published}`).set('Authorization', await as('editor')).send({ pdfId: MEDIA.pdfFree }).expect(409);
       expect(pubRow(ID.published).pdf_id).toBe(MEDIA.pdfPublic);

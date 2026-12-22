@@ -1,7 +1,7 @@
 import { ConflictException, ForbiddenException, Inject, Injectable, Logger } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { EditorialStore, type EditorialRow, type PageMeta } from '../../common/editorial-store.js';
-import { REFERENCE_LOCALE, toHttpError, type ContentStatus } from '../../common/editorial.js';
+import { REFERENCE_LOCALE, type ContentStatus } from '../../common/editorial.js';
 import type { Locale } from '../../common/locale.js';
 import type { AdminContext } from '../../common/request-context.js';
 import { sanitizeRichText } from '../../common/sanitize.js';
@@ -92,7 +92,7 @@ export class AdminPublicationsService {
   private readonly store: EditorialStore<AdminRow>;
 
   constructor(
-    @Inject(SUPABASE_CLIENT) private readonly supabase: SupabaseClient,
+    @Inject(SUPABASE_CLIENT) supabase: SupabaseClient,
     audit: AuditService,
     private readonly media: MediaService,
   ) {
@@ -188,7 +188,7 @@ export class AdminPublicationsService {
     const release: MediaRow[] = [];
     for (const id of ids) {
       const file = media.get(id);
-      if (file && !(await this.isUsedElsewhere(id, row.id))) release.push(file);
+      if (file && !(await this.media.isUsedByPublished(id, { table: 'publications', id: row.id }))) release.push(file);
     }
     try {
       await this.media.unpublish(admin, release);
@@ -196,22 +196,6 @@ export class AdminPublicationsService {
       this.logger.error(`Fichiers de la publication ${row.id} restés publics`);
       throw error;
     }
-  }
-
-  /** Le média sert-il à un autre contenu publié (publication, domaine, fondateur) ? */
-  private async isUsedElsewhere(mediaId: string, publicationId: string): Promise<boolean> {
-    const checks = [
-      this.supabase.from('publications').select('id').eq('status', 'published').neq('id', publicationId).eq('pdf_id', mediaId).limit(1),
-      this.supabase.from('publications').select('id').eq('status', 'published').neq('id', publicationId).eq('cover_id', mediaId).limit(1),
-      this.supabase.from('expertise_domains').select('id').eq('status', 'published').eq('image_id', mediaId).limit(1),
-      this.supabase.from('founder_profile').select('id').eq('status', 'published').eq('portrait_id', mediaId).limit(1),
-    ];
-    for (const check of checks) {
-      const { data, error } = await check;
-      if (error) throw toHttpError(error);
-      if (data && data.length > 0) return true;
-    }
-    return false;
   }
 
   /** Couverture : une image ; PDF : un PDF. Média absent ou d'un autre type : 409. */

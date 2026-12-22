@@ -25,6 +25,7 @@ const RELATIONS: Record<string, string> = {
   publication_translations: 'publication_id',
   partnership_translations: 'type_id',
   partnership_axis_translations: 'axis_id',
+  news_translations: 'news_id',
 };
 
 /** Valeurs par défaut des colonnes (DEFAULT de la migration) utiles aux tests. */
@@ -45,6 +46,7 @@ const RESTRICT: Record<string, [string, string][]> = {
     ['publications', 'cover_id'],
     ['expertise_domains', 'image_id'],
     ['founder_profile', 'portrait_id'],
+    ['news', 'cover_id'],
   ],
 };
 
@@ -69,6 +71,8 @@ const UNIQUE: Record<string, string[][]> = {
   partnership_translations: [['type_id', 'locale']],
   partnership_axis_translations: [['axis_id', 'locale']],
   contact_messages: [['reference']],
+  news: [['slug']],
+  news_translations: [['news_id', 'locale']],
 };
 
 export class MemoryDb {
@@ -93,6 +97,7 @@ export class MemoryDb {
           const matched = this.match(query);
           for (const row of matched) {
             if (query.table === 'publications') this.assertPublishable({ ...row, ...query.payload });
+            if (query.table === 'news') this.assertNewsPublishable({ ...row, ...query.payload });
             this.assertUnique(query.table, { ...row, ...query.payload, __self: row });
             Object.assign(row, query.payload, { updated_at: new Date().toISOString() });
           }
@@ -168,6 +173,19 @@ export class MemoryDb {
     const fr = this.rows('publication_translations').some((t) => t.publication_id === row.id && t.locale === 'fr');
     if (!pdf || pdf.bucket !== 'public-publications' || (cover && cover.bucket !== 'public-site-media') || !fr) {
       throw { code: '23514', message: 'publication : PDF absent du bucket public-publications' };
+    }
+  }
+
+  /**
+   * Garde-fou de 0008 (private.check_news_publishable) : actualité publiée
+   * refusée sans titre FR ou avec une couverture hors de public-site-media.
+   */
+  private assertNewsPublishable(row: Row): void {
+    if (row.status !== 'published') return;
+    const cover = row.cover_id ? this.rows('media_assets').find((m) => m.id === row.cover_id) : null;
+    const fr = this.rows('news_translations').some((t) => t.news_id === row.id && t.locale === 'fr');
+    if ((row.cover_id && cover?.bucket !== 'public-site-media') || !fr) {
+      throw { code: '23514', message: 'actualité : traduction française requise' };
     }
   }
 
