@@ -6,8 +6,8 @@
  * NestJS et sans fichier .env :
  *   1. PGlite (PostgreSQL en mémoire) applique les migrations de
  *      supabase/migrations/ : les contenus affichés sont ceux des migrations ;
- *   2. une petite API locale, en lecture seule, sert les routes publiques
- *      GET /api/v1/... avec les mêmes formes de réponse et les mêmes règles
+ *   2. une petite API locale sert les routes publiques GET /api/v1/... et
+ *      POST /api/v1/contact (message gardé en mémoire), avec les mêmes formes de réponse et les mêmes règles
  *      que le backend : contenus publiés seulement (status = 'published' et
  *      published_at <= now()), colonnes explicites, repli sur le français
  *      signalé (locale, fallback), 404 pour un contenu absent ou non publié ;
@@ -15,7 +15,9 @@
  *      cette API (variable passée au processus, aucun fichier écrit).
  *
  * Réservé au développement : l'API écoute sur 127.0.0.1 uniquement, ne sert
- * aucune route d'écriture ni d'administration, et la base disparaît à l'arrêt.
+ * aucune route d'administration ; sa seule écriture est POST /contact (mêmes
+ * validations et même limite de débit que l'API), et la base disparaît à
+ * l'arrêt.
  * Elle ne remplace pas le backend : en production, le site appelle l'API
  * NestJS (CLAUDE.md, règle 3).
  *
@@ -25,6 +27,7 @@
  *   npm run dev:demo -- --port 5180     options transmises à react-router dev
  */
 import { spawn } from 'node:child_process'
+import { randomBytes } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -250,6 +253,18 @@ function createHandlers(db) {
   const expertise = catalog('expertise_domains', 'expertise_translations', 'domain_id', 'name', 'name')
   const services = catalog('services', 'service_translations', 'service_id', 'title', 'title')
 
+  // Partenariats (M5) : types et axes publiés, description courte en texte brut.
+  async function partnershipList(table, translationTable, foreignKey, labelColumn, locale) {
+    const list = await rows(`select c.slug, c.icon,
+        ${translations(translationTable, foreignKey, 'c', ['locale', labelColumn, 'description'])} as translations
+      from public.${table} c where ${PUBLISHED('c')} order by c.sort_order`)
+    return list.flatMap((row) => {
+      const t = pickTranslation(row.translations, locale)
+      if (!t) return []
+      return [{ slug: row.slug, icon: row.icon, [labelColumn]: t[labelColumn], description: t.description, locale: t.locale, fallback: t.fallback }]
+    })
+  }
+
   return {
     async 'site-settings'() {
       const [settings] = await rows(
@@ -333,7 +348,105 @@ function createHandlers(db) {
     expertise,
     services,
     publications,
+
+    async partnerships(locale) {
+      return {
+        types: await partnershipList('partnership_types', 'partnership_translations', 'type_id', 'name', locale),
+        axes: await partnershipList('partnership_axes', 'partnership_axis_translations', 'axis_id', 'title', locale),
+      }
+    },
+
+    /** POST /contact : message enregistré dans PGlite (en mémoire, perdu à l'arrêt de la démo). */
+    async contact(message) {
+      if (message.website) return { reference: `C-${randomBytes(4).toString('hex').toUpperCase()}` }
+      const [row] = await rows(
+        `insert into private.contact_messages (full_name, email, organization, subject, message, locale)
+         values ($1, $2, $3, $4, $5, $6) returning reference`,
+        [message.fullName, message.email, message.organization, message.subject, message.message, message.locale],
+      )
+      console.log(`[démo] message de contact enregistré (${row.reference})`)
+      return { reference: row.reference }
+    },
   }
+}
+
+// -----------------------------------------------------------------------------
+// POST /contact : mêmes règles que CreateContactMessageDto (backend)
+// -----------------------------------------------------------------------------
+
+const CONTACT_SUBJECTS = ['general', 'partnership', 'technical-assistance', 'other']
+const CONTACT_FIELDS = new Set(['fullName', 'email', 'organization', 'subject', 'message', 'locale', 'website'])
+const MAX_BODY_BYTES = 16 * 1024
+// oxlint-disable-next-line no-control-regex
+const SINGLE_LINE = /^[^\u0000-\u001f\u007f]*$/
+// oxlint-disable-next-line no-control-regex
+const MULTI_LINE = /^[^\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]*$/
+
+function validateContact(body) {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'Corps invalide')
+  for (const key of Object.keys(body)) {
+    if (!CONTACT_FIELDS.has(key)) throw new HttpError(400, `property ${key} should not exist`)
+  }
+  const text = (key, min, max, pattern) => {
+    const value = typeof body[key] === 'string' ? body[key].trim() : null
+    if (value === null || value.length < min || value.length > max || !pattern.test(value)) {
+      throw new HttpError(400, `${key} invalide`)
+    }
+    return value
+  }
+  const email = text('email', 3, 254, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/)
+  const subject = body.subject ?? 'general'
+  if (!CONTACT_SUBJECTS.includes(subject)) throw new HttpError(400, 'subject invalide')
+  if (!LOCALES.includes(body.locale)) throw new HttpError(400, 'locale invalide')
+  if (body.website !== undefined && (typeof body.website !== 'string' || body.website.length > 200)) {
+    throw new HttpError(400, 'website invalide')
+  }
+  return {
+    fullName: text('fullName', 2, 150, SINGLE_LINE),
+    email,
+    organization: text('organization', 2, 200, SINGLE_LINE),
+    subject,
+    message: text('message', 20, 3000, MULTI_LINE),
+    locale: body.locale,
+    website: body.website,
+  }
+}
+
+/** Limite de débit de POST /contact, comme l'API : 5 envois par minute (ici pour tout le poste). */
+const contactHits = []
+function checkContactRate() {
+  const now = Date.now()
+  while (contactHits.length && now - contactHits[0] > 60_000) contactHits.shift()
+  if (contactHits.length >= 5) throw new HttpError(429, 'ThrottlerException: Too Many Requests')
+  contactHits.push(now)
+}
+
+function readJson(req) {
+  return new Promise((resolve, reject) => {
+    if (!/^application\/json\b/.test(req.headers['content-type'] ?? '')) {
+      reject(new HttpError(415, 'JSON attendu'))
+      return
+    }
+    let size = 0
+    const chunks = []
+    req.on('data', (chunk) => {
+      size += chunk.length
+      if (size > MAX_BODY_BYTES) {
+        reject(new HttpError(413, 'Corps trop volumineux'))
+        req.destroy()
+        return
+      }
+      chunks.push(chunk)
+    })
+    req.on('end', () => {
+      try {
+        resolve(JSON.parse(Buffer.concat(chunks).toString('utf8')))
+      } catch {
+        reject(new HttpError(400, 'JSON invalide'))
+      }
+    })
+    req.on('error', reject)
+  })
 }
 
 // -----------------------------------------------------------------------------
@@ -397,6 +510,7 @@ async function route(handlers, url, locale) {
   if ((match = path.match(/^\/pages\/([^/]+)$/))) return handlers.page(checkSlug(match[1]), locale)
   if (path === '/about') return handlers.about(locale)
   if (path === '/founder') return handlers.founder(locale)
+  if (path === '/partnerships') return handlers.partnerships(locale)
   if (path === '/publications') return handlers.publications.list(parseCatalogQuery(url, locale))
   if ((match = path.match(/^\/publications\/([^/]+)$/))) return handlers.publications.get(checkSlug(match[1]), locale)
   for (const name of ['expertise', 'services']) {
@@ -425,14 +539,27 @@ function startApi(handlers) {
       res.end(JSON.stringify(body))
     }
     if (req.method === 'OPTIONS') {
-      res.setHeader('Access-Control-Allow-Methods', 'GET')
-      res.setHeader('Access-Control-Allow-Headers', 'Accept')
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST')
+      res.setHeader('Access-Control-Allow-Headers', 'Accept, Content-Type')
       res.statusCode = 204
       return res.end()
     }
-    if (req.method !== 'GET') return send(405, { statusCode: 405, message: 'Méthode non autorisée (démo en lecture seule)' })
 
     const url = new URL(req.url, `http://${HOST}`)
+    // Seule écriture de la démo : le formulaire de contact (M5).
+    if (req.method === 'POST' && url.pathname === '/api/v1/contact' && url.search === '') {
+      try {
+        checkContactRate()
+        const message = validateContact(await readJson(req))
+        return send(201, await handlers.contact(message))
+      } catch (error) {
+        if (error instanceof HttpError) return send(error.status, { statusCode: error.status, message: error.message })
+        console.error('[démo] erreur interne (contact)')
+        return send(500, { statusCode: 500, message: 'Une erreur interne est survenue. Merci de réessayer plus tard.' })
+      }
+    }
+    if (req.method !== 'GET') return send(405, { statusCode: 405, message: 'Méthode non autorisée (démo : GET et POST /contact seulement)' })
+
     try {
       const locale = parseQuery(url)
       send(200, await route(handlers, url, locale))
@@ -470,7 +597,7 @@ try {
 }
 const apiUrl = `http://localhost:${PORT}/api/v1`
 console.log(`[démo] ${files.length} migrations appliquées dans PGlite (${Date.now() - started} ms)`)
-console.log(`[démo] API locale en lecture seule : ${apiUrl}`)
+console.log(`[démo] API locale (lecture, et POST /contact en mémoire) : ${apiUrl}`)
 
 const stop = async (code = 0) => {
   server.close()

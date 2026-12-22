@@ -70,3 +70,19 @@ join pg_namespace n on n.oid = p.pronamespace
 cross join (select rolname from pg_roles where rolname in ('anon', 'authenticated')) r
 where n.nspname = 'public'
   and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
+
+-- 10. Fonctions du schéma private exécutables par anon ou authenticated
+--     (purge des messages, garde-fous : réservées à l'API, service_role)
+select p.proname, r.rolname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+cross join (select rolname from pg_roles where rolname in ('anon', 'authenticated')) r
+where n.nspname = 'private'
+  and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
+
+-- 11. Colonnes de contact_messages évoquant des données de santé (§ 17.4, M22)
+select column_name
+from information_schema.columns
+where table_schema = 'private'
+  and table_name = 'contact_messages'
+  and column_name ~* '(sante|health|medic|diagnos|patient|symptom|traitement|treatment|ip_address)';

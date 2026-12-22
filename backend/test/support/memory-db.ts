@@ -23,6 +23,19 @@ const RELATIONS: Record<string, string> = {
   expertise_translations: 'domain_id',
   service_translations: 'service_id',
   publication_translations: 'publication_id',
+  partnership_translations: 'type_id',
+  partnership_axis_translations: 'axis_id',
+};
+
+/** Valeurs par défaut des colonnes (DEFAULT de la migration) utiles aux tests. */
+const DEFAULTS: Record<string, () => Row> = {
+  contact_messages: () => ({
+    reference: `C-${randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`,
+    status: 'new',
+    handled_at: null,
+    handled_by: null,
+    internal_notes: null,
+  }),
 };
 
 /** Clés étrangères ON DELETE RESTRICT simulées (code 23503). */
@@ -51,6 +64,11 @@ const UNIQUE: Record<string, string[][]> = {
   publications: [['slug']],
   publication_translations: [['publication_id', 'locale']],
   media_assets: [['bucket', 'path']],
+  partnership_types: [['slug']],
+  partnership_axes: [['slug']],
+  partnership_translations: [['type_id', 'locale']],
+  partnership_axis_translations: [['axis_id', 'locale']],
+  contact_messages: [['reference']],
 };
 
 export class MemoryDb {
@@ -102,7 +120,7 @@ export class MemoryDb {
 
   private insert(table: string, payload: Row): Row {
     const now = new Date().toISOString();
-    const row: Row = { id: randomUUID(), created_at: now, updated_at: now, ...payload };
+    const row: Row = { id: randomUUID(), created_at: now, updated_at: now, ...DEFAULTS[table]?.(), ...payload };
     this.assertUnique(table, row);
     this.rows(table).push(row);
     return row;

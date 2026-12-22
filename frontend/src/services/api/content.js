@@ -383,3 +383,89 @@ export async function fetchPublications({ locale, category, year, q, page, limit
 export async function fetchPublication(slug, locale, { signal } = {}) {
   return parsePublication(await getContent(`/publications/${encodeURIComponent(slug)}`, { locale }, signal))
 }
+
+// -----------------------------------------------------------------------------
+// Module M5 : partenariats et formulaire de contact
+// -----------------------------------------------------------------------------
+
+/** Type de partenaire ou axe : libellé `name` ou `title` ramené à `label`. */
+function parsePartnershipEntry(data, labelField) {
+  if (!isPlainObject(data) || !isString(data.slug) || !isString(data[labelField])) {
+    throw new InvalidApiResponseError('/partnerships')
+  }
+  return {
+    slug: data.slug,
+    icon: optionalString(data.icon),
+    label: data[labelField],
+    description: optionalString(data.description),
+    ...parseLocalized(data),
+  }
+}
+
+export function parsePartnerships(data) {
+  if (!isPlainObject(data) || !Array.isArray(data.types) || !Array.isArray(data.axes)) {
+    throw new InvalidApiResponseError('/partnerships')
+  }
+  return {
+    types: parseList(data.types, (item) => parsePartnershipEntry(item, 'name')),
+    axes: parseList(data.axes, (item) => parsePartnershipEntry(item, 'title')),
+  }
+}
+
+/** GET /partnerships?locale= : types de partenaires et axes de collaboration publiés. */
+export async function fetchPartnerships(locale, { signal } = {}) {
+  return parsePartnerships(await getContent('/partnerships', { locale }, signal))
+}
+
+/** Objets du formulaire (liste fermée, migration 0007). */
+export const CONTACT_SUBJECTS = ['general', 'partnership', 'technical-assistance', 'other']
+
+/** Bornes du formulaire, identiques au DTO de l'API (cahier § 9.3). */
+export const CONTACT_LIMITS = {
+  fullName: { min: 2, max: 150 },
+  email: { max: 254 },
+  organization: { min: 2, max: 200 },
+  message: { min: 20, max: 3000 },
+}
+
+const REFERENCE_PATTERN = /^C-[0-9A-F]{8}$/
+
+/** Envoi refusé par l'API (400) : un champ n'a pas passé la validation. */
+export class ContactRejectedError extends Error {
+  constructor() {
+    super('Message refusé par l’API')
+    this.name = 'ContactRejectedError'
+  }
+}
+
+/** Trop d'envois depuis cette adresse (429). */
+export class ContactRateLimitError extends Error {
+  constructor() {
+    super('Trop d’envois, réessayer plus tard')
+    this.name = 'ContactRateLimitError'
+  }
+}
+
+/**
+ * POST /contact. Le champ piège `website` est toujours envoyé (vide pour une
+ * personne). Renvoie la référence courte à afficher. Erreurs : 400 →
+ * ContactRejectedError, 429 → ContactRateLimitError, autres → erreur réseau
+ * ou serveur (le formulaire garde la saisie).
+ */
+export async function sendContactMessage({ fullName, email, organization, subject, message, locale, website = '' }) {
+  if (!apiClient.defaults.baseURL) throw new ApiNotConfiguredError()
+  const body = { fullName, email, organization, subject, message, locale }
+  if (website) body.website = website
+  let data
+  try {
+    ;({ data } = await apiClient.post('/contact', body, { headers: { 'Content-Type': 'application/json' } }))
+  } catch (error) {
+    if (error?.response?.status === 400) throw new ContactRejectedError()
+    if (error?.response?.status === 429) throw new ContactRateLimitError()
+    throw error
+  }
+  if (!isPlainObject(data) || !isString(data.reference) || !REFERENCE_PATTERN.test(data.reference)) {
+    throw new InvalidApiResponseError('/contact')
+  }
+  return { reference: data.reference }
+}

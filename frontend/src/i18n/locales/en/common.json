@@ -207,5 +207,82 @@
   "units": {
     "kb": "{{value}} KB",
     "mb": "{{value}} MB"
+  },
+  "partnerships": {
+    "lead": "Let's work together for lasting solutions and a stronger health system in Haiti.",
+    "empty": "Information about our partnerships will be available soon.",
+    "typesTitle": "Our partners",
+    "typesText": "We work with public institutions, international organizations, universities, hospitals, NGOs and private-sector actors to strengthen the health system in Haiti.",
+    "axesTitle": "Areas of collaboration",
+    "axesText": "Join us in research, advisory, training and innovation initiatives for a more equitable, accessible and resilient health system.",
+    "ctaTitle": "Let's collaborate to improve health",
+    "ctaText": "Tell us about your organization and your project: our team will get back to you.",
+    "cta": "Become a partner"
+  },
+  "contact": {
+    "lead": "A question, a partnership proposal or a need for assistance? Write to us.",
+    "formTitle": "Contact us",
+    "formIntro": "Describe your question, your partnership proposal or your need for assistance. We will reply by email.",
+    "detailsTitle": "Our contact details",
+    "emailLabel": "Email address",
+    "phonesLabel": "Phone numbers",
+    "socialLabel": "Follow us on social media",
+    "subjects": {
+      "general": "General question",
+      "partnership": "Partnership proposal",
+      "technical-assistance": "Technical assistance request",
+      "other": "Other"
+    },
+    "form": {
+      "requiredNote": "All fields marked with an asterisk (*) are required.",
+      "fullName": "Full name",
+      "email": "Email address",
+      "organization": "Organization",
+      "organizationHint": "Name of your institution or organization.",
+      "subject": "Subject",
+      "message": "Message",
+      "messageHint": "Between 20 and 3,000 characters.",
+      "healthNotice": "This form is for institutional communication. Do not include any health data, patient records or medical information.",
+      "count": "{{count}} / {{max}} characters",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errorPrefix": "Error:",
+      "errorsTitle_one": "The form contains {{count}} error",
+      "errorsTitle_other": "The form contains {{count}} errors",
+      "successTitle": "Message sent",
+      "successText": "Thank you, your message has been received. Our team will reply by email.",
+      "reference": "Your message reference:",
+      "another": "Send another message",
+      "rateLimit": "You have sent several messages in a short time. Please wait a minute before trying again.",
+      "rejected": "The message could not be saved: check the fields and try again.",
+      "failed": "The message could not be sent. Check your connection and try again: what you typed has been kept."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Enter your full name.",
+        "tooShort": "Your full name must be at least {{min}} characters long.",
+        "tooLong": "Your full name must be at most {{max}} characters long.",
+        "invalid": "Your full name contains characters that are not allowed."
+      },
+      "email": {
+        "required": "Enter your email address.",
+        "email": "Enter a valid email address, for example name@example.org."
+      },
+      "organization": {
+        "required": "Enter the name of your organization.",
+        "tooShort": "The organization name must be at least {{min}} characters long.",
+        "tooLong": "The organization name must be at most {{max}} characters long.",
+        "invalid": "The organization name contains characters that are not allowed."
+      },
+      "subject": {
+        "required": "Choose the subject of your message."
+      },
+      "message": {
+        "required": "Write your message.",
+        "tooShort": "The message must be at least {{min}} characters long.",
+        "tooLong": "The message must be at most {{max}} characters long.",
+        "invalid": "The message contains characters that are not allowed."
+      }
+    }
   }
 }

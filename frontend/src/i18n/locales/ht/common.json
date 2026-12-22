@@ -207,5 +207,82 @@
   "units": {
     "kb": "{{value}} Ko",
     "mb": "{{value}} Mo"
+  },
+  "partnerships": {
+    "lead": "Ann travay ansanm pou solisyon dirab ak yon sistèm sante pi solid ann Ayiti.",
+    "empty": "Enfòmasyon sou patenarya nou yo ap disponib byento.",
+    "typesTitle": "Patnè nou yo",
+    "typesText": "Nou kolabore ak enstitisyon piblik, òganizasyon entènasyonal, inivèsite, lopital, ONG ak aktè sektè prive pou ranfòse sistèm sante ann Ayiti.",
+    "axesTitle": "Aks kolaborasyon",
+    "axesText": "Vin jwenn nou nan inisyativ rechèch, konsèy, fòmasyon ak inovasyon pou yon sistèm sante ki pi ekitab, aksesib e ki reziste.",
+    "ctaTitle": "Ann kolabore pou amelyore sante",
+    "ctaText": "Prezante nou òganizasyon ou ak pwojè ou : ekip nou an ap reponn ou.",
+    "cta": "Vin patnè"
+  },
+  "contact": {
+    "lead": "Ou gen yon kesyon, yon pwopozisyon patenarya oswa yon bezwen asistans ? Ekri nou.",
+    "formTitle": "Kontakte nou",
+    "formIntro": "Eksplike kesyon ou, pwopozisyon patenarya ou oswa bezwen asistans ou. N ap reponn ou pa imèl.",
+    "detailsTitle": "Kowòdone nou",
+    "emailLabel": "Adrès imèl",
+    "phonesLabel": "Telefòn",
+    "socialLabel": "Swiv nou sou rezo sosyal yo",
+    "subjects": {
+      "general": "Kesyon jeneral",
+      "partnership": "Pwopozisyon patenarya",
+      "technical-assistance": "Demann asistans teknik",
+      "other": "Lòt"
+    },
+    "form": {
+      "requiredNote": "Tout chan ki gen yon zetwal (*) obligatwa.",
+      "fullName": "Non konplè",
+      "email": "Adrès imèl",
+      "organization": "Òganizasyon",
+      "organizationHint": "Non enstitisyon oswa òganizasyon ou.",
+      "subject": "Sijè",
+      "message": "Mesaj",
+      "messageHint": "Ant 20 ak 3 000 karaktè.",
+      "healthNotice": "Fòmilè sa a se pou echanj enstitisyonèl. Pa mete okenn done sante, okenn dosye pasyan ni okenn enfòmasyon medikal ladan l.",
+      "count": "{{count}} / {{max}} karaktè",
+      "submit": "Voye mesaj la",
+      "sending": "N ap voye l…",
+      "errorPrefix": "Erè :",
+      "errorsTitle_one": "Fòmilè a gen {{count}} erè",
+      "errorsTitle_other": "Fòmilè a gen {{count}} erè",
+      "successTitle": "Mesaj la ale",
+      "successText": "Mèsi, nou resevwa mesaj ou. Ekip nou an ap reponn ou pa imèl.",
+      "reference": "Referans mesaj ou :",
+      "another": "Voye yon lòt mesaj",
+      "rateLimit": "Ou voye plizyè mesaj nan yon ti tan. Tanpri tann yon minit anvan ou eseye ankò.",
+      "rejected": "Nou pa t ka anrejistre mesaj la : verifye chan yo, epi eseye ankò.",
+      "failed": "Nou pa t ka voye mesaj la. Verifye koneksyon ou, epi eseye ankò : sa ou te ekri a toujou la."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Ekri non konplè ou.",
+        "tooShort": "Non konplè a dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Non konplè a pa ka depase {{max}} karaktè.",
+        "invalid": "Non konplè a gen karaktè ki pa otorize."
+      },
+      "email": {
+        "required": "Ekri adrès imèl ou.",
+        "email": "Ekri yon adrès imèl ki valab, pa egzanp non@egzanp.org."
+      },
+      "organization": {
+        "required": "Ekri non òganizasyon ou.",
+        "tooShort": "Non òganizasyon an dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Non òganizasyon an pa ka depase {{max}} karaktè.",
+        "invalid": "Non òganizasyon an gen karaktè ki pa otorize."
+      },
+      "subject": {
+        "required": "Chwazi sijè mesaj ou."
+      },
+      "message": {
+        "required": "Ekri mesaj ou.",
+        "tooShort": "Mesaj la dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Mesaj la pa ka depase {{max}} karaktè.",
+        "invalid": "Mesaj la gen karaktè ki pa otorize."
+      }
+    }
   }
 }

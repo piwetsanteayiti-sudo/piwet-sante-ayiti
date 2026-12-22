@@ -94,7 +94,9 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/expertise`, `/admin/services` (M2) | Lecture : `translator`, `editor`, `admin` ; `POST` : `admin` (listes fermées, note 3) ; `PATCH /:id` : `editor`, `admin` ; `PATCH /:id/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` ; pas de suppression (archiver) |
 | `/admin/publications` (M3) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id` : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /:id/status` : `editor`, `admin`, mais publier et dépublier (quitter `published` pour `draft` ou `review`) : `admin` seulement (note 4, contrôle dans le service selon le statut courant), archiver : `editor`, `admin` ; pas de suppression |
 | `/admin/media` (M3) | Lecture (`GET`, `GET /:id` avec URL signée d'aperçu) : `translator`, `editor`, `admin` (note 7) ; `POST` (dépôt) et `PATCH /:id` (texte alternatif seulement) : `editor`, `admin` ; `DELETE /:id` : `admin` (note 9 ; 409 si le média est relié à un contenu). Le déplacement vers un bucket public n'a pas de route : il suit la publication du contenu (note 8) |
-| `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
+| `/admin/partnerships/types`, `/admin/partnerships/axes` (M5) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id`, `PATCH /:id/status` (publier, dépublier, archiver) : `editor`, `admin` (note 1) ; traductions : comme `/admin/pages` ; `DELETE /:id` : `admin`, seulement un élément jamais publié (note 2, 409 sinon) |
+| `/admin/contact-messages` (M5) | `@Roles('admin')` sur chaque route (note 10) : `GET`, `GET /:id`, `PATCH /:id` (état et notes internes seulement, note 12 ; `handled_by` fixé par l'API), `DELETE /:id` (note 13) |
+| `/admin/newsletter` | `@Roles('admin')` |
 | `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |
 | `/admin/audit-logs` (à ajouter au § 16.2) | `@Roles('admin')`, lecture seule |
 

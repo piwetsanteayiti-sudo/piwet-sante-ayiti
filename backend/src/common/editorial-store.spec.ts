@@ -6,6 +6,7 @@ import { EditorialStore, type EditorialRow } from './editorial-store.js';
 /** Client Supabase minimal : lecture d'une ligne et enregistrement des mises à jour. */
 function fakeClient(row: EditorialRow | null) {
   const updates: Record<string, unknown>[] = [];
+  const deletes: string[] = [];
   const chain = {
     select: () => chain,
     eq: () => chain,
@@ -16,8 +17,9 @@ function fakeClient(row: EditorialRow | null) {
       if (row) Object.assign(row, values);
       return { eq: () => Promise.resolve({ error: null }) };
     },
+    delete: () => ({ eq: (_: string, id: string) => (deletes.push(id), Promise.resolve({ error: null })) }),
   };
-  return { client: { from: () => chain } as unknown as SupabaseClient, updates };
+  return { client: { from: () => chain } as unknown as SupabaseClient, updates, deletes };
 }
 
 const admin = { profileId: 'p-editor', userId: 'u', role: 'editor' as const };
@@ -79,5 +81,33 @@ describe('EditorialStore.setStatus', () => {
     await expect(new EditorialStore(client, audit, config).setStatus(admin, 'x', 'draft')).rejects.toBeInstanceOf(
       NotFoundException,
     );
+  });
+});
+
+describe('EditorialStore.remove', () => {
+  const record = vi.fn().mockResolvedValue(undefined);
+  const audit = { record } as unknown as AuditService;
+
+  beforeEach(() => record.mockClear());
+
+  it('supprime un contenu jamais publié et audite la suppression', async () => {
+    const { client, deletes } = fakeClient({ id: 'id-1', status: 'draft', published_at: null });
+    await new EditorialStore(client, audit, config).remove(admin, 'id-1');
+    expect(deletes).toEqual(['id-1']);
+    expect(record).toHaveBeenCalledWith(admin, 'pages.delete', 'pages', 'id-1');
+  });
+
+  it('refuse (409) un contenu déjà publié, même redevenu brouillon, sans rien supprimer', async () => {
+    for (const status of ['published', 'draft', 'archived'] as const) {
+      const { client, deletes } = fakeClient({ id: 'id-1', status, published_at: '2026-01-01T00:00:00.000Z' });
+      await expect(new EditorialStore(client, audit, config).remove(admin, 'id-1')).rejects.toBeInstanceOf(ConflictException);
+      expect(deletes).toEqual([]);
+    }
+    expect(record).not.toHaveBeenCalled();
+  });
+
+  it('404 si le contenu n’existe pas', async () => {
+    const { client } = fakeClient(null);
+    await expect(new EditorialStore(client, audit, config).remove(admin, 'x')).rejects.toBeInstanceOf(NotFoundException);
   });
 });
