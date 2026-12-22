@@ -1,0 +1,158 @@
+{
+  "app": {
+    "title": "Administration",
+    "viewSite": "Voir le site",
+    "skip": "Aller au contenu"
+  },
+  "lang": {
+    "label": "Langue de l’interface",
+    "fr": "Français",
+    "ht": "Kreyòl"
+  },
+  "roles": {
+    "admin": "Administrateur",
+    "editor": "Éditeur",
+    "translator": "Traducteur"
+  },
+  "nav": {
+    "label": "Menu d’administration",
+    "dashboard": "Tableau de bord",
+    "pages": "Pages",
+    "institution": "À propos et fondateur",
+    "navigation": "Navigation",
+    "expertise": "Expertise et services",
+    "publications": "Publications",
+    "news": "Actualités",
+    "partnerships": "Partenariats",
+    "media": "Médias",
+    "translations": "Traductions manquantes",
+    "messages": "Messages",
+    "users": "Utilisateurs",
+    "audit": "Journal d’audit",
+    "settings": "Paramètres",
+    "account": "Mon compte"
+  },
+  "session": {
+    "loading": "Vérification de la session…",
+    "user": "{{name}} · {{role}}",
+    "logout": "Se déconnecter"
+  },
+  "notice": {
+    "idle": "Vous avez été déconnecté après 30 minutes d’inactivité.",
+    "expired": "Votre session a expiré. Reconnectez-vous.",
+    "refused": "Ce compte n’a pas accès à l’administration ou il est désactivé.",
+    "signedOut": "Vous êtes déconnecté.",
+    "linkInvalid": "Ce lien n’est plus valide. Demandez une nouvelle invitation ou un nouveau lien."
+  },
+  "unconfigured": {
+    "title": "Connexion indisponible",
+    "text": "La connexion à l’administration n’est pas configurée sur cet environnement."
+  },
+  "error": {
+    "title": "Impossible de vérifier la session",
+    "text": "L’API ne répond pas. Réessayez dans un instant.",
+    "retry": "Réessayer"
+  },
+  "login": {
+    "title": "Connexion",
+    "email": "Adresse e-mail",
+    "password": "Mot de passe",
+    "submit": "Se connecter",
+    "submitting": "Connexion…",
+    "invalid": "Adresse e-mail ou mot de passe incorrect.",
+    "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "unavailable": "Le service de connexion ne répond pas. Réessayez dans un instant.",
+    "forgot": "Mot de passe oublié ?",
+    "noSignup": "Les comptes sont créés sur invitation d’un administrateur."
+  },
+  "forgot": {
+    "title": "Mot de passe oublié",
+    "text": "Saisissez votre adresse : si un compte existe, un lien de réinitialisation vous sera envoyé.",
+    "submit": "Envoyer le lien",
+    "sent": "Si un compte existe pour cette adresse, un e-mail vient d’être envoyé.",
+    "back": "Retour à la connexion"
+  },
+  "password": {
+    "titleInvite": "Bienvenue : choisissez votre mot de passe",
+    "titleRecovery": "Nouveau mot de passe",
+    "new": "Nouveau mot de passe",
+    "confirm": "Confirmer le mot de passe",
+    "hint": "12 caractères au minimum.",
+    "tooShort": "Le mot de passe doit contenir au moins 12 caractères.",
+    "mismatch": "Les deux mots de passe ne sont pas identiques.",
+    "weak": "Ce mot de passe est refusé : choisissez-en un plus solide.",
+    "same": "Choisissez un mot de passe différent de l’ancien.",
+    "failed": "Le mot de passe n’a pas pu être enregistré. Réessayez.",
+    "submit": "Enregistrer"
+  },
+  "mfa": {
+    "challengeTitle": "Double authentification",
+    "challengeText": "Saisissez le code à 6 chiffres affiché par votre application d’authentification.",
+    "code": "Code à 6 chiffres",
+    "verify": "Valider",
+    "invalid": "Code incorrect ou expiré.",
+    "rateLimited": "Trop de tentatives. Réessayez dans quelques minutes.",
+    "enrollTitle": "Activer la double authentification",
+    "enrollRequired": "La double authentification est obligatoire pour le rôle Administrateur.",
+    "enrollStep1": "Scannez ce code QR avec votre application d’authentification (par exemple Aegis, Google Authenticator ou Microsoft Authenticator).",
+    "enrollSecret": "Ou saisissez cette clé :",
+    "enrollStep2": "Saisissez ensuite le code affiché pour confirmer.",
+    "qrAlt": "Code QR de la double authentification",
+    "enrollFailed": "L’activation n’a pas pu démarrer. Réessayez.",
+    "start": "Activer",
+    "cancel": "Annuler"
+  },
+  "dashboard": {
+    "title": "Tableau de bord",
+    "content": "Contenus par statut",
+    "resource": "Contenu",
+    "total": "Total",
+    "translations": "Traductions incomplètes",
+    "translationsCount": "Contenus à compléter : {{count}}",
+    "translationsNone": "Toutes les traductions sont complètes.",
+    "messages": "Messages de contact",
+    "loading": "Chargement…",
+    "error": "Les données n’ont pas pu être chargées.",
+    "retry": "Réessayer"
+  },
+  "status": {
+    "draft": "Brouillon",
+    "review": "En révision",
+    "published": "Publié",
+    "archived": "Archivé"
+  },
+  "messageStatus": {
+    "new": "Nouveaux",
+    "in_progress": "En cours",
+    "handled": "Traités",
+    "archived": "Archivés"
+  },
+  "resources": {
+    "pages": "Pages",
+    "about_values": "Valeurs",
+    "about_governance": "Gouvernance",
+    "navigation": "Navigation",
+    "expertise": "Domaines d’expertise",
+    "services": "Services",
+    "publications": "Publications",
+    "news": "Actualités",
+    "partnership_types": "Types de partenariat",
+    "partnership_axes": "Axes de partenariat",
+    "founder": "Fondateur"
+  },
+  "account": {
+    "title": "Mon compte",
+    "name": "Nom",
+    "noName": "Non renseigné",
+    "role": "Rôle",
+    "mfa": "Double authentification",
+    "mfaOn": "Activée",
+    "mfaOff": "Non activée",
+    "mfaRecommended": "Recommandée pour votre rôle : elle protège votre compte si votre mot de passe est volé.",
+    "mfaDone": "La double authentification est activée."
+  },
+  "notFound": {
+    "title": "Page introuvable",
+    "back": "Retour au tableau de bord"
+  }
+}
