@@ -1,6 +1,6 @@
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { isLocale, localizedPath } from '../config/site.js'
+import { isLocale } from '../config/site.js'
 import {
   ExpertisePreview,
   HomeHero,
@@ -10,17 +10,16 @@ import {
 } from '../components/home/HomeSections.jsx'
 import { RECENT_COUNT, RecentPublications } from '../components/publications/RecentPublications.jsx'
 import { RECENT_NEWS_COUNT, RecentNews } from '../components/news/RecentNews.jsx'
-import { FounderCard } from '../components/institution/FounderCard.jsx'
 import { useApiResource } from '../hooks/useApiResource.js'
-import { T } from '../i18n/T.jsx'
-import { fetchExpertiseList, fetchFounder, fetchNewsList, fetchPage, fetchPublications } from '../services/api/content.js'
+import { fetchExpertiseList, fetchNewsList, fetchPage, fetchPublications } from '../services/api/content.js'
 
 /**
  * Accueil (cahier § 5). Le hero vient de la page « accueil » de l'API ;
  * l'aperçu des domaines liste les domaines publiés (M2) ; les trois
  * dernières publications publiées (M3), ou un état vide ; les trois
- * dernières actualités (M4), section absente s'il n'y en a aucune ; le bloc
- * fondateur n'apparaît que si le profil est publié.
+ * dernières actualités (M4), section absente s'il n'y en a aucune. Le profil
+ * du fondateur n'est présenté que sur sa page dédiée (/fondateur), accessible
+ * par le menu et le pied de page (décision du 22/12/2026).
  */
 export default function HomePage() {
   const { t } = useTranslation()
@@ -28,7 +27,6 @@ export default function HomePage() {
   const locale = isLocale(lang) ? lang : 'fr'
 
   const hero = useApiResource((signal) => fetchPage('accueil', locale, { signal }), [locale])
-  const founder = useApiResource((signal) => fetchFounder(locale, { signal }), [locale])
   const domains = useApiResource((signal) => fetchExpertiseList(locale, { signal }), [locale], {
     isEmpty: (items) => items.length === 0,
   })
@@ -50,22 +48,6 @@ export default function HomePage() {
       <RecentPublications id="home-publications-title" locale={locale} resource={publications} />
       <RecentNews id="home-news-title" locale={locale} resource={news} tinted />
       <PartnershipBanner locale={locale} />
-
-      {founder.status === 'success' && (
-        <section className="section section--tinted" aria-labelledby="home-founder-title">
-          <div className="container">
-            <h2 id="home-founder-title" className="visually-hidden">
-              <T k="founder.eyebrow" />
-            </h2>
-            <FounderCard
-              founder={founder.data}
-              pageLocale={locale}
-              profileHref={localizedPath(locale, 'fondateur')}
-              headingLevel={3}
-            />
-          </div>
-        </section>
-      )}
 
       <NewsletterTeaser />
     </>

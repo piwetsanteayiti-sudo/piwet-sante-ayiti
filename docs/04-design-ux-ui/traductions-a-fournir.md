@@ -2,20 +2,19 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (227 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (248 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 227 | 0 |
-| Español (ES) | 227 | 0 |
-| English (EN) | 227 | 0 |
+| Kreyòl (HT) | 248 | 0 |
+| Español (ES) | 248 | 0 |
+| English (EN) | 248 | 0 |
 
 ## Textes
 
 | Clé | Français (source) | Kreyòl (HT) | Español (ES) | English (EN) |
 |---|---|---|---|---|
 | `about.empty` | Les contenus de cette page seront publiés prochainement. | Kontni paj sa a ap pibliye byento. | Los contenidos de esta página se publicarán próximamente. | The content of this page will be published soon. |
-| `about.founderTitle` | Notre fondateur | Fondatè nou | Nuestro fundador | Our founder |
 | `about.governanceTitle` | Notre gouvernance | Gouvènans nou | Nuestra gobernanza | Our governance |
 | `about.valuesTitle` | Nos valeurs | Valè nou yo | Nuestros valores | Our values |
 | `breadcrumb.label` | Fil d'Ariane | Chemen navigasyon | Ruta de navegación | Breadcrumb |
@@ -112,10 +111,8 @@ Référence : français (227 textes). Les cellules **à fournir** sont affichée
 | `founder.biography` | Biographie | Biyografi | Biografía | Biography |
 | `founder.education` | Formation académique | Fòmasyon akademik | Formación académica | Academic background |
 | `founder.externalProfile` | Consulter son profil externe | Konsilte pwofil ekstèn li | Consultar su perfil externo | View external profile |
-| `founder.eyebrow` | Fondateur de l'institution | Fondatè enstitisyon an | Fundador de la institución | Founder of the institution |
 | `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | Pwofil fondatè a ap valide kounye a, l ap pibliye byento. | El perfil del fundador está en proceso de validación y se publicará próximamente. | The founder's profile is being validated and will be published soon. |
 | `founder.portraitAlt` | Portrait de {{name}} | Pòtrè {{name}} | Retrato de {{name}} | Portrait of {{name}} |
-| `founder.profileLink` | Voir son profil complet | Wè pwofil konplè li | Ver su perfil completo | See full profile |
 | `header.contactCta` | Nous contacter | Kontakte Nou | Contáctenos | Contact us |
 | `header.homeLink` | PIWÈT SANTE AYITI, accueil | PIWÈT SANTE AYITI, akèy | PIWÈT SANTE AYITI, inicio | PIWÈT SANTE AYITI, home |
 | `header.languageSwitcher` | Choisir la langue | Chwazi lang | Elegir el idioma | Choose language |
@@ -124,7 +121,7 @@ Référence : français (227 textes). Les cellules **à fournir** sont affichée
 | `header.menuClose` | Fermer le menu | Fèmen meni an | Cerrar el menú | Close menu |
 | `header.menuOpen` | Ouvrir le menu | Louvri meni an | Abrir el menú | Open menu |
 | `header.search` | Rechercher sur le site | Chèche sou sit la | Buscar en el sitio | Search the site |
-| `header.searchSoon` | La recherche sera disponible prochainement. | Rechèch sou sit la ap disponib byento. | La búsqueda estará disponible próximamente. | Search will be available soon. |
+| `header.searchClose` | Fermer la recherche | Fèmen rechèch la | Cerrar la búsqueda | Close search |
 | `header.skipToContent` | Aller au contenu principal | Ale dirèkteman nan kontni prensipal la | Ir al contenido principal | Skip to main content |
 | `header.social` | Réseaux sociaux | Rezo sosyal | Redes sociales | Social media |
 | `home.expertise.empty` | Les domaines d'expertise seront présentés ici prochainement. | Byento, n ap prezante domèn ekspètiz yo isit la. | Las áreas de especialización se presentarán aquí próximamente. | Our areas of expertise will be presented here soon. |
@@ -232,6 +229,30 @@ Référence : français (227 textes). Les cellules **à fournir** sont affichée
 | `research.cta` | Consulter toutes les publications | Gade tout piblikasyon yo | Consultar todas las publicaciones | Browse all publications |
 | `research.lead` | Une plateforme de production, de diffusion et de partage de connaissances en santé publique, gestion des services de santé, politiques sanitaires et innovation en santé. | Yon platfòm pou pwodui, difize ak pataje konesans nan sante piblik, jesyon sèvis sante, politik sanitè ak inovasyon nan sante. | Una plataforma de producción, difusión e intercambio de conocimientos en salud pública, gestión de servicios de salud, políticas sanitarias e innovación en salud. | A platform for producing, disseminating and sharing knowledge in public health, health services management, health policy and health innovation. |
 | `research.title` | Recherche et publications | Rechèch ak piblikasyon | Investigación y publicaciones | Research and publications |
+| `search.all` | Tout | Tout | Todo | All |
+| `search.badge.expertise` | Domaine d'expertise | Domèn ekspètiz | Área de especialización | Area of expertise |
+| `search.badge.news` | Actualité | Nouvèl | Noticia | News |
+| `search.badge.page` | Page | Paj | Página | Page |
+| `search.badge.publication` | Publication | Piblikasyon | Publicación | Publication |
+| `search.badge.service` | Service | Sèvis | Servicio | Service |
+| `search.count` | {{total}} résultat(s) pour « {{q}} » | {{total}} rezilta pou « {{q}} » | {{total}} resultado(s) para «{{q}}» | {{total}} result(s) for “{{q}}” |
+| `search.empty` | Aucun résultat. Essayez un autre mot-clé ou vérifiez l'orthographe. | Pa gen rezilta. Eseye yon lòt mo kle oswa verifye òtograf la. | Ningún resultado. Pruebe otra palabra clave o revise la ortografía. | No results. Try another keyword or check the spelling. |
+| `search.filters` | Filtrer par type de contenu | Filtre selon kalite kontni | Filtrar por tipo de contenido | Filter by content type |
+| `search.label` | Rechercher sur le site | Chèche sou sit la | Buscar en el sitio | Search the site |
+| `search.lead` | Trouvez une page, un domaine d'expertise, un service, une publication ou une actualité. | Jwenn yon paj, yon domèn ekspètiz, yon sèvis, yon piblikasyon oswa yon nouvèl. | Encuentre una página, un área de especialización, un servicio, una publicación o una noticia. | Find a page, an area of expertise, a service, a publication or a news item. |
+| `search.pageEmpty` | Cette page de résultats est vide. | Paj rezilta sa a vid. | Esta página de resultados está vacía. | This page of results is empty. |
+| `search.pagination` | Pagination des résultats | Paj rezilta yo | Paginación de los resultados | Results pagination |
+| `search.placeholder` | Mot-clé, titre, auteur… | Mo kle, tit, otè… | Palabra clave, título, autor… | Keyword, title, author… |
+| `search.prompt` | Saisissez un mot-clé pour lancer la recherche. | Tape yon mo kle pou kòmanse rechèch la. | Escriba una palabra clave para iniciar la búsqueda. | Enter a keyword to start searching. |
+| `search.rateLimited` | Trop de recherches en peu de temps. Réessayez dans une minute. | Twòp rechèch nan yon ti tan. Eseye ankò nan yon minit. | Demasiadas búsquedas en poco tiempo. Vuelva a intentarlo en un minuto. | Too many searches in a short time. Please try again in a minute. |
+| `search.submit` | Rechercher | Chèche | Buscar | Search |
+| `search.title` | Rechercher sur le site | Chèche sou sit la | Buscar en el sitio | Search the site |
+| `search.tooShort` | Saisissez au moins 2 caractères. | Tape omwen 2 karaktè. | Escriba al menos 2 caracteres. | Enter at least 2 characters. |
+| `search.types.expertise` | Domaines d'expertise | Domèn ekspètiz | Áreas de especialización | Areas of expertise |
+| `search.types.news` | Actualités | Nouvèl | Noticias | News |
+| `search.types.page` | Pages | Paj | Páginas | Pages |
+| `search.types.publication` | Publications | Piblikasyon | Publicaciones | Publications |
+| `search.types.service` | Services | Sèvis | Servicios | Services |
 | `services.backToList` | Voir tous les services | Wè tout sèvis yo | Ver todos los servicios | See all services |
 | `services.ctaTitle` | Intéressé(e) par ce service ? | Sèvis sa a enterese w? | ¿Le interesa este servicio? | Interested in this service? |
 | `services.empty` | Les services seront publiés prochainement. | Sèvis yo ap pibliye byento. | Los servicios se publicarán próximamente. | Our services will be published soon. |
@@ -258,8 +279,8 @@ Ces textes sont servis par l’API dans la langue demandée, avec repli sur le f
 | `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |
 | `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | proposées (0004), **à relire** |
 | `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |
-| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |
-| `founder_translations` | profil du fondateur (§ 6.2) | biographie complète | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
+| `founder_translations` | profil du fondateur (§ 6.2) | fonction | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |
+| `founder_translations` | profil du fondateur (§ 6.2) | formation (avec universités), présentation courte, biographie complète | publié (fourni par l’institution le 22/12/2026, migration 0011) | formation HT fournie par l’institution ; formation ES / EN et biographie HT / ES / EN proposées (0011), **à relire** |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
 

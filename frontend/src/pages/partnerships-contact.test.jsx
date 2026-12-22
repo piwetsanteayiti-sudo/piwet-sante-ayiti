@@ -237,24 +237,15 @@ describe('ContactPage (§ 9.3, § 9.4)', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('votre saisie est conservée'))
   })
 
-  it('coordonnées : valeurs par défaut sans paramètres du site ; bloc fondateur si le profil est publié', async () => {
-    fetchFounder.mockResolvedValue({
-      fullName: 'Guivemy-Fédelson SIJUSTE',
-      role: 'Fondateur – Président-Directeur Général',
-      education: [],
-      shortBio: null,
-      biography: null,
-      profileUrl: null,
-      locale: 'fr',
-      fallback: false,
-    })
+  it('coordonnées : valeurs par défaut sans paramètres du site ; aucun profil du fondateur (page dédiée seulement)', async () => {
     renderAt('/fr/contact', <ContactPage />)
     const details = screen.getByRole('region', { name: 'Nos coordonnées' })
     expect(within(details).getByRole('link', { name: 'piwetsanteayiti@gmail.com' }).getAttribute('href')).toBe(
       'mailto:piwetsanteayiti@gmail.com',
     )
     expect(within(details).getAllByRole('link', { name: /^\+/ })).toHaveLength(2)
-    expect(await screen.findByText('Guivemy-Fédelson SIJUSTE')).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Voir son profil complet' }).getAttribute('href')).toBe('/fr/fondateur')
+    expect(fetchFounder).not.toHaveBeenCalled()
+    expect(screen.queryByText('Guivemy-Fédelson SIJUSTE')).toBeNull()
+    expect(screen.queryByRole('region', { name: 'Fondateur' })).toBeNull()
   })
 })
