@@ -88,6 +88,20 @@ describe('NewsPage (§ 10.1)', () => {
     expect(await screen.findByRole('button', { name: 'Réessayer' })).toBeTruthy()
   })
 
+  it.each([
+    ['ht', '2 mas 2026', '1ye janvye 2026', 'Li rès la : Atelier de formation'],
+    ['es', '2 de marzo de 2026', '1 de enero de 2026', 'Leer más: Atelier de formation'],
+    ['en', 'March 2, 2026', 'January 1, 2026', 'Read more: Atelier de formation'],
+  ])('dates et libellés traduits (%s)', async (locale, date, firstDay, readLabel) => {
+    fetchNewsList.mockResolvedValue(
+      page([item('a', 'Atelier de formation'), item('b', 'Lancement', { publishedAt: '2026-01-01T12:00:00.000Z' })]),
+    )
+    renderAt(`/${locale}/actualites`, <NewsPage />)
+    expect(await screen.findByText(date)).toBeTruthy()
+    expect(screen.getByText(firstDay)).toBeTruthy()
+    expect(screen.getByRole('link', { name: readLabel })).toBeTruthy()
+  })
+
   it('texte en repli : marqué lang="fr" sur une page créole', async () => {
     fetchNewsList.mockResolvedValue(page([item('a', 'Atelier de formation', { fallback: true })]))
     renderAt('/ht/actualites', <NewsPage />)

@@ -104,6 +104,10 @@
       "title": "Stay informed",
       "text": "Subscribe to our newsletter to receive our news and publications.",
       "soon": "Subscription coming soon"
+    },
+    "news": {
+      "title": "Recent news",
+      "link": "See all news"
     }
   },
   "about": {
@@ -202,7 +206,23 @@
       "October",
       "November",
       "December"
-    ]
+    ],
+    "monthsInDate": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "full": "{{month}} {{day}}, {{year}}",
+    "firstDay": "1"
   },
   "units": {
     "kb": "{{value}} KB",
@@ -283,6 +303,21 @@
         "tooLong": "The message must be at most {{max}} characters long.",
         "invalid": "The message contains characters that are not allowed."
       }
+    }
+  },
+  "news": {
+    "lead": "Recent information, activities and institutional announcements from PIWÈT SANTE AYITI.",
+    "empty": "No news is available at the moment.",
+    "pageEmpty": "This page contains no news.",
+    "count": "{{shown}} of {{total}} news item(s) shown",
+    "readMore": "Read more",
+    "readLabel": "Read more: {{title}}",
+    "notFound": "This news item does not exist or has not been published yet.",
+    "backToList": "See all news",
+    "pagination": "News pagination",
+    "share": {
+      "title": "Share this news item",
+      "label": "Share on {{network}} (new tab)"
     }
   }
 }
