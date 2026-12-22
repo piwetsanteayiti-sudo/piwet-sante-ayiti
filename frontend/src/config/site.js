@@ -29,6 +29,12 @@ export const PAGES = [
   { key: 'founder', path: 'fondateur' },
 ]
 
+/**
+ * Page de résultats de la recherche globale (M6), hors menu : /recherche est
+ * déjà la page « Recherche » du § 13.4.
+ */
+export const SEARCH_PAGE_PATH = 'rechercher'
+
 /** Chemin localisé : localizedPath('fr', 'a-propos') → '/fr/a-propos'. */
 export function localizedPath(locale, path = '') {
   return path ? `/${locale}/${path}` : `/${locale}`

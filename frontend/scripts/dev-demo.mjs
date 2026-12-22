@@ -6,7 +6,8 @@
  * NestJS et sans fichier .env :
  *   1. PGlite (PostgreSQL en mémoire) applique les migrations de
  *      supabase/migrations/ : les contenus affichés sont ceux des migrations ;
- *   2. une petite API locale sert les routes publiques GET /api/v1/... et
+ *   2. une petite API locale sert les routes publiques GET /api/v1/... (dont
+ *      GET /search, recherche globale M6) et
  *      POST /api/v1/contact (message gardé en mémoire), avec les mêmes formes de réponse et les mêmes règles
  *      que le backend : contenus publiés seulement (status = 'published' et
  *      published_at <= now()), colonnes explicites, repli sur le français
@@ -320,7 +321,34 @@ function createHandlers(db) {
     })
   }
 
+  /**
+   * GET /search (M6) : public.search_site (0010) avec les mêmes paramètres que
+   * le backend ; lignes inattendues écartées, extrait décodé et coupé à 200
+   * caractères comme SearchService.
+   */
+  async function search({ q, locale, type, page, limit }) {
+    const [{ r }] = await rows('select public.search_site($1, $2, $3, $4, $5) as r', [q, locale, type, limit, (page - 1) * limit])
+    const results = (Array.isArray(r?.results) ? r.results : []).flatMap((row) => {
+      if (!SEARCH_TYPES.includes(row.type) || !SLUG_PATTERN.test(row.slug ?? '') || typeof row.title !== 'string') return []
+      if (row.type === 'page' && !SEARCH_PAGE_TYPES.includes(row.pageType)) return []
+      return [{
+        type: row.type,
+        slug: row.slug,
+        ...(row.type === 'page' && { pageType: row.pageType }),
+        title: row.title.trim(),
+        excerpt: searchExcerpt(row.excerpt),
+        locale: row.locale,
+        fallback: row.locale !== locale,
+      }]
+    })
+    const total = Number(r?.total ?? 0)
+    const counts = Object.fromEntries(SEARCH_TYPES.map((t) => [t, Number(r?.counts?.[t] ?? 0)]))
+    return { data: results, meta: { page, limit, total, totalPages: Math.ceil(total / limit) }, counts }
+  }
+
   return {
+    search,
+
     async 'site-settings'() {
       const [settings] = await rows(
         'select site_name, default_locale, email, phones from public.site_settings where singleton = true',
@@ -511,6 +539,30 @@ function readJson(req) {
 
 const CATALOG_PARAMS = ['category', 'year', 'q', 'page', 'limit']
 const NEWS_PARAMS = ['page', 'limit']
+const SEARCH_PARAMS = ['q', 'type', 'page', 'limit']
+const SEARCH_TYPES = ['page', 'expertise', 'service', 'publication', 'news']
+const SEARCH_PAGE_TYPES = ['home', 'about', 'about_section']
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' }
+
+/** Extrait de résultat : même mise en forme que toExcerpt (backend). */
+function searchExcerpt(value) {
+  if (typeof value !== 'string') return ''
+  const text = value
+    .replace(/&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]+);/gi, (entity, code) => {
+      const lower = code.toLowerCase()
+      if (lower.startsWith('#')) {
+        const point = lower.startsWith('#x') ? parseInt(lower.slice(2), 16) : parseInt(lower.slice(1), 10)
+        return point > 0x1f && point <= 0x10ffff && !(point >= 0x7f && point <= 0x9f) ? String.fromCodePoint(point) : ' '
+      }
+      return ENTITIES[lower] ?? entity
+    })
+    .replace(/\s+/g, ' ')
+    .trim()
+  if (text.length <= 200) return text
+  const cut = text.slice(0, 199)
+  const space = cut.lastIndexOf(' ')
+  return `${(space > 120 ? cut.slice(0, space) : cut).trimEnd()}…`
+}
 const PUBLICATION_TYPES = ['scientific-article', 'technical-report', 'study', 'policy-brief', 'guide-tool']
 
 /**
@@ -519,7 +571,8 @@ const PUBLICATION_TYPES = ['scientific-article', 'technical-report', 'study', 'p
  */
 function parseQuery(url) {
   const path = url.pathname.replace(/^\/api\/v1/, '')
-  const extra = path === '/publications' ? CATALOG_PARAMS : path === '/news' ? NEWS_PARAMS : []
+  const extra =
+    path === '/publications' ? CATALOG_PARAMS : path === '/news' ? NEWS_PARAMS : path === '/search' ? SEARCH_PARAMS : []
   const allowed = new Set(['locale', ...extra])
   for (const key of url.searchParams.keys()) {
     if (!allowed.has(key)) throw new HttpError(400, `property ${key} should not exist`)
@@ -568,6 +621,32 @@ function parseNewsQuery(url, locale) {
   return { locale, page: integer('page', 1, 1000, 1), limit: integer('limit', 1, 50, 9) }
 }
 
+/** Mêmes règles que SearchQueryDto (backend) : q de 2 à 100 caractères, limit ≤ 20 (10 par défaut). */
+function parseSearchQuery(url, locale) {
+  const integer = (key, min, max, fallback) => {
+    const raw = url.searchParams.get(key)
+    if (raw === null) return fallback
+    const value = Number(raw)
+    if (!/^\d+$/.test(raw) || value < min || value > max) throw new HttpError(400, `${key} invalide`)
+    return value
+  }
+  const q = (url.searchParams.get('q') ?? '').replace(/\s+/g, ' ').trim()
+  // eslint-disable-next-line no-control-regex
+  if (q.length < 2 || q.length > 100 || /[\u0000-\u001f\u007f-\u009f]/.test(q)) throw new HttpError(400, 'q invalide')
+  const type = url.searchParams.get('type')
+  if (type !== null && !SEARCH_TYPES.includes(type)) throw new HttpError(400, 'type invalide')
+  return { q, locale, type, page: integer('page', 1, 1000, 1), limit: integer('limit', 1, 20, 10) }
+}
+
+/** Limite de débit de GET /search, comme l'API : 30 recherches par minute (ici pour tout le poste). */
+const searchHits = []
+function checkSearchRate() {
+  const now = Date.now()
+  while (searchHits.length && now - searchHits[0] > 60_000) searchHits.shift()
+  if (searchHits.length >= 30) throw new HttpError(429, 'ThrottlerException: Too Many Requests')
+  searchHits.push(now)
+}
+
 function checkSlug(slug) {
   if (!SLUG_PATTERN.test(slug) || slug.length > 80) throw new HttpError(400, 'slug invalide')
   return slug
@@ -588,6 +667,11 @@ async function route(handlers, url, locale) {
   if ((match = path.match(/^\/publications\/([^/]+)$/))) return handlers.publications.get(checkSlug(match[1]), locale)
   if (path === '/news') return handlers.news.list(parseNewsQuery(url, locale))
   if ((match = path.match(/^\/news\/([^/]+)$/))) return handlers.news.get(checkSlug(match[1]), locale)
+  if (path === '/search') {
+    const query = parseSearchQuery(url, locale)
+    checkSearchRate()
+    return handlers.search(query)
+  }
   for (const name of ['expertise', 'services']) {
     if (path === `/${name}`) return handlers[name].list(locale)
     if ((match = path.match(new RegExp(`^/${name}/([^/]+)$`)))) {

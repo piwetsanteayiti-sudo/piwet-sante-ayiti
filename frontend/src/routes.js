@@ -25,6 +25,7 @@ export default [
     route('partenariats', 'pages/PartnershipsPage.jsx'),
     route('contact', 'pages/ContactPage.jsx'),
     route('fondateur', 'pages/FounderPage.jsx'),
+    route('rechercher', 'pages/SearchPage.jsx'),
     route('*', 'pages/NotFoundPage.jsx', { id: 'public-not-found' }),
   ]),
 

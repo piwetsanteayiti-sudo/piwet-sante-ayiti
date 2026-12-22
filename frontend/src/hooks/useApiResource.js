@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ContentNotFoundError } from '../services/api/content.js'
 
-const LOADING = { status: 'loading', data: null }
+const LOADING = { status: 'loading', data: null, error: null }
 
 /**
  * Charge une ressource de l'API dans le navigateur et expose son état
@@ -9,6 +9,7 @@ const LOADING = { status: 'loading', data: null }
  *
  * fetcher(signal) → Promise ; deps : relance quand elles changent (ex. langue).
  * isEmpty(data) : true si la réponse ne contient rien à afficher.
+ * error : l'erreur d'origine en cas d'échec (ex. limite de débit, 429).
  * Le HTML pré-rendu montre l'état « loading » ; le contenu arrive au chargement.
  */
 export function useApiResource(fetcher, deps, { isEmpty = () => false } = {}) {
@@ -22,11 +23,11 @@ export function useApiResource(fetcher, deps, { isEmpty = () => false } = {}) {
     fetcher(controller.signal).then(
       (data) => {
         if (controller.signal.aborted) return
-        setResult({ key, status: isEmpty(data) ? 'empty' : 'success', data })
+        setResult({ key, status: isEmpty(data) ? 'empty' : 'success', data, error: null })
       },
       (error) => {
         if (controller.signal.aborted) return
-        setResult({ key, status: error instanceof ContentNotFoundError ? 'not-found' : 'error', data: null })
+        setResult({ key, status: error instanceof ContentNotFoundError ? 'not-found' : 'error', data: null, error })
       },
     )
     return () => controller.abort()
@@ -36,5 +37,5 @@ export function useApiResource(fetcher, deps, { isEmpty = () => false } = {}) {
 
   const retry = useCallback(() => setAttempt((n) => n + 1), [])
   const current = result.key === key ? result : LOADING
-  return { status: current.status, data: current.data, retry }
+  return { status: current.status, data: current.data, error: current.error, retry }
 }

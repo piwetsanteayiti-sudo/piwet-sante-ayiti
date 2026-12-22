@@ -25,7 +25,7 @@
     "contactCta": "Contáctenos",
     "languageSwitcher": "Elegir el idioma",
     "search": "Buscar en el sitio",
-    "searchSoon": "La búsqueda estará disponible próximamente.",
+    "searchClose": "Cerrar la búsqueda",
     "social": "Redes sociales"
   },
   "footer": {
@@ -318,6 +318,36 @@
     "share": {
       "title": "Compartir esta noticia",
       "label": "Compartir en {{network}} (nueva pestaña)"
+    }
+  },
+  "search": {
+    "title": "Buscar en el sitio",
+    "lead": "Encuentre una página, un área de especialización, un servicio, una publicación o una noticia.",
+    "label": "Buscar en el sitio",
+    "placeholder": "Palabra clave, título, autor…",
+    "submit": "Buscar",
+    "prompt": "Escriba una palabra clave para iniciar la búsqueda.",
+    "tooShort": "Escriba al menos 2 caracteres.",
+    "count": "{{total}} resultado(s) para «{{q}}»",
+    "empty": "Ningún resultado. Pruebe otra palabra clave o revise la ortografía.",
+    "pageEmpty": "Esta página de resultados está vacía.",
+    "rateLimited": "Demasiadas búsquedas en poco tiempo. Vuelva a intentarlo en un minuto.",
+    "filters": "Filtrar por tipo de contenido",
+    "all": "Todo",
+    "pagination": "Paginación de los resultados",
+    "types": {
+      "page": "Páginas",
+      "expertise": "Áreas de especialización",
+      "service": "Servicios",
+      "publication": "Publicaciones",
+      "news": "Noticias"
+    },
+    "badge": {
+      "page": "Página",
+      "expertise": "Área de especialización",
+      "service": "Servicio",
+      "publication": "Publicación",
+      "news": "Noticia"
     }
   }
 }

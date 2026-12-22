@@ -529,3 +529,57 @@ export async function sendContactMessage({ fullName, email, organization, subjec
   }
   return { reference: data.reference }
 }
+
+// -----------------------------------------------------------------------------
+// Module M6 : recherche globale
+// -----------------------------------------------------------------------------
+
+/** Types de contenus de la recherche globale, dans l'ordre des onglets. */
+export const SEARCH_TYPES = ['page', 'expertise', 'service', 'publication', 'news']
+const SEARCH_PAGE_TYPES = ['home', 'about', 'about_section']
+const SEARCH_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
+
+function parseSearchResult(data) {
+  if (
+    !isPlainObject(data) ||
+    !SEARCH_TYPES.includes(data.type) ||
+    !isString(data.slug) ||
+    !SEARCH_SLUG.test(data.slug) ||
+    !isString(data.title)
+  ) {
+    throw new InvalidApiResponseError('/search')
+  }
+  const pageType = SEARCH_PAGE_TYPES.includes(data.pageType) ? data.pageType : null
+  if (data.type === 'page' && !pageType) throw new InvalidApiResponseError('/search')
+  return {
+    type: data.type,
+    slug: data.slug,
+    pageType,
+    title: data.title,
+    excerpt: isString(data.excerpt) ? data.excerpt : '',
+    ...parseLocalized(data),
+  }
+}
+
+export function parseSearchPage(data) {
+  if (!isPlainObject(data) || !Array.isArray(data.data) || !isPlainObject(data.meta)) {
+    throw new InvalidApiResponseError('/search')
+  }
+  const { page, limit, total, totalPages } = data.meta
+  if (![page, limit, total, totalPages].every(isCount)) throw new InvalidApiResponseError('/search')
+  const rawCounts = isPlainObject(data.counts) ? data.counts : {}
+  const counts = Object.fromEntries(SEARCH_TYPES.map((type) => [type, isCount(rawCounts[type]) ? rawCounts[type] : 0]))
+  return { items: parseList(data.data, parseSearchResult), meta: { page, limit, total, totalPages }, counts }
+}
+
+/**
+ * GET /search?q&locale&type&page&limit : contenus publiés correspondant à la
+ * saisie (limite de débit côté API : 30 recherches par minute).
+ */
+export async function fetchSearch({ q, locale, type, page, limit } = {}, { signal } = {}) {
+  const params = { q, locale }
+  if (type) params.type = type
+  if (page && page > 1) params.page = page
+  if (limit) params.limit = limit
+  return parseSearchPage(await getJson('/search', params, signal))
+}
