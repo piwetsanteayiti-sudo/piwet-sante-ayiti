@@ -9,7 +9,7 @@ import {
   resourceByKey,
 } from './resources.js'
 
-const FIELD_TYPES = ['slug', 'text', 'textarea', 'rich', 'int', 'select', 'bool', 'date', 'route', 'doi', 'https', 'list', 'parent']
+const FIELD_TYPES = ['slug', 'text', 'textarea', 'rich', 'int', 'select', 'bool', 'date', 'route', 'doi', 'https', 'list', 'parent', 'media']
 
 describe('descripteurs des contenus', () => {
   it('11 contenus, chemins et clés uniques, champs de types connus', () => {
@@ -18,6 +18,9 @@ describe('descripteurs des contenus', () => {
     expect(new Set(CONTENT_RESOURCES.map((r) => r.path)).size).toBe(11)
     for (const resource of CONTENT_RESOURCES) {
       expect(resource.api, resource.key).toMatch(/^\/admin\//)
+      for (const field of resource.fields.filter((f) => f.type === 'media')) {
+        expect(['image', 'pdf'], `${resource.key}.${field.name}`).toContain(field.kind)
+      }
       for (const field of [...resource.fields, ...resource.translationFields]) {
         expect(FIELD_TYPES, `${resource.key}.${field.name}`).toContain(field.type)
       }

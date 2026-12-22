@@ -47,6 +47,24 @@ export class MediaStorage {
     return data!.signedUrl;
   }
 
+  /**
+   * Miniatures de fichiers privés : URL signées de courte durée, en un seul
+   * appel. Un échec ne bloque pas la liste : chemin → URL, vide si échec.
+   */
+  async signedUrls(bucket: MediaBucket, paths: string[]): Promise<Map<string, string>> {
+    if (paths.length === 0) return new Map();
+    const { data, error } = await this.supabase.storage.from(bucket).createSignedUrls(paths, SIGNED_URL_SECONDS);
+    if (error || !data) {
+      this.logger.error('Opération de stockage impossible (signedUrls)');
+      return new Map();
+    }
+    const urls = new Map<string, string>();
+    for (const item of data) {
+      if (!item.error && item.path && item.signedUrl) urls.set(item.path, item.signedUrl);
+    }
+    return urls;
+  }
+
   private fail(operation: string): never {
     this.logger.error(`Opération de stockage impossible (${operation})`);
     throw new Error('Opération de stockage impossible');

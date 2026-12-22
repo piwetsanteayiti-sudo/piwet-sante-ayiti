@@ -17,7 +17,15 @@ import { SUPABASE_CLIENT } from '../../database/supabase.provider.js';
 import { AuditService } from '../audit/audit.service.js';
 import { cleanOriginalName, detectFileType, extensionOf, pdfHasActiveContent } from './file-signature.js';
 import { MediaStorage } from './media-storage.service.js';
-import { MEDIA_RULES, UPLOAD_BUCKET, type MediaBucket, type MediaType } from './media.config.js';
+import {
+  MEDIA_REFERENCES,
+  MEDIA_RULES,
+  UPLOAD_BUCKET,
+  type MediaBucket,
+  type MediaKind,
+  type MediaReference,
+  type MediaType,
+} from './media.config.js';
 
 /** Fichier reçu par multer (stockage en mémoire). */
 export interface UploadedMediaFile {
@@ -52,6 +60,26 @@ export interface AdminMedia {
   createdAt: string;
   updatedAt: string;
 }
+
+/** Élément de la liste : nombre d'utilisations et miniature (image seulement). */
+export interface AdminMediaListItem extends AdminMedia {
+  usageCount: number;
+  /** URL publique, ou URL signée de 5 minutes pour une image privée ; null pour un PDF privé. */
+  previewUrl: string | null;
+}
+
+/** Contenu qui utilise un média (fiche d'administration). */
+export interface MediaUsage {
+  resource: MediaReference['resource'];
+  field: MediaReference['field'];
+  id: string;
+  /** Slug du contenu (null pour le profil du fondateur). */
+  ref: string | null;
+  status: string;
+}
+
+/** Utilisations détaillées au plus par colonne de référence (fiche d'un média). */
+const USAGE_LIMIT = 50;
 
 /** Colonnes explicites (règle 2) ; owner_id n'est jamais renvoyé. */
 const COLUMNS = 'id, bucket, path, original_name, mime_type, size_bytes, alt_text, created_at, updated_at';
@@ -117,24 +145,44 @@ export class MediaService {
     return this.toAdmin(data);
   }
 
-  async list(page: number, limit: number): Promise<{ data: AdminMedia[]; meta: PageMeta }> {
+  /**
+   * Liste paginée, filtrable par catégorie, avec pour chaque média le nombre
+   * de contenus qui l'utilisent et une miniature (images privées : URL
+   * signées de 5 minutes, générées en un appel pour la page).
+   */
+  async list(page: number, limit: number, kind?: MediaKind): Promise<{ data: AdminMediaListItem[]; meta: PageMeta }> {
     const from = (page - 1) * limit;
-    const { data, error, count } = await this.supabase
-      .from('media_assets')
-      .select(COLUMNS, { count: 'exact' })
+    let query = this.supabase.from('media_assets').select(COLUMNS, { count: 'exact' });
+    if (kind === 'pdf') query = query.eq('mime_type', 'application/pdf');
+    if (kind === 'image') query = query.neq('mime_type', 'application/pdf');
+    const { data, error, count } = await query
       .order('created_at', { ascending: false })
       .range(from, from + limit - 1)
       .returns<MediaRow[]>();
     if (error) throw toHttpError(error);
+    const rows = data ?? [];
+    const usage = await this.usageCounts(rows.map((row) => row.id));
+    const privateImages = rows.filter((row) => row.bucket === UPLOAD_BUCKET && row.mime_type !== 'application/pdf');
+    const thumbnails = await this.storage.signedUrls(UPLOAD_BUCKET, privateImages.map((row) => row.path));
     const total = count ?? 0;
-    return { data: (data ?? []).map((row) => this.toAdmin(row)), meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+    return {
+      data: rows.map((row) => {
+        const media = this.toAdmin(row);
+        return { ...media, usageCount: usage.get(row.id) ?? 0, previewUrl: media.url ?? thumbnails.get(row.path) ?? null };
+      }),
+      meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+    };
   }
 
-  /** Fiche d'un média, avec un aperçu : URL publique, ou URL signée de 5 minutes. */
-  async get(id: string): Promise<AdminMedia & { previewUrl: string }> {
+  /**
+   * Fiche d'un média, avec un aperçu (URL publique, ou URL signée de 5
+   * minutes) et les contenus qui l'utilisent, quel que soit leur statut.
+   */
+  async get(id: string): Promise<AdminMedia & { previewUrl: string; usages: MediaUsage[] }> {
     const row = await this.findRow(id);
     const media = this.toAdmin(row);
-    return { ...media, previewUrl: media.url ?? (await this.storage.signedUrl(row.bucket, row.path)) };
+    const usages = await this.usagesOf(id);
+    return { ...media, previewUrl: media.url ?? (await this.storage.signedUrl(row.bucket, row.path)), usages };
   }
 
   async updateAltText(admin: AdminContext, id: string, altText: string | null): Promise<AdminMedia> {
@@ -221,18 +269,10 @@ export class MediaService {
   /**
    * Le média sert-il à un contenu publié (programmé compris), hors le contenu
    * `except` ? Sert à ne pas ramener dans le bucket privé un fichier encore
-   * affiché ailleurs (M15). Liste : toutes les colonnes qui référencent
-   * media_assets (0006, 0008).
+   * affiché ailleurs (M15). Liste : MEDIA_REFERENCES.
    */
   async isUsedByPublished(mediaId: string, except: { table: 'publications' | 'news'; id: string }): Promise<boolean> {
-    const references: [table: string, column: string][] = [
-      ['publications', 'pdf_id'],
-      ['publications', 'cover_id'],
-      ['news', 'cover_id'],
-      ['expertise_domains', 'image_id'],
-      ['founder_profile', 'portrait_id'],
-    ];
-    for (const [table, column] of references) {
+    for (const { table, column } of MEDIA_REFERENCES) {
       let query = this.supabase.from(table).select('id').eq('status', 'published').eq(column, mediaId);
       if (table === except.table) query = query.neq('id', except.id);
       const { data, error } = await query.limit(1);
@@ -260,6 +300,51 @@ export class MediaService {
     }
     row.bucket = target;
     await this.audit.record(admin, `${RESOURCE}.move`, RESOURCE, row.id, { from, to: target });
+  }
+
+  /** Nombre de contenus (tous statuts) qui utilisent chacun des médias. */
+  private async usageCounts(ids: string[]): Promise<Map<string, number>> {
+    const counts = new Map<string, number>();
+    if (ids.length === 0) return counts;
+    for (const { table, column } of MEDIA_REFERENCES) {
+      const { data, error } = await this.supabase
+        .from(table)
+        .select(`id, ${column}`)
+        .in(column, ids)
+        .returns<Record<string, string | null>[]>();
+      if (error) throw toHttpError(error);
+      for (const item of data ?? []) {
+        const mediaId = item[column];
+        if (mediaId) counts.set(mediaId, (counts.get(mediaId) ?? 0) + 1);
+      }
+    }
+    return counts;
+  }
+
+  /** Contenus (tous statuts) qui utilisent un média : colonnes explicites. */
+  private async usagesOf(mediaId: string): Promise<MediaUsage[]> {
+    const usages: MediaUsage[] = [];
+    for (const reference of MEDIA_REFERENCES) {
+      const columns = reference.ref ? `id, status, ${reference.ref}` : 'id, status';
+      const { data, error } = await this.supabase
+        .from(reference.table)
+        .select(columns)
+        .eq(reference.column, mediaId)
+        .order('id', { ascending: true })
+        .limit(USAGE_LIMIT)
+        .returns<Record<string, string>[]>();
+      if (error) throw toHttpError(error);
+      for (const item of data ?? []) {
+        usages.push({
+          resource: reference.resource,
+          field: reference.field,
+          id: item.id,
+          ref: reference.ref ? (item[reference.ref] ?? null) : null,
+          status: item.status,
+        });
+      }
+    }
+    return usages;
   }
 
   private async findRow(id: string): Promise<MediaRow> {

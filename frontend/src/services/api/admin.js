@@ -166,3 +166,55 @@ export function describeAdminError(error) {
   if (status === 429) return { key: 'errors.rateLimited' }
   return { key: 'errors.generic' }
 }
+
+// ---------------------------------------------------------------------------
+// Médias (/admin/media) : lecture T E A ; dépôt et texte alternatif E A ;
+// suppression A (matrice-permissions.md). L'API vérifie type, extension,
+// signature et taille du fichier.
+// ---------------------------------------------------------------------------
+
+/** params : { page, limit, kind } (kind : image ou pdf, facultatif). */
+export async function listAdminMedia(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/media', { params, signal })
+  return data
+}
+
+/** Fiche d'un média : aperçu (URL de 5 min si privé) et utilisations. */
+export async function fetchAdminMedia(id, { signal } = {}) {
+  const { data } = await adminClient.get(`/admin/media/${encodeId(id)}`, { signal })
+  return data
+}
+
+/** Dépôt d'un fichier (multipart) ; le navigateur fixe l'en-tête et la frontière. */
+export async function uploadAdminMedia(file, altText) {
+  const form = new FormData()
+  if (altText) form.append('altText', altText)
+  form.append('file', file)
+  const { data } = await adminClient.post('/admin/media', form)
+  return data
+}
+
+/** altText : null efface le texte alternatif. */
+export async function updateAdminMediaAlt(id, altText) {
+  const { data } = await adminClient.patch(`/admin/media/${encodeId(id)}`, { altText })
+  return data
+}
+
+export async function deleteAdminMedia(id) {
+  await adminClient.delete(`/admin/media/${encodeId(id)}`)
+}
+
+/**
+ * Erreur d'une action sur un média : fichier trop volumineux (413), type
+ * refusé (415), ou refus rédigé par l'API (400 « PDF refusé », 409).
+ */
+export function describeMediaError(error) {
+  const status = error?.response?.status
+  if (status === 413) return { key: 'media.errors.tooLarge' }
+  if (status === 415) return { key: 'media.errors.type' }
+  if (status === 400 || status === 409) {
+    const message = error.response.data?.message
+    if (typeof message === 'string') return { key: status === 400 ? 'media.errors.refused' : 'errors.conflict', detail: message.slice(0, 300) }
+  }
+  return describeAdminError(error)
+}

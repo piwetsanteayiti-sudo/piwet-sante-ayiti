@@ -145,11 +145,13 @@ export function createFakeSupabase(resolve: Resolver) {
 /**
  * Faux Supabase Storage : fichiers en mémoire par bucket (« bucket/chemin »).
  * `failNext` force l'échec de la prochaine opération nommée (upload, move,
- * remove, signedUrl), pour tester les reprises de l'API.
+ * remove, signedUrl, signedUrls), pour tester les reprises de l'API.
  */
+type StorageOp = 'upload' | 'move' | 'remove' | 'signedUrl' | 'signedUrls';
+
 export class FakeStorage {
   readonly objects = new Map<string, { size: number; contentType?: string }>();
-  readonly failNext = new Set<'upload' | 'move' | 'remove' | 'signedUrl'>();
+  readonly failNext = new Set<StorageOp>();
 
   constructor(private readonly baseUrl = 'https://projet-de-test.supabase.co') {}
 
@@ -157,7 +159,7 @@ export class FakeStorage {
     return this.objects.has(`${bucket}/${path}`);
   }
 
-  private fail(op: 'upload' | 'move' | 'remove' | 'signedUrl') {
+  private fail(op: StorageOp) {
     return this.failNext.delete(op) ? { data: null, error: { message: 'storage indisponible', statusCode: '500' } } : null;
   }
 
@@ -194,6 +196,18 @@ export class FakeStorage {
         if (failed) return Promise.resolve(failed);
         return Promise.resolve({
           data: { signedUrl: `${this.baseUrl}/storage/v1/object/sign/${bucket}/${path}?token=test&expires=${expiresIn}` },
+          error: null,
+        });
+      },
+      createSignedUrls: (paths: string[], expiresIn: number) => {
+        const failed = this.fail('signedUrls');
+        if (failed) return Promise.resolve(failed);
+        return Promise.resolve({
+          data: paths.map((path) => ({
+            path,
+            error: null,
+            signedUrl: `${this.baseUrl}/storage/v1/object/sign/${bucket}/${path}?token=test&expires=${expiresIn}`,
+          })),
           error: null,
         });
       },

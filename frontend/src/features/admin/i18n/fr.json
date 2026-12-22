@@ -197,7 +197,9 @@
     "role": "Fonction",
     "education": "Formation",
     "shortBio": "Biographie courte",
-    "biography": "Biographie"
+    "biography": "Biographie",
+    "coverId": "Couverture",
+    "pdfId": "Document PDF"
   },
   "pageTypes": {
     "home": "Accueil",
@@ -303,7 +305,8 @@
     "range": "Valeur entre {{min}} et {{max}}.",
     "tooManyItems": "{{items}} éléments au maximum.",
     "itemTooLong": "Chaque élément : {{itemMax}} caractères au maximum.",
-    "form": "Corrigez les champs signalés."
+    "form": "Corrigez les champs signalés.",
+    "media": "Média invalide : choisissez-en un dans la liste."
   },
   "hints": {
     "slug": "Minuscules, chiffres et tirets ; {{max}} caractères au maximum.",
@@ -326,5 +329,82 @@
     "invalid": "Valeur refusée par le serveur : vérifiez les champs.",
     "rateLimited": "Trop de requêtes. Réessayez dans un instant.",
     "generic": "L’enregistrement a échoué. Réessayez."
+  },
+  "media": {
+    "intro": "Images (WebP, JPEG, PNG) et PDF des contenus. Tout fichier déposé reste privé jusqu’à la publication du contenu qui l’utilise.",
+    "uploadTitle": "Déposer un fichier",
+    "file": "Fichier",
+    "altText": "Texte alternatif",
+    "altTitle": "Description de l’image",
+    "upload": "Déposer",
+    "uploading": "Dépôt en cours…",
+    "uploaded": "Fichier déposé.",
+    "unnamed": "(sans nom)",
+    "empty": "Aucun média.",
+    "kind": "Catégorie",
+    "kinds": {
+      "all": "Toutes",
+      "image": "Image",
+      "pdf": "PDF"
+    },
+    "usedBy_one": "Utilisé par {{count}} contenu",
+    "usedBy_other": "Utilisé par {{count}} contenus",
+    "unused": "Non utilisé",
+    "public": "Public",
+    "private": "Privé",
+    "type": "Type",
+    "size": "Taille",
+    "visibility": "Visibilité",
+    "createdAt": "Déposé le",
+    "openPdf": "Ouvrir le PDF",
+    "openImage": "Ouvrir l’image",
+    "usagesTitle": "Contenus qui utilisent ce média",
+    "noUsage": "Aucun contenu n’utilise ce média.",
+    "usageType": "Contenu",
+    "usageField": "Champ",
+    "fields": {
+      "cover": "Couverture",
+      "pdf": "PDF",
+      "image": "Image",
+      "portrait": "Portrait"
+    },
+    "deleteTitle": "Suppression",
+    "delete": "Supprimer ce média",
+    "deleteInUse": "Ce média est utilisé : retirez-le d’abord des contenus ci-dessus.",
+    "deleteConfirm": "Supprimer définitivement ce fichier ?",
+    "deleteYes": "Oui, supprimer",
+    "deleteNo": "Annuler",
+    "picker": {
+      "none": "Aucun fichier choisi.",
+      "missing": "Média introuvable : choisissez-en un autre.",
+      "choose": "Choisir un fichier",
+      "change": "Changer",
+      "remove": "Retirer",
+      "close": "Fermer",
+      "select": "Choisir",
+      "uploadNew": "Déposer un nouveau fichier",
+      "titleImage": "Choisir une image",
+      "titlePdf": "Choisir un PDF"
+    },
+    "hints": {
+      "any": "WebP, JPEG ou PNG (5 Mo au plus), ou PDF (20 Mo au plus). SVG refusés.",
+      "image": "WebP, JPEG ou PNG, 5 Mo au plus.",
+      "pdf": "PDF, 20 Mo au plus, sans script.",
+      "altText": "Décrit l’image pour les lecteurs d’écran ({{max}} caractères au plus).",
+      "signed": "Fichier privé : le lien d’aperçu est valable 5 minutes. Rechargez la page s’il a expiré.",
+      "imageField": "Image du média choisi ; elle devient publique à la publication du contenu.",
+      "pdfField": "Obligatoire pour publier ; il devient public à la publication."
+    },
+    "errors": {
+      "required": "Choisissez un fichier.",
+      "type": "Type refusé : WebP, JPEG, PNG ou PDF, avec l’extension correspondante.",
+      "notImage": "Choisissez une image (WebP, JPEG ou PNG).",
+      "notPdf": "Choisissez un PDF.",
+      "empty": "Le fichier est vide.",
+      "imageTooLarge": "Image trop volumineuse (5 Mo au plus).",
+      "pdfTooLarge": "PDF trop volumineux (20 Mo au plus).",
+      "tooLarge": "Fichier trop volumineux.",
+      "refused": "Fichier refusé"
+    }
   }
 }

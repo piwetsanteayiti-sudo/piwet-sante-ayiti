@@ -13,6 +13,24 @@ export const UPLOAD_BUCKET: MediaBucket = 'private-editorial';
 export const MEDIA_TYPES = ['image/webp', 'image/jpeg', 'image/png', 'application/pdf'] as const;
 export type MediaType = (typeof MEDIA_TYPES)[number];
 
+/** Catégories de la liste d'administration : image (WebP, JPEG, PNG) ou PDF. */
+export const MEDIA_KINDS = ['image', 'pdf'] as const;
+export type MediaKind = (typeof MEDIA_KINDS)[number];
+
+/**
+ * Colonnes qui référencent media_assets (0006, 0008), avec le contenu et le
+ * champ correspondants. `ref` : colonne lisible du contenu (slug), absente
+ * pour le profil du fondateur (ligne unique).
+ */
+export const MEDIA_REFERENCES = [
+  { table: 'publications', column: 'pdf_id', resource: 'publications', field: 'pdf', ref: 'slug' },
+  { table: 'publications', column: 'cover_id', resource: 'publications', field: 'cover', ref: 'slug' },
+  { table: 'news', column: 'cover_id', resource: 'news', field: 'cover', ref: 'slug' },
+  { table: 'expertise_domains', column: 'image_id', resource: 'expertise', field: 'image', ref: 'slug' },
+  { table: 'founder_profile', column: 'portrait_id', resource: 'founder', field: 'portrait', ref: null },
+] as const;
+export type MediaReference = (typeof MEDIA_REFERENCES)[number];
+
 export interface MediaTypeRule {
   /** Extensions acceptées pour le nom d'origine (en minuscules). */
   extensions: string[];

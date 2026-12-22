@@ -9,7 +9,7 @@ const HTTPS_PATTERN = /^https:\/\/[^\s/?#]+\.[^\s]+$/
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 /** Champs facultatifs que l'API accepte à null (effacement). */
-const NULLABLE_BASE = new Set(['doi', 'license', 'profileUrl', 'route', 'parentId'])
+const NULLABLE_BASE = new Set(['doi', 'license', 'profileUrl', 'route', 'parentId', 'coverId', 'pdfId'])
 
 function splitList(field, raw) {
   const parts = String(raw ?? '').split(field.lines ? /\r?\n/ : ',')
@@ -66,6 +66,8 @@ export function fieldError(field, raw) {
       return DATE_PATTERN.test(value) && !Number.isNaN(Date.parse(`${value}T00:00:00Z`)) ? null : 'date'
     case 'parent':
       return UUID_PATTERN.test(value) ? null : 'required'
+    case 'media':
+      return UUID_PATTERN.test(value) ? null : 'media'
     case 'int': {
       const n = Number(value)
       if (!Number.isInteger(n)) return 'integer'

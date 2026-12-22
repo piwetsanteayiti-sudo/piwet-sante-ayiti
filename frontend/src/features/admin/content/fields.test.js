@@ -66,6 +66,20 @@ describe('corps envoyés à l’API', () => {
     expect(basePayload(values.fields, form, item)).toEqual({ sortOrder: 2 })
   })
 
+  it('médias : id UUID seulement ; couverture retirée → null ; PDF choisi envoyé', () => {
+    const coverId = field(publications, 'coverId')
+    expect(fieldError(coverId, 'pas-un-uuid')).toBe('media')
+    expect(fieldError(coverId, '')).toBeNull()
+    const cover = '22222222-2222-4222-8222-222222222222'
+    const pdf = '33333333-3333-4333-8333-333333333333'
+    const item = { ...original, coverId: cover, pdfId: null }
+    const form = { ...initialForm(publications.fields, item), coverId: '', pdfId: pdf }
+    expect(basePayload(publications.fields, form, item)).toEqual({ coverId: null, pdfId: pdf })
+    // Création : un média non choisi n'est pas envoyé.
+    const created = { ...initialForm(publications.fields, null), slug: 'n', type: 'study', publicationDate: '2026-02-01', authors: 'B' }
+    expect(basePayload(publications.fields, created, null)).not.toHaveProperty('coverId')
+  })
+
   it('traduction : facultatif vide → null, formation en liste', () => {
     const founder = resourceByKey('founder')
     const form = { role: ' Fondateur ', education: 'MPH\n\nPhD ', shortBio: '', biography: '<p>Texte</p>' }

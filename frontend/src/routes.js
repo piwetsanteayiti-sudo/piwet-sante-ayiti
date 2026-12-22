@@ -32,6 +32,8 @@ export default [
     layout('layouts/AdminLayout.jsx', [
       index('pages/admin/AdminHomePage.jsx'),
       route('compte', 'pages/admin/AdminAccountPage.jsx'),
+      route('medias', 'pages/admin/MediaListPage.jsx'),
+      route('medias/:id', 'pages/admin/MediaDetailPage.jsx'),
       // Contenus éditoriaux (M7, PR C1) : liste et éditeur par ressource ; l'id
       // de route désigne la ressource (useRouteResource).
       ...CONTENT_RESOURCES.flatMap((resource) =>
