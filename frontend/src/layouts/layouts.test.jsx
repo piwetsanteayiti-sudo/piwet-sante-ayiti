@@ -27,13 +27,13 @@ describe('PublicLayout', () => {
   })
 })
 
-describe('AdminLayout (garde de navigation, squelette M0)', () => {
-  it('n’affiche jamais le contenu admin sans session', () => {
+describe('AdminLayout sans configuration Supabase Auth', () => {
+  it('n’affiche jamais le contenu admin', () => {
     const routes = [
       { path: '/admin', element: <AdminLayout />, children: [{ index: true, element: <h1>Tableau secret</h1> }] },
     ]
     renderAt('/admin', null, { routes })
-    expect(screen.getByRole('heading', { name: 'Connexion requise' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Connexion indisponible' })).toBeTruthy()
     expect(screen.queryByText('Tableau secret')).toBeNull()
   })
 })

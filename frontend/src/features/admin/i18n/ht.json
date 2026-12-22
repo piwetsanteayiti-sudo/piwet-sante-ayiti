@@ -1,0 +1,158 @@
+{
+  "app": {
+    "title": "Administrasyon",
+    "viewSite": "Wè sit la",
+    "skip": "Ale nan kontni an"
+  },
+  "lang": {
+    "label": "Lang entèfas la",
+    "fr": "Français",
+    "ht": "Kreyòl"
+  },
+  "roles": {
+    "admin": "Administratè",
+    "editor": "Editè",
+    "translator": "Tradiktè"
+  },
+  "nav": {
+    "label": "Meni administrasyon",
+    "dashboard": "Tablo bò",
+    "pages": "Paj yo",
+    "institution": "Apwopo ak fondatè",
+    "navigation": "Navigasyon",
+    "expertise": "Ekspètiz ak sèvis",
+    "publications": "Piblikasyon",
+    "news": "Nouvèl",
+    "partnerships": "Patenarya",
+    "media": "Medya",
+    "translations": "Tradiksyon ki manke",
+    "messages": "Mesaj",
+    "users": "Itilizatè",
+    "audit": "Jounal odit",
+    "settings": "Paramèt",
+    "account": "Kont mwen"
+  },
+  "session": {
+    "loading": "N ap verifye sesyon an…",
+    "user": "{{name}} · {{role}}",
+    "logout": "Dekonekte"
+  },
+  "notice": {
+    "idle": "Nou dekonekte w apre 30 minit san aktivite.",
+    "expired": "Sesyon ou an fini. Konekte ankò.",
+    "refused": "Kont sa a pa gen aksè nan administrasyon an, oswa li dezaktive.",
+    "signedOut": "Ou dekonekte.",
+    "linkInvalid": "Lyen sa a pa valab ankò. Mande yon nouvo envitasyon oswa yon nouvo lyen."
+  },
+  "unconfigured": {
+    "title": "Koneksyon an pa disponib",
+    "text": "Koneksyon nan administrasyon an pa konfigire sou anviwònman sa a."
+  },
+  "error": {
+    "title": "Nou pa ka verifye sesyon an",
+    "text": "API a pa reponn. Eseye ankò nan yon ti moman.",
+    "retry": "Eseye ankò"
+  },
+  "login": {
+    "title": "Koneksyon",
+    "email": "Adrès imèl",
+    "password": "Modpas",
+    "submit": "Konekte",
+    "submitting": "N ap konekte…",
+    "invalid": "Adrès imèl la oswa modpas la pa kòrèk.",
+    "rateLimited": "Twòp tantativ. Eseye ankò nan kèk minit.",
+    "unavailable": "Sèvis koneksyon an pa reponn. Eseye ankò nan yon ti moman.",
+    "forgot": "Ou bliye modpas ou?",
+    "noSignup": "Se yon administratè ki kreye kont yo, sou envitasyon."
+  },
+  "forgot": {
+    "title": "Ou bliye modpas ou",
+    "text": "Antre adrès ou: si gen yon kont, n ap voye yon lyen ba ou pou chanje modpas la.",
+    "submit": "Voye lyen an",
+    "sent": "Si gen yon kont pou adrès sa a, nou fèk voye yon imèl.",
+    "back": "Retounen nan koneksyon an"
+  },
+  "password": {
+    "titleInvite": "Byenvini: chwazi modpas ou",
+    "titleRecovery": "Nouvo modpas",
+    "new": "Nouvo modpas",
+    "confirm": "Konfime modpas la",
+    "hint": "Omwen 12 karaktè.",
+    "tooShort": "Modpas la dwe gen omwen 12 karaktè.",
+    "mismatch": "De modpas yo pa menm.",
+    "weak": "Modpas sa a refize: chwazi youn ki pi solid.",
+    "same": "Chwazi yon modpas ki diferan de ansyen an.",
+    "failed": "Nou pa t ka anrejistre modpas la. Eseye ankò.",
+    "submit": "Anrejistre"
+  },
+  "mfa": {
+    "challengeTitle": "Otantifikasyon de etap",
+    "challengeText": "Antre kòd 6 chif aplikasyon otantifikasyon w lan afiche a.",
+    "code": "Kòd 6 chif",
+    "verify": "Valide",
+    "invalid": "Kòd la pa kòrèk oswa li ekspire.",
+    "rateLimited": "Twòp tantativ. Eseye ankò nan kèk minit.",
+    "enrollTitle": "Aktive otantifikasyon de etap",
+    "enrollRequired": "Otantifikasyon de etap obligatwa pou wòl Administratè.",
+    "enrollStep1": "Eskane kòd QR sa a ak aplikasyon otantifikasyon w lan (pa egzanp Aegis, Google Authenticator oswa Microsoft Authenticator).",
+    "enrollSecret": "Oswa antre kle sa a:",
+    "enrollStep2": "Apre sa, antre kòd ki parèt la pou konfime.",
+    "qrAlt": "Kòd QR otantifikasyon de etap",
+    "enrollFailed": "Aktivasyon an pa t ka kòmanse. Eseye ankò.",
+    "start": "Aktive",
+    "cancel": "Anile"
+  },
+  "dashboard": {
+    "title": "Tablo bò",
+    "content": "Kontni dapre estati",
+    "resource": "Kontni",
+    "total": "Total",
+    "translations": "Tradiksyon ki pa fini",
+    "translationsCount": "Kontni pou konplete: {{count}}",
+    "translationsNone": "Tout tradiksyon yo fini.",
+    "messages": "Mesaj kontak",
+    "loading": "N ap chaje…",
+    "error": "Nou pa t ka chaje done yo.",
+    "retry": "Eseye ankò"
+  },
+  "status": {
+    "draft": "Bouyon",
+    "review": "An revizyon",
+    "published": "Pibliye",
+    "archived": "Achive"
+  },
+  "messageStatus": {
+    "new": "Nouvo",
+    "in_progress": "Ap trete",
+    "handled": "Trete",
+    "archived": "Achive"
+  },
+  "resources": {
+    "pages": "Paj",
+    "about_values": "Valè",
+    "about_governance": "Gouvènans",
+    "navigation": "Navigasyon",
+    "expertise": "Domèn ekspètiz",
+    "services": "Sèvis",
+    "publications": "Piblikasyon",
+    "news": "Nouvèl",
+    "partnership_types": "Kalite patenarya",
+    "partnership_axes": "Aks patenarya",
+    "founder": "Fondatè"
+  },
+  "account": {
+    "title": "Kont mwen",
+    "name": "Non",
+    "noName": "Pa ranpli",
+    "role": "Wòl",
+    "mfa": "Otantifikasyon de etap",
+    "mfaOn": "Aktive",
+    "mfaOff": "Pa aktive",
+    "mfaRecommended": "Nou rekòmande l pou wòl ou: li pwoteje kont ou si yon moun vòlè modpas ou.",
+    "mfaDone": "Otantifikasyon de etap aktive."
+  },
+  "notFound": {
+    "title": "Paj la pa egziste",
+    "back": "Retounen nan tablo bò a"
+  }
+}

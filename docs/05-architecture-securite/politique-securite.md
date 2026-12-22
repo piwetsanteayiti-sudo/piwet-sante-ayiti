@@ -104,7 +104,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | Jeton d'accès | Durée courte : **1 heure** maximum (`jwt_expiry = 3600`). |
 | Jeton de rafraîchissement | Rotation activée ; détection de réutilisation (révoque la famille de jetons). |
 | Inactivité | Déconnexion automatique de `/admin` après **30 minutes** sans activité. |
-| Stockage côté navigateur | Jetons gérés par le client Supabase Auth ; aucun jeton dans l'URL. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. |
+| Stockage côté navigateur | Jetons gérés par le client Supabase Auth, dans **`sessionStorage`** (décision M7 : fermés avec l'onglet), jamais dans un cookie. Les liens d'invitation et de réinitialisation portent le jeton dans le fragment `#…` (jamais envoyé au serveur), effacé dès sa lecture. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. Procédure et détails : [premier-administrateur.md](auth-rbac/premier-administrateur.md). |
 | Révocation | Déconnexion de toutes les sessions d'un utilisateur via l'API d'administration Supabase (déconnexion globale ou blocage du compte). |
 | Désactivation de compte | `admin_profiles.is_active = false` : effet **immédiat** sur l'API, car le profil est relu à chaque requête. Le compte Supabase Auth est ensuite bloqué. Le compte n'est jamais supprimé s'il a des entrées d'audit. |
 | Départ d'un membre | Désactivation le jour même ; revue trimestrielle de tous les comptes et rôles. |

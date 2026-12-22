@@ -30,6 +30,7 @@ export default [
   ...prefix('admin', [
     layout('layouts/AdminLayout.jsx', [
       index('pages/admin/AdminHomePage.jsx'),
+      route('compte', 'pages/admin/AdminAccountPage.jsx'),
       route('*', 'pages/admin/AdminNotFoundPage.jsx'),
     ]),
   ]),

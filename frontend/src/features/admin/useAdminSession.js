@@ -1,10 +1,17 @@
+import { createContext, useContext } from 'react'
+
 /**
- * Session d'administration — squelette M0.
- * M7 branchera ici Supabase Auth (connexion, MFA, rafraîchissement, avec la
- * clé publique uniquement) puis GET /api/v1/admin/me pour le rôle.
- * Tant que M7 n'est pas livré, personne n'est authentifié : la garde de
- * /admin affiche toujours « Connexion requise ».
+ * Session d'administration (M7), fournie par AdminSessionProvider :
+ * { status, profile?, notice?, linkType?, signIn, signOut, verifyMfa, … }.
+ *
+ * status : loading | unconfigured | error | anonymous | password-setup |
+ * mfa-challenge | mfa-enroll | authenticated.
+ * Hors fournisseur, personne n'est authentifié.
  */
+export const AdminSessionContext = createContext(null)
+
+const ANONYMOUS = { status: 'anonymous', profile: null }
+
 export function useAdminSession() {
-  return { status: 'anonymous', role: null }
+  return useContext(AdminSessionContext) ?? ANONYMOUS
 }
