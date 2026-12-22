@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (143 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (200 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 143 | 0 |
-| Español (ES) | 143 | 0 |
-| English (EN) | 143 | 0 |
+| Kreyòl (HT) | 200 | 0 |
+| Español (ES) | 200 | 0 |
+| English (EN) | 200 | 0 |
 
 ## Textes
 
@@ -21,6 +21,54 @@ Référence : français (143 textes). Les cellules **à fournir** sont affichée
 | `breadcrumb.label` | Fil d'Ariane | Chemen navigasyon | Ruta de navegación | Breadcrumb |
 | `catalog.ctaText` | Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement. | Ekip nou an ap reponn ou pou etidye bezwen ou yo ak fason nou ka akonpaye w. | Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento. | Our team will get back to you to discuss your needs and how we can support you. |
 | `catalog.readMore` | En savoir plus | Aprann plis | Más información | Learn more |
+| `contact.detailsTitle` | Nos coordonnées | Kowòdone nou | Nuestros datos de contacto | Our contact details |
+| `contact.emailLabel` | Adresse électronique | Adrès imèl | Correo electrónico | Email address |
+| `contact.errors.email.email` | Indiquez une adresse électronique valide, par exemple nom@exemple.org. | Ekri yon adrès imèl ki valab, pa egzanp non@egzanp.org. | Indique un correo electrónico válido, por ejemplo nombre@ejemplo.org. | Enter a valid email address, for example name@example.org. |
+| `contact.errors.email.required` | Indiquez votre adresse électronique. | Ekri adrès imèl ou. | Indique su correo electrónico. | Enter your email address. |
+| `contact.errors.fullName.invalid` | Le nom complet contient des caractères non autorisés. | Non konplè a gen karaktè ki pa otorize. | El nombre completo contiene caracteres no permitidos. | Your full name contains characters that are not allowed. |
+| `contact.errors.fullName.required` | Indiquez votre nom complet. | Ekri non konplè ou. | Indique su nombre completo. | Enter your full name. |
+| `contact.errors.fullName.tooLong` | Le nom complet doit contenir au plus {{max}} caractères. | Non konplè a pa ka depase {{max}} karaktè. | El nombre completo debe tener como máximo {{max}} caracteres. | Your full name must be at most {{max}} characters long. |
+| `contact.errors.fullName.tooShort` | Le nom complet doit contenir au moins {{min}} caractères. | Non konplè a dwe gen omwen {{min}} karaktè. | El nombre completo debe tener al menos {{min}} caracteres. | Your full name must be at least {{min}} characters long. |
+| `contact.errors.message.invalid` | Le message contient des caractères non autorisés. | Mesaj la gen karaktè ki pa otorize. | El mensaje contiene caracteres no permitidos. | The message contains characters that are not allowed. |
+| `contact.errors.message.required` | Écrivez votre message. | Ekri mesaj ou. | Escriba su mensaje. | Write your message. |
+| `contact.errors.message.tooLong` | Le message doit contenir au plus {{max}} caractères. | Mesaj la pa ka depase {{max}} karaktè. | El mensaje debe tener como máximo {{max}} caracteres. | The message must be at most {{max}} characters long. |
+| `contact.errors.message.tooShort` | Le message doit contenir au moins {{min}} caractères. | Mesaj la dwe gen omwen {{min}} karaktè. | El mensaje debe tener al menos {{min}} caracteres. | The message must be at least {{min}} characters long. |
+| `contact.errors.organization.invalid` | Le nom de l'organisation contient des caractères non autorisés. | Non òganizasyon an gen karaktè ki pa otorize. | El nombre de la organización contiene caracteres no permitidos. | The organization name contains characters that are not allowed. |
+| `contact.errors.organization.required` | Indiquez le nom de votre organisation. | Ekri non òganizasyon ou. | Indique el nombre de su organización. | Enter the name of your organization. |
+| `contact.errors.organization.tooLong` | Le nom de l'organisation doit contenir au plus {{max}} caractères. | Non òganizasyon an pa ka depase {{max}} karaktè. | El nombre de la organización debe tener como máximo {{max}} caracteres. | The organization name must be at most {{max}} characters long. |
+| `contact.errors.organization.tooShort` | Le nom de l'organisation doit contenir au moins {{min}} caractères. | Non òganizasyon an dwe gen omwen {{min}} karaktè. | El nombre de la organización debe tener al menos {{min}} caracteres. | The organization name must be at least {{min}} characters long. |
+| `contact.errors.subject.required` | Choisissez l'objet de votre message. | Chwazi sijè mesaj ou. | Elija el asunto de su mensaje. | Choose the subject of your message. |
+| `contact.form.another` | Envoyer un autre message | Voye yon lòt mesaj | Enviar otro mensaje | Send another message |
+| `contact.form.count` | {{count}} / {{max}} caractères | {{count}} / {{max}} karaktè | {{count}} / {{max}} caracteres | {{count}} / {{max}} characters |
+| `contact.form.email` | Adresse électronique | Adrès imèl | Correo electrónico | Email address |
+| `contact.form.errorPrefix` | Erreur : | Erè : | Error: | Error: |
+| `contact.form.errorsTitle_one` | Le formulaire contient {{count}} erreur | Fòmilè a gen {{count}} erè | El formulario contiene {{count}} error | The form contains {{count}} error |
+| `contact.form.errorsTitle_other` | Le formulaire contient {{count}} erreurs | Fòmilè a gen {{count}} erè | El formulario contiene {{count}} errores | The form contains {{count}} errors |
+| `contact.form.failed` | Le message n'a pas pu être envoyé. Vérifiez votre connexion puis réessayez : votre saisie est conservée. | Nou pa t ka voye mesaj la. Verifye koneksyon ou, epi eseye ankò : sa ou te ekri a toujou la. | No se pudo enviar el mensaje. Revise su conexión y vuelva a intentarlo: lo que escribió se ha conservado. | The message could not be sent. Check your connection and try again: what you typed has been kept. |
+| `contact.form.fullName` | Nom complet | Non konplè | Nombre completo | Full name |
+| `contact.form.healthNotice` | Ce formulaire sert aux échanges institutionnels. N'y indiquez aucune donnée de santé, aucun dossier de patient ni aucune information médicale. | Fòmilè sa a se pou echanj enstitisyonèl. Pa mete okenn done sante, okenn dosye pasyan ni okenn enfòmasyon medikal ladan l. | Este formulario es para comunicaciones institucionales. No incluya datos de salud, historias clínicas ni información médica. | This form is for institutional communication. Do not include any health data, patient records or medical information. |
+| `contact.form.message` | Message | Mesaj | Mensaje | Message |
+| `contact.form.messageHint` | Entre 20 et 3 000 caractères. | Ant 20 ak 3 000 karaktè. | Entre 20 y 3000 caracteres. | Between 20 and 3,000 characters. |
+| `contact.form.organization` | Organisation | Òganizasyon | Organización | Organization |
+| `contact.form.organizationHint` | Nom de votre institution ou de votre organisation. | Non enstitisyon oswa òganizasyon ou. | Nombre de su institución u organización. | Name of your institution or organization. |
+| `contact.form.rateLimit` | Vous avez envoyé plusieurs messages en peu de temps. Merci de patienter une minute avant de réessayer. | Ou voye plizyè mesaj nan yon ti tan. Tanpri tann yon minit anvan ou eseye ankò. | Ha enviado varios mensajes en poco tiempo. Espere un minuto antes de volver a intentarlo. | You have sent several messages in a short time. Please wait a minute before trying again. |
+| `contact.form.reference` | Référence de votre message : | Referans mesaj ou : | Referencia de su mensaje: | Your message reference: |
+| `contact.form.rejected` | Le message n'a pas pu être enregistré : vérifiez les champs puis réessayez. | Nou pa t ka anrejistre mesaj la : verifye chan yo, epi eseye ankò. | No se pudo registrar el mensaje: revise los campos y vuelva a intentarlo. | The message could not be saved: check the fields and try again. |
+| `contact.form.requiredNote` | Tous les champs marqués d'un astérisque (*) sont obligatoires. | Tout chan ki gen yon zetwal (*) obligatwa. | Todos los campos marcados con un asterisco (*) son obligatorios. | All fields marked with an asterisk (*) are required. |
+| `contact.form.sending` | Envoi en cours… | N ap voye l… | Enviando… | Sending… |
+| `contact.form.subject` | Objet | Sijè | Asunto | Subject |
+| `contact.form.submit` | Envoyer le message | Voye mesaj la | Enviar el mensaje | Send message |
+| `contact.form.successText` | Merci, votre message a bien été reçu. Notre équipe vous répondra par e-mail. | Mèsi, nou resevwa mesaj ou. Ekip nou an ap reponn ou pa imèl. | Gracias, hemos recibido su mensaje. Nuestro equipo le responderá por correo electrónico. | Thank you, your message has been received. Our team will reply by email. |
+| `contact.form.successTitle` | Message envoyé | Mesaj la ale | Mensaje enviado | Message sent |
+| `contact.formIntro` | Décrivez votre question, votre proposition de partenariat ou votre besoin d'assistance. Nous vous répondrons par e-mail. | Eksplike kesyon ou, pwopozisyon patenarya ou oswa bezwen asistans ou. N ap reponn ou pa imèl. | Describa su pregunta, su propuesta de alianza o su necesidad de asistencia. Le responderemos por correo electrónico. | Describe your question, your partnership proposal or your need for assistance. We will reply by email. |
+| `contact.formTitle` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
+| `contact.lead` | Une question, une proposition de partenariat ou un besoin d'assistance ? Écrivez-nous. | Ou gen yon kesyon, yon pwopozisyon patenarya oswa yon bezwen asistans ? Ekri nou. | ¿Una pregunta, una propuesta de alianza o una necesidad de asistencia? Escríbanos. | A question, a partnership proposal or a need for assistance? Write to us. |
+| `contact.phonesLabel` | Téléphones | Telefòn | Teléfonos | Phone numbers |
+| `contact.socialLabel` | Suivez-nous sur les réseaux sociaux | Swiv nou sou rezo sosyal yo | Síganos en las redes sociales | Follow us on social media |
+| `contact.subjects.general` | Question générale | Kesyon jeneral | Pregunta general | General question |
+| `contact.subjects.other` | Autre | Lòt | Otro | Other |
+| `contact.subjects.partnership` | Proposition de partenariat | Pwopozisyon patenarya | Propuesta de alianza | Partnership proposal |
+| `contact.subjects.technical-assistance` | Demande d'assistance technique | Demann asistans teknik | Solicitud de asistencia técnica | Technical assistance request |
 | `date.months.0` | Janvier | Janvye | Enero | January |
 | `date.months.1` | Février | Fevriye | Febrero | February |
 | `date.months.10` | Novembre | Novanm | Noviembre | November |
@@ -109,6 +157,15 @@ Référence : français (143 textes). Les cellules **à fournir** sont affichée
 | `notFound.text` | La page demandée n'existe pas ou a été déplacée. | Paj ou mande a pa egziste oswa yo deplase l. | La página solicitada no existe o ha sido trasladada. | The requested page does not exist or has been moved. |
 | `notFound.title` | Page introuvable | Nou pa jwenn paj la | Página no encontrada | Page not found |
 | `page.placeholder` | Contenu en préparation. | N ap prepare kontni sa a. | Contenido en preparación. | Content in preparation. |
+| `partnerships.axesText` | Rejoignez-nous dans des initiatives de recherche, de conseil, de formation et d'innovation pour un système de santé plus équitable, accessible et résilient. | Vin jwenn nou nan inisyativ rechèch, konsèy, fòmasyon ak inovasyon pou yon sistèm sante ki pi ekitab, aksesib e ki reziste. | Únase a nosotros en iniciativas de investigación, asesoría, formación e innovación para un sistema de salud más equitativo, accesible y resiliente. | Join us in research, advisory, training and innovation initiatives for a more equitable, accessible and resilient health system. |
+| `partnerships.axesTitle` | Axes de collaboration | Aks kolaborasyon | Ejes de colaboración | Areas of collaboration |
+| `partnerships.cta` | Devenir partenaire | Vin patnè | Hacerse socio | Become a partner |
+| `partnerships.ctaText` | Présentez-nous votre organisation et votre projet : notre équipe vous répondra. | Prezante nou òganizasyon ou ak pwojè ou : ekip nou an ap reponn ou. | Preséntenos su organización y su proyecto: nuestro equipo le responderá. | Tell us about your organization and your project: our team will get back to you. |
+| `partnerships.ctaTitle` | Collaborons pour améliorer la santé | Ann kolabore pou amelyore sante | Colaboremos para mejorar la salud | Let's collaborate to improve health |
+| `partnerships.empty` | Les informations sur nos partenariats seront bientôt disponibles. | Enfòmasyon sou patenarya nou yo ap disponib byento. | La información sobre nuestras alianzas estará disponible próximamente. | Information about our partnerships will be available soon. |
+| `partnerships.lead` | Travaillons ensemble pour des solutions durables et un système de santé plus fort en Haïti. | Ann travay ansanm pou solisyon dirab ak yon sistèm sante pi solid ann Ayiti. | Trabajemos juntos por soluciones sostenibles y un sistema de salud más fuerte en Haití. | Let's work together for lasting solutions and a stronger health system in Haiti. |
+| `partnerships.typesText` | Nous collaborons avec des institutions publiques, des organisations internationales, des universités, des hôpitaux, des ONG et des acteurs du secteur privé pour renforcer le système de santé en Haïti. | Nou kolabore ak enstitisyon piblik, òganizasyon entènasyonal, inivèsite, lopital, ONG ak aktè sektè prive pou ranfòse sistèm sante ann Ayiti. | Colaboramos con instituciones públicas, organizaciones internacionales, universidades, hospitales, ONG y actores del sector privado para fortalecer el sistema de salud en Haití. | We work with public institutions, international organizations, universities, hospitals, NGOs and private-sector actors to strengthen the health system in Haiti. |
+| `partnerships.typesTitle` | Nos partenaires | Patnè nou yo | Nuestros socios | Our partners |
 | `publications.aboutDocument` | Informations sur le document | Enfòmasyon sou dokiman an | Información sobre el documento | About this document |
 | `publications.backToList` | Voir toutes les publications | Wè tout piblikasyon yo | Ver todas las publicaciones | View all publications |
 | `publications.count` | {{shown}} publication(s) affichée(s) sur {{total}} | {{shown}} piblikasyon afiche sou {{total}} | {{shown}} publicación(es) mostrada(s) de {{total}} | {{shown}} of {{total}} publication(s) shown |

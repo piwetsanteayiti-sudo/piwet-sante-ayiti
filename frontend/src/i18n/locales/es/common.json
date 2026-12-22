@@ -207,5 +207,82 @@
   "units": {
     "kb": "{{value}} KB",
     "mb": "{{value}} MB"
+  },
+  "partnerships": {
+    "lead": "Trabajemos juntos por soluciones sostenibles y un sistema de salud más fuerte en Haití.",
+    "empty": "La información sobre nuestras alianzas estará disponible próximamente.",
+    "typesTitle": "Nuestros socios",
+    "typesText": "Colaboramos con instituciones públicas, organizaciones internacionales, universidades, hospitales, ONG y actores del sector privado para fortalecer el sistema de salud en Haití.",
+    "axesTitle": "Ejes de colaboración",
+    "axesText": "Únase a nosotros en iniciativas de investigación, asesoría, formación e innovación para un sistema de salud más equitativo, accesible y resiliente.",
+    "ctaTitle": "Colaboremos para mejorar la salud",
+    "ctaText": "Preséntenos su organización y su proyecto: nuestro equipo le responderá.",
+    "cta": "Hacerse socio"
+  },
+  "contact": {
+    "lead": "¿Una pregunta, una propuesta de alianza o una necesidad de asistencia? Escríbanos.",
+    "formTitle": "Contáctenos",
+    "formIntro": "Describa su pregunta, su propuesta de alianza o su necesidad de asistencia. Le responderemos por correo electrónico.",
+    "detailsTitle": "Nuestros datos de contacto",
+    "emailLabel": "Correo electrónico",
+    "phonesLabel": "Teléfonos",
+    "socialLabel": "Síganos en las redes sociales",
+    "subjects": {
+      "general": "Pregunta general",
+      "partnership": "Propuesta de alianza",
+      "technical-assistance": "Solicitud de asistencia técnica",
+      "other": "Otro"
+    },
+    "form": {
+      "requiredNote": "Todos los campos marcados con un asterisco (*) son obligatorios.",
+      "fullName": "Nombre completo",
+      "email": "Correo electrónico",
+      "organization": "Organización",
+      "organizationHint": "Nombre de su institución u organización.",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "messageHint": "Entre 20 y 3000 caracteres.",
+      "healthNotice": "Este formulario es para comunicaciones institucionales. No incluya datos de salud, historias clínicas ni información médica.",
+      "count": "{{count}} / {{max}} caracteres",
+      "submit": "Enviar el mensaje",
+      "sending": "Enviando…",
+      "errorPrefix": "Error:",
+      "errorsTitle_one": "El formulario contiene {{count}} error",
+      "errorsTitle_other": "El formulario contiene {{count}} errores",
+      "successTitle": "Mensaje enviado",
+      "successText": "Gracias, hemos recibido su mensaje. Nuestro equipo le responderá por correo electrónico.",
+      "reference": "Referencia de su mensaje:",
+      "another": "Enviar otro mensaje",
+      "rateLimit": "Ha enviado varios mensajes en poco tiempo. Espere un minuto antes de volver a intentarlo.",
+      "rejected": "No se pudo registrar el mensaje: revise los campos y vuelva a intentarlo.",
+      "failed": "No se pudo enviar el mensaje. Revise su conexión y vuelva a intentarlo: lo que escribió se ha conservado."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Indique su nombre completo.",
+        "tooShort": "El nombre completo debe tener al menos {{min}} caracteres.",
+        "tooLong": "El nombre completo debe tener como máximo {{max}} caracteres.",
+        "invalid": "El nombre completo contiene caracteres no permitidos."
+      },
+      "email": {
+        "required": "Indique su correo electrónico.",
+        "email": "Indique un correo electrónico válido, por ejemplo nombre@ejemplo.org."
+      },
+      "organization": {
+        "required": "Indique el nombre de su organización.",
+        "tooShort": "El nombre de la organización debe tener al menos {{min}} caracteres.",
+        "tooLong": "El nombre de la organización debe tener como máximo {{max}} caracteres.",
+        "invalid": "El nombre de la organización contiene caracteres no permitidos."
+      },
+      "subject": {
+        "required": "Elija el asunto de su mensaje."
+      },
+      "message": {
+        "required": "Escriba su mensaje.",
+        "tooShort": "El mensaje debe tener al menos {{min}} caracteres.",
+        "tooLong": "El mensaje debe tener como máximo {{max}} caracteres.",
+        "invalid": "El mensaje contiene caracteres no permitidos."
+      }
+    }
   }
 }
