@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseInterceptors } from '@nestjs/common';
 import { Public } from '../../auth/roles.js';
 import { SlugParamDto } from '../../common/dto/params.dto.js';
 import { DEFAULT_LOCALE } from '../../common/locale.js';
@@ -6,8 +6,10 @@ import { LocaleQueryDto } from './dto/locale-query.dto.js';
 import { NavigationService, type NavigationEntry } from './navigation.service.js';
 import { PagesService, type PageContent } from './pages.service.js';
 import { SiteSettingsService, type SiteSettings } from './site-settings.service.js';
+import { PublicCacheInterceptor } from '../../common/public-cache/public-cache.interceptor.js';
 
 /** Routes publiques du socle (cahier § 16.1). Lecture seule. */
+@UseInterceptors(PublicCacheInterceptor)
 @Controller()
 export class ContentController {
   constructor(

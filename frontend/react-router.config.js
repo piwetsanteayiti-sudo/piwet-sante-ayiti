@@ -1,23 +1,31 @@
 import { LOCALES, PAGES, SEARCH_PAGE_PATH, localizedPath } from './src/config/site.js'
+import { contentPaths } from './scripts/prerender-paths.mjs'
 
 /**
  * Pré-rendu statique (décision A1) : chaque page publique est générée en HTML
  * pour chaque langue au moment du build (build/client).
  * - `/` est pré-rendu : page de redirection vers la langue préférée.
- * - Les chemins non pré-rendus (/admin/*, futurs détails par slug) sont servis
- *   par build/client/__spa-fallback.html, que l'hébergement doit utiliser
- *   comme repli.
- * - Les pages de détail (/publications/:slug…) seront ajoutées ici à partir
- *   de l'API dans leurs modules (M2, M3, M4).
+ * - M9 : les fiches publiées (domaines, services, publications, actualités)
+ *   sont aussi pré-rendues, leur liste étant lue dans l'API publique
+ *   (VITE_API_URL) au moment du build ; leurs données sont chargées au build
+ *   par le `loader` de chaque route. Sans API (CI), seules les pages fixes
+ *   sont pré-rendues, comme avant.
+ * - Les chemins non pré-rendus (/admin/*, fiches publiées après le build)
+ *   sont servis par build/client/__spa-fallback.html, que l'hébergement doit
+ *   utiliser comme repli.
  */
+const staticPaths = [
+  '/',
+  ...LOCALES.flatMap((locale) => PAGES.map((page) => localizedPath(locale, page.path))),
+  // Page de résultats de la recherche (M6) : coquille pré-rendue, résultats
+  // chargés dans le navigateur à partir de ?q=.
+  ...LOCALES.map((locale) => localizedPath(locale, SEARCH_PAGE_PATH)),
+]
+
 export default {
   appDirectory: 'src',
   ssr: false,
-  prerender: [
-    '/',
-    ...LOCALES.flatMap((locale) => PAGES.map((page) => localizedPath(locale, page.path))),
-    // Page de résultats de la recherche (M6) : coquille pré-rendue, résultats
-    // chargés dans le navigateur à partir de ?q=.
-    ...LOCALES.map((locale) => localizedPath(locale, SEARCH_PAGE_PATH)),
-  ],
+  async prerender() {
+    return [...staticPaths, ...(await contentPaths(process.env.VITE_API_URL))]
+  },
 }

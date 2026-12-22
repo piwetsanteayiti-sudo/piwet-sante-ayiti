@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { ErrorState, LoadingState } from '../components/AsyncState.jsx'
 import { Breadcrumb } from '../components/Breadcrumb.jsx'
 import { RichText } from '../components/RichText.jsx'
+import portrait640 from '../assets/fondateur-portrait-640.webp'
 import { FounderPortrait } from '../components/institution/FounderCard.jsx'
 import { contentLang } from '../components/institution/content-lang.js'
 import '../components/institution/institution.css'
@@ -10,17 +11,27 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchFounder } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeLocale } from '../services/api/prerender.js'
+
+/** Données de la page au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const locale = routeLocale(params)
+  return locale ? buildData(() => fetchFounder(locale)) : { data: null }
+}
+
+export const clientLoader = clientBuildData
 
 /**
  * Profil du fondateur (cahier § 6.2). Tant que l'institution n'a pas validé
  * le profil (orthographe, diplômes, biographie, photo), l'API répond 404 :
  * la page affiche « Profil en cours de validation » (décision du 21/12/2026).
  */
-export default function FounderPage() {
+export default function FounderPage({ loaderData }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const founder = useApiResource((signal) => fetchFounder(locale, { signal }), [locale])
+  const founder = useApiResource((signal) => fetchFounder(locale, { signal }), [locale], { initial: loaderData?.data })
 
   const crumbs = [
     { label: <T k="nav.home" />, to: localizedPath(locale) },
@@ -30,7 +41,12 @@ export default function FounderPage() {
 
   return (
     <div className="container page">
-      <title>{`${founder.data?.fullName ?? t('nav.founder')} | PIWÈT SANTE AYITI`}</title>
+      <PageMeta
+        title={founder.data?.fullName ?? t('nav.founder')}
+        description={founder.data?.shortBio ?? t('footer.founderLink')}
+        image={{ src: portrait640, alt: t('founder.portraitAlt', { name: founder.data?.fullName ?? 'PIWÈT SANTE AYITI' }) }}
+        type="profile"
+      />
       <Breadcrumb items={crumbs} />
 
       {founder.status === 'success' ? (

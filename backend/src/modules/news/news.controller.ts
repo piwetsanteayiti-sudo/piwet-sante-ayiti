@@ -1,4 +1,4 @@
-import { Controller, Get, Param, Query } from '@nestjs/common';
+import { Controller, Get, Param, Query, UseInterceptors } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
 import { Public } from '../../auth/roles.js';
 import { SlugParamDto } from '../../common/dto/params.dto.js';
@@ -7,8 +7,10 @@ import { LocaleQueryDto } from '../content/dto/locale-query.dto.js';
 import { NewsQueryDto } from './dto/news.dto.js';
 import { DEFAULT_NEWS_PAGE_SIZE, NEWS_LIST_THROTTLE } from './news.config.js';
 import { NewsService, type NewsDetail, type NewsPage } from './news.service.js';
+import { PublicCacheInterceptor } from '../../common/public-cache/public-cache.interceptor.js';
 
 /** Routes publiques des actualités (cahier § 16.1). Lecture seule. */
+@UseInterceptors(PublicCacheInterceptor)
 @Controller('news')
 export class NewsController {
   constructor(private readonly news: NewsService) {}

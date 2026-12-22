@@ -101,6 +101,7 @@ export function Header({ locale, navigation, socialLinks }) {
             width="360"
             height="160"
             alt={t('header.logoAlt')}
+            fetchPriority="high"
           />
         </Link>
 

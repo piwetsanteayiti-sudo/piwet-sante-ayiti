@@ -6,6 +6,7 @@ import { AuthGuard } from './auth/auth.guard.js';
 import { AuthModule } from './auth/auth.module.js';
 import { RolesGuard } from './auth/roles.guard.js';
 import { validateEnv } from './config/env.validation.js';
+import { PublicCacheModule } from './common/public-cache/public-cache.module.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AboutModule } from './modules/about/about.module.js';
@@ -39,6 +40,7 @@ import { ServicesModule } from './modules/services/services.module.js';
       ],
     }),
     DatabaseModule,
+    PublicCacheModule,
     AuthModule,
     AuditModule,
     HealthModule,

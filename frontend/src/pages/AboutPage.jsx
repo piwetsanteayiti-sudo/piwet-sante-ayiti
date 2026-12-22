@@ -11,6 +11,8 @@ import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
 import { fetchAbout } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeLocale } from '../services/api/prerender.js'
 
 /** Sections numérotées 01, 02, 03 (maquette À propos). */
 const PILLARS = ['histoire', 'mission', 'vision']
@@ -18,19 +20,28 @@ const PILLARS = ['histoire', 'mission', 'vision']
 const isAboutEmpty = (about) =>
   !about.intro && about.sections.length === 0 && about.values.length === 0 && about.governance.length === 0
 
+/** Données de la page au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const locale = routeLocale(params)
+  return locale ? buildData(() => fetchAbout(locale)) : { data: null }
+}
+
+export const clientLoader = clientBuildData
+
 /**
  * À propos (cahier § 6.1). Seuls les contenus publiés sont affichés : la
  * nature et la gouvernance (« À valider ») restent masquées tant que
  * l'institution ne les a pas validées. Le profil du fondateur n'est présenté
  * que sur sa page dédiée (décision du 22/12/2026).
  */
-export default function AboutPage() {
+export default function AboutPage({ loaderData }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
 
   const about = useApiResource((signal) => fetchAbout(locale, { signal }), [locale], {
     isEmpty: isAboutEmpty,
+    initial: loaderData?.data,
   })
 
   const crumbs = [
@@ -41,8 +52,7 @@ export default function AboutPage() {
 
   return (
     <>
-      <title>{`${intro?.seoTitle ?? t('nav.about')} | PIWÈT SANTE AYITI`}</title>
-      {intro?.seoDescription && <meta name="description" content={intro.seoDescription} />}
+      <PageMeta title={intro?.seoTitle ?? intro?.title ?? t('nav.about')} description={intro?.seoDescription ?? intro?.summary} />
 
       <div className="container page">
         <Breadcrumb items={crumbs} />

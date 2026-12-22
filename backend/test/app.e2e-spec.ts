@@ -16,6 +16,7 @@ import { Roles } from '../src/auth/roles.js';
 import { JWT_KEY_RESOLVER } from '../src/auth/token-verifier.service.js';
 import { SUPABASE_CLIENT } from '../src/database/supabase.provider.js';
 import { createFakeSupabase, type RecordedQuery } from './support/fake-supabase.js';
+import { PublicCacheService } from '../src/common/public-cache/public-cache.service.js';
 
 const SUPABASE_URL = 'https://projet-de-test.supabase.co';
 const ISSUER = `${SUPABASE_URL}/auth/v1`;
@@ -148,6 +149,8 @@ describe('API socle M0 (e2e)', () => {
   beforeEach(() => {
     failDatabase = false;
     queries.length = 0;
+    // Cache public (M9) vidé : chaque test interroge réellement la base.
+    app.get(PublicCacheService).clear();
   });
 
   describe('GET /health', () => {

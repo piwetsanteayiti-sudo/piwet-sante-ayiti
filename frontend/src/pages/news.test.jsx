@@ -128,8 +128,15 @@ describe('NewsDetailPage (§ 10.1)', () => {
     expect(screen.getByText('Compte rendu')).toBeTruthy()
     expect(document.querySelector('.rich-text script, .rich-text [onerror]')).toBeNull()
     expect(window.__xss).toBeUndefined()
-    expect(screen.getByRole('img', { name: 'Participants à l’atelier' })).toBeTruthy()
+    expect(screen.getByRole('img', { name: 'Participants à l’atelier' }).getAttribute('fetchpriority')).toBe('high')
     expect(document.title).toBe('Atelier | PIWÈT | PIWÈT SANTE AYITI')
+    // Partage (M9) : article, couverture et date de publication dans les métadonnées.
+    const og = (name) => document.head.querySelector(`meta[property="${name}"]`)?.getAttribute('content')
+    expect(og('og:type')).toBe('article')
+    expect(og('og:image')).toBe('https://projet.supabase.co/storage/v1/object/public/public-site-media/images/a.webp')
+    expect(og('og:image:alt')).toBe('Participants à l’atelier')
+    expect(og('article:published_time')).toBe('2026-03-02T15:00:00.000Z')
+    expect(document.head.querySelector('meta[name="description"]').getAttribute('content')).toBe('Atelier de formation : résumé')
 
     const share = screen.getByRole('region', { name: 'Partager cette actualité' })
     const links = within(share).getAllByRole('link')
@@ -150,6 +157,7 @@ describe('NewsDetailPage (§ 10.1)', () => {
     expect(await screen.findByText("Cette actualité n'existe pas ou n'est pas encore publiée.")).toBeTruthy()
     expect(screen.getByRole('heading', { level: 1, name: 'Actualité' })).toBeTruthy()
     expect(screen.queryByRole('region', { name: 'Partager cette actualité' })).toBeNull()
+    expect(document.head.querySelector('meta[name="robots"]').getAttribute('content')).toBe('noindex, follow')
   })
 })
 

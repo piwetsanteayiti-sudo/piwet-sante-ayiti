@@ -405,6 +405,11 @@
 .publication-detail__cover {
   width: 100%;
   height: auto;
+  /* Place réservée avant le chargement (M9) : proportion d'une page de
+     document, image entière sans recadrage. */
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+  background: var(--color-gray-light);
   border-radius: calc(var(--radius) / 2);
 }
 

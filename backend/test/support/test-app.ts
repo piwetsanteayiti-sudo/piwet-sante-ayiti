@@ -4,6 +4,7 @@ import { ThrottlerStorage, ThrottlerStorageService } from '@nestjs/throttler';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT, type CryptoKey, type JWK } from 'jose';
 import type { App } from 'supertest/types.js';
 import { AppModule } from '../../src/app.module.js';
+import { PublicCacheService } from '../../src/common/public-cache/public-cache.service.js';
 import { configureApp } from '../../src/app.setup.js';
 import { JWT_KEY_RESOLVER } from '../../src/auth/token-verifier.service.js';
 import { SUPABASE_CLIENT } from '../../src/database/supabase.provider.js';
@@ -60,7 +61,11 @@ export async function createTestApp(resolve: Resolver): Promise<{
     storage: fake.storage,
     authAdmin: fake.authAdmin,
     token: (sub, claims) => signToken(pair.privateKey, sub, claims?.aal ?? 'aal2'),
-    resetThrottle: () => throttle.reset(),
+    // Remise à zéro entre deux tests : limite de débit et cache public (M9).
+    resetThrottle: () => {
+      throttle.reset();
+      app.get(PublicCacheService).clear();
+    },
   };
 }
 

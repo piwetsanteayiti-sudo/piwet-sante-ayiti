@@ -12,6 +12,23 @@ import { RECENT_COUNT, RecentPublications } from '../components/publications/Rec
 import { RECENT_NEWS_COUNT, RecentNews } from '../components/news/RecentNews.jsx'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { fetchExpertiseList, fetchNewsList, fetchPage, fetchPublications } from '../services/api/content.js'
+import { PageMeta } from '../components/seo/PageMeta.jsx'
+import { buildData, clientBuildData, routeLocale } from '../services/api/prerender.js'
+
+/** Données de l'accueil au build (HTML pré-rendu, M9). */
+export async function loader({ params }) {
+  const locale = routeLocale(params)
+  if (!locale) return {}
+  const [hero, domains, publications, news] = await Promise.all([
+    buildData(() => fetchPage('accueil', locale)),
+    buildData(() => fetchExpertiseList(locale)),
+    buildData(() => fetchPublications({ locale, limit: RECENT_COUNT })),
+    buildData(() => fetchNewsList({ locale, limit: RECENT_NEWS_COUNT })),
+  ])
+  return { hero: hero.data, domains: domains.data, publications: publications.data, news: news.data }
+}
+
+export const clientLoader = clientBuildData
 
 /**
  * Accueil (cahier § 5). Le hero vient de la page « accueil » de l'API ;
@@ -21,26 +38,32 @@ import { fetchExpertiseList, fetchNewsList, fetchPage, fetchPublications } from 
  * du fondateur n'est présenté que sur sa page dédiée (/fondateur), accessible
  * par le menu et le pied de page (décision du 22/12/2026).
  */
-export default function HomePage() {
+export default function HomePage({ loaderData }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
 
-  const hero = useApiResource((signal) => fetchPage('accueil', locale, { signal }), [locale])
+  const built = loaderData ?? {}
+  const hero = useApiResource((signal) => fetchPage('accueil', locale, { signal }), [locale], { initial: built.hero })
   const domains = useApiResource((signal) => fetchExpertiseList(locale, { signal }), [locale], {
     isEmpty: (items) => items.length === 0,
+    initial: built.domains,
   })
   const publications = useApiResource(
     (signal) => fetchPublications({ locale, limit: RECENT_COUNT }, { signal }),
     [locale],
-    { isEmpty: (data) => data.items.length === 0 },
+    { isEmpty: (data) => data.items.length === 0, initial: built.publications },
   )
-  const news = useApiResource((signal) => fetchNewsList({ locale, limit: RECENT_NEWS_COUNT }, { signal }), [locale])
+  const news = useApiResource((signal) => fetchNewsList({ locale, limit: RECENT_NEWS_COUNT }, { signal }), [locale], {
+    initial: built.news,
+  })
 
   return (
     <>
-      <title>{`PIWÈT SANTE AYITI | ${t('home.hero.title')}`}</title>
-      <meta name="description" content={hero.data?.seoDescription ?? t('home.hero.text')} />
+      <PageMeta
+        documentTitle={`PIWÈT SANTE AYITI | ${t('home.hero.title')}`}
+        description={hero.data?.seoDescription ?? hero.data?.summary ?? t('home.hero.text')}
+      />
 
       <HomeHero page={hero.status === 'success' ? hero.data : null} locale={locale} />
       <QuickAccess locale={locale} />
