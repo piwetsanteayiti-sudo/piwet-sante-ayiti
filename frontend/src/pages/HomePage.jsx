@@ -7,18 +7,20 @@ import {
   NewsletterTeaser,
   PartnershipBanner,
   QuickAccess,
-  RecentPublications,
 } from '../components/home/HomeSections.jsx'
+import { RECENT_COUNT, RecentPublications } from '../components/publications/RecentPublications.jsx'
+import { RECENT_NEWS_COUNT, RecentNews } from '../components/news/RecentNews.jsx'
 import { FounderCard } from '../components/institution/FounderCard.jsx'
 import { useApiResource } from '../hooks/useApiResource.js'
 import { T } from '../i18n/T.jsx'
-import { fetchExpertiseList, fetchFounder, fetchPage } from '../services/api/content.js'
+import { fetchExpertiseList, fetchFounder, fetchNewsList, fetchPage, fetchPublications } from '../services/api/content.js'
 
 /**
  * Accueil (cahier § 5). Le hero vient de la page « accueil » de l'API ;
- * l'aperçu des domaines liste les domaines publiés (M2) ; les publications
- * (M3) affichent un état vide ; le bloc fondateur n'apparaît que si le profil
- * est publié (aujourd'hui « À valider »).
+ * l'aperçu des domaines liste les domaines publiés (M2) ; les trois
+ * dernières publications publiées (M3), ou un état vide ; les trois
+ * dernières actualités (M4), section absente s'il n'y en a aucune ; le bloc
+ * fondateur n'apparaît que si le profil est publié.
  */
 export default function HomePage() {
   const { t } = useTranslation()
@@ -30,6 +32,12 @@ export default function HomePage() {
   const domains = useApiResource((signal) => fetchExpertiseList(locale, { signal }), [locale], {
     isEmpty: (items) => items.length === 0,
   })
+  const publications = useApiResource(
+    (signal) => fetchPublications({ locale, limit: RECENT_COUNT }, { signal }),
+    [locale],
+    { isEmpty: (data) => data.items.length === 0 },
+  )
+  const news = useApiResource((signal) => fetchNewsList({ locale, limit: RECENT_NEWS_COUNT }, { signal }), [locale])
 
   return (
     <>
@@ -39,7 +47,8 @@ export default function HomePage() {
       <HomeHero page={hero.status === 'success' ? hero.data : null} locale={locale} />
       <QuickAccess locale={locale} />
       <ExpertisePreview locale={locale} domains={domains} />
-      <RecentPublications locale={locale} />
+      <RecentPublications id="home-publications-title" locale={locale} resource={publications} />
+      <RecentNews id="home-news-title" locale={locale} resource={news} tinted />
       <PartnershipBanner locale={locale} />
 
       {founder.status === 'success' && (

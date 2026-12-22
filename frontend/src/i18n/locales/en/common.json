@@ -1,1 +1,323 @@
-{}
+{
+  "nav": {
+    "home": "Home",
+    "about": "About us",
+    "expertise": "Areas of expertise",
+    "services": "Our services",
+    "research": "Research",
+    "publications": "Publications",
+    "partnerships": "Partnerships",
+    "news": "News",
+    "contact": "Contact",
+    "founder": "Founder's profile",
+    "expertiseDetail": "Area of expertise",
+    "serviceDetail": "Service",
+    "publicationDetail": "Publication",
+    "newsDetail": "News item"
+  },
+  "header": {
+    "skipToContent": "Skip to main content",
+    "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
+    "homeLink": "PIWÈT SANTE AYITI, home",
+    "mainNav": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "contactCta": "Contact us",
+    "languageSwitcher": "Choose language",
+    "search": "Search the site",
+    "searchSoon": "Search will be available soon.",
+    "social": "Social media"
+  },
+  "footer": {
+    "description": "A consulting and research organization dedicated to strengthening the Haitian health system.",
+    "usefulLinks": "Useful links",
+    "contact": "Contact us",
+    "founder": "Founder",
+    "founderLink": "Discover the founder's profile",
+    "email": "Email",
+    "phone": "Phone",
+    "rights": "All rights reserved."
+  },
+  "breadcrumb": {
+    "label": "Breadcrumb"
+  },
+  "page": {
+    "placeholder": "Content in preparation."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The requested page does not exist or has been moved.",
+    "backHome": "Back to home"
+  },
+  "redirect": {
+    "text": "Redirecting to the site…",
+    "link": "Go to the site"
+  },
+  "state": {
+    "loading": "Loading content…",
+    "error": "The content could not be loaded. Check your connection and try again.",
+    "retry": "Try again"
+  },
+  "home": {
+    "hero": {
+      "title": "Knowledge to transform health.",
+      "text": "We put expertise, research and innovation at the service of strengthening the Haitian health system.",
+      "ctaServices": "Discover our services",
+      "ctaPublications": "Browse our publications"
+    },
+    "quickAccess": {
+      "title": "Quick access",
+      "consulting": {
+        "title": "Advisory and consulting",
+        "text": "Technical and strategic support for health institutions."
+      },
+      "research": {
+        "title": "Scientific research",
+        "text": "Studies, analyses and generation of evidence."
+      },
+      "training": {
+        "title": "Professional training",
+        "text": "Strengthening the skills of health system stakeholders."
+      },
+      "partnerships": {
+        "title": "Institutional partnerships",
+        "text": "Collaboration for sustainable, high-impact solutions."
+      }
+    },
+    "expertise": {
+      "title": "Our areas of expertise",
+      "lead": "Nine (9) complementary areas for integrated and sustainable health solutions.",
+      "empty": "Our areas of expertise will be presented here soon.",
+      "link": "See all areas"
+    },
+    "publications": {
+      "title": "Recent publications",
+      "empty": "No publications are available at the moment.",
+      "link": "See all publications"
+    },
+    "partnership": {
+      "title": "Let's build partnerships for health.",
+      "text": "Work with us to develop innovative, sustainable and high-impact health solutions in Haiti.",
+      "cta": "Become our partner"
+    },
+    "newsletter": {
+      "title": "Stay informed",
+      "text": "Subscribe to our newsletter to receive our news and publications.",
+      "soon": "Subscription coming soon"
+    },
+    "news": {
+      "title": "Recent news",
+      "link": "See all news"
+    }
+  },
+  "about": {
+    "empty": "The content of this page will be published soon.",
+    "valuesTitle": "Our values",
+    "governanceTitle": "Our governance",
+    "founderTitle": "Our founder"
+  },
+  "founder": {
+    "eyebrow": "Founder of the institution",
+    "education": "Academic background",
+    "profileLink": "See full profile",
+    "biography": "Biography",
+    "externalProfile": "View external profile",
+    "pending": "The founder's profile is being validated and will be published soon.",
+    "backToAbout": "Discover the institution",
+    "portraitAlt": "Portrait of {{name}}"
+  },
+  "catalog": {
+    "readMore": "Learn more",
+    "ctaText": "Our team will get back to you to discuss your needs and how we can support you."
+  },
+  "expertise": {
+    "lead": "Multidisciplinary expertise to strengthen the Haitian health system.",
+    "empty": "Our areas of expertise will be published soon.",
+    "notFound": "This area of expertise does not exist or has not been published yet.",
+    "backToList": "See all areas",
+    "ctaTitle": "Need support in this area?"
+  },
+  "services": {
+    "empty": "Our services will be published soon.",
+    "notFound": "This service does not exist or has not been published yet.",
+    "backToList": "See all services",
+    "ctaTitle": "Interested in this service?"
+  },
+  "research": {
+    "title": "Research and publications",
+    "lead": "A platform for producing, disseminating and sharing knowledge in public health, health services management, health policy and health innovation.",
+    "cta": "Browse all publications"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Scientific article",
+      "technical-report": "Technical report",
+      "study": "Research study",
+      "policy-brief": "Policy brief",
+      "guide-tool": "Guide and tool"
+    },
+    "filters": {
+      "title": "Filter publications",
+      "category": "Category",
+      "allCategories": "All publications",
+      "year": "Publication year",
+      "allYears": "All",
+      "reset": "Reset filters"
+    },
+    "search": {
+      "label": "Search for a publication",
+      "placeholder": "Search for a publication (title, author, topic, keyword…)",
+      "submit": "Search"
+    },
+    "count": "{{shown}} of {{total}} publication(s) shown",
+    "empty": "No publications are available at the moment.",
+    "noResults": "No publications match these criteria. Change your search or reset the filters.",
+    "read": "Read",
+    "readLabel": "Read: {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Download PDF: {{title}}",
+    "newTab": "(opens in a new tab)",
+    "downloadPdf": "Download PDF",
+    "pdfFormat": "PDF document, {{size}}",
+    "pdfUnavailable": "The PDF document is not available.",
+    "aboutDocument": "About this document",
+    "keywords": "Keywords",
+    "license": "License",
+    "notFound": "This publication does not exist or has not been published yet.",
+    "backToList": "View all publications",
+    "pagination": {
+      "label": "Publications pagination",
+      "previous": "‹ Previous",
+      "next": "Next ›",
+      "page": "Page {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "monthsInDate": [
+      "January",
+      "February",
+      "March",
+      "April",
+      "May",
+      "June",
+      "July",
+      "August",
+      "September",
+      "October",
+      "November",
+      "December"
+    ],
+    "full": "{{month}} {{day}}, {{year}}",
+    "firstDay": "1"
+  },
+  "units": {
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
+  },
+  "partnerships": {
+    "lead": "Let's work together for lasting solutions and a stronger health system in Haiti.",
+    "empty": "Information about our partnerships will be available soon.",
+    "typesTitle": "Our partners",
+    "typesText": "We work with public institutions, international organizations, universities, hospitals, NGOs and private-sector actors to strengthen the health system in Haiti.",
+    "axesTitle": "Areas of collaboration",
+    "axesText": "Join us in research, advisory, training and innovation initiatives for a more equitable, accessible and resilient health system.",
+    "ctaTitle": "Let's collaborate to improve health",
+    "ctaText": "Tell us about your organization and your project: our team will get back to you.",
+    "cta": "Become a partner"
+  },
+  "contact": {
+    "lead": "A question, a partnership proposal or a need for assistance? Write to us.",
+    "formTitle": "Contact us",
+    "formIntro": "Describe your question, your partnership proposal or your need for assistance. We will reply by email.",
+    "detailsTitle": "Our contact details",
+    "emailLabel": "Email address",
+    "phonesLabel": "Phone numbers",
+    "socialLabel": "Follow us on social media",
+    "subjects": {
+      "general": "General question",
+      "partnership": "Partnership proposal",
+      "technical-assistance": "Technical assistance request",
+      "other": "Other"
+    },
+    "form": {
+      "requiredNote": "All fields marked with an asterisk (*) are required.",
+      "fullName": "Full name",
+      "email": "Email address",
+      "organization": "Organization",
+      "organizationHint": "Name of your institution or organization.",
+      "subject": "Subject",
+      "message": "Message",
+      "messageHint": "Between 20 and 3,000 characters.",
+      "healthNotice": "This form is for institutional communication. Do not include any health data, patient records or medical information.",
+      "count": "{{count}} / {{max}} characters",
+      "submit": "Send message",
+      "sending": "Sending…",
+      "errorPrefix": "Error:",
+      "errorsTitle_one": "The form contains {{count}} error",
+      "errorsTitle_other": "The form contains {{count}} errors",
+      "successTitle": "Message sent",
+      "successText": "Thank you, your message has been received. Our team will reply by email.",
+      "reference": "Your message reference:",
+      "another": "Send another message",
+      "rateLimit": "You have sent several messages in a short time. Please wait a minute before trying again.",
+      "rejected": "The message could not be saved: check the fields and try again.",
+      "failed": "The message could not be sent. Check your connection and try again: what you typed has been kept."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Enter your full name.",
+        "tooShort": "Your full name must be at least {{min}} characters long.",
+        "tooLong": "Your full name must be at most {{max}} characters long.",
+        "invalid": "Your full name contains characters that are not allowed."
+      },
+      "email": {
+        "required": "Enter your email address.",
+        "email": "Enter a valid email address, for example name@example.org."
+      },
+      "organization": {
+        "required": "Enter the name of your organization.",
+        "tooShort": "The organization name must be at least {{min}} characters long.",
+        "tooLong": "The organization name must be at most {{max}} characters long.",
+        "invalid": "The organization name contains characters that are not allowed."
+      },
+      "subject": {
+        "required": "Choose the subject of your message."
+      },
+      "message": {
+        "required": "Write your message.",
+        "tooShort": "The message must be at least {{min}} characters long.",
+        "tooLong": "The message must be at most {{max}} characters long.",
+        "invalid": "The message contains characters that are not allowed."
+      }
+    }
+  },
+  "news": {
+    "lead": "Recent information, activities and institutional announcements from PIWÈT SANTE AYITI.",
+    "empty": "No news is available at the moment.",
+    "pageEmpty": "This page contains no news.",
+    "count": "{{shown}} of {{total}} news item(s) shown",
+    "readMore": "Read more",
+    "readLabel": "Read more: {{title}}",
+    "notFound": "This news item does not exist or has not been published yet.",
+    "backToList": "See all news",
+    "pagination": "News pagination",
+    "share": {
+      "title": "Share this news item",
+      "label": "Share on {{network}} (new tab)"
+    }
+  }
+}

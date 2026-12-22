@@ -1,6 +1,7 @@
 -- =============================================================================
 -- PIWÈT SANTE AYITI — Buckets Supabase Storage
--- Statut : BROUILLON, NON APPLIQUÉ. À intégrer dans une migration.
+-- Statut : INTÉGRÉ dans supabase/migrations/0006_publications_medias.sql (M3).
+--          Ce fichier reste la référence commentée.
 -- Réf.   : cahier V2.0 § 15.4 ; politique-securite.md § 5.2 et § 9 ;
 --          threat-model.md M14, M15 ; auth-rbac/matrice-permissions.md (Médias)
 --

@@ -9,6 +9,10 @@ export interface AuditMetadata {
   locale?: string;
   from?: string;
   to?: string;
+  /** Date de parution choisie (actualités programmées). */
+  publishedAt?: string;
+  /** Réseau social modifié (paramètres). */
+  network?: string;
 }
 
 /**

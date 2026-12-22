@@ -23,8 +23,11 @@ describe('T (signalement des traductions manquantes)', () => {
   })
 
   it('se replie sur le français et le marque lang="fr"', () => {
-    renderT('en', 'nav.home')
-    const span = screen.getByText('Accueil')
+    // Texte présent seulement dans le catalogue français (ex. texte ajouté
+    // avant sa traduction).
+    i18n.addResource('fr', 'common', 'testRepli.seulementFr', 'Texte seulement en français')
+    renderT('en', 'testRepli.seulementFr')
+    const span = screen.getByText('Texte seulement en français')
     expect(span.tagName).toBe('SPAN')
     expect(span.getAttribute('lang')).toBe('fr')
   })

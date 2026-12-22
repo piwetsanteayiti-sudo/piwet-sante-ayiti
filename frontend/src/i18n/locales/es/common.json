@@ -1,1 +1,323 @@
-{}
+{
+  "nav": {
+    "home": "Inicio",
+    "about": "Sobre nosotros",
+    "expertise": "Áreas de especialización",
+    "services": "Nuestros servicios",
+    "research": "Investigación",
+    "publications": "Publicaciones",
+    "partnerships": "Alianzas",
+    "news": "Noticias",
+    "contact": "Contacto",
+    "founder": "Perfil del fundador",
+    "expertiseDetail": "Área de especialización",
+    "serviceDetail": "Servicio",
+    "publicationDetail": "Publicación",
+    "newsDetail": "Noticia"
+  },
+  "header": {
+    "skipToContent": "Ir al contenido principal",
+    "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
+    "homeLink": "PIWÈT SANTE AYITI, inicio",
+    "mainNav": "Navegación principal",
+    "menuOpen": "Abrir el menú",
+    "menuClose": "Cerrar el menú",
+    "contactCta": "Contáctenos",
+    "languageSwitcher": "Elegir el idioma",
+    "search": "Buscar en el sitio",
+    "searchSoon": "La búsqueda estará disponible próximamente.",
+    "social": "Redes sociales"
+  },
+  "footer": {
+    "description": "Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano.",
+    "usefulLinks": "Enlaces útiles",
+    "contact": "Contáctenos",
+    "founder": "Fundador",
+    "founderLink": "Conocer el perfil del fundador",
+    "email": "Correo electrónico",
+    "phone": "Teléfono",
+    "rights": "Todos los derechos reservados."
+  },
+  "breadcrumb": {
+    "label": "Ruta de navegación"
+  },
+  "page": {
+    "placeholder": "Contenido en preparación."
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La página solicitada no existe o ha sido trasladada.",
+    "backHome": "Volver al inicio"
+  },
+  "redirect": {
+    "text": "Redirigiendo al sitio…",
+    "link": "Acceder al sitio"
+  },
+  "state": {
+    "loading": "Cargando el contenido…",
+    "error": "No se pudo cargar el contenido. Compruebe su conexión e inténtelo de nuevo.",
+    "retry": "Reintentar"
+  },
+  "home": {
+    "hero": {
+      "title": "El conocimiento para transformar la salud.",
+      "text": "Ponemos la experiencia, la investigación y la innovación al servicio del fortalecimiento del sistema de salud haitiano.",
+      "ctaServices": "Descubrir nuestros servicios",
+      "ctaPublications": "Consultar nuestras publicaciones"
+    },
+    "quickAccess": {
+      "title": "Accesos rápidos",
+      "consulting": {
+        "title": "Asesoría y consultoría",
+        "text": "Apoyo técnico y estratégico para las instituciones de salud."
+      },
+      "research": {
+        "title": "Investigación científica",
+        "text": "Estudios, análisis y generación de evidencia."
+      },
+      "training": {
+        "title": "Formación profesional",
+        "text": "Fortalecimiento de las competencias de los actores del sistema de salud."
+      },
+      "partnerships": {
+        "title": "Alianzas institucionales",
+        "text": "Colaboración para soluciones sostenibles y de alto impacto."
+      }
+    },
+    "expertise": {
+      "title": "Nuestras áreas de especialización",
+      "lead": "Nueve (9) áreas complementarias para soluciones integradas y sostenibles en salud.",
+      "empty": "Las áreas de especialización se presentarán aquí próximamente.",
+      "link": "Ver todas las áreas"
+    },
+    "publications": {
+      "title": "Publicaciones recientes",
+      "empty": "No hay publicaciones disponibles por el momento.",
+      "link": "Ver todas las publicaciones"
+    },
+    "partnership": {
+      "title": "Construyamos alianzas para la salud.",
+      "text": "Colabore con nosotros para desarrollar soluciones innovadoras, sostenibles y de alto impacto en salud en Haití.",
+      "cta": "Conviértase en nuestro socio"
+    },
+    "newsletter": {
+      "title": "Manténgase informado(a)",
+      "text": "Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones.",
+      "soon": "Suscripción disponible próximamente"
+    },
+    "news": {
+      "title": "Noticias recientes",
+      "link": "Ver todas las noticias"
+    }
+  },
+  "about": {
+    "empty": "Los contenidos de esta página se publicarán próximamente.",
+    "valuesTitle": "Nuestros valores",
+    "governanceTitle": "Nuestra gobernanza",
+    "founderTitle": "Nuestro fundador"
+  },
+  "founder": {
+    "eyebrow": "Fundador de la institución",
+    "education": "Formación académica",
+    "profileLink": "Ver su perfil completo",
+    "biography": "Biografía",
+    "externalProfile": "Consultar su perfil externo",
+    "pending": "El perfil del fundador está en proceso de validación y se publicará próximamente.",
+    "backToAbout": "Conocer la institución",
+    "portraitAlt": "Retrato de {{name}}"
+  },
+  "catalog": {
+    "readMore": "Más información",
+    "ctaText": "Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento."
+  },
+  "expertise": {
+    "lead": "Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano.",
+    "empty": "Las áreas de especialización se publicarán próximamente.",
+    "notFound": "Esta área de especialización no existe o aún no ha sido publicada.",
+    "backToList": "Ver todas las áreas",
+    "ctaTitle": "¿Tiene una necesidad en esta área?"
+  },
+  "services": {
+    "empty": "Los servicios se publicarán próximamente.",
+    "notFound": "Este servicio no existe o aún no ha sido publicado.",
+    "backToList": "Ver todos los servicios",
+    "ctaTitle": "¿Le interesa este servicio?"
+  },
+  "research": {
+    "title": "Investigación y publicaciones",
+    "lead": "Una plataforma de producción, difusión e intercambio de conocimientos en salud pública, gestión de servicios de salud, políticas sanitarias e innovación en salud.",
+    "cta": "Consultar todas las publicaciones"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Artículo científico",
+      "technical-report": "Informe técnico",
+      "study": "Estudio de investigación",
+      "policy-brief": "Nota de política",
+      "guide-tool": "Guía y herramienta"
+    },
+    "filters": {
+      "title": "Filtrar las publicaciones",
+      "category": "Categoría",
+      "allCategories": "Todas las publicaciones",
+      "year": "Año de publicación",
+      "allYears": "Todos",
+      "reset": "Restablecer los filtros"
+    },
+    "search": {
+      "label": "Buscar una publicación",
+      "placeholder": "Buscar una publicación (título, autor, tema, palabra clave…)",
+      "submit": "Buscar"
+    },
+    "count": "{{shown}} publicación(es) mostrada(s) de {{total}}",
+    "empty": "No hay ninguna publicación disponible por el momento.",
+    "noResults": "Ninguna publicación corresponde a estos criterios. Modifique la búsqueda o restablezca los filtros.",
+    "read": "Leer",
+    "readLabel": "Leer: {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Descargar el PDF de «{{title}}»",
+    "newTab": "(nueva pestaña)",
+    "downloadPdf": "Descargar el PDF",
+    "pdfFormat": "Documento PDF, {{size}}",
+    "pdfUnavailable": "El documento PDF no está disponible.",
+    "aboutDocument": "Información sobre el documento",
+    "keywords": "Palabras clave",
+    "license": "Licencia",
+    "notFound": "Esta publicación no existe o todavía no está publicada.",
+    "backToList": "Ver todas las publicaciones",
+    "pagination": {
+      "label": "Paginación de las publicaciones",
+      "previous": "‹ Anterior",
+      "next": "Siguiente ›",
+      "page": "Página {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "Enero",
+      "Febrero",
+      "Marzo",
+      "Abril",
+      "Mayo",
+      "Junio",
+      "Julio",
+      "Agosto",
+      "Septiembre",
+      "Octubre",
+      "Noviembre",
+      "Diciembre"
+    ],
+    "monthsInDate": [
+      "enero",
+      "febrero",
+      "marzo",
+      "abril",
+      "mayo",
+      "junio",
+      "julio",
+      "agosto",
+      "septiembre",
+      "octubre",
+      "noviembre",
+      "diciembre"
+    ],
+    "full": "{{day}} de {{month}} de {{year}}",
+    "firstDay": "1"
+  },
+  "units": {
+    "kb": "{{value}} KB",
+    "mb": "{{value}} MB"
+  },
+  "partnerships": {
+    "lead": "Trabajemos juntos por soluciones sostenibles y un sistema de salud más fuerte en Haití.",
+    "empty": "La información sobre nuestras alianzas estará disponible próximamente.",
+    "typesTitle": "Nuestros socios",
+    "typesText": "Colaboramos con instituciones públicas, organizaciones internacionales, universidades, hospitales, ONG y actores del sector privado para fortalecer el sistema de salud en Haití.",
+    "axesTitle": "Ejes de colaboración",
+    "axesText": "Únase a nosotros en iniciativas de investigación, asesoría, formación e innovación para un sistema de salud más equitativo, accesible y resiliente.",
+    "ctaTitle": "Colaboremos para mejorar la salud",
+    "ctaText": "Preséntenos su organización y su proyecto: nuestro equipo le responderá.",
+    "cta": "Hacerse socio"
+  },
+  "contact": {
+    "lead": "¿Una pregunta, una propuesta de alianza o una necesidad de asistencia? Escríbanos.",
+    "formTitle": "Contáctenos",
+    "formIntro": "Describa su pregunta, su propuesta de alianza o su necesidad de asistencia. Le responderemos por correo electrónico.",
+    "detailsTitle": "Nuestros datos de contacto",
+    "emailLabel": "Correo electrónico",
+    "phonesLabel": "Teléfonos",
+    "socialLabel": "Síganos en las redes sociales",
+    "subjects": {
+      "general": "Pregunta general",
+      "partnership": "Propuesta de alianza",
+      "technical-assistance": "Solicitud de asistencia técnica",
+      "other": "Otro"
+    },
+    "form": {
+      "requiredNote": "Todos los campos marcados con un asterisco (*) son obligatorios.",
+      "fullName": "Nombre completo",
+      "email": "Correo electrónico",
+      "organization": "Organización",
+      "organizationHint": "Nombre de su institución u organización.",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "messageHint": "Entre 20 y 3000 caracteres.",
+      "healthNotice": "Este formulario es para comunicaciones institucionales. No incluya datos de salud, historias clínicas ni información médica.",
+      "count": "{{count}} / {{max}} caracteres",
+      "submit": "Enviar el mensaje",
+      "sending": "Enviando…",
+      "errorPrefix": "Error:",
+      "errorsTitle_one": "El formulario contiene {{count}} error",
+      "errorsTitle_other": "El formulario contiene {{count}} errores",
+      "successTitle": "Mensaje enviado",
+      "successText": "Gracias, hemos recibido su mensaje. Nuestro equipo le responderá por correo electrónico.",
+      "reference": "Referencia de su mensaje:",
+      "another": "Enviar otro mensaje",
+      "rateLimit": "Ha enviado varios mensajes en poco tiempo. Espere un minuto antes de volver a intentarlo.",
+      "rejected": "No se pudo registrar el mensaje: revise los campos y vuelva a intentarlo.",
+      "failed": "No se pudo enviar el mensaje. Revise su conexión y vuelva a intentarlo: lo que escribió se ha conservado."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Indique su nombre completo.",
+        "tooShort": "El nombre completo debe tener al menos {{min}} caracteres.",
+        "tooLong": "El nombre completo debe tener como máximo {{max}} caracteres.",
+        "invalid": "El nombre completo contiene caracteres no permitidos."
+      },
+      "email": {
+        "required": "Indique su correo electrónico.",
+        "email": "Indique un correo electrónico válido, por ejemplo nombre@ejemplo.org."
+      },
+      "organization": {
+        "required": "Indique el nombre de su organización.",
+        "tooShort": "El nombre de la organización debe tener al menos {{min}} caracteres.",
+        "tooLong": "El nombre de la organización debe tener como máximo {{max}} caracteres.",
+        "invalid": "El nombre de la organización contiene caracteres no permitidos."
+      },
+      "subject": {
+        "required": "Elija el asunto de su mensaje."
+      },
+      "message": {
+        "required": "Escriba su mensaje.",
+        "tooShort": "El mensaje debe tener al menos {{min}} caracteres.",
+        "tooLong": "El mensaje debe tener como máximo {{max}} caracteres.",
+        "invalid": "El mensaje contiene caracteres no permitidos."
+      }
+    }
+  },
+  "news": {
+    "lead": "Información reciente, actividades y anuncios institucionales de PIWÈT SANTE AYITI.",
+    "empty": "No hay noticias disponibles por el momento.",
+    "pageEmpty": "Esta página no contiene ninguna noticia.",
+    "count": "{{shown}} noticia(s) mostrada(s) de {{total}}",
+    "readMore": "Leer más",
+    "readLabel": "Leer más: {{title}}",
+    "notFound": "Esta noticia no existe o aún no se ha publicado.",
+    "backToList": "Ver todas las noticias",
+    "pagination": "Paginación de las noticias",
+    "share": {
+      "title": "Compartir esta noticia",
+      "label": "Compartir en {{network}} (nueva pestaña)"
+    }
+  }
+}

@@ -3,10 +3,13 @@ import type { FakeResult, RecordedQuery } from './fake-supabase.js';
 
 /**
  * Base en mémoire pour les tests e2e : applique réellement les filtres
- * (eq, lte, not is null), l'ordre, la pagination, les sélections imbriquées
- * de traductions et les écritures (insert, update, upsert), avec quelques
- * contraintes d'unicité. Suffisant pour vérifier les règles de l'API
- * (statut publié, rôles, audit) sans vraie base.
+ * (eq, neq, lte, in, not is null), l'ordre, la pagination, les sélections
+ * imbriquées de traductions et les écritures (insert, update, upsert,
+ * delete), avec quelques contraintes d'unicité, les clés étrangères RESTRICT
+ * des médias, le garde-fou de publication et les deux fonctions SQL du
+ * catalogue (0006). Suffisant pour vérifier les règles de l'API (statut
+ * publié, rôles, audit) sans vraie base ; les contraintes SQL elles-mêmes
+ * sont testées sur PostgreSQL.
  */
 export type Row = Record<string, unknown>;
 
@@ -19,6 +22,34 @@ const RELATIONS: Record<string, string> = {
   founder_translations: 'founder_id',
   expertise_translations: 'domain_id',
   service_translations: 'service_id',
+  publication_translations: 'publication_id',
+  partnership_translations: 'type_id',
+  partnership_axis_translations: 'axis_id',
+  news_translations: 'news_id',
+};
+
+/** Valeurs par défaut des colonnes (DEFAULT de la migration) utiles aux tests. */
+const DEFAULTS: Record<string, () => Row> = {
+  navigation_items: () => ({ parent_id: null, route: null, sort_order: 0, visible: true }),
+  admin_profiles: () => ({ is_active: true, display_name: null }),
+  contact_messages: () => ({
+    reference: `C-${randomUUID().replace(/-/g, '').slice(0, 8).toUpperCase()}`,
+    status: 'new',
+    handled_at: null,
+    handled_by: null,
+    internal_notes: null,
+  }),
+};
+
+/** Clés étrangères ON DELETE RESTRICT simulées (code 23503). */
+const RESTRICT: Record<string, [string, string][]> = {
+  media_assets: [
+    ['publications', 'pdf_id'],
+    ['publications', 'cover_id'],
+    ['expertise_domains', 'image_id'],
+    ['founder_profile', 'portrait_id'],
+    ['news', 'cover_id'],
+  ],
 };
 
 /** Colonnes uniques simulées (code 23505 en cas de doublon). */
@@ -34,7 +65,57 @@ const UNIQUE: Record<string, string[][]> = {
   value_translations: [['value_id', 'locale']],
   governance_translations: [['body_id', 'locale']],
   founder_translations: [['founder_id', 'locale']],
+  publications: [['slug']],
+  publication_translations: [['publication_id', 'locale']],
+  media_assets: [['bucket', 'path']],
+  partnership_types: [['slug']],
+  partnership_axes: [['slug']],
+  partnership_translations: [['type_id', 'locale']],
+  partnership_axis_translations: [['axis_id', 'locale']],
+  contact_messages: [['reference']],
+  news: [['slug']],
+  news_translations: [['news_id', 'locale']],
+  navigation_items: [['route']],
+  navigation_translations: [['item_id', 'locale']],
+  admin_profiles: [['user_id']],
+  social_links: [['network']],
 };
+
+/**
+ * Contenus administrables des fonctions de 0009 (admin_content_counts,
+ * translation_gaps) : ressource → table, table des traductions et colonne
+ * d'identifiant lisible.
+ */
+const ADMIN_RESOURCES: [string, string, string, string | null][] = [
+  ['pages', 'pages', 'page_translations', 'slug'],
+  ['about_values', 'institution_values', 'value_translations', 'code'],
+  ['about_governance', 'governance_bodies', 'governance_translations', 'code'],
+  ['navigation', 'navigation_items', 'navigation_translations', 'route'],
+  ['expertise', 'expertise_domains', 'expertise_translations', 'slug'],
+  ['services', 'services', 'service_translations', 'slug'],
+  ['publications', 'publications', 'publication_translations', 'slug'],
+  ['news', 'news', 'news_translations', 'slug'],
+  ['partnership_types', 'partnership_types', 'partnership_translations', 'slug'],
+  ['partnership_axes', 'partnership_axes', 'partnership_axis_translations', 'slug'],
+  ['founder', 'founder_profile', 'founder_translations', null],
+];
+const ALL_LOCALES = ['ht', 'fr', 'es', 'en'];
+
+/** Valeur textuelle d'une colonne (chaîne vide si absente ou non textuelle). */
+const text = (value: unknown): string => (typeof value === 'string' ? value : '');
+
+/** Motif ILIKE (avec \\ comme caractère d'échappement) → expression régulière. */
+function likeToRegExp(pattern: string): RegExp {
+  let source = '';
+  for (let i = 0; i < pattern.length; i++) {
+    const c = pattern[i];
+    if (c === '\\' && i + 1 < pattern.length) source += pattern[++i].replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    else if (c === '%') source += '.*';
+    else if (c === '_') source += '.';
+    else source += c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }
+  return new RegExp(`^${source}$`, 'is');
+}
 
 export class MemoryDb {
   constructor(readonly tables: Record<string, Row[]> = {}) {}
@@ -56,11 +137,20 @@ export class MemoryDb {
       case 'update':
         return this.write(query, () => {
           const matched = this.match(query);
-          for (const row of matched) Object.assign(row, query.payload, { updated_at: new Date().toISOString() });
+          for (const row of matched) {
+            if (query.table === 'publications') this.assertPublishable({ ...row, ...query.payload });
+            if (query.table === 'news') this.assertNewsPublishable({ ...row, ...query.payload });
+            this.assertUnique(query.table, { ...row, ...query.payload, __self: row });
+            Object.assign(row, query.payload, { updated_at: new Date().toISOString() });
+          }
           return matched;
         });
       case 'upsert':
         return this.write(query, () => [this.upsert(query)]);
+      case 'delete':
+        return this.write(query, () => this.remove(query));
+      case 'rpc':
+        return this.rpc(query);
       default:
         return this.select(query);
     }
@@ -77,7 +167,7 @@ export class MemoryDb {
 
   private insert(table: string, payload: Row): Row {
     const now = new Date().toISOString();
-    const row: Row = { id: randomUUID(), created_at: now, updated_at: now, ...payload };
+    const row: Row = { id: randomUUID(), created_at: now, updated_at: now, ...DEFAULTS[table]?.(), ...payload };
     this.assertUnique(table, row);
     this.rows(table).push(row);
     return row;
@@ -93,20 +183,174 @@ export class MemoryDb {
 
   private assertUnique(table: string, row: Row): void {
     for (const keys of UNIQUE[table] ?? []) {
-      if (this.rows(table).some((r) => r !== row && keys.every((k) => r[k] === row[k]))) {
+      const self = (row.__self as Row | undefined) ?? row;
+      if (this.rows(table).some((r) => r !== self && keys.every((k) => r[k] === row[k]))) {
         throw { code: '23505', message: 'duplicate key value violates unique constraint' };
       }
     }
   }
 
+  private remove(query: RecordedQuery): Row[] {
+    const matched = this.match(query);
+    for (const row of matched) {
+      for (const [table, column] of RESTRICT[query.table] ?? []) {
+        if (this.rows(table).some((r) => r[column] === row.id)) {
+          throw { code: '23503', message: 'update or delete violates foreign key constraint' };
+        }
+      }
+    }
+    this.tables[query.table] = this.rows(query.table).filter((row) => !matched.includes(row));
+    return matched;
+  }
+
+  /**
+   * Garde-fou de 0006 (private.check_publication_publishable) : publication
+   * refusée sans PDF public, avec une couverture privée ou sans titre FR.
+   */
+  private assertPublishable(row: Row): void {
+    if (row.status !== 'published') return;
+    const media = (id: unknown) => this.rows('media_assets').find((m) => m.id === id);
+    const pdf = media(row.pdf_id);
+    const cover = row.cover_id ? media(row.cover_id) : null;
+    const fr = this.rows('publication_translations').some((t) => t.publication_id === row.id && t.locale === 'fr');
+    if (!pdf || pdf.bucket !== 'public-publications' || (cover && cover.bucket !== 'public-site-media') || !fr) {
+      throw { code: '23514', message: 'publication : PDF absent du bucket public-publications' };
+    }
+  }
+
+  /**
+   * Garde-fou de 0008 (private.check_news_publishable) : actualité publiée
+   * refusée sans titre FR ou avec une couverture hors de public-site-media.
+   */
+  private assertNewsPublishable(row: Row): void {
+    if (row.status !== 'published') return;
+    const cover = row.cover_id ? this.rows('media_assets').find((m) => m.id === row.cover_id) : null;
+    const fr = this.rows('news_translations').some((t) => t.news_id === row.id && t.locale === 'fr');
+    if ((row.cover_id && cover?.bucket !== 'public-site-media') || !fr) {
+      throw { code: '23514', message: 'actualité : traduction française requise' };
+    }
+  }
+
+  /** Fonctions SQL du catalogue (0006) et de l'administration (0009), simplifiées mais avec les mêmes règles. */
+  private rpc(query: RecordedQuery): FakeResult {
+    if (query.schema === 'private') return this.adminRpc(query);
+    const now = new Date().toISOString();
+    const published = this.rows('publications').filter(
+      (p) => p.status === 'published' && typeof p.published_at === 'string' && p.published_at <= now,
+    );
+    const year = (p: Row) => Number(String(p.publication_date).slice(0, 4));
+    if (query.table === 'publication_facets') {
+      const count = (key: (p: Row) => string) => {
+        const totals = new Map<string, number>();
+        for (const p of published) totals.set(key(p), (totals.get(key(p)) ?? 0) + 1);
+        return [...totals].map(([value, total]) => ({ value, total }));
+      };
+      return {
+        data: [
+          ...count((p) => String(p.type)).map((f) => ({ facet: 'type', ...f })),
+          ...count((p) => String(year(p))).map((f) => ({ facet: 'year', ...f })),
+        ],
+        error: null,
+      };
+    }
+    if (query.table !== 'search_publications') throw new Error(`Fonction inconnue : ${query.table}`);
+    const { p_q, p_type, p_year, p_limit, p_offset } = query.payload as Record<string, string | number | null>;
+    const fold = (v: unknown) => (typeof v === 'string' ? v : '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const q = fold(p_q).trim();
+    const titles = (p: Row) => this.rows('publication_translations').filter((t) => t.publication_id === p.id).map((t) => t.title);
+    const matches = published
+      .filter((p) => !p_type || p.type === p_type)
+      .filter((p) => !p_year || year(p) === p_year)
+      .filter((p) => !q || [p.authors, ...((p.keywords as string[]) ?? []), ...titles(p)].some((v) => fold(v).includes(q)))
+      .sort((a, b) => String(b.publication_date).localeCompare(String(a.publication_date)));
+    const limit = Math.min(Math.max(Number(p_limit ?? 6), 1), 50);
+    const offset = Math.max(Number(p_offset ?? 0), 0);
+    return {
+      data: matches.slice(offset, offset + limit).map((p) => ({ id: p.id, total_count: matches.length })),
+      error: null,
+    };
+  }
+
+  /** private.admin_users, admin_content_counts, translation_gaps (0009). */
+  private adminRpc(query: RecordedQuery): FakeResult {
+    const params = (query.payload ?? {}) as Record<string, unknown>;
+    if (query.table === 'admin_users') {
+      const limit = Number(params.p_limit ?? 20);
+      const offset = Number(params.p_offset ?? 0);
+      if (limit < 1 || limit > 50 || offset < 0) return { data: null, error: { code: '22023', message: 'limite invalide' } };
+      const q = typeof params.p_q === 'string' ? params.p_q.trim() : '';
+      const pattern = q ? likeToRegExp(`%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`) : null;
+      const rows = this.rows('admin_profiles')
+        .map((p) => {
+          const user = this.rows('auth_users').find((u) => u.id === p.user_id);
+          return { profile: p, user };
+        })
+        .filter(({ profile, user }) => user && (!params.p_id || profile.id === params.p_id))
+        .filter(
+          ({ profile, user }) =>
+            !pattern || pattern.test(text(user!.email)) || pattern.test(text(profile.display_name)),
+        )
+        .sort((a, b) =>
+          text(a.profile.created_at).localeCompare(text(b.profile.created_at)) ||
+          text(a.profile.id).localeCompare(text(b.profile.id)),
+        );
+      return {
+        data: rows.slice(offset, offset + limit).map(({ profile, user }) => ({
+          id: profile.id,
+          user_id: profile.user_id,
+          email: user!.email ?? null,
+          display_name: profile.display_name ?? null,
+          role: profile.role,
+          is_active: profile.is_active,
+          mfa_enabled: this.rows('mfa_factors').some((f) => f.user_id === profile.user_id && f.status === 'verified'),
+          last_sign_in_at: user!.last_sign_in_at ?? null,
+          created_at: profile.created_at ?? null,
+          updated_at: profile.updated_at ?? null,
+          total: rows.length,
+        })),
+        error: null,
+      };
+    }
+    if (query.table === 'admin_content_counts') {
+      const out: Row[] = [];
+      const count = (resource: string, table: string) => {
+        const totals = new Map<string, number>();
+        for (const row of this.rows(table)) totals.set(String(row.status), (totals.get(String(row.status)) ?? 0) + 1);
+        for (const [status, total] of totals) out.push({ resource, status, total });
+      };
+      for (const [resource, table] of ADMIN_RESOURCES) count(resource, table);
+      count('contact_messages', 'contact_messages');
+      return { data: out, error: null };
+    }
+    if (query.table === 'translation_gaps') {
+      const out: Row[] = [];
+      for (const [resource, table, translations, refColumn] of ADMIN_RESOURCES) {
+        if (params.p_resource && params.p_resource !== resource) continue;
+        const fk = RELATIONS[translations];
+        for (const row of this.rows(table)) {
+          if (row.status === 'archived') continue;
+          const have = this.rows(translations).filter((t) => t[fk] === row.id).map((t) => t.locale);
+          const missing = ALL_LOCALES.filter((l) => !have.includes(l));
+          if (missing.length) out.push({ resource, id: row.id, ref: refColumn ? row[refColumn] ?? null : null, status: row.status, missing });
+        }
+      }
+      return { data: out, error: null };
+    }
+    throw new Error(`Fonction inconnue : private.${query.table}`);
+  }
+
   private match(query: RecordedQuery): Row[] {
     return this.rows(query.table).filter((row) =>
+      (query.inFilters ?? []).every(([column, values]) => values.includes(row[column])) &&
       query.filters.every(([op, column, value]) => {
         const actual = row[column];
         if (op === 'eq') return actual === value;
         if (op === 'lte') return actual !== null && actual !== undefined && String(actual as string) <= String(value as string);
+        if (op === 'neq') return actual !== value;
+        if (op === 'gte') return actual !== null && actual !== undefined && String(actual as string) >= String(value as string);
+        if (op === 'ilike') return typeof actual === 'string' && likeToRegExp(String(value)).test(actual);
         if (op === 'not.is') return actual !== null && actual !== undefined;
-        return true;
+        throw new Error(`Filtre non simulé : ${op}`);
       }),
     );
   }
@@ -115,7 +359,11 @@ export class MemoryDb {
     let rows = this.match(query);
     for (const [column, ascending] of [...query.order].reverse()) {
       rows = [...rows].sort((a, b) => {
-        const diff = Number(a[column] ?? 0) - Number(b[column] ?? 0);
+        const [x, y] = [a[column], b[column]];
+        const diff =
+          typeof x === 'string' || typeof y === 'string'
+            ? (typeof x === 'string' ? x : '').localeCompare(typeof y === 'string' ? y : '')
+            : Number(x ?? 0) - Number(y ?? 0);
         return ascending ? diff : -diff;
       });
     }

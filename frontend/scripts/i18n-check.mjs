@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
  * Contrôle des traductions de l'interface (src/i18n/locales/<langue>/common.json).
- * Référence : le français, seule langue complète aujourd'hui.
+ * Référence : le français (langue source des textes).
  *
  *   node scripts/i18n-check.mjs                     rapport en console
  *   node scripts/i18n-check.mjs --markdown <fichier> + tableau à remplir
  *
- * Signale les traductions MANQUANTES (avertissement, jamais inventées) et
+ * Signale les traductions MANQUANTES (avertissement, affichées en français) et
  * échoue (code 1) sur les ERREURS : clé inconnue du français, texte vide,
  * variables {{…}} différentes du français.
  */
@@ -32,32 +32,65 @@ function flatten(object, prefix = '', out = {}) {
 const EDITORIAL_SECTION = [
   '## Contenus éditoriaux en base de données (module M1)',
   '',
-  'Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` ne contient que le **français** : toutes les versions HT, ES et EN sont **à fournir**, puis à saisir par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.',
+  'Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` contient le **français** de référence ; la migration `0004_traductions_ht_es_en.sql` ajoute les versions HT, ES et EN **proposées** des contenus publiés, **à relire** par des locuteurs natifs puis à corriger par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.',
   '',
   '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
   '|---|---|---|---|---|',
-  '| `page_translations` | `accueil` (hero) | titre, résumé | publié | **à fournir** |',
-  '| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | **à fournir** |',
-  '| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | **à fournir** |',
+  '| `page_translations` | `accueil` (hero) | titre, résumé | publié | proposées (0004), **à relire** |',
+  '| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | proposées (0004), **à relire** |',
+  '| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | proposées (0004), **à relire** |',
   '| `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |',
-  '| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | **à fournir** |',
+  '| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | proposées (0004), **à relire** |',
   '| `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |',
-  '| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |',
+  '| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |',
+  '| `founder_translations` | profil du fondateur (§ 6.2) | biographie complète | vide | **à fournir en FR d’abord**, puis HT / ES / EN |',
   '',
   'Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.',
   '',
   '## Contenus éditoriaux en base de données (module M2)',
   '',
-  'Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français** seulement et publiés. Saisie des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).',
+  'Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français**, publiés. Versions HT, ES et EN **proposées** dans `0004_traductions_ht_es_en.sql`, **à relire**. Correction des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).',
   '',
   '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
   '|---|---|---|---|---|',
-  '| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | **à fournir** |',
-  '| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | **à fournir** |',
+  '| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | proposées (0004), **à relire** |',
+  '| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | proposées (0004), **à relire** |',
   '| `expertise_translations`, `service_translations` | fiches détaillées des 17 éléments | description détaillée (texte riche) | vide | **à fournir en FR d’abord**, puis HT / ES / EN |',
   '| — | introduction de la page Services | texte d’interface `services.lead` à créer | absent | **à fournir en FR d’abord** |',
   '',
   'Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.',
+  '',
+  '## Contenus éditoriaux en base de données (module M3)',
+  '',
+  'Migration `0006_publications_medias.sql` : tables `publications` et `publication_translations`, **sans aucune publication** (aucune donnée fictive, cahier § 5.3). Chaque publication est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/publications/:id/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `publication_translations` | chaque publication | titre, résumé, description (texte riche), titre et description SEO | aucune publication | **à fournir** avec chaque publication, FR d’abord |',
+  '| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français ; traduction non prévue en M3 |',
+  '',
+  'Auteurs, mots-clés, DOI et licence ne sont pas traduits : ils sont saisis une fois, dans la langue du document. Les catégories (article scientifique, rapport technique…) sont des textes de l’interface, traduits ci-dessus.',
+  '',
+  '## Contenus éditoriaux en base de données (module M5)',
+  '',
+  'Migration `0007_partenariats_contact.sql` : types de partenaires (§ 9.1) et axes de collaboration (§ 9.2), publiés, avec le **français** du cahier et les versions HT, ES et EN **proposées**, **à relire**. Correction par `PUT /admin/partnerships/…/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `partnership_translations` | 6 types de partenaires (§ 9.1) | nom, description | publié | proposées (0007), **à relire** |',
+  '| `partnership_axis_translations` | 4 axes de collaboration (§ 9.2) | titre | publié | proposées (0007), **à relire** |',
+  '| `partnership_axis_translations` | 4 axes de collaboration | description | vide (absente du cahier) | **à fournir en FR d’abord**, puis HT / ES / EN |',
+  '',
+  'Les messages de contact (`private.contact_messages`) ne se traduisent pas : ils sont conservés dans la langue du visiteur, enregistrée avec le message.',
+  '',
+  '## Contenus éditoriaux en base de données (module M4)',
+  '',
+  'Migration `0008_actualites.sql` : tables `news` et `news_translations`, **sans aucune actualité** (aucune donnée fictive, cahier § 22). Chaque actualité est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/news/:id/translations/:locale` (écrans en M7).',
+  '',
+  '| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |',
+  '|---|---|---|---|---|',
+  '| `news_translations` | chaque actualité | titre, résumé, corps (texte riche), titre et description SEO | aucune actualité | **à fournir** avec chaque actualité, FR d’abord |',
+  '| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français, comme en M3 |',
   '',
 ]
 
@@ -101,11 +134,11 @@ if (markdownIndex !== -1) {
   const cell = (locale, key) =>
     key in catalogs[locale] ? catalogs[locale][key].replaceAll('|', '\\|') : '**à fournir**'
   const lines = [
-    '# Traductions de l’interface à fournir',
+    '# Traductions : à fournir et à relire',
     '',
     '> Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.',
     '',
-    `Référence : français (${referenceKeys.length} textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.`,
+    `Référence : français (${referenceKeys.length} textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.`,
     '',
     '| Langue | Traduits | À fournir |',
     '|---|---|---|',
@@ -123,7 +156,7 @@ if (markdownIndex !== -1) {
     '',
     '## Libellés du menu en base de données',
     '',
-    'Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). Seuls les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) y figurent aujourd’hui.',
+    'Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). La migration `0001_socle.sql` contient les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) ; la migration `0004_traductions_ht_es_en.sql` ajoute les autres libellés HT, ES et EN, identiques à ceux du tableau ci-dessus et **à relire** avec lui.',
     '',
     ...EDITORIAL_SECTION,
   ]

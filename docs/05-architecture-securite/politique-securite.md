@@ -40,7 +40,7 @@ Les identifiants entre crochets (ex. [M01]) renvoient aux menaces du threat mode
 | Mots de passe divulgués | Activer la vérification des mots de passe compromis si le plan Supabase la propose (à vérifier sur le plan souscrit). |
 | Tentatives de connexion | Limites de débit de Supabase Auth conservées ou abaissées ; aucune limite n'est désactivée [M01]. |
 | Réinitialisation | Par e-mail via Supabase Auth, lien à usage unique et durée courte. Les réponses ne révèlent pas si l'adresse existe. |
-| MFA | **TOTP recommandé pour le rôle Administrateur** (décision du 20/12/2026 ; elle remplace la proposition du document de conception, qui le rendait obligatoire pour tous les comptes admin). Lorsqu'il est exigé, l'API refuse les jetons de niveau `aal1` sur les routes concernées. |
+| MFA | **TOTP obligatoire pour le rôle Administrateur** depuis M7 (décision du 21/12/2026 ; elle renforce celle du 20/12/2026, qui le recommandait seulement). L'API refuse les jetons de niveau `aal1` d'un Administrateur sur toutes les routes, sauf `GET /admin/me`. Recommandé, mais facultatif, pour l'Éditeur et le Traducteur. |
 
 ## 4. Rôles et autorisations
 
@@ -104,7 +104,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | Jeton d'accès | Durée courte : **1 heure** maximum (`jwt_expiry = 3600`). |
 | Jeton de rafraîchissement | Rotation activée ; détection de réutilisation (révoque la famille de jetons). |
 | Inactivité | Déconnexion automatique de `/admin` après **30 minutes** sans activité. |
-| Stockage côté navigateur | Jetons gérés par le client Supabase Auth ; aucun jeton dans l'URL. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. |
+| Stockage côté navigateur | Jetons gérés par le client Supabase Auth, dans **`sessionStorage`** (décision M7 : fermés avec l'onglet), jamais dans un cookie. Les liens d'invitation et de réinitialisation portent le jeton dans le fragment `#…` (jamais envoyé au serveur), effacé dès sa lecture. Si un cookie est introduit : `HttpOnly`, `Secure`, `SameSite=Strict` + jeton CSRF [M09]. Procédure et détails : [premier-administrateur.md](auth-rbac/premier-administrateur.md). |
 | Révocation | Déconnexion de toutes les sessions d'un utilisateur via l'API d'administration Supabase (déconnexion globale ou blocage du compte). |
 | Désactivation de compte | `admin_profiles.is_active = false` : effet **immédiat** sur l'API, car le profil est relu à chaque requête. Le compte Supabase Auth est ensuite bloqué. Le compte n'est jamais supprimé s'il a des entrées d'audit. |
 | Départ d'un membre | Désactivation le jour même ; revue trimestrielle de tous les comptes et rôles. |
@@ -146,7 +146,7 @@ Clé `service_role`, émetteur / clés JWT, identifiants SMTP, jetons de déploi
 | `created_at` | Horodatage serveur (UTC) |
 | `metadata` | Minimal : ancien et nouveau statut ou rôle. **Jamais** le contenu d'un message ni de donnée personnelle |
 
-Actions inscrites depuis M1 (contenus institutionnels) : `<ressource>.create`, `<ressource>.update` (métadonnées : noms des champs modifiés), `<ressource>.translate` (langue et noms des champs), `<ressource>.status` (ancien et nouveau statut), pour `pages`, `institution_values`, `governance_bodies` et `founder_profile` ; depuis M2, `expertise` (domaines) et `services`, avec les mêmes actions. Les textes saisis ne sont jamais copiés dans le journal.
+Actions inscrites depuis M1 (contenus institutionnels) : `<ressource>.create`, `<ressource>.update` (métadonnées : noms des champs modifiés), `<ressource>.translate` (langue et noms des champs), `<ressource>.status` (ancien et nouveau statut), pour `pages`, `institution_values`, `governance_bodies` et `founder_profile` ; depuis M2, `expertise` (domaines) et `services`, avec les mêmes actions ; depuis M3, `publications` (mêmes actions) et `media` : `media.create` (dépôt), `media.update` (texte alternatif), `media.move` (bucket d'origine et de destination, à la publication, la dépublication ou l'archivage), `media.delete` ; depuis M5, `partnership_type` et `partnership_axis` (mêmes actions que les contenus, plus `<ressource>.delete` pour un élément jamais publié) et `contact_message` : `contact_message.status_change` (ancien et nouveau état), `contact_message.update` (champ `internal_notes`), `contact_message.delete` ; depuis M4, `news` (mêmes actions que les contenus, `news.status` portant aussi la date de parution choisie, `news.reschedule` (ancienne et nouvelle date) et `news.delete` pour une actualité jamais publiée, action retirée en M7) ; depuis M7, `navigation` (mêmes actions que les contenus), `settings.update` et `social_link.update` (noms des champs, réseau), `user.invite` (rôle attribué), `user.role_change` (ancien et nouveau rôle), `user.deactivate`, `user.reactivate`, `user.update` (nom d'affichage), et `audit.purge` (nombre de lignes et durée, action système). Depuis M7, aucune suppression physique de contenu éditorial n'est possible : les actions `<ressource>.delete` ne concernent plus que les médias et les messages de contact. L'e-mail des comptes n'est jamais copié dans le journal. Les textes saisis, les noms de fichiers et les chemins de stockage ne sont jamais copiés dans le journal.
 
 - Table en **ajout seul** : aucune modification ni suppression par l'application ; seule la purge planifiée (12 mois) supprime des lignes.
 - L'écriture de l'entrée d'audit fait partie de l'opération : si elle échoue, l'opération est annulée ou signalée.
@@ -192,7 +192,7 @@ Les propositions par défaut ont été retenues.
 
 | Décision | Valeur retenue | Source |
 |---|---|---|
-| MFA | Recommandé pour l'Administrateur (remplace « obligatoire pour tous » du document de conception) | § 3 |
+| MFA | Obligatoire pour l'Administrateur depuis M7 (21/12/2026), recommandé pour les autres rôles | § 3 |
 | Longueur minimale des mots de passe | 12 caractères (remplace les 14 proposés par le document de conception) | § 3 |
 | Durée du jeton d'accès | 1 heure | § 6 |
 | Déconnexion pour inactivité | 30 minutes | § 6 |

@@ -78,28 +78,6 @@ export function QuickAccess({ locale }) {
 }
 
 /**
- * Section alimentée par un module futur (publications : M3).
- * Aucune donnée fictive (§ 5.3) : état vide explicite en attendant.
- */
-function UpcomingSection({ id, titleKey, emptyKey, linkKey, path, locale }) {
-  return (
-    <section className="section" aria-labelledby={id}>
-      <div className="container">
-        <div className="section__header">
-          <h2 id={id}>
-            <T k={titleKey} />
-          </h2>
-          <Link to={localizedPath(locale, path)} className="link-arrow">
-            <T k={linkKey} />
-          </Link>
-        </div>
-        <EmptyState messageKey={emptyKey} />
-      </div>
-    </section>
-  )
-}
-
-/**
  * Aperçu des domaines d'expertise (§ 5.1, M2) : les domaines publiés, nom et
  * description courte du § 7.1, en grille compacte ; `domains` est le
  * résultat de useApiResource (chargement, erreur, vide, succès).
@@ -140,19 +118,6 @@ export function ExpertisePreview({ locale, domains }) {
         )}
       </div>
     </section>
-  )
-}
-
-export function RecentPublications({ locale }) {
-  return (
-    <UpcomingSection
-      id="home-publications-title"
-      titleKey="home.publications.title"
-      emptyKey="home.publications.empty"
-      linkKey="home.publications.link"
-      path="publications"
-      locale={locale}
-    />
   )
 }
 

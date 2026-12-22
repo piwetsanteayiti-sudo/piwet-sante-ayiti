@@ -57,7 +57,8 @@ export default function PublicLayout() {
       {valid && <AlternateLinks />}
       <Header locale={locale} navigation={navigation} socialLinks={settings?.socialLinks} />
       <main id="contenu" tabIndex={-1}>
-        {valid ? <Outlet /> : <NotFoundContent locale={locale} />}
+        {/* Paramètres du site transmis aux pages (coordonnées de la page Contact). */}
+        {valid ? <Outlet context={{ settings }} /> : <NotFoundContent locale={locale} />}
       </main>
       <Footer locale={locale} navigation={navigation} settings={settings} />
     </I18nextProvider>

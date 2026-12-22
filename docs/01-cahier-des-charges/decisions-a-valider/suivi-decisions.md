@@ -3,12 +3,12 @@
 |---|---|---|---|---|
 | Statut institutionnel | Formulation juridique officielle | À valider | | |
 | Gouvernance | Organes, hiérarchie, intitulés | À valider | | |
-| Fondateur | Nom, diplômes, photo, biographie | À valider | | |
+| Fondateur | Nom, diplômes, photo, biographie | Validé : nom, fonction, formation et présentation courte de 0002 publiés (migration 0005), portrait officiel fourni ; biographie complète et lien de profil encore à fournir | Institution (porteur du projet) | 21/12/2026 |
 | Langue par défaut | HT confirmé ? | À valider | | |
 | Menu final | Rubriques séparées ou groupées | À valider | | |
 | Publications | Catalogue réel + PDF | À valider | | |
 | Actualités | Contenus réels | À valider | | |
-| Traductions | Textes HT/FR/ES/EN | À valider | | |
+| Traductions | Textes HT/FR/ES/EN | En cours : HT, ES et EN proposés par l’équipe de développement (interface, menu, contenus publiés M1-M2, interface des publications M3), à relire par des locuteurs natifs et à valider — voir `docs/04-design-ux-ui/traductions-a-fournir.md` | | 21/12/2026 (proposition) |
 | Réseaux sociaux | URL officielles | À valider | | |
 | Infolettre | Activation, fournisseur, consentement | À valider | | |
 | E-mails automatiques | Notification nouveau message | À valider | | |

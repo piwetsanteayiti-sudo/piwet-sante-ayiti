@@ -1,139 +1,309 @@
-# Traductions de l’interface à fournir
+# Traductions : à fournir et à relire
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (90 textes). Les cellules **à fournir** sont affichées en français sur le site, en attendant la traduction validée par l’institution (cahier § 22, « Traductions »). Aucune traduction n’est inventée par l’équipe de développement.
+Référence : français (227 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 6 | 84 |
-| Español (ES) | 0 | 90 |
-| English (EN) | 0 | 90 |
+| Kreyòl (HT) | 227 | 0 |
+| Español (ES) | 227 | 0 |
+| English (EN) | 227 | 0 |
 
 ## Textes
 
 | Clé | Français (source) | Kreyòl (HT) | Español (ES) | English (EN) |
 |---|---|---|---|---|
-| `about.empty` | Les contenus de cette page seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `about.founderTitle` | Notre fondateur | **à fournir** | **à fournir** | **à fournir** |
-| `about.governanceTitle` | Notre gouvernance | **à fournir** | **à fournir** | **à fournir** |
-| `about.valuesTitle` | Nos valeurs | **à fournir** | **à fournir** | **à fournir** |
-| `breadcrumb.label` | Fil d'Ariane | **à fournir** | **à fournir** | **à fournir** |
-| `catalog.ctaText` | Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement. | **à fournir** | **à fournir** | **à fournir** |
-| `catalog.readMore` | En savoir plus | **à fournir** | **à fournir** | **à fournir** |
-| `expertise.backToList` | Voir tous les domaines | **à fournir** | **à fournir** | **à fournir** |
-| `expertise.ctaTitle` | Un besoin dans ce domaine ? | **à fournir** | **à fournir** | **à fournir** |
-| `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | **à fournir** | **à fournir** | **à fournir** |
-| `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | **à fournir** | **à fournir** | **à fournir** |
-| `footer.contact` | Contact | **à fournir** | **à fournir** | **à fournir** |
-| `footer.email` | E-mail | **à fournir** | **à fournir** | **à fournir** |
-| `footer.founder` | Fondateur | **à fournir** | **à fournir** | **à fournir** |
-| `footer.founderLink` | Découvrir le profil du fondateur | **à fournir** | **à fournir** | **à fournir** |
-| `footer.phone` | Téléphone | **à fournir** | **à fournir** | **à fournir** |
-| `footer.rights` | Tous droits réservés. | **à fournir** | **à fournir** | **à fournir** |
-| `footer.usefulLinks` | Liens utiles | **à fournir** | **à fournir** | **à fournir** |
-| `founder.backToAbout` | Découvrir l'institution | **à fournir** | **à fournir** | **à fournir** |
-| `founder.biography` | Biographie | **à fournir** | **à fournir** | **à fournir** |
-| `founder.education` | Formation académique | **à fournir** | **à fournir** | **à fournir** |
-| `founder.externalProfile` | Consulter son profil externe | **à fournir** | **à fournir** | **à fournir** |
-| `founder.eyebrow` | Fondateur de l'institution | **à fournir** | **à fournir** | **à fournir** |
-| `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `founder.profileLink` | Voir son profil complet | **à fournir** | **à fournir** | **à fournir** |
-| `header.contactCta` | Nous contacter | Kontakte Nou | **à fournir** | **à fournir** |
-| `header.homeLink` | PIWÈT SANTE AYITI, accueil | **à fournir** | **à fournir** | **à fournir** |
-| `header.languageSwitcher` | Choisir la langue | **à fournir** | **à fournir** | **à fournir** |
-| `header.logoAlt` | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » | **à fournir** | **à fournir** |
-| `header.mainNav` | Navigation principale | **à fournir** | **à fournir** | **à fournir** |
-| `header.menuClose` | Fermer le menu | **à fournir** | **à fournir** | **à fournir** |
-| `header.menuOpen` | Ouvrir le menu | **à fournir** | **à fournir** | **à fournir** |
-| `header.search` | Rechercher sur le site | **à fournir** | **à fournir** | **à fournir** |
-| `header.searchSoon` | La recherche sera disponible prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `header.skipToContent` | Aller au contenu principal | **à fournir** | **à fournir** | **à fournir** |
-| `header.social` | Réseaux sociaux | **à fournir** | **à fournir** | **à fournir** |
-| `home.expertise.empty` | Les domaines d'expertise seront présentés ici prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `home.expertise.lead` | Neuf (9) domaines complémentaires pour des solutions intégrées et durables en santé. | **à fournir** | **à fournir** | **à fournir** |
-| `home.expertise.link` | Voir tous les domaines | **à fournir** | **à fournir** | **à fournir** |
-| `home.expertise.title` | Nos domaines d'expertise | **à fournir** | **à fournir** | **à fournir** |
-| `home.hero.ctaPublications` | Consulter nos publications | **à fournir** | **à fournir** | **à fournir** |
-| `home.hero.ctaServices` | Découvrir nos services | **à fournir** | **à fournir** | **à fournir** |
-| `home.hero.text` | Nous mettons l'expertise, la recherche et l'innovation au service du renforcement du système de santé haïtien. | **à fournir** | **à fournir** | **à fournir** |
-| `home.hero.title` | La connaissance pour transformer la santé. | **à fournir** | **à fournir** | **à fournir** |
-| `home.newsletter.soon` | Inscription bientôt disponible | **à fournir** | **à fournir** | **à fournir** |
-| `home.newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | **à fournir** | **à fournir** | **à fournir** |
-| `home.newsletter.title` | Restez informé(e) | **à fournir** | **à fournir** | **à fournir** |
-| `home.partnership.cta` | Devenez notre partenaire | **à fournir** | **à fournir** | **à fournir** |
-| `home.partnership.text` | Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti. | **à fournir** | **à fournir** | **à fournir** |
-| `home.partnership.title` | Construisons des partenariats pour la santé. | **à fournir** | **à fournir** | **à fournir** |
-| `home.publications.empty` | Aucune publication n'est disponible pour le moment. | **à fournir** | **à fournir** | **à fournir** |
-| `home.publications.link` | Voir toutes les publications | **à fournir** | **à fournir** | **à fournir** |
-| `home.publications.title` | Publications récentes | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.consulting.text` | Appui technique et stratégique pour les institutions de santé. | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.consulting.title` | Conseil et consultation | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.partnerships.text` | Collaboration pour des solutions durables et à fort impact. | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.partnerships.title` | Partenariats institutionnels | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.research.text` | Études, analyses et production de données probantes. | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.research.title` | Recherche scientifique | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.title` | Accès rapides | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.training.text` | Renforcement des compétences des acteurs du système de santé. | **à fournir** | **à fournir** | **à fournir** |
-| `home.quickAccess.training.title` | Formation professionnelle | **à fournir** | **à fournir** | **à fournir** |
-| `nav.about` | À propos de nous | **à fournir** | **à fournir** | **à fournir** |
-| `nav.contact` | Contact | Kontakte Nou | **à fournir** | **à fournir** |
-| `nav.expertise` | Domaines d'expertise | **à fournir** | **à fournir** | **à fournir** |
-| `nav.expertiseDetail` | Domaine d'expertise | **à fournir** | **à fournir** | **à fournir** |
-| `nav.founder` | Profil du fondateur | **à fournir** | **à fournir** | **à fournir** |
-| `nav.home` | Accueil | **à fournir** | **à fournir** | **à fournir** |
-| `nav.news` | Actualités | **à fournir** | **à fournir** | **à fournir** |
-| `nav.newsDetail` | Actualité | **à fournir** | **à fournir** | **à fournir** |
-| `nav.partnerships` | Partenariats | Patenarya | **à fournir** | **à fournir** |
-| `nav.publicationDetail` | Publication | **à fournir** | **à fournir** | **à fournir** |
-| `nav.publications` | Publications | Piblikasyon | **à fournir** | **à fournir** |
-| `nav.research` | Recherche | Rechèch | **à fournir** | **à fournir** |
-| `nav.serviceDetail` | Service | **à fournir** | **à fournir** | **à fournir** |
-| `nav.services` | Nos services | **à fournir** | **à fournir** | **à fournir** |
-| `notFound.backHome` | Retour à l'accueil | **à fournir** | **à fournir** | **à fournir** |
-| `notFound.text` | La page demandée n'existe pas ou a été déplacée. | **à fournir** | **à fournir** | **à fournir** |
-| `notFound.title` | Page introuvable | **à fournir** | **à fournir** | **à fournir** |
-| `page.placeholder` | Contenu en préparation. | **à fournir** | **à fournir** | **à fournir** |
-| `redirect.link` | Accéder au site | **à fournir** | **à fournir** | **à fournir** |
-| `redirect.text` | Redirection vers le site… | **à fournir** | **à fournir** | **à fournir** |
-| `services.backToList` | Voir tous les services | **à fournir** | **à fournir** | **à fournir** |
-| `services.ctaTitle` | Intéressé(e) par ce service ? | **à fournir** | **à fournir** | **à fournir** |
-| `services.empty` | Les services seront publiés prochainement. | **à fournir** | **à fournir** | **à fournir** |
-| `services.notFound` | Ce service n'existe pas ou n'est pas encore publié. | **à fournir** | **à fournir** | **à fournir** |
-| `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | **à fournir** | **à fournir** | **à fournir** |
-| `state.loading` | Chargement du contenu… | **à fournir** | **à fournir** | **à fournir** |
-| `state.retry` | Réessayer | **à fournir** | **à fournir** | **à fournir** |
+| `about.empty` | Les contenus de cette page seront publiés prochainement. | Kontni paj sa a ap pibliye byento. | Los contenidos de esta página se publicarán próximamente. | The content of this page will be published soon. |
+| `about.founderTitle` | Notre fondateur | Fondatè nou | Nuestro fundador | Our founder |
+| `about.governanceTitle` | Notre gouvernance | Gouvènans nou | Nuestra gobernanza | Our governance |
+| `about.valuesTitle` | Nos valeurs | Valè nou yo | Nuestros valores | Our values |
+| `breadcrumb.label` | Fil d'Ariane | Chemen navigasyon | Ruta de navegación | Breadcrumb |
+| `catalog.ctaText` | Notre équipe vous répond pour étudier vos besoins et les modalités d'accompagnement. | Ekip nou an ap reponn ou pou etidye bezwen ou yo ak fason nou ka akonpaye w. | Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento. | Our team will get back to you to discuss your needs and how we can support you. |
+| `catalog.readMore` | En savoir plus | Aprann plis | Más información | Learn more |
+| `contact.detailsTitle` | Nos coordonnées | Kowòdone nou | Nuestros datos de contacto | Our contact details |
+| `contact.emailLabel` | Adresse électronique | Adrès imèl | Correo electrónico | Email address |
+| `contact.errors.email.email` | Indiquez une adresse électronique valide, par exemple nom@exemple.org. | Ekri yon adrès imèl ki valab, pa egzanp non@egzanp.org. | Indique un correo electrónico válido, por ejemplo nombre@ejemplo.org. | Enter a valid email address, for example name@example.org. |
+| `contact.errors.email.required` | Indiquez votre adresse électronique. | Ekri adrès imèl ou. | Indique su correo electrónico. | Enter your email address. |
+| `contact.errors.fullName.invalid` | Le nom complet contient des caractères non autorisés. | Non konplè a gen karaktè ki pa otorize. | El nombre completo contiene caracteres no permitidos. | Your full name contains characters that are not allowed. |
+| `contact.errors.fullName.required` | Indiquez votre nom complet. | Ekri non konplè ou. | Indique su nombre completo. | Enter your full name. |
+| `contact.errors.fullName.tooLong` | Le nom complet doit contenir au plus {{max}} caractères. | Non konplè a pa ka depase {{max}} karaktè. | El nombre completo debe tener como máximo {{max}} caracteres. | Your full name must be at most {{max}} characters long. |
+| `contact.errors.fullName.tooShort` | Le nom complet doit contenir au moins {{min}} caractères. | Non konplè a dwe gen omwen {{min}} karaktè. | El nombre completo debe tener al menos {{min}} caracteres. | Your full name must be at least {{min}} characters long. |
+| `contact.errors.message.invalid` | Le message contient des caractères non autorisés. | Mesaj la gen karaktè ki pa otorize. | El mensaje contiene caracteres no permitidos. | The message contains characters that are not allowed. |
+| `contact.errors.message.required` | Écrivez votre message. | Ekri mesaj ou. | Escriba su mensaje. | Write your message. |
+| `contact.errors.message.tooLong` | Le message doit contenir au plus {{max}} caractères. | Mesaj la pa ka depase {{max}} karaktè. | El mensaje debe tener como máximo {{max}} caracteres. | The message must be at most {{max}} characters long. |
+| `contact.errors.message.tooShort` | Le message doit contenir au moins {{min}} caractères. | Mesaj la dwe gen omwen {{min}} karaktè. | El mensaje debe tener al menos {{min}} caracteres. | The message must be at least {{min}} characters long. |
+| `contact.errors.organization.invalid` | Le nom de l'organisation contient des caractères non autorisés. | Non òganizasyon an gen karaktè ki pa otorize. | El nombre de la organización contiene caracteres no permitidos. | The organization name contains characters that are not allowed. |
+| `contact.errors.organization.required` | Indiquez le nom de votre organisation. | Ekri non òganizasyon ou. | Indique el nombre de su organización. | Enter the name of your organization. |
+| `contact.errors.organization.tooLong` | Le nom de l'organisation doit contenir au plus {{max}} caractères. | Non òganizasyon an pa ka depase {{max}} karaktè. | El nombre de la organización debe tener como máximo {{max}} caracteres. | The organization name must be at most {{max}} characters long. |
+| `contact.errors.organization.tooShort` | Le nom de l'organisation doit contenir au moins {{min}} caractères. | Non òganizasyon an dwe gen omwen {{min}} karaktè. | El nombre de la organización debe tener al menos {{min}} caracteres. | The organization name must be at least {{min}} characters long. |
+| `contact.errors.subject.required` | Choisissez l'objet de votre message. | Chwazi sijè mesaj ou. | Elija el asunto de su mensaje. | Choose the subject of your message. |
+| `contact.form.another` | Envoyer un autre message | Voye yon lòt mesaj | Enviar otro mensaje | Send another message |
+| `contact.form.count` | {{count}} / {{max}} caractères | {{count}} / {{max}} karaktè | {{count}} / {{max}} caracteres | {{count}} / {{max}} characters |
+| `contact.form.email` | Adresse électronique | Adrès imèl | Correo electrónico | Email address |
+| `contact.form.errorPrefix` | Erreur : | Erè : | Error: | Error: |
+| `contact.form.errorsTitle_one` | Le formulaire contient {{count}} erreur | Fòmilè a gen {{count}} erè | El formulario contiene {{count}} error | The form contains {{count}} error |
+| `contact.form.errorsTitle_other` | Le formulaire contient {{count}} erreurs | Fòmilè a gen {{count}} erè | El formulario contiene {{count}} errores | The form contains {{count}} errors |
+| `contact.form.failed` | Le message n'a pas pu être envoyé. Vérifiez votre connexion puis réessayez : votre saisie est conservée. | Nou pa t ka voye mesaj la. Verifye koneksyon ou, epi eseye ankò : sa ou te ekri a toujou la. | No se pudo enviar el mensaje. Revise su conexión y vuelva a intentarlo: lo que escribió se ha conservado. | The message could not be sent. Check your connection and try again: what you typed has been kept. |
+| `contact.form.fullName` | Nom complet | Non konplè | Nombre completo | Full name |
+| `contact.form.healthNotice` | Ce formulaire sert aux échanges institutionnels. N'y indiquez aucune donnée de santé, aucun dossier de patient ni aucune information médicale. | Fòmilè sa a se pou echanj enstitisyonèl. Pa mete okenn done sante, okenn dosye pasyan ni okenn enfòmasyon medikal ladan l. | Este formulario es para comunicaciones institucionales. No incluya datos de salud, historias clínicas ni información médica. | This form is for institutional communication. Do not include any health data, patient records or medical information. |
+| `contact.form.message` | Message | Mesaj | Mensaje | Message |
+| `contact.form.messageHint` | Entre 20 et 3 000 caractères. | Ant 20 ak 3 000 karaktè. | Entre 20 y 3000 caracteres. | Between 20 and 3,000 characters. |
+| `contact.form.organization` | Organisation | Òganizasyon | Organización | Organization |
+| `contact.form.organizationHint` | Nom de votre institution ou de votre organisation. | Non enstitisyon oswa òganizasyon ou. | Nombre de su institución u organización. | Name of your institution or organization. |
+| `contact.form.rateLimit` | Vous avez envoyé plusieurs messages en peu de temps. Merci de patienter une minute avant de réessayer. | Ou voye plizyè mesaj nan yon ti tan. Tanpri tann yon minit anvan ou eseye ankò. | Ha enviado varios mensajes en poco tiempo. Espere un minuto antes de volver a intentarlo. | You have sent several messages in a short time. Please wait a minute before trying again. |
+| `contact.form.reference` | Référence de votre message : | Referans mesaj ou : | Referencia de su mensaje: | Your message reference: |
+| `contact.form.rejected` | Le message n'a pas pu être enregistré : vérifiez les champs puis réessayez. | Nou pa t ka anrejistre mesaj la : verifye chan yo, epi eseye ankò. | No se pudo registrar el mensaje: revise los campos y vuelva a intentarlo. | The message could not be saved: check the fields and try again. |
+| `contact.form.requiredNote` | Tous les champs marqués d'un astérisque (*) sont obligatoires. | Tout chan ki gen yon zetwal (*) obligatwa. | Todos los campos marcados con un asterisco (*) son obligatorios. | All fields marked with an asterisk (*) are required. |
+| `contact.form.sending` | Envoi en cours… | N ap voye l… | Enviando… | Sending… |
+| `contact.form.subject` | Objet | Sijè | Asunto | Subject |
+| `contact.form.submit` | Envoyer le message | Voye mesaj la | Enviar el mensaje | Send message |
+| `contact.form.successText` | Merci, votre message a bien été reçu. Notre équipe vous répondra par e-mail. | Mèsi, nou resevwa mesaj ou. Ekip nou an ap reponn ou pa imèl. | Gracias, hemos recibido su mensaje. Nuestro equipo le responderá por correo electrónico. | Thank you, your message has been received. Our team will reply by email. |
+| `contact.form.successTitle` | Message envoyé | Mesaj la ale | Mensaje enviado | Message sent |
+| `contact.formIntro` | Décrivez votre question, votre proposition de partenariat ou votre besoin d'assistance. Nous vous répondrons par e-mail. | Eksplike kesyon ou, pwopozisyon patenarya ou oswa bezwen asistans ou. N ap reponn ou pa imèl. | Describa su pregunta, su propuesta de alianza o su necesidad de asistencia. Le responderemos por correo electrónico. | Describe your question, your partnership proposal or your need for assistance. We will reply by email. |
+| `contact.formTitle` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
+| `contact.lead` | Une question, une proposition de partenariat ou un besoin d'assistance ? Écrivez-nous. | Ou gen yon kesyon, yon pwopozisyon patenarya oswa yon bezwen asistans ? Ekri nou. | ¿Una pregunta, una propuesta de alianza o una necesidad de asistencia? Escríbanos. | A question, a partnership proposal or a need for assistance? Write to us. |
+| `contact.phonesLabel` | Téléphones | Telefòn | Teléfonos | Phone numbers |
+| `contact.socialLabel` | Suivez-nous sur les réseaux sociaux | Swiv nou sou rezo sosyal yo | Síganos en las redes sociales | Follow us on social media |
+| `contact.subjects.general` | Question générale | Kesyon jeneral | Pregunta general | General question |
+| `contact.subjects.other` | Autre | Lòt | Otro | Other |
+| `contact.subjects.partnership` | Proposition de partenariat | Pwopozisyon patenarya | Propuesta de alianza | Partnership proposal |
+| `contact.subjects.technical-assistance` | Demande d'assistance technique | Demann asistans teknik | Solicitud de asistencia técnica | Technical assistance request |
+| `date.firstDay` | 1er | 1ye | 1 | 1 |
+| `date.full` | {{day}} {{month}} {{year}} | {{day}} {{month}} {{year}} | {{day}} de {{month}} de {{year}} | {{month}} {{day}}, {{year}} |
+| `date.months.0` | Janvier | Janvye | Enero | January |
+| `date.months.1` | Février | Fevriye | Febrero | February |
+| `date.months.10` | Novembre | Novanm | Noviembre | November |
+| `date.months.11` | Décembre | Desanm | Diciembre | December |
+| `date.months.2` | Mars | Mas | Marzo | March |
+| `date.months.3` | Avril | Avril | Abril | April |
+| `date.months.4` | Mai | Me | Mayo | May |
+| `date.months.5` | Juin | Jen | Junio | June |
+| `date.months.6` | Juillet | Jiyè | Julio | July |
+| `date.months.7` | Août | Out | Agosto | August |
+| `date.months.8` | Septembre | Septanm | Septiembre | September |
+| `date.months.9` | Octobre | Oktòb | Octubre | October |
+| `date.monthsInDate.0` | janvier | janvye | enero | January |
+| `date.monthsInDate.1` | février | fevriye | febrero | February |
+| `date.monthsInDate.10` | novembre | novanm | noviembre | November |
+| `date.monthsInDate.11` | décembre | desanm | diciembre | December |
+| `date.monthsInDate.2` | mars | mas | marzo | March |
+| `date.monthsInDate.3` | avril | avril | abril | April |
+| `date.monthsInDate.4` | mai | me | mayo | May |
+| `date.monthsInDate.5` | juin | jen | junio | June |
+| `date.monthsInDate.6` | juillet | jiyè | julio | July |
+| `date.monthsInDate.7` | août | out | agosto | August |
+| `date.monthsInDate.8` | septembre | septanm | septiembre | September |
+| `date.monthsInDate.9` | octobre | oktòb | octubre | October |
+| `expertise.backToList` | Voir tous les domaines | Wè tout domèn yo | Ver todas las áreas | See all areas |
+| `expertise.ctaTitle` | Un besoin dans ce domaine ? | Ou gen yon bezwen nan domèn sa a? | ¿Tiene una necesidad en esta área? | Need support in this area? |
+| `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
+| `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an. | Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano. | Multidisciplinary expertise to strengthen the Haitian health system. |
+| `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | Domèn ekspètiz sa a pa egziste oswa li poko pibliye. | Esta área de especialización no existe o aún no ha sido publicada. | This area of expertise does not exist or has not been published yet. |
+| `footer.contact` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
+| `footer.description` | Organisation de consultation et de recherche au service du renforcement du système de santé haïtien. | Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an. | Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano. | A consulting and research organization dedicated to strengthening the Haitian health system. |
+| `footer.email` | E-mail | Imèl | Correo electrónico | Email |
+| `footer.founder` | Fondateur | Fondatè | Fundador | Founder |
+| `footer.founderLink` | Découvrir le profil du fondateur | Dekouvri pwofil fondatè a | Conocer el perfil del fundador | Discover the founder's profile |
+| `footer.phone` | Téléphone | Telefòn | Teléfono | Phone |
+| `footer.rights` | Tous droits réservés. | Tout dwa rezève. | Todos los derechos reservados. | All rights reserved. |
+| `footer.usefulLinks` | Liens utiles | Lyen itil | Enlaces útiles | Useful links |
+| `founder.backToAbout` | Découvrir l'institution | Dekouvri enstitisyon an | Conocer la institución | Discover the institution |
+| `founder.biography` | Biographie | Biyografi | Biografía | Biography |
+| `founder.education` | Formation académique | Fòmasyon akademik | Formación académica | Academic background |
+| `founder.externalProfile` | Consulter son profil externe | Konsilte pwofil ekstèn li | Consultar su perfil externo | View external profile |
+| `founder.eyebrow` | Fondateur de l'institution | Fondatè enstitisyon an | Fundador de la institución | Founder of the institution |
+| `founder.pending` | Le profil du fondateur est en cours de validation et sera publié prochainement. | Pwofil fondatè a ap valide kounye a, l ap pibliye byento. | El perfil del fundador está en proceso de validación y se publicará próximamente. | The founder's profile is being validated and will be published soon. |
+| `founder.portraitAlt` | Portrait de {{name}} | Pòtrè {{name}} | Retrato de {{name}} | Portrait of {{name}} |
+| `founder.profileLink` | Voir son profil complet | Wè pwofil konplè li | Ver su perfil completo | See full profile |
+| `header.contactCta` | Nous contacter | Kontakte Nou | Contáctenos | Contact us |
+| `header.homeLink` | PIWÈT SANTE AYITI, accueil | PIWÈT SANTE AYITI, akèy | PIWÈT SANTE AYITI, inicio | PIWÈT SANTE AYITI, home |
+| `header.languageSwitcher` | Choisir la langue | Chwazi lang | Elegir el idioma | Choose language |
+| `header.logoAlt` | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » | PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab » |
+| `header.mainNav` | Navigation principale | Navigasyon prensipal | Navegación principal | Main navigation |
+| `header.menuClose` | Fermer le menu | Fèmen meni an | Cerrar el menú | Close menu |
+| `header.menuOpen` | Ouvrir le menu | Louvri meni an | Abrir el menú | Open menu |
+| `header.search` | Rechercher sur le site | Chèche sou sit la | Buscar en el sitio | Search the site |
+| `header.searchSoon` | La recherche sera disponible prochainement. | Rechèch sou sit la ap disponib byento. | La búsqueda estará disponible próximamente. | Search will be available soon. |
+| `header.skipToContent` | Aller au contenu principal | Ale dirèkteman nan kontni prensipal la | Ir al contenido principal | Skip to main content |
+| `header.social` | Réseaux sociaux | Rezo sosyal | Redes sociales | Social media |
+| `home.expertise.empty` | Les domaines d'expertise seront présentés ici prochainement. | Byento, n ap prezante domèn ekspètiz yo isit la. | Las áreas de especialización se presentarán aquí próximamente. | Our areas of expertise will be presented here soon. |
+| `home.expertise.lead` | Neuf (9) domaines complémentaires pour des solutions intégrées et durables en santé. | Nèf (9) domèn ki konplete youn lòt pou solisyon entegre e dirab nan sante. | Nueve (9) áreas complementarias para soluciones integradas y sostenibles en salud. | Nine (9) complementary areas for integrated and sustainable health solutions. |
+| `home.expertise.link` | Voir tous les domaines | Wè tout domèn yo | Ver todas las áreas | See all areas |
+| `home.expertise.title` | Nos domaines d'expertise | Domèn ekspètiz nou yo | Nuestras áreas de especialización | Our areas of expertise |
+| `home.hero.ctaPublications` | Consulter nos publications | Konsilte piblikasyon nou yo | Consultar nuestras publicaciones | Browse our publications |
+| `home.hero.ctaServices` | Découvrir nos services | Dekouvri sèvis nou yo | Descubrir nuestros servicios | Discover our services |
+| `home.hero.text` | Nous mettons l'expertise, la recherche et l'innovation au service du renforcement du système de santé haïtien. | Nou mete ekspètiz, rechèch ak inovasyon nan sèvis ranfòsman sistèm sante ayisyen an. | Ponemos la experiencia, la investigación y la innovación al servicio del fortalecimiento del sistema de salud haitiano. | We put expertise, research and innovation at the service of strengthening the Haitian health system. |
+| `home.hero.title` | La connaissance pour transformer la santé. | Konesans pou transfòme sante. | El conocimiento para transformar la salud. | Knowledge to transform health. |
+| `home.news.link` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
+| `home.news.title` | Actualités récentes | Dènye nouvèl yo | Noticias recientes | Recent news |
+| `home.newsletter.soon` | Inscription bientôt disponible | Enskripsyon an ap disponib byento | Suscripción disponible próximamente | Subscription coming soon |
+| `home.newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo. | Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones. | Subscribe to our newsletter to receive our news and publications. |
+| `home.newsletter.title` | Restez informé(e) | Rete enfòme | Manténgase informado(a) | Stay informed |
+| `home.partnership.cta` | Devenez notre partenaire | Vin patnè nou | Conviértase en nuestro socio | Become our partner |
+| `home.partnership.text` | Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti. | Kolabore avè nou pou devlope solisyon inovan, dirab e ki gen gwo enpak nan sante ann Ayiti. | Colabore con nosotros para desarrollar soluciones innovadoras, sostenibles y de alto impacto en salud en Haití. | Work with us to develop innovative, sustainable and high-impact health solutions in Haiti. |
+| `home.partnership.title` | Construisons des partenariats pour la santé. | Ann bati patenarya pou sante. | Construyamos alianzas para la salud. | Let's build partnerships for health. |
+| `home.publications.empty` | Aucune publication n'est disponible pour le moment. | Pa gen okenn piblikasyon ki disponib pou kounye a. | No hay publicaciones disponibles por el momento. | No publications are available at the moment. |
+| `home.publications.link` | Voir toutes les publications | Wè tout piblikasyon yo | Ver todas las publicaciones | See all publications |
+| `home.publications.title` | Publications récentes | Dènye piblikasyon yo | Publicaciones recientes | Recent publications |
+| `home.quickAccess.consulting.text` | Appui technique et stratégique pour les institutions de santé. | Sipò teknik ak estratejik pou enstitisyon sante yo. | Apoyo técnico y estratégico para las instituciones de salud. | Technical and strategic support for health institutions. |
+| `home.quickAccess.consulting.title` | Conseil et consultation | Konsèy ak konsiltasyon | Asesoría y consultoría | Advisory and consulting |
+| `home.quickAccess.partnerships.text` | Collaboration pour des solutions durables et à fort impact. | Kolaborasyon pou solisyon dirab ki gen gwo enpak. | Colaboración para soluciones sostenibles y de alto impacto. | Collaboration for sustainable, high-impact solutions. |
+| `home.quickAccess.partnerships.title` | Partenariats institutionnels | Patenarya enstitisyonèl | Alianzas institucionales | Institutional partnerships |
+| `home.quickAccess.research.text` | Études, analyses et production de données probantes. | Etid, analiz ak pwodiksyon done ki baze sou prèv. | Estudios, análisis y generación de evidencia. | Studies, analyses and generation of evidence. |
+| `home.quickAccess.research.title` | Recherche scientifique | Rechèch syantifik | Investigación científica | Scientific research |
+| `home.quickAccess.title` | Accès rapides | Aksè rapid | Accesos rápidos | Quick access |
+| `home.quickAccess.training.text` | Renforcement des compétences des acteurs du système de santé. | Ranfòsman konpetans aktè sistèm sante a. | Fortalecimiento de las competencias de los actores del sistema de salud. | Strengthening the skills of health system stakeholders. |
+| `home.quickAccess.training.title` | Formation professionnelle | Fòmasyon pwofesyonèl | Formación profesional | Professional training |
+| `nav.about` | À propos de nous | Konsènan nou | Sobre nosotros | About us |
+| `nav.contact` | Contact | Kontakte Nou | Contacto | Contact |
+| `nav.expertise` | Domaines d'expertise | Domèn ekspètiz | Áreas de especialización | Areas of expertise |
+| `nav.expertiseDetail` | Domaine d'expertise | Domèn ekspètiz | Área de especialización | Area of expertise |
+| `nav.founder` | Profil du fondateur | Pwofil fondatè a | Perfil del fundador | Founder's profile |
+| `nav.home` | Accueil | Akèy | Inicio | Home |
+| `nav.news` | Actualités | Nouvèl | Noticias | News |
+| `nav.newsDetail` | Actualité | Nouvèl | Noticia | News item |
+| `nav.partnerships` | Partenariats | Patenarya | Alianzas | Partnerships |
+| `nav.publicationDetail` | Publication | Piblikasyon | Publicación | Publication |
+| `nav.publications` | Publications | Piblikasyon | Publicaciones | Publications |
+| `nav.research` | Recherche | Rechèch | Investigación | Research |
+| `nav.serviceDetail` | Service | Sèvis | Servicio | Service |
+| `nav.services` | Nos services | Sèvis nou yo | Nuestros servicios | Our services |
+| `news.backToList` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
+| `news.count` | {{shown}} actualité(s) affichée(s) sur {{total}} | {{shown}} nouvèl afiche sou {{total}} | {{shown}} noticia(s) mostrada(s) de {{total}} | {{shown}} of {{total}} news item(s) shown |
+| `news.empty` | Aucune actualité n'est disponible pour le moment. | Pa gen okenn nouvèl ki disponib pou kounye a. | No hay noticias disponibles por el momento. | No news is available at the moment. |
+| `news.lead` | Informations récentes, activités et annonces institutionnelles de PIWÈT SANTE AYITI. | Dènye enfòmasyon, aktivite ak anons ofisyèl PIWÈT SANTE AYITI. | Información reciente, actividades y anuncios institucionales de PIWÈT SANTE AYITI. | Recent information, activities and institutional announcements from PIWÈT SANTE AYITI. |
+| `news.notFound` | Cette actualité n'existe pas ou n'est pas encore publiée. | Nouvèl sa a pa egziste oswa li poko pibliye. | Esta noticia no existe o aún no se ha publicado. | This news item does not exist or has not been published yet. |
+| `news.pageEmpty` | Cette page ne contient aucune actualité. | Paj sa a pa gen okenn nouvèl. | Esta página no contiene ninguna noticia. | This page contains no news. |
+| `news.pagination` | Pagination des actualités | Paj nouvèl yo | Paginación de las noticias | News pagination |
+| `news.readLabel` | Lire la suite : {{title}} | Li rès la : {{title}} | Leer más: {{title}} | Read more: {{title}} |
+| `news.readMore` | Lire la suite | Li rès la | Leer más | Read more |
+| `news.share.label` | Partager sur {{network}} (nouvel onglet) | Pataje sou {{network}} (nouvo onglè) | Compartir en {{network}} (nueva pestaña) | Share on {{network}} (new tab) |
+| `news.share.title` | Partager cette actualité | Pataje nouvèl sa a | Compartir esta noticia | Share this news item |
+| `notFound.backHome` | Retour à l'accueil | Retounen nan paj akèy la | Volver al inicio | Back to home |
+| `notFound.text` | La page demandée n'existe pas ou a été déplacée. | Paj ou mande a pa egziste oswa yo deplase l. | La página solicitada no existe o ha sido trasladada. | The requested page does not exist or has been moved. |
+| `notFound.title` | Page introuvable | Nou pa jwenn paj la | Página no encontrada | Page not found |
+| `page.placeholder` | Contenu en préparation. | N ap prepare kontni sa a. | Contenido en preparación. | Content in preparation. |
+| `partnerships.axesText` | Rejoignez-nous dans des initiatives de recherche, de conseil, de formation et d'innovation pour un système de santé plus équitable, accessible et résilient. | Vin jwenn nou nan inisyativ rechèch, konsèy, fòmasyon ak inovasyon pou yon sistèm sante ki pi ekitab, aksesib e ki reziste. | Únase a nosotros en iniciativas de investigación, asesoría, formación e innovación para un sistema de salud más equitativo, accesible y resiliente. | Join us in research, advisory, training and innovation initiatives for a more equitable, accessible and resilient health system. |
+| `partnerships.axesTitle` | Axes de collaboration | Aks kolaborasyon | Ejes de colaboración | Areas of collaboration |
+| `partnerships.cta` | Devenir partenaire | Vin patnè | Hacerse socio | Become a partner |
+| `partnerships.ctaText` | Présentez-nous votre organisation et votre projet : notre équipe vous répondra. | Prezante nou òganizasyon ou ak pwojè ou : ekip nou an ap reponn ou. | Preséntenos su organización y su proyecto: nuestro equipo le responderá. | Tell us about your organization and your project: our team will get back to you. |
+| `partnerships.ctaTitle` | Collaborons pour améliorer la santé | Ann kolabore pou amelyore sante | Colaboremos para mejorar la salud | Let's collaborate to improve health |
+| `partnerships.empty` | Les informations sur nos partenariats seront bientôt disponibles. | Enfòmasyon sou patenarya nou yo ap disponib byento. | La información sobre nuestras alianzas estará disponible próximamente. | Information about our partnerships will be available soon. |
+| `partnerships.lead` | Travaillons ensemble pour des solutions durables et un système de santé plus fort en Haïti. | Ann travay ansanm pou solisyon dirab ak yon sistèm sante pi solid ann Ayiti. | Trabajemos juntos por soluciones sostenibles y un sistema de salud más fuerte en Haití. | Let's work together for lasting solutions and a stronger health system in Haiti. |
+| `partnerships.typesText` | Nous collaborons avec des institutions publiques, des organisations internationales, des universités, des hôpitaux, des ONG et des acteurs du secteur privé pour renforcer le système de santé en Haïti. | Nou kolabore ak enstitisyon piblik, òganizasyon entènasyonal, inivèsite, lopital, ONG ak aktè sektè prive pou ranfòse sistèm sante ann Ayiti. | Colaboramos con instituciones públicas, organizaciones internacionales, universidades, hospitales, ONG y actores del sector privado para fortalecer el sistema de salud en Haití. | We work with public institutions, international organizations, universities, hospitals, NGOs and private-sector actors to strengthen the health system in Haiti. |
+| `partnerships.typesTitle` | Nos partenaires | Patnè nou yo | Nuestros socios | Our partners |
+| `publications.aboutDocument` | Informations sur le document | Enfòmasyon sou dokiman an | Información sobre el documento | About this document |
+| `publications.backToList` | Voir toutes les publications | Wè tout piblikasyon yo | Ver todas las publicaciones | View all publications |
+| `publications.count` | {{shown}} publication(s) affichée(s) sur {{total}} | {{shown}} piblikasyon afiche sou {{total}} | {{shown}} publicación(es) mostrada(s) de {{total}} | {{shown}} of {{total}} publication(s) shown |
+| `publications.downloadPdf` | Télécharger le PDF | Telechaje PDF | Descargar el PDF | Download PDF |
+| `publications.empty` | Aucune publication n'est disponible pour le moment. | Pa gen okenn piblikasyon ki disponib pou kounye a. | No hay ninguna publicación disponible por el momento. | No publications are available at the moment. |
+| `publications.filters.allCategories` | Toutes les publications | Tout piblikasyon yo | Todas las publicaciones | All publications |
+| `publications.filters.allYears` | Toutes | Tout | Todos | All |
+| `publications.filters.category` | Catégorie | Kategori | Categoría | Category |
+| `publications.filters.reset` | Réinitialiser les filtres | Retire filtè yo | Restablecer los filtros | Reset filters |
+| `publications.filters.title` | Filtrer les publications | Filtre piblikasyon yo | Filtrar las publicaciones | Filter publications |
+| `publications.filters.year` | Année de publication | Ane piblikasyon | Año de publicación | Publication year |
+| `publications.keywords` | Mots-clés | Mo kle | Palabras clave | Keywords |
+| `publications.license` | Licence | Lisans | Licencia | License |
+| `publications.newTab` | (nouvel onglet) | (nouvo onglè) | (nueva pestaña) | (opens in a new tab) |
+| `publications.noResults` | Aucune publication ne correspond à ces critères. Modifiez la recherche ou réinitialisez les filtres. | Pa gen okenn piblikasyon ki koresponn ak kritè sa yo. Chanje rechèch la oswa retire filtè yo. | Ninguna publicación corresponde a estos criterios. Modifique la búsqueda o restablezca los filtros. | No publications match these criteria. Change your search or reset the filters. |
+| `publications.notFound` | Cette publication n'existe pas ou n'est pas encore publiée. | Piblikasyon sa a pa egziste oswa li poko pibliye. | Esta publicación no existe o todavía no está publicada. | This publication does not exist or has not been published yet. |
+| `publications.pagination.label` | Pagination des publications | Paj piblikasyon yo | Paginación de las publicaciones | Publications pagination |
+| `publications.pagination.next` | Suivant › | Apre › | Siguiente › | Next › |
+| `publications.pagination.page` | Page {{page}} | Paj {{page}} | Página {{page}} | Page {{page}} |
+| `publications.pagination.previous` | ‹ Précédent | ‹ Anvan | ‹ Anterior | ‹ Previous |
+| `publications.pdf` | PDF | PDF | PDF | PDF |
+| `publications.pdfFormat` | Document PDF, {{size}} | Dokiman PDF, {{size}} | Documento PDF, {{size}} | PDF document, {{size}} |
+| `publications.pdfLabel` | Télécharger le PDF de « {{title}} » | Telechaje PDF « {{title}} » | Descargar el PDF de «{{title}}» | Download PDF: {{title}} |
+| `publications.pdfUnavailable` | Le document PDF n'est pas disponible. | Dokiman PDF la pa disponib. | El documento PDF no está disponible. | The PDF document is not available. |
+| `publications.read` | Lire | Li | Leer | Read |
+| `publications.readLabel` | Lire : {{title}} | Li : {{title}} | Leer: {{title}} | Read: {{title}} |
+| `publications.search.label` | Rechercher une publication | Chèche yon piblikasyon | Buscar una publicación | Search for a publication |
+| `publications.search.placeholder` | Rechercher une publication (titre, auteur, thème, mot-clé…) | Chèche yon piblikasyon (tit, otè, tèm, mo kle…) | Buscar una publicación (título, autor, tema, palabra clave…) | Search for a publication (title, author, topic, keyword…) |
+| `publications.search.submit` | Rechercher | Chèche | Buscar | Search |
+| `publications.types.guide-tool` | Guide et outil | Gid ak zouti | Guía y herramienta | Guide and tool |
+| `publications.types.policy-brief` | Note de politique | Nòt politik | Nota de política | Policy brief |
+| `publications.types.scientific-article` | Article scientifique | Atik syantifik | Artículo científico | Scientific article |
+| `publications.types.study` | Étude de recherche | Etid rechèch | Estudio de investigación | Research study |
+| `publications.types.technical-report` | Rapport technique | Rapò teknik | Informe técnico | Technical report |
+| `redirect.link` | Accéder au site | Ale sou sit la | Acceder al sitio | Go to the site |
+| `redirect.text` | Redirection vers le site… | N ap mennen w sou sit la… | Redirigiendo al sitio… | Redirecting to the site… |
+| `research.cta` | Consulter toutes les publications | Gade tout piblikasyon yo | Consultar todas las publicaciones | Browse all publications |
+| `research.lead` | Une plateforme de production, de diffusion et de partage de connaissances en santé publique, gestion des services de santé, politiques sanitaires et innovation en santé. | Yon platfòm pou pwodui, difize ak pataje konesans nan sante piblik, jesyon sèvis sante, politik sanitè ak inovasyon nan sante. | Una plataforma de producción, difusión e intercambio de conocimientos en salud pública, gestión de servicios de salud, políticas sanitarias e innovación en salud. | A platform for producing, disseminating and sharing knowledge in public health, health services management, health policy and health innovation. |
+| `research.title` | Recherche et publications | Rechèch ak piblikasyon | Investigación y publicaciones | Research and publications |
+| `services.backToList` | Voir tous les services | Wè tout sèvis yo | Ver todos los servicios | See all services |
+| `services.ctaTitle` | Intéressé(e) par ce service ? | Sèvis sa a enterese w? | ¿Le interesa este servicio? | Interested in this service? |
+| `services.empty` | Les services seront publiés prochainement. | Sèvis yo ap pibliye byento. | Los servicios se publicarán próximamente. | Our services will be published soon. |
+| `services.notFound` | Ce service n'existe pas ou n'est pas encore publié. | Sèvis sa a pa egziste oswa li poko pibliye. | Este servicio no existe o aún no ha sido publicado. | This service does not exist or has not been published yet. |
+| `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | Nou pa t ka chaje kontni an. Verifye koneksyon ou, epi eseye ankò. | No se pudo cargar el contenido. Compruebe su conexión e inténtelo de nuevo. | The content could not be loaded. Check your connection and try again. |
+| `state.loading` | Chargement du contenu… | N ap chaje kontni an… | Cargando el contenido… | Loading content… |
+| `state.retry` | Réessayer | Eseye ankò | Reintentar | Try again |
+| `units.kb` | {{value}} Ko | {{value}} Ko | {{value}} KB | {{value}} KB |
+| `units.mb` | {{value}} Mo | {{value}} Mo | {{value}} MB | {{value}} MB |
 
 ## Libellés du menu en base de données
 
-Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). Seuls les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) y figurent aujourd’hui.
+Le menu public est aussi stocké dans `navigation_translations` (migration `0001_socle.sql`) : les textes `nav.home` à `nav.founder` ci-dessus doivent y être saisis dans les mêmes langues (administration M7 ou migration de données). La migration `0001_socle.sql` contient les libellés FR et quatre libellés HT (Rechèch, Piblikasyon, Patenarya, Kontakte Nou) ; la migration `0004_traductions_ht_es_en.sql` ajoute les autres libellés HT, ES et EN, identiques à ceux du tableau ci-dessus et **à relire** avec lui.
 
 ## Contenus éditoriaux en base de données (module M1)
 
-Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` ne contient que le **français** : toutes les versions HT, ES et EN sont **à fournir**, puis à saisir par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.
+Ces textes sont servis par l’API dans la langue demandée, avec repli sur le français (marqué `lang="fr"` sur la page). La migration `0002_institution.sql` contient le **français** de référence ; la migration `0004_traductions_ht_es_en.sql` ajoute les versions HT, ES et EN **proposées** des contenus publiés, **à relire** par des locuteurs natifs puis à corriger par l’administration (`PUT /admin/…/translations/:locale`, écrans en M7). Le traducteur ne peut pas modifier la version française de référence.
 
 | Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
 |---|---|---|---|---|
-| `page_translations` | `accueil` (hero) | titre, résumé | publié | **à fournir** |
-| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | **à fournir** |
-| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | **à fournir** |
+| `page_translations` | `accueil` (hero) | titre, résumé | publié | proposées (0004), **à relire** |
+| `page_translations` | `a-propos` (introduction) | titre, résumé | publié | proposées (0004), **à relire** |
+| `page_translations` | `histoire`, `mission`, `vision` | titre, texte | publié | proposées (0004), **à relire** |
 | `page_translations` | `nature`, `gouvernance` (introduction) | titre, texte | brouillon (texte à valider) | **à fournir** après validation FR |
-| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | **à fournir** |
+| `value_translations` | 7 valeurs (§ 2.5) | libellé (description vide) | publié | proposées (0004), **à relire** |
 | `governance_translations` | 4 organes (§ 2.7) | nom, rôle | brouillon (à valider) | **à fournir** après validation FR |
-| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte, biographie | brouillon (à valider) | **à fournir** après validation FR |
+| `founder_translations` | profil du fondateur (§ 6.2) | fonction, formation, présentation courte | publié (validé le 21/12/2026, migration 0005) | proposées (0005), **à relire** |
+| `founder_translations` | profil du fondateur (§ 6.2) | biographie complète | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
 
 ## Contenus éditoriaux en base de données (module M2)
 
-Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français** seulement et publiés. Saisie des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).
+Migration `0003_expertise_services.sql` : noms et descriptions de référence du cahier (§ 7.1, § 7.2), en **français**, publiés. Versions HT, ES et EN **proposées** dans `0004_traductions_ht_es_en.sql`, **à relire**. Correction des autres langues par `PUT /admin/expertise/:id/translations/:locale` et `PUT /admin/services/:id/translations/:locale` (écrans en M7).
 
 | Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
 |---|---|---|---|---|
-| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | **à fournir** |
-| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | **à fournir** |
+| `expertise_translations` | 9 domaines d’expertise (§ 7.1) | nom, description courte | publié | proposées (0004), **à relire** |
+| `service_translations` | 8 services institutionnels (§ 7.2) | titre, description courte | publié | proposées (0004), **à relire** |
 | `expertise_translations`, `service_translations` | fiches détaillées des 17 éléments | description détaillée (texte riche) | vide | **à fournir en FR d’abord**, puis HT / ES / EN |
 | — | introduction de la page Services | texte d’interface `services.lead` à créer | absent | **à fournir en FR d’abord** |
 
 Les slugs (`sante-publique`, `conseil-et-consultation-technique`…) sont communs aux quatre langues et ne se traduisent pas.
+
+## Contenus éditoriaux en base de données (module M3)
+
+Migration `0006_publications_medias.sql` : tables `publications` et `publication_translations`, **sans aucune publication** (aucune donnée fictive, cahier § 5.3). Chaque publication est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/publications/:id/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `publication_translations` | chaque publication | titre, résumé, description (texte riche), titre et description SEO | aucune publication | **à fournir** avec chaque publication, FR d’abord |
+| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français ; traduction non prévue en M3 |
+
+Auteurs, mots-clés, DOI et licence ne sont pas traduits : ils sont saisis une fois, dans la langue du document. Les catégories (article scientifique, rapport technique…) sont des textes de l’interface, traduits ci-dessus.
+
+## Contenus éditoriaux en base de données (module M5)
+
+Migration `0007_partenariats_contact.sql` : types de partenaires (§ 9.1) et axes de collaboration (§ 9.2), publiés, avec le **français** du cahier et les versions HT, ES et EN **proposées**, **à relire**. Correction par `PUT /admin/partnerships/…/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `partnership_translations` | 6 types de partenaires (§ 9.1) | nom, description | publié | proposées (0007), **à relire** |
+| `partnership_axis_translations` | 4 axes de collaboration (§ 9.2) | titre | publié | proposées (0007), **à relire** |
+| `partnership_axis_translations` | 4 axes de collaboration | description | vide (absente du cahier) | **à fournir en FR d’abord**, puis HT / ES / EN |
+
+Les messages de contact (`private.contact_messages`) ne se traduisent pas : ils sont conservés dans la langue du visiteur, enregistrée avec le message.
+
+## Contenus éditoriaux en base de données (module M4)
+
+Migration `0008_actualites.sql` : tables `news` et `news_translations`, **sans aucune actualité** (aucune donnée fictive, cahier § 22). Chaque actualité est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/news/:id/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `news_translations` | chaque actualité | titre, résumé, corps (texte riche), titre et description SEO | aucune actualité | **à fournir** avec chaque actualité, FR d’abord |
+| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français, comme en M3 |

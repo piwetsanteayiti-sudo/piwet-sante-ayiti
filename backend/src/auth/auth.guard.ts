@@ -8,7 +8,7 @@ import { Reflector } from '@nestjs/core';
 import type { Request } from 'express';
 import { AdminProfilesService } from './admin-profiles.service.js';
 import { IS_PUBLIC_KEY } from './roles.js';
-import { TokenVerifierService } from './token-verifier.service.js';
+import { TokenVerifierService, type VerifiedToken } from './token-verifier.service.js';
 
 /** Message unique : ne révèle pas si le jeton, le compte ou le profil pose problème. */
 const UNAUTHORIZED = 'Authentification requise';
@@ -38,17 +38,23 @@ export class AuthGuard implements CanActivate {
     const token = extractBearerToken(req.headers.authorization);
     if (!token) throw new UnauthorizedException(UNAUTHORIZED);
 
-    let userId: string;
+    let verified: VerifiedToken;
     try {
-      userId = await this.verifier.verify(token);
+      verified = await this.verifier.verify(token);
     } catch {
       throw new UnauthorizedException(UNAUTHORIZED);
     }
 
-    const profile = await this.profiles.findByUserId(userId);
+    const profile = await this.profiles.findByUserId(verified.userId);
     if (!profile || !profile.isActive) throw new UnauthorizedException(UNAUTHORIZED);
 
-    req.admin = { profileId: profile.id, userId, role: profile.role };
+    req.admin = {
+      profileId: profile.id,
+      userId: verified.userId,
+      role: profile.role,
+      aal: verified.aal,
+      displayName: profile.displayName,
+    };
     return true;
   }
 }

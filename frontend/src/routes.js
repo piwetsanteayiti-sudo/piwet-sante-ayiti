@@ -1,4 +1,5 @@
 import { index, layout, prefix, route } from '@react-router/dev/routes'
+import { CONTENT_RESOURCES } from './features/admin/content/resources.js'
 
 /**
  * Routes du § 13.4, préfixées par la langue (décision B1) :
@@ -30,6 +31,26 @@ export default [
   ...prefix('admin', [
     layout('layouts/AdminLayout.jsx', [
       index('pages/admin/AdminHomePage.jsx'),
+      route('compte', 'pages/admin/AdminAccountPage.jsx'),
+      route('medias', 'pages/admin/MediaListPage.jsx'),
+      route('medias/:id', 'pages/admin/MediaDetailPage.jsx'),
+      route('traductions', 'pages/admin/TranslationsPage.jsx'),
+      route('messages', 'pages/admin/MessagesListPage.jsx'),
+      route('messages/:id', 'pages/admin/MessageDetailPage.jsx'),
+      route('utilisateurs', 'pages/admin/UsersListPage.jsx'),
+      route('utilisateurs/:id', 'pages/admin/UserDetailPage.jsx'),
+      route('journal', 'pages/admin/AuditLogPage.jsx'),
+      route('parametres', 'pages/admin/SettingsPage.jsx'),
+      // Contenus éditoriaux (M7, PR C1) : liste et éditeur par ressource ; l'id
+      // de route désigne la ressource (useRouteResource).
+      ...CONTENT_RESOURCES.flatMap((resource) =>
+        resource.mode === 'single'
+          ? [route(resource.path, 'pages/admin/ContentEditPage.jsx', { id: `admin-edit-${resource.key}` })]
+          : [
+              route(resource.path, 'pages/admin/ContentListPage.jsx', { id: `admin-list-${resource.key}` }),
+              route(`${resource.path}/:id`, 'pages/admin/ContentEditPage.jsx', { id: `admin-edit-${resource.key}` }),
+            ],
+      ),
       route('*', 'pages/admin/AdminNotFoundPage.jsx'),
     ]),
   ]),

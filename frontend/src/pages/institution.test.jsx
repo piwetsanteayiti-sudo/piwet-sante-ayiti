@@ -1,6 +1,13 @@
 import { screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { fetchAbout, fetchExpertiseList, fetchFounder, fetchPage, ContentNotFoundError } from '../services/api/content.js'
+import {
+  ContentNotFoundError,
+  fetchAbout,
+  fetchExpertiseList,
+  fetchFounder,
+  fetchPage,
+  fetchPublications,
+} from '../services/api/content.js'
 import { renderAt } from '../test/render.jsx'
 import AboutPage from './AboutPage.jsx'
 import FounderPage from './FounderPage.jsx'
@@ -12,6 +19,7 @@ vi.mock('../services/api/content.js', async (importOriginal) => ({
   fetchAbout: vi.fn(),
   fetchFounder: vi.fn(),
   fetchExpertiseList: vi.fn(),
+  fetchPublications: vi.fn(),
 }))
 
 const notFound = () => Promise.reject(new ContentNotFoundError('/founder'))
@@ -58,6 +66,8 @@ beforeEach(() => {
   vi.resetAllMocks()
   // Aperçu des domaines (M2) : aucun domaine publié par défaut.
   fetchExpertiseList.mockResolvedValue([])
+  // Publications récentes (M3) : aucune publication par défaut.
+  fetchPublications.mockResolvedValue({ items: [], meta: { page: 1, limit: 3, total: 0, totalPages: 0 }, facets: { categories: [], years: [], total: 0 } })
 })
 
 describe('HomePage (§ 5)', () => {
@@ -94,7 +104,7 @@ describe('HomePage (§ 5)', () => {
       '/fr/partenariats',
     ])
     expect(await screen.findByText("Les domaines d'expertise seront présentés ici prochainement.")).toBeTruthy()
-    expect(screen.getByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
+    expect(await screen.findByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Devenez notre partenaire' }).getAttribute('href')).toBe('/fr/partenariats')
     const newsletter = screen.getByRole('region', { name: 'Restez informé(e)' })
     expect(within(newsletter).queryByRole('textbox')).toBeNull()
@@ -211,6 +221,8 @@ describe('FounderPage (§ 6.2)', () => {
     expect(container.querySelector('script')).toBeNull()
     expect(container.querySelector('a[href^="javascript"]')).toBeNull()
     expect(screen.getByText('Parcours', { exact: false })).toBeTruthy()
+    const portrait = screen.getByRole('img', { name: `Portrait de ${FOUNDER.fullName}` })
+    expect(portrait.getAttribute('src')).toMatch(/fondateur-portrait-320.*\.webp/)
   })
 
   it('erreur réseau : message et relance', async () => {

@@ -14,7 +14,7 @@
 | **V** | Visiteur | Anonyme | — |
 | **T** | Traducteur (optionnel) | Supabase Auth + `admin_profiles.is_active` | `admin_profiles.role = 'translator'` |
 | **E** | Éditeur | Supabase Auth + `admin_profiles.is_active` | `admin_profiles.role = 'editor'` |
-| **A** | Administrateur | Supabase Auth + `admin_profiles.is_active` (+ MFA recommandé) | `admin_profiles.role = 'admin'` |
+| **A** | Administrateur | Supabase Auth + `admin_profiles.is_active` + **MFA obligatoire** (jeton `aal2`, décision M7 du 21/12/2026) | `admin_profiles.role = 'admin'` |
 
 Les rôles ne sont **pas hiérarchiques par héritage implicite** : chaque route déclare la liste exacte des rôles autorisés (`@Roles('admin', 'editor')`).
 
@@ -37,15 +37,15 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 
 | Ressource | Lire publié | Lire brouillon | Créer | Modifier | Traduire | Publier | Archiver | Supprimer |
 |---|---|---|---|---|---|---|---|---|
-| Pages institutionnelles (`pages`) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A ⁽¹⁾ | A ⁽²⁾ |
-| À propos : valeurs, gouvernance | V T E A | T E A | A | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
-| Navigation (`navigation_items`) | V T E A | T E A | A | A | T E A | A | A | A ⁽²⁾ |
-| Domaines d'expertise (9) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
-| Services (8) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | A ⁽²⁾ |
-| Axes de recherche | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | A ⁽²⁾ |
-| Publications | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | A ⁽²⁾ |
-| Actualités (`news`) | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | A ⁽²⁾ |
-| Partenariats (types, axes) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | A ⁽²⁾ |
+| Pages institutionnelles (`pages`) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A ⁽¹⁾ | — ⁽²⁾ |
+| À propos : valeurs, gouvernance | V T E A | T E A | A | E A | T E A | E A ⁽¹⁾ | A | — ⁽²⁾ |
+| Navigation (`navigation_items`) | V T E A | T E A | A | A | T E A | A | A | — ⁽²⁾ |
+| Domaines d'expertise (9) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | — ⁽²⁾ |
+| Services (8) | V T E A | T E A | A ⁽³⁾ | E A | T E A | E A ⁽¹⁾ | A | — ⁽²⁾ |
+| Axes de recherche | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | — ⁽²⁾ |
+| Publications | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | — ⁽²⁾ |
+| Actualités (`news`) | V T E A | T E A | E A | E A | T E A | A ⁽⁴⁾ | E A | — ⁽²⁾ |
+| Partenariats (types, axes) | V T E A | T E A | E A | E A | T E A | E A ⁽¹⁾ | E A | — ⁽²⁾ |
 | Fondateur (`founder_profile`) | V T E A | T E A | n/a ⁽⁵⁾ | E A | T E A | A | A | — |
 | Médias (`media_assets` + Storage) | V ⁽⁶⁾ T E A | T E A ⁽⁷⁾ | E A | E A | n/a | E A ⁽⁸⁾ | n/a | A ⁽⁹⁾ |
 | Messages de contact (`contact_messages`) | n/a | A ⁽¹⁰⁾ | V ⁽¹¹⁾ | A ⁽¹²⁾ | n/a | n/a | A | A ⁽¹³⁾ |
@@ -57,7 +57,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 ### Conditions
 
 1. **Publier / archiver par l'Éditeur** : le cahier (§ 11.2) laissait la règle ouverte. Décision (20/12/2026) : l'Éditeur publie les contenus institutionnels (pages, à propos, domaines, services, recherche, partenariats). Si le workflow « En révision » est activé plus tard, l'Éditeur passera le contenu en `review` et l'Administrateur publiera.
-2. **Suppression physique** : uniquement un contenu qui n'a **jamais été publié** et qui n'est référencé nulle part. Sinon, archiver (§ 15.2 : éviter les suppressions physiques).
+2. **Suppression physique** : **refusée pour tous les contenus éditoriaux** depuis M7 (décision du 21/12/2026, § 15.2) : on archive (`status = 'archived'`). Les routes `DELETE` des actualités et des partenariats sont retirées, et la migration 0009 retire le droit `DELETE` à `service_role` sur les tables de contenus et de traductions (vérification 13). Restent supprimables : un média jamais utilisé (note 9), un message de contact (note 13), un paramètre.
 3. **Listes fermées** : les 9 domaines et les 8 services sont fixés par le cahier (§ 7.1, 7.2) et chargés par le seed ; seul l'Administrateur peut en ajouter.
 4. **Publications et actualités** : publication réservée à l'Administrateur, car un contenu de santé falsifié publié au nom de l'institution est le risque d'intégrité principal (menace M21). Décision du 20/12/2026. La publication d'une publication déplace son PDF vers `public-publications`.
 5. **Fondateur** : profil unique créé par le seed, jamais créé ni supprimé depuis l'interface.
@@ -87,15 +87,22 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `POST /contact`, `POST /newsletter/subscriptions` | `@Public()` ; `@Throttle` renforcé |
 | `/admin/pages`, `/admin/about`, `/admin/expertise`, `/admin/services`, `/admin/partnerships` | `@Roles` selon la ligne correspondante ; route de changement de statut séparée |
 | `/admin/publications`, `/admin/news` | Idem ; `PATCH …/:id/status` vers `published` : `@Roles('admin')` |
-| `/admin/navigation`, `/admin/settings` | `@Roles('admin')` (traductions de navigation : `translator`, `editor`, `admin`) |
+| `/admin/navigation` (M7) | Lecture (`GET`, `GET /:id`) : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id`, `PATCH /:id/status` : `admin` ; `PUT /:id/translations/:locale` : `translator`, `editor`, `admin` (`fr` : `editor`, `admin`) ; pas de suppression (archiver) |
+| `/admin/settings` (M7) | `@Roles('admin')` sur `GET`, `PATCH` et `PATCH /social-links/:network` (note 15) ; ni création ni suppression de réseau (liste fermée de la migration) |
+| `/admin/dashboard`, `/admin/translations` (M7) | `translator`, `editor`, `admin` ; compteurs des messages de contact renvoyés à `admin` seulement (note 10) |
 | `/admin/pages` (M1) | Lecture : `translator`, `editor`, `admin` ; création, modification, `PATCH /:id/status` : `editor`, `admin` ; `PUT /:id/translations/:locale` : `translator`, `editor`, `admin` (`fr` : `editor`, `admin`) ; pas de suppression (archiver) |
 | `/admin/about` (M1) | `GET` : `translator`, `editor`, `admin` ; `POST values`, `POST governance` : `admin` ; `PATCH` (champs) et `PATCH …/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` |
 | `/admin/founder` | Lecture : `translator`, `editor`, `admin` ; modification : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /status` (publier, archiver) : `admin` ; ni création ni suppression |
 | `/admin/expertise`, `/admin/services` (M2) | Lecture : `translator`, `editor`, `admin` ; `POST` : `admin` (listes fermées, note 3) ; `PATCH /:id` : `editor`, `admin` ; `PATCH /:id/status` : `editor`, `admin`, sauf `archived` : `admin` ; traductions : comme `/admin/pages` ; pas de suppression (archiver) |
-| `/admin/media` | `editor`, `admin` ; suppression : `admin` |
-| `/admin/contact-messages`, `/admin/newsletter` | `@Roles('admin')` |
-| `/admin/users` (à ajouter au § 16.2) | `@Roles('admin')` ; `GET /admin/me` pour son propre profil : tous rôles authentifiés |
-| `/admin/audit-logs` (à ajouter au § 16.2) | `@Roles('admin')`, lecture seule |
+| `/admin/publications` (M3) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id` : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /:id/status` : `editor`, `admin`, mais publier et dépublier (quitter `published` pour `draft` ou `review`) : `admin` seulement (note 4, contrôle dans le service selon le statut courant), archiver : `editor`, `admin` ; pas de suppression |
+| `/admin/news` (M4) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id` : `editor`, `admin` ; traductions : comme `/admin/pages` ; `PATCH /:id/status` : `editor`, `admin`, mais publier, programmer (`publishedAt` futur), changer la date et dépublier : `admin` seulement (note 4, contrôle dans le service selon le statut courant), archiver : `editor`, `admin` ; pas de suppression (note 2, route retirée en M7) |
+| `/admin/media` (M3, lecture enrichie M7 PR C2) | Lecture (`GET` filtrable par `kind` image ou pdf, avec nombre d'utilisations et miniature ; `GET /:id` avec URL signée d'aperçu et contenus qui utilisent le média) : `translator`, `editor`, `admin` (note 7) ; `POST` (dépôt) et `PATCH /:id` (texte alternatif seulement) : `editor`, `admin` ; `DELETE /:id` : `admin` (note 9 ; 409 si le média est relié à un contenu). Le déplacement vers un bucket public n'a pas de route : il suit la publication du contenu (note 8) |
+| `/admin/partnerships/types`, `/admin/partnerships/axes` (M5) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id`, `PATCH /:id/status` (publier, dépublier, archiver) : `editor`, `admin` (note 1) ; traductions : comme `/admin/pages` ; pas de suppression (note 2, route retirée en M7) |
+| `/admin/contact-messages` (M5) | `@Roles('admin')` sur chaque route (note 10) : `GET`, `GET /:id`, `PATCH /:id` (état et notes internes seulement, note 12 ; `handled_by` fixé par l'API), `DELETE /:id` (note 13) |
+| `/admin/newsletter` | `@Roles('admin')` |
+| `/admin/users` (M7, à ajouter au § 16.2) | `@Roles('admin')` sur `GET`, `GET /:id`, `POST` (invitation, 10/min) et `PATCH /:id` (rôle, activation, nom ; jamais sur soi-même pour le rôle et l'activation, note 17) ; pas de `DELETE` (note 19) ; `GET /admin/me` pour son propre profil : tous rôles authentifiés, accessible avant la validation du code MFA |
+| `/admin/audit-logs` (M7, à ajouter au § 16.2) | `@Roles('admin')`, `GET` seulement (lecture seule, notes 20 et 21) |
+| Toutes les routes `/admin/*` (M7) | Administrateur : jeton `aal2` exigé (double authentification validée), sauf `GET /admin/me` ; testé sur chaque route par `backend/test/admin.e2e-spec.ts` |
 
 ## Tests d'accès refusé obligatoires
 

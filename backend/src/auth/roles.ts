@@ -6,6 +6,7 @@ export type AdminRole = (typeof ADMIN_ROLES)[number];
 
 export const IS_PUBLIC_KEY = 'isPublic';
 export const ROLES_KEY = 'roles';
+export const MFA_OPTIONAL_KEY = 'mfaOptional';
 
 /**
  * Route accessible sans jeton. Autorisé UNIQUEMENT sur les GET publics du
@@ -19,3 +20,13 @@ export const Public = () => SetMetadata(IS_PUBLIC_KEY, true);
  * Une route protégée sans @Roles est refusée (403) : refus par défaut.
  */
 export const Roles = (...roles: [AdminRole, ...AdminRole[]]) => SetMetadata(ROLES_KEY, roles);
+
+/** Rôles pour lesquels la double authentification (aal2) est obligatoire (décision M7, 21/12/2026). */
+export const MFA_REQUIRED_ROLES: readonly AdminRole[] = ['admin'];
+
+/**
+ * Route accessible à un Administrateur dont la session n'a pas encore validé
+ * la double authentification (aal1). Réservé à GET /admin/me, qui permet au
+ * frontend de savoir qu'il doit demander le code MFA.
+ */
+export const MfaOptional = () => SetMetadata(MFA_OPTIONAL_KEY, true);

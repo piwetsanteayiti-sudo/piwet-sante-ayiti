@@ -29,8 +29,9 @@
     "social": "Réseaux sociaux"
   },
   "footer": {
+    "description": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien.",
     "usefulLinks": "Liens utiles",
-    "contact": "Contact",
+    "contact": "Contactez-nous",
     "founder": "Fondateur",
     "founderLink": "Découvrir le profil du fondateur",
     "email": "E-mail",
@@ -103,6 +104,10 @@
       "title": "Restez informé(e)",
       "text": "Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications.",
       "soon": "Inscription bientôt disponible"
+    },
+    "news": {
+      "title": "Actualités récentes",
+      "link": "Voir toutes les actualités"
     }
   },
   "about": {
@@ -118,7 +123,8 @@
     "biography": "Biographie",
     "externalProfile": "Consulter son profil externe",
     "pending": "Le profil du fondateur est en cours de validation et sera publié prochainement.",
-    "backToAbout": "Découvrir l'institution"
+    "backToAbout": "Découvrir l'institution",
+    "portraitAlt": "Portrait de {{name}}"
   },
   "catalog": {
     "readMore": "En savoir plus",
@@ -136,5 +142,182 @@
     "notFound": "Ce service n'existe pas ou n'est pas encore publié.",
     "backToList": "Voir tous les services",
     "ctaTitle": "Intéressé(e) par ce service ?"
+  },
+  "research": {
+    "title": "Recherche et publications",
+    "lead": "Une plateforme de production, de diffusion et de partage de connaissances en santé publique, gestion des services de santé, politiques sanitaires et innovation en santé.",
+    "cta": "Consulter toutes les publications"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Article scientifique",
+      "technical-report": "Rapport technique",
+      "study": "Étude de recherche",
+      "policy-brief": "Note de politique",
+      "guide-tool": "Guide et outil"
+    },
+    "filters": {
+      "title": "Filtrer les publications",
+      "category": "Catégorie",
+      "allCategories": "Toutes les publications",
+      "year": "Année de publication",
+      "allYears": "Toutes",
+      "reset": "Réinitialiser les filtres"
+    },
+    "search": {
+      "label": "Rechercher une publication",
+      "placeholder": "Rechercher une publication (titre, auteur, thème, mot-clé…)",
+      "submit": "Rechercher"
+    },
+    "count": "{{shown}} publication(s) affichée(s) sur {{total}}",
+    "empty": "Aucune publication n'est disponible pour le moment.",
+    "noResults": "Aucune publication ne correspond à ces critères. Modifiez la recherche ou réinitialisez les filtres.",
+    "read": "Lire",
+    "readLabel": "Lire : {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Télécharger le PDF de « {{title}} »",
+    "newTab": "(nouvel onglet)",
+    "downloadPdf": "Télécharger le PDF",
+    "pdfFormat": "Document PDF, {{size}}",
+    "pdfUnavailable": "Le document PDF n'est pas disponible.",
+    "aboutDocument": "Informations sur le document",
+    "keywords": "Mots-clés",
+    "license": "Licence",
+    "notFound": "Cette publication n'existe pas ou n'est pas encore publiée.",
+    "backToList": "Voir toutes les publications",
+    "pagination": {
+      "label": "Pagination des publications",
+      "previous": "‹ Précédent",
+      "next": "Suivant ›",
+      "page": "Page {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "Janvier",
+      "Février",
+      "Mars",
+      "Avril",
+      "Mai",
+      "Juin",
+      "Juillet",
+      "Août",
+      "Septembre",
+      "Octobre",
+      "Novembre",
+      "Décembre"
+    ],
+    "monthsInDate": [
+      "janvier",
+      "février",
+      "mars",
+      "avril",
+      "mai",
+      "juin",
+      "juillet",
+      "août",
+      "septembre",
+      "octobre",
+      "novembre",
+      "décembre"
+    ],
+    "full": "{{day}} {{month}} {{year}}",
+    "firstDay": "1er"
+  },
+  "units": {
+    "kb": "{{value}} Ko",
+    "mb": "{{value}} Mo"
+  },
+  "partnerships": {
+    "lead": "Travaillons ensemble pour des solutions durables et un système de santé plus fort en Haïti.",
+    "empty": "Les informations sur nos partenariats seront bientôt disponibles.",
+    "typesTitle": "Nos partenaires",
+    "typesText": "Nous collaborons avec des institutions publiques, des organisations internationales, des universités, des hôpitaux, des ONG et des acteurs du secteur privé pour renforcer le système de santé en Haïti.",
+    "axesTitle": "Axes de collaboration",
+    "axesText": "Rejoignez-nous dans des initiatives de recherche, de conseil, de formation et d'innovation pour un système de santé plus équitable, accessible et résilient.",
+    "ctaTitle": "Collaborons pour améliorer la santé",
+    "ctaText": "Présentez-nous votre organisation et votre projet : notre équipe vous répondra.",
+    "cta": "Devenir partenaire"
+  },
+  "contact": {
+    "lead": "Une question, une proposition de partenariat ou un besoin d'assistance ? Écrivez-nous.",
+    "formTitle": "Contactez-nous",
+    "formIntro": "Décrivez votre question, votre proposition de partenariat ou votre besoin d'assistance. Nous vous répondrons par e-mail.",
+    "detailsTitle": "Nos coordonnées",
+    "emailLabel": "Adresse électronique",
+    "phonesLabel": "Téléphones",
+    "socialLabel": "Suivez-nous sur les réseaux sociaux",
+    "subjects": {
+      "general": "Question générale",
+      "partnership": "Proposition de partenariat",
+      "technical-assistance": "Demande d'assistance technique",
+      "other": "Autre"
+    },
+    "form": {
+      "requiredNote": "Tous les champs marqués d'un astérisque (*) sont obligatoires.",
+      "fullName": "Nom complet",
+      "email": "Adresse électronique",
+      "organization": "Organisation",
+      "organizationHint": "Nom de votre institution ou de votre organisation.",
+      "subject": "Objet",
+      "message": "Message",
+      "messageHint": "Entre 20 et 3 000 caractères.",
+      "healthNotice": "Ce formulaire sert aux échanges institutionnels. N'y indiquez aucune donnée de santé, aucun dossier de patient ni aucune information médicale.",
+      "count": "{{count}} / {{max}} caractères",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours…",
+      "errorPrefix": "Erreur :",
+      "errorsTitle_one": "Le formulaire contient {{count}} erreur",
+      "errorsTitle_other": "Le formulaire contient {{count}} erreurs",
+      "successTitle": "Message envoyé",
+      "successText": "Merci, votre message a bien été reçu. Notre équipe vous répondra par e-mail.",
+      "reference": "Référence de votre message :",
+      "another": "Envoyer un autre message",
+      "rateLimit": "Vous avez envoyé plusieurs messages en peu de temps. Merci de patienter une minute avant de réessayer.",
+      "rejected": "Le message n'a pas pu être enregistré : vérifiez les champs puis réessayez.",
+      "failed": "Le message n'a pas pu être envoyé. Vérifiez votre connexion puis réessayez : votre saisie est conservée."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Indiquez votre nom complet.",
+        "tooShort": "Le nom complet doit contenir au moins {{min}} caractères.",
+        "tooLong": "Le nom complet doit contenir au plus {{max}} caractères.",
+        "invalid": "Le nom complet contient des caractères non autorisés."
+      },
+      "email": {
+        "required": "Indiquez votre adresse électronique.",
+        "email": "Indiquez une adresse électronique valide, par exemple nom@exemple.org."
+      },
+      "organization": {
+        "required": "Indiquez le nom de votre organisation.",
+        "tooShort": "Le nom de l'organisation doit contenir au moins {{min}} caractères.",
+        "tooLong": "Le nom de l'organisation doit contenir au plus {{max}} caractères.",
+        "invalid": "Le nom de l'organisation contient des caractères non autorisés."
+      },
+      "subject": {
+        "required": "Choisissez l'objet de votre message."
+      },
+      "message": {
+        "required": "Écrivez votre message.",
+        "tooShort": "Le message doit contenir au moins {{min}} caractères.",
+        "tooLong": "Le message doit contenir au plus {{max}} caractères.",
+        "invalid": "Le message contient des caractères non autorisés."
+      }
+    }
+  },
+  "news": {
+    "lead": "Informations récentes, activités et annonces institutionnelles de PIWÈT SANTE AYITI.",
+    "empty": "Aucune actualité n'est disponible pour le moment.",
+    "pageEmpty": "Cette page ne contient aucune actualité.",
+    "count": "{{shown}} actualité(s) affichée(s) sur {{total}}",
+    "readMore": "Lire la suite",
+    "readLabel": "Lire la suite : {{title}}",
+    "notFound": "Cette actualité n'existe pas ou n'est pas encore publiée.",
+    "backToList": "Voir toutes les actualités",
+    "pagination": "Pagination des actualités",
+    "share": {
+      "title": "Partager cette actualité",
+      "label": "Partager sur {{network}} (nouvel onglet)"
+    }
   }
 }

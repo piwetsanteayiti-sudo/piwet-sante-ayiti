@@ -1,4 +1,4 @@
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
 import type { AuditService } from '../modules/audit/audit.service.js';
 import {
@@ -25,6 +25,31 @@ export interface EditorialTableConfig {
   translationColumns: string;
   /** Nom de la ressource dans le journal d'audit (ex. « pages »). */
   resource: string;
+  /** Ordre des listes d'administration (défaut : sort_order croissant). */
+  orderBy?: { column: string; ascending: boolean };
+  /** Colonne de la recherche `q` des listes (défaut : slug). */
+  searchColumn?: string;
+  /** Colonnes de tri acceptées (défaut : updated_at, created_at, published_at, sort_order, slug). */
+  sortable?: readonly string[];
+  /** false : la table n'a pas de colonne published_at (ex. navigation). */
+  hasPublishedAt?: boolean;
+}
+
+/** Recherche et tri des listes d'administration (AdminListQueryDto). */
+export interface ListOptions {
+  q?: string;
+  sort?: string;
+  order?: 'asc' | 'desc';
+}
+
+const DEFAULT_SORTABLE = ['updated_at', 'created_at', 'published_at', 'sort_order', 'slug'];
+
+/**
+ * Motif ILIKE « contient » : %, _ et \ de la saisie sont échappés, la valeur
+ * est passée en paramètre lié (jamais concaténée dans une requête).
+ */
+export function containsPattern(q: string): string {
+  return `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
 }
 
 /** Ligne de contenu telle que lue par l'administration. */
@@ -63,35 +88,54 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     return `${columns}, ${translationTable}(${translationColumns})`;
   }
 
+  private get order(): { column: string; ascending: boolean } {
+    return this.config.orderBy ?? { column: 'sort_order', ascending: true };
+  }
+
   /** Tous les contenus (tous statuts), triés par ordre éditorial. */
   async findAll(): Promise<Row[]> {
     const { data, error } = await this.supabase
       .from(this.config.table)
       .select(this.selectWithTranslations)
-      .order('sort_order', { ascending: true })
+      .order(this.order.column, { ascending: this.order.ascending })
       .returns<Row[]>();
     if (error) throw toHttpError(error);
     return data ?? [];
   }
 
-  /** Liste paginée (limit ≤ 50, contrôlé par le DTO), filtrable par statut. */
+  /**
+   * Liste paginée (limit ≤ 50, contrôlé par le DTO), filtrable par statut,
+   * recherche dans l'identifiant et tri sur une colonne autorisée.
+   */
   async findPage(
     page: number,
     limit: number,
     status?: ContentStatus,
+    options: ListOptions = {},
   ): Promise<{ data: Row[]; meta: PageMeta }> {
     const from = (page - 1) * limit;
+    const order = this.listOrder(options);
     let query = this.supabase
       .from(this.config.table)
       .select(this.selectWithTranslations, { count: 'exact' });
     if (status) query = query.eq('status', status);
+    const q = options.q?.trim();
+    if (q) query = query.ilike(this.config.searchColumn ?? 'slug', containsPattern(q));
     const { data, error, count } = await query
-      .order('sort_order', { ascending: true })
+      .order(order.column, { ascending: order.ascending })
+      .order('id', { ascending: true })
       .range(from, from + limit - 1)
       .returns<Row[]>();
     if (error) throw toHttpError(error);
     const total = count ?? 0;
     return { data: data ?? [], meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+  }
+
+  private listOrder(options: ListOptions): { column: string; ascending: boolean } {
+    if (!options.sort) return this.order;
+    const sortable = this.config.sortable ?? DEFAULT_SORTABLE;
+    if (!sortable.includes(options.sort)) throw new BadRequestException('Tri non disponible pour ce contenu');
+    return { column: options.sort, ascending: options.order !== 'desc' };
   }
 
   async findById(id: string): Promise<Row> {
@@ -159,12 +203,16 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
    * Change le statut. Publier exige la traduction de référence (sinon le
    * public ne verrait rien) et fixe published_at à la première publication.
    * `check` permet d'ajouter une règle propre au contenu (ex. hiérarchie).
+   * `options.publishedAt` (actualités) impose la date de parution, y compris
+   * future (programmation) ; le contrôleur en réserve l'usage aux rôles qui
+   * publient.
    */
   async setStatus(
     admin: AdminContext,
     id: string,
     status: ContentStatus,
     check?: (row: Row) => Promise<void> | void,
+    options: { publishedAt?: string } = {},
   ): Promise<Row> {
     const row = await this.findById(id);
     if (row.status === status) return row;
@@ -178,13 +226,17 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     await check?.(row);
 
     const values: Record<string, unknown> = { status };
-    if (status === 'published' && !row.published_at) values.published_at = nowIso();
+    if (status === 'published' && this.config.hasPublishedAt !== false) {
+      if (options.publishedAt) values.published_at = options.publishedAt;
+      else if (!row.published_at) values.published_at = nowIso();
+    }
 
     const { error } = await this.supabase.from(this.config.table).update(values).eq('id', id);
     if (error) throw toHttpError(error);
     await this.audit.record(admin, `${this.config.resource}.status`, this.config.resource, id, {
       from: row.status,
       to: status,
+      ...(options.publishedAt ? { publishedAt: options.publishedAt } : {}),
     });
     return this.findById(id);
   }

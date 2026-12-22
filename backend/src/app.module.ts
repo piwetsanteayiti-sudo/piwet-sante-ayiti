@@ -9,10 +9,16 @@ import { validateEnv } from './config/env.validation.js';
 import { DatabaseModule } from './database/database.module.js';
 import { HealthModule } from './health/health.module.js';
 import { AboutModule } from './modules/about/about.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 import { AuditModule } from './modules/audit/audit.module.js';
+import { ContactModule } from './modules/contact/contact.module.js';
 import { ContentModule } from './modules/content/content.module.js';
 import { ExpertiseModule } from './modules/expertise/expertise.module.js';
 import { FounderModule } from './modules/founder/founder.module.js';
+import { MediaModule } from './modules/media/media.module.js';
+import { NewsModule } from './modules/news/news.module.js';
+import { PartnershipsModule } from './modules/partnerships/partnerships.module.js';
+import { PublicationsModule } from './modules/publications/publications.module.js';
 import { ServicesModule } from './modules/services/services.module.js';
 
 @Module({
@@ -40,6 +46,12 @@ import { ServicesModule } from './modules/services/services.module.js';
     FounderModule,
     ExpertiseModule,
     ServicesModule,
+    MediaModule,
+    PublicationsModule,
+    NewsModule,
+    PartnershipsModule,
+    ContactModule,
+    AdminModule,
   ],
   providers: [
     // Ordre d'exécution : limitation de débit → authentification → rôles.

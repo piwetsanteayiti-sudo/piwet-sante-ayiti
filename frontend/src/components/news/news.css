@@ -1,0 +1,146 @@
+/* Actualités (M4) : liste, carte, fiche et partage. Même langage visuel que les
+   cartes de publications (maquette « Publications »). */
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.news-card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 16 / 9;
+  /* Rose pâle : se distingue du fond vert des sections teintées (accueil). */
+  background: var(--color-pink-light);
+  color: var(--color-green);
+}
+
+.news-card__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.news-date {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-pink-strong);
+}
+
+.news-card__title {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.news-card__title a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.news-card__title a:hover {
+  color: var(--color-green-dark);
+  text-decoration: underline;
+}
+
+.news-card__summary {
+  margin: 0;
+  color: #4b5563;
+}
+
+.news-card__more {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.news-grid {
+  margin-bottom: var(--space-6);
+}
+
+.news-count {
+  margin: 0 0 var(--space-4);
+  color: #4b5563;
+}
+
+/* Fiche */
+.news-detail {
+  max-width: 48rem;
+}
+
+.news-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-6);
+}
+
+.news-detail__header h1 {
+  margin: 0;
+}
+
+.news-date--large {
+  font-size: 1rem;
+}
+
+.news-detail__lead {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.news-detail__cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 var(--space-6);
+  border-radius: var(--radius);
+}
+
+/* Partage */
+.news-share {
+  margin: var(--space-8) 0 var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.news-share__title {
+  margin: 0 0 var(--space-3);
+  font-size: 1.1rem;
+}
+
+.news-share__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.news-share__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-4);
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--color-green-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.news-share__link:hover {
+  background: var(--color-green-light);
+  text-decoration: underline;
+}

@@ -53,3 +53,76 @@ from pg_policies
 where schemaname = 'public'
   and qual = 'true'
   and tablename <> 'site_settings';
+
+-- 8. PDF présents dans public-publications sans publication publiée associée
+--    (M15 : un fichier non publié ne doit jamais rester public)
+select m.id, m.path
+from public.media_assets m
+where m.bucket = 'public-publications'
+  and not exists (select 1 from public.publications p
+                  where p.pdf_id = m.id and p.status = 'published');
+
+-- 9. Fonctions du schéma public exécutables par anon ou authenticated
+--    (les fonctions du catalogue sont réservées à l'API, service_role)
+select p.proname, r.rolname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+cross join (select rolname from pg_roles where rolname in ('anon', 'authenticated')) r
+where n.nspname = 'public'
+  and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
+
+-- 10. Fonctions du schéma private exécutables par anon ou authenticated
+--     (purge des messages, garde-fous : réservées à l'API, service_role)
+select p.proname, r.rolname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+cross join (select rolname from pg_roles where rolname in ('anon', 'authenticated')) r
+where n.nspname = 'private'
+  and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
+
+-- 11. Colonnes de contact_messages évoquant des données de santé (§ 17.4, M22)
+select column_name
+from information_schema.columns
+where table_schema = 'private'
+  and table_name = 'contact_messages'
+  and column_name ~* '(sante|health|medic|diagnos|patient|symptom|traitement|treatment|ip_address)';
+
+-- 12. Couvertures d'actualités non publiées restées dans public-site-media
+--     (M15 : à l'archivage ou au retrait, l'API ramène la couverture dans
+--     private-editorial, sauf si un autre contenu publié l'utilise)
+select n.id as news_id, m.path
+from public.news n
+join public.media_assets m on m.id = n.cover_id
+where n.status <> 'published'
+  and m.bucket = 'public-site-media'
+  and not exists (select 1 from public.news o
+                  where o.cover_id = m.id and o.status = 'published')
+  and not exists (select 1 from public.publications p
+                  where p.cover_id = m.id and p.status = 'published');
+
+-- 13. Droit DELETE de service_role sur les contenus éditoriaux (M7 : aucune
+--     suppression physique, on archive ; § 15.2)
+select c.relname
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind = 'r'
+  and c.relname in ('pages', 'page_translations', 'institution_values', 'value_translations',
+                    'governance_bodies', 'governance_translations', 'navigation_items',
+                    'navigation_translations', 'expertise_domains', 'expertise_translations',
+                    'services', 'service_translations', 'publications', 'publication_translations',
+                    'news', 'news_translations', 'partnership_types', 'partnership_translations',
+                    'partnership_axes', 'partnership_axis_translations', 'founder_profile',
+                    'founder_translations')
+  and has_table_privilege('service_role', c.oid, 'DELETE');
+
+-- 14. Fonctions security definer sans search_path fixé, ou exécutables par
+--     public (élévation de privilèges ; M7 : admin_users, purge_audit_logs)
+select n.nspname, p.proname
+from pg_proc p
+join pg_namespace n on n.oid = p.pronamespace
+where n.nspname in ('public', 'private')
+  and p.prosecdef
+  and (p.proconfig is null
+       or not exists (select 1 from unnest(p.proconfig) c where c like 'search_path=%')
+       or has_function_privilege('public', p.oid, 'EXECUTE'));

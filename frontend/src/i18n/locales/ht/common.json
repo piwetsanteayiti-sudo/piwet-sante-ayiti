@@ -1,12 +1,323 @@
 {
   "nav": {
+    "home": "Akèy",
+    "about": "Konsènan nou",
+    "expertise": "Domèn ekspètiz",
+    "services": "Sèvis nou yo",
     "research": "Rechèch",
     "publications": "Piblikasyon",
     "partnerships": "Patenarya",
-    "contact": "Kontakte Nou"
+    "news": "Nouvèl",
+    "contact": "Kontakte Nou",
+    "founder": "Pwofil fondatè a",
+    "expertiseDetail": "Domèn ekspètiz",
+    "serviceDetail": "Sèvis",
+    "publicationDetail": "Piblikasyon",
+    "newsDetail": "Nouvèl"
   },
   "header": {
+    "skipToContent": "Ale dirèkteman nan kontni prensipal la",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
-    "contactCta": "Kontakte Nou"
+    "homeLink": "PIWÈT SANTE AYITI, akèy",
+    "mainNav": "Navigasyon prensipal",
+    "menuOpen": "Louvri meni an",
+    "menuClose": "Fèmen meni an",
+    "contactCta": "Kontakte Nou",
+    "languageSwitcher": "Chwazi lang",
+    "search": "Chèche sou sit la",
+    "searchSoon": "Rechèch sou sit la ap disponib byento.",
+    "social": "Rezo sosyal"
+  },
+  "footer": {
+    "description": "Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an.",
+    "usefulLinks": "Lyen itil",
+    "contact": "Kontakte nou",
+    "founder": "Fondatè",
+    "founderLink": "Dekouvri pwofil fondatè a",
+    "email": "Imèl",
+    "phone": "Telefòn",
+    "rights": "Tout dwa rezève."
+  },
+  "breadcrumb": {
+    "label": "Chemen navigasyon"
+  },
+  "page": {
+    "placeholder": "N ap prepare kontni sa a."
+  },
+  "notFound": {
+    "title": "Nou pa jwenn paj la",
+    "text": "Paj ou mande a pa egziste oswa yo deplase l.",
+    "backHome": "Retounen nan paj akèy la"
+  },
+  "redirect": {
+    "text": "N ap mennen w sou sit la…",
+    "link": "Ale sou sit la"
+  },
+  "state": {
+    "loading": "N ap chaje kontni an…",
+    "error": "Nou pa t ka chaje kontni an. Verifye koneksyon ou, epi eseye ankò.",
+    "retry": "Eseye ankò"
+  },
+  "home": {
+    "hero": {
+      "title": "Konesans pou transfòme sante.",
+      "text": "Nou mete ekspètiz, rechèch ak inovasyon nan sèvis ranfòsman sistèm sante ayisyen an.",
+      "ctaServices": "Dekouvri sèvis nou yo",
+      "ctaPublications": "Konsilte piblikasyon nou yo"
+    },
+    "quickAccess": {
+      "title": "Aksè rapid",
+      "consulting": {
+        "title": "Konsèy ak konsiltasyon",
+        "text": "Sipò teknik ak estratejik pou enstitisyon sante yo."
+      },
+      "research": {
+        "title": "Rechèch syantifik",
+        "text": "Etid, analiz ak pwodiksyon done ki baze sou prèv."
+      },
+      "training": {
+        "title": "Fòmasyon pwofesyonèl",
+        "text": "Ranfòsman konpetans aktè sistèm sante a."
+      },
+      "partnerships": {
+        "title": "Patenarya enstitisyonèl",
+        "text": "Kolaborasyon pou solisyon dirab ki gen gwo enpak."
+      }
+    },
+    "expertise": {
+      "title": "Domèn ekspètiz nou yo",
+      "lead": "Nèf (9) domèn ki konplete youn lòt pou solisyon entegre e dirab nan sante.",
+      "empty": "Byento, n ap prezante domèn ekspètiz yo isit la.",
+      "link": "Wè tout domèn yo"
+    },
+    "publications": {
+      "title": "Dènye piblikasyon yo",
+      "empty": "Pa gen okenn piblikasyon ki disponib pou kounye a.",
+      "link": "Wè tout piblikasyon yo"
+    },
+    "partnership": {
+      "title": "Ann bati patenarya pou sante.",
+      "text": "Kolabore avè nou pou devlope solisyon inovan, dirab e ki gen gwo enpak nan sante ann Ayiti.",
+      "cta": "Vin patnè nou"
+    },
+    "newsletter": {
+      "title": "Rete enfòme",
+      "text": "Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo.",
+      "soon": "Enskripsyon an ap disponib byento"
+    },
+    "news": {
+      "title": "Dènye nouvèl yo",
+      "link": "Wè tout nouvèl yo"
+    }
+  },
+  "about": {
+    "empty": "Kontni paj sa a ap pibliye byento.",
+    "valuesTitle": "Valè nou yo",
+    "governanceTitle": "Gouvènans nou",
+    "founderTitle": "Fondatè nou"
+  },
+  "founder": {
+    "eyebrow": "Fondatè enstitisyon an",
+    "education": "Fòmasyon akademik",
+    "profileLink": "Wè pwofil konplè li",
+    "biography": "Biyografi",
+    "externalProfile": "Konsilte pwofil ekstèn li",
+    "pending": "Pwofil fondatè a ap valide kounye a, l ap pibliye byento.",
+    "backToAbout": "Dekouvri enstitisyon an",
+    "portraitAlt": "Pòtrè {{name}}"
+  },
+  "catalog": {
+    "readMore": "Aprann plis",
+    "ctaText": "Ekip nou an ap reponn ou pou etidye bezwen ou yo ak fason nou ka akonpaye w."
+  },
+  "expertise": {
+    "lead": "Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an.",
+    "empty": "Domèn ekspètiz yo ap pibliye byento.",
+    "notFound": "Domèn ekspètiz sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout domèn yo",
+    "ctaTitle": "Ou gen yon bezwen nan domèn sa a?"
+  },
+  "services": {
+    "empty": "Sèvis yo ap pibliye byento.",
+    "notFound": "Sèvis sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout sèvis yo",
+    "ctaTitle": "Sèvis sa a enterese w?"
+  },
+  "research": {
+    "title": "Rechèch ak piblikasyon",
+    "lead": "Yon platfòm pou pwodui, difize ak pataje konesans nan sante piblik, jesyon sèvis sante, politik sanitè ak inovasyon nan sante.",
+    "cta": "Gade tout piblikasyon yo"
+  },
+  "publications": {
+    "types": {
+      "scientific-article": "Atik syantifik",
+      "technical-report": "Rapò teknik",
+      "study": "Etid rechèch",
+      "policy-brief": "Nòt politik",
+      "guide-tool": "Gid ak zouti"
+    },
+    "filters": {
+      "title": "Filtre piblikasyon yo",
+      "category": "Kategori",
+      "allCategories": "Tout piblikasyon yo",
+      "year": "Ane piblikasyon",
+      "allYears": "Tout",
+      "reset": "Retire filtè yo"
+    },
+    "search": {
+      "label": "Chèche yon piblikasyon",
+      "placeholder": "Chèche yon piblikasyon (tit, otè, tèm, mo kle…)",
+      "submit": "Chèche"
+    },
+    "count": "{{shown}} piblikasyon afiche sou {{total}}",
+    "empty": "Pa gen okenn piblikasyon ki disponib pou kounye a.",
+    "noResults": "Pa gen okenn piblikasyon ki koresponn ak kritè sa yo. Chanje rechèch la oswa retire filtè yo.",
+    "read": "Li",
+    "readLabel": "Li : {{title}}",
+    "pdf": "PDF",
+    "pdfLabel": "Telechaje PDF « {{title}} »",
+    "newTab": "(nouvo onglè)",
+    "downloadPdf": "Telechaje PDF",
+    "pdfFormat": "Dokiman PDF, {{size}}",
+    "pdfUnavailable": "Dokiman PDF la pa disponib.",
+    "aboutDocument": "Enfòmasyon sou dokiman an",
+    "keywords": "Mo kle",
+    "license": "Lisans",
+    "notFound": "Piblikasyon sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout piblikasyon yo",
+    "pagination": {
+      "label": "Paj piblikasyon yo",
+      "previous": "‹ Anvan",
+      "next": "Apre ›",
+      "page": "Paj {{page}}"
+    }
+  },
+  "date": {
+    "months": [
+      "Janvye",
+      "Fevriye",
+      "Mas",
+      "Avril",
+      "Me",
+      "Jen",
+      "Jiyè",
+      "Out",
+      "Septanm",
+      "Oktòb",
+      "Novanm",
+      "Desanm"
+    ],
+    "monthsInDate": [
+      "janvye",
+      "fevriye",
+      "mas",
+      "avril",
+      "me",
+      "jen",
+      "jiyè",
+      "out",
+      "septanm",
+      "oktòb",
+      "novanm",
+      "desanm"
+    ],
+    "full": "{{day}} {{month}} {{year}}",
+    "firstDay": "1ye"
+  },
+  "units": {
+    "kb": "{{value}} Ko",
+    "mb": "{{value}} Mo"
+  },
+  "partnerships": {
+    "lead": "Ann travay ansanm pou solisyon dirab ak yon sistèm sante pi solid ann Ayiti.",
+    "empty": "Enfòmasyon sou patenarya nou yo ap disponib byento.",
+    "typesTitle": "Patnè nou yo",
+    "typesText": "Nou kolabore ak enstitisyon piblik, òganizasyon entènasyonal, inivèsite, lopital, ONG ak aktè sektè prive pou ranfòse sistèm sante ann Ayiti.",
+    "axesTitle": "Aks kolaborasyon",
+    "axesText": "Vin jwenn nou nan inisyativ rechèch, konsèy, fòmasyon ak inovasyon pou yon sistèm sante ki pi ekitab, aksesib e ki reziste.",
+    "ctaTitle": "Ann kolabore pou amelyore sante",
+    "ctaText": "Prezante nou òganizasyon ou ak pwojè ou : ekip nou an ap reponn ou.",
+    "cta": "Vin patnè"
+  },
+  "contact": {
+    "lead": "Ou gen yon kesyon, yon pwopozisyon patenarya oswa yon bezwen asistans ? Ekri nou.",
+    "formTitle": "Kontakte nou",
+    "formIntro": "Eksplike kesyon ou, pwopozisyon patenarya ou oswa bezwen asistans ou. N ap reponn ou pa imèl.",
+    "detailsTitle": "Kowòdone nou",
+    "emailLabel": "Adrès imèl",
+    "phonesLabel": "Telefòn",
+    "socialLabel": "Swiv nou sou rezo sosyal yo",
+    "subjects": {
+      "general": "Kesyon jeneral",
+      "partnership": "Pwopozisyon patenarya",
+      "technical-assistance": "Demann asistans teknik",
+      "other": "Lòt"
+    },
+    "form": {
+      "requiredNote": "Tout chan ki gen yon zetwal (*) obligatwa.",
+      "fullName": "Non konplè",
+      "email": "Adrès imèl",
+      "organization": "Òganizasyon",
+      "organizationHint": "Non enstitisyon oswa òganizasyon ou.",
+      "subject": "Sijè",
+      "message": "Mesaj",
+      "messageHint": "Ant 20 ak 3 000 karaktè.",
+      "healthNotice": "Fòmilè sa a se pou echanj enstitisyonèl. Pa mete okenn done sante, okenn dosye pasyan ni okenn enfòmasyon medikal ladan l.",
+      "count": "{{count}} / {{max}} karaktè",
+      "submit": "Voye mesaj la",
+      "sending": "N ap voye l…",
+      "errorPrefix": "Erè :",
+      "errorsTitle_one": "Fòmilè a gen {{count}} erè",
+      "errorsTitle_other": "Fòmilè a gen {{count}} erè",
+      "successTitle": "Mesaj la ale",
+      "successText": "Mèsi, nou resevwa mesaj ou. Ekip nou an ap reponn ou pa imèl.",
+      "reference": "Referans mesaj ou :",
+      "another": "Voye yon lòt mesaj",
+      "rateLimit": "Ou voye plizyè mesaj nan yon ti tan. Tanpri tann yon minit anvan ou eseye ankò.",
+      "rejected": "Nou pa t ka anrejistre mesaj la : verifye chan yo, epi eseye ankò.",
+      "failed": "Nou pa t ka voye mesaj la. Verifye koneksyon ou, epi eseye ankò : sa ou te ekri a toujou la."
+    },
+    "errors": {
+      "fullName": {
+        "required": "Ekri non konplè ou.",
+        "tooShort": "Non konplè a dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Non konplè a pa ka depase {{max}} karaktè.",
+        "invalid": "Non konplè a gen karaktè ki pa otorize."
+      },
+      "email": {
+        "required": "Ekri adrès imèl ou.",
+        "email": "Ekri yon adrès imèl ki valab, pa egzanp non@egzanp.org."
+      },
+      "organization": {
+        "required": "Ekri non òganizasyon ou.",
+        "tooShort": "Non òganizasyon an dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Non òganizasyon an pa ka depase {{max}} karaktè.",
+        "invalid": "Non òganizasyon an gen karaktè ki pa otorize."
+      },
+      "subject": {
+        "required": "Chwazi sijè mesaj ou."
+      },
+      "message": {
+        "required": "Ekri mesaj ou.",
+        "tooShort": "Mesaj la dwe gen omwen {{min}} karaktè.",
+        "tooLong": "Mesaj la pa ka depase {{max}} karaktè.",
+        "invalid": "Mesaj la gen karaktè ki pa otorize."
+      }
+    }
+  },
+  "news": {
+    "lead": "Dènye enfòmasyon, aktivite ak anons ofisyèl PIWÈT SANTE AYITI.",
+    "empty": "Pa gen okenn nouvèl ki disponib pou kounye a.",
+    "pageEmpty": "Paj sa a pa gen okenn nouvèl.",
+    "count": "{{shown}} nouvèl afiche sou {{total}}",
+    "readMore": "Li rès la",
+    "readLabel": "Li rès la : {{title}}",
+    "notFound": "Nouvèl sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout nouvèl yo",
+    "pagination": "Paj nouvèl yo",
+    "share": {
+      "title": "Pataje nouvèl sa a",
+      "label": "Pataje sou {{network}} (nouvo onglè)"
+    }
   }
 }

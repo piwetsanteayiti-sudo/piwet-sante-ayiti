@@ -19,8 +19,9 @@
 
 .site-footer h2 {
   color: var(--color-white);
-  font-size: 1.125rem;
-  margin-bottom: var(--space-3);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  margin-bottom: var(--space-4);
 }
 
 .footer-blocks {
@@ -36,11 +37,32 @@
   padding: 0;
 }
 
-.footer-blocks li + li {
-  margin-top: var(--space-2);
+/* Liens utiles sur deux colonnes, lus colonne par colonne (maquette). */
+.footer-links {
+  columns: 2;
+  column-gap: var(--space-4);
+  font-size: 0.875rem;
+}
+
+.footer-links li {
+  break-inside: avoid;
+  margin-bottom: var(--space-2);
+}
+
+.footer-blocks section > a {
+  font-size: 0.875rem;
+}
+
+.footer-blocks a {
+  text-decoration: none;
+}
+
+.footer-blocks a:hover {
+  text-decoration: underline;
 }
 
 .footer-blocks address {
+  font-size: 0.875rem;
   font-style: normal;
 }
 
@@ -48,29 +70,44 @@
   margin: 0 0 var(--space-2);
 }
 
-.footer-tagline {
-  font-family: var(--font-heading);
+/* Bloc institution : logo blanc (version monochrome du logo officiel). */
+.footer-logo {
+  display: inline-block;
+  line-height: 0;
+}
+
+.footer-logo img {
+  display: block;
+  width: 180px;
+  height: auto;
+}
+
+.site-footer .footer-logo:focus-visible {
+  outline-offset: 4px;
+}
+
+.footer-signature {
+  margin: var(--space-4) 0 var(--space-2);
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-style: italic;
+  line-height: 1.35;
+}
+
+/* Vert très clair sur vert foncé : contraste 6,4 (AA). */
+.footer-description {
+  margin: 0;
+  color: #d1e9da;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
 .footer-social {
   margin-top: var(--space-4);
 }
 
-.footer-cta {
-  margin-top: var(--space-4);
-}
-
-.site-footer .footer-cta,
-.site-footer .footer-cta:hover {
-  color: var(--color-white);
-}
-
 .footer-bottom {
-  border-top: 1px solid rgb(255 255 255 / 0.25);
-  font-size: 0.875rem;
+  border-top: 1px solid rgb(255 255 255 / 0.2);
+  font-size: 0.8125rem;
 }
 
 .footer-bottom-inner {
@@ -120,7 +157,4 @@
     gap: var(--space-6);
   }
 
-  .footer-cta {
-    width: 100%;
-  }
 }
