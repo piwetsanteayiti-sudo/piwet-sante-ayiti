@@ -24,7 +24,7 @@ export class AdminPagesController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: AdminListQueryDto) {
-    return this.pages.list(query.page ?? 1, query.limit ?? 20, query.status);
+    return this.pages.list(query.page ?? 1, query.limit ?? 20, query.status, query);
   }
 
   @Get(':id')

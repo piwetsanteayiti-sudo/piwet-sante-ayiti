@@ -7,12 +7,14 @@ export interface AdminProfile {
   id: string;
   role: AdminRole;
   isActive: boolean;
+  displayName: string | null;
 }
 
 interface AdminProfileRow {
   id: string;
   role: string;
   is_active: boolean;
+  display_name: string | null;
 }
 
 /** Lecture des profils d'administration (schéma private, service_role). */
@@ -25,7 +27,7 @@ export class AdminProfilesService {
     const { data, error } = await this.supabase
       .schema('private')
       .from('admin_profiles')
-      .select('id, role, is_active')
+      .select('id, role, is_active, display_name')
       .eq('user_id', userId)
       .maybeSingle<AdminProfileRow>();
 
@@ -36,6 +38,11 @@ export class AdminProfilesService {
     if (!data || !(ADMIN_ROLES as readonly string[]).includes(data.role)) {
       return null;
     }
-    return { id: data.id, role: data.role as AdminRole, isActive: data.is_active };
+    return {
+      id: data.id,
+      role: data.role as AdminRole,
+      isActive: data.is_active,
+      displayName: data.display_name ?? null,
+    };
   }
 }

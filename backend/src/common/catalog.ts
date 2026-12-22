@@ -1,7 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
 import type { AuditService } from '../modules/audit/audit.service.js';
-import { EditorialStore, type EditorialRow, type PageMeta } from './editorial-store.js';
+import { EditorialStore, type EditorialRow, type ListOptions, type PageMeta } from './editorial-store.js';
 import {
   NOT_FOUND_MESSAGE,
   nowIso,
@@ -232,8 +232,13 @@ export class CatalogAdmin {
     });
   }
 
-  async list(page: number, limit: number, status?: ContentStatus): Promise<{ data: AdminCatalogItem[]; meta: PageMeta }> {
-    const result = await this.store.findPage(page, limit, status);
+  async list(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+    options: ListOptions = {},
+  ): Promise<{ data: AdminCatalogItem[]; meta: PageMeta }> {
+    const result = await this.store.findPage(page, limit, status, options);
     return { data: result.data.map((row) => this.toAdmin(row)), meta: result.meta };
   }
 
@@ -271,11 +276,6 @@ export class CatalogAdmin {
 
   async setStatus(admin: AdminContext, id: string, status: ContentStatus): Promise<AdminCatalogItem> {
     return this.toAdmin(await this.store.setStatus(admin, id, status));
-  }
-
-  /** Suppression physique d'un élément jamais publié (matrice, note 2). */
-  remove(admin: AdminContext, id: string): Promise<void> {
-    return this.store.remove(admin, id);
   }
 
   private toAdmin(row: AdminRow): AdminCatalogItem {

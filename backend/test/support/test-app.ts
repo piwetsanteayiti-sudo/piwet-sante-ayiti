@@ -7,7 +7,13 @@ import { AppModule } from '../../src/app.module.js';
 import { configureApp } from '../../src/app.setup.js';
 import { JWT_KEY_RESOLVER } from '../../src/auth/token-verifier.service.js';
 import { SUPABASE_CLIENT } from '../../src/database/supabase.provider.js';
-import { createFakeSupabase, type FakeStorage, type RecordedQuery, type Resolver } from './fake-supabase.js';
+import {
+  createFakeSupabase,
+  type FakeAuthAdmin,
+  type FakeStorage,
+  type RecordedQuery,
+  type Resolver,
+} from './fake-supabase.js';
 
 export const SUPABASE_URL = 'https://projet-de-test.supabase.co';
 export const ISSUER = `${SUPABASE_URL}/auth/v1`;
@@ -20,7 +26,13 @@ export async function createTestApp(resolve: Resolver): Promise<{
   app: INestApplication<App>;
   queries: RecordedQuery[];
   storage: FakeStorage;
-  token: (sub: string) => Promise<string>;
+  /** API d'administration de Supabase Auth simulée (invitations, blocages). */
+  authAdmin: FakeAuthAdmin;
+  /**
+   * Jeton signé pour `sub`. Par défaut aal2 (double authentification validée) ;
+   * `{ aal: 'aal1' }` simule une session sans code MFA.
+   */
+  token: (sub: string, claims?: { aal?: 'aal1' | 'aal2' }) => Promise<string>;
   /** Remet à zéro les compteurs de limitation de débit. */
   resetThrottle: () => void;
 }> {
@@ -46,7 +58,8 @@ export async function createTestApp(resolve: Resolver): Promise<{
     app,
     queries: fake.queries,
     storage: fake.storage,
-    token: (sub) => signToken(pair.privateKey, sub),
+    authAdmin: fake.authAdmin,
+    token: (sub, claims) => signToken(pair.privateKey, sub, claims?.aal ?? 'aal2'),
     resetThrottle: () => throttle.reset(),
   };
 }
@@ -65,8 +78,8 @@ class ResettableThrottlerStorage implements ThrottlerStorage {
   }
 }
 
-function signToken(key: CryptoKey, sub: string): Promise<string> {
-  return new SignJWT({ role: 'authenticated' })
+function signToken(key: CryptoKey, sub: string, aal: 'aal1' | 'aal2'): Promise<string> {
+  return new SignJWT({ role: 'authenticated', aal })
     .setProtectedHeader({ alg: 'ES256', kid: 'cle-test' })
     .setSubject(sub)
     .setIssuer(ISSUER)

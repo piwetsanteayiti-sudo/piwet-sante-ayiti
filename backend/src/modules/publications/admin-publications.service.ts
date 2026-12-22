@@ -1,6 +1,6 @@
 import { ConflictException, ForbiddenException, Inject, Injectable, Logger } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
-import { EditorialStore, type EditorialRow, type PageMeta } from '../../common/editorial-store.js';
+import { EditorialStore, type EditorialRow, type ListOptions, type PageMeta } from '../../common/editorial-store.js';
 import { REFERENCE_LOCALE, type ContentStatus } from '../../common/editorial.js';
 import type { Locale } from '../../common/locale.js';
 import type { AdminContext } from '../../common/request-context.js';
@@ -99,8 +99,13 @@ export class AdminPublicationsService {
     this.store = new EditorialStore<AdminRow>(supabase, audit, PUBLICATION_STORE);
   }
 
-  async list(page: number, limit: number, status?: ContentStatus): Promise<{ data: AdminPublication[]; meta: PageMeta }> {
-    const { data, meta } = await this.store.findPage(page, limit, status);
+  async list(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+    options: ListOptions = {},
+  ): Promise<{ data: AdminPublication[]; meta: PageMeta }> {
+    const { data, meta } = await this.store.findPage(page, limit, status, options);
     return { data: data.map(toAdmin), meta };
   }
 

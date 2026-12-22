@@ -1,4 +1,4 @@
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import type { SupabaseClient } from '@supabase/supabase-js';
 import type { AuditService } from '../modules/audit/audit.service.js';
 import { EditorialStore, type EditorialRow } from './editorial-store.js';
@@ -6,7 +6,6 @@ import { EditorialStore, type EditorialRow } from './editorial-store.js';
 /** Client Supabase minimal : lecture d'une ligne et enregistrement des mises à jour. */
 function fakeClient(row: EditorialRow | null) {
   const updates: Record<string, unknown>[] = [];
-  const deletes: string[] = [];
   const chain = {
     select: () => chain,
     eq: () => chain,
@@ -17,9 +16,8 @@ function fakeClient(row: EditorialRow | null) {
       if (row) Object.assign(row, values);
       return { eq: () => Promise.resolve({ error: null }) };
     },
-    delete: () => ({ eq: (_: string, id: string) => (deletes.push(id), Promise.resolve({ error: null })) }),
   };
-  return { client: { from: () => chain } as unknown as SupabaseClient, updates, deletes };
+  return { client: { from: () => chain } as unknown as SupabaseClient, updates };
 }
 
 const admin = { profileId: 'p-editor', userId: 'u', role: 'editor' as const };
@@ -96,30 +94,56 @@ describe('EditorialStore.setStatus', () => {
   });
 });
 
-describe('EditorialStore.remove', () => {
-  const record = vi.fn().mockResolvedValue(undefined);
-  const audit = { record } as unknown as AuditService;
-
-  beforeEach(() => record.mockClear());
-
-  it('supprime un contenu jamais publié et audite la suppression', async () => {
-    const { client, deletes } = fakeClient({ id: 'id-1', status: 'draft', published_at: null });
-    await new EditorialStore(client, audit, config).remove(admin, 'id-1');
-    expect(deletes).toEqual(['id-1']);
-    expect(record).toHaveBeenCalledWith(admin, 'pages.delete', 'pages', 'id-1');
-  });
-
-  it('refuse (409) un contenu déjà publié, même redevenu brouillon, sans rien supprimer', async () => {
-    for (const status of ['published', 'draft', 'archived'] as const) {
-      const { client, deletes } = fakeClient({ id: 'id-1', status, published_at: '2026-01-01T00:00:00.000Z' });
-      await expect(new EditorialStore(client, audit, config).remove(admin, 'id-1')).rejects.toBeInstanceOf(ConflictException);
-      expect(deletes).toEqual([]);
+describe('EditorialStore.findPage : recherche et tri', () => {
+  /** Enregistre les appels du constructeur de requêtes d'une liste. */
+  function listClient() {
+    const calls: [string, ...unknown[]][] = [];
+    const chain: Record<string, (...args: unknown[]) => unknown> = {};
+    for (const name of ['select', 'eq', 'ilike', 'order', 'range']) {
+      chain[name] = (...args: unknown[]) => (calls.push([name, ...args]), chain);
     }
-    expect(record).not.toHaveBeenCalled();
+    chain.returns = () => Promise.resolve({ data: [], error: null, count: 0 });
+    return { client: { from: () => chain } as unknown as SupabaseClient, calls };
+  }
+  const audit = { record: vi.fn() } as unknown as AuditService;
+
+  it('recherche par motif ILIKE échappé (%, _ et \\ littéraux), en paramètre lié', async () => {
+    const { client, calls } = listClient();
+    await new EditorialStore(client, audit, config).findPage(1, 20, undefined, { q: '  50%_a\\b ' });
+    expect(calls).toContainEqual(['ilike', 'slug', '%50\\%\\_a\\\\b%']);
   });
 
-  it('404 si le contenu n’existe pas', async () => {
-    const { client } = fakeClient(null);
-    await expect(new EditorialStore(client, audit, config).remove(admin, 'x')).rejects.toBeInstanceOf(NotFoundException);
+  it('colonne de recherche propre au contenu ; recherche vide ignorée', async () => {
+    const { client, calls } = listClient();
+    await new EditorialStore(client, audit, { ...config, searchColumn: 'route' }).findPage(1, 20, undefined, { q: 'menu' });
+    expect(calls).toContainEqual(['ilike', 'route', '%menu%']);
+    const empty = listClient();
+    await new EditorialStore(empty.client, audit, config).findPage(1, 20, undefined, { q: '   ' });
+    expect(empty.calls.some(([name]) => name === 'ilike')).toBe(false);
+  });
+
+  it('trie sur une colonne autorisée, puis par id (ordre stable)', async () => {
+    const { client, calls } = listClient();
+    await new EditorialStore(client, audit, config).findPage(2, 10, 'draft', { sort: 'updated_at', order: 'desc' });
+    expect(calls.filter(([name]) => name === 'order')).toEqual([
+      ['order', 'updated_at', { ascending: false }],
+      ['order', 'id', { ascending: true }],
+    ]);
+    expect(calls).toContainEqual(['range', 10, 19]);
+  });
+
+  it('refuse (400) un tri sur une colonne que le contenu n’a pas', async () => {
+    const { client } = listClient();
+    const store = new EditorialStore(client, audit, { ...config, sortable: ['updated_at', 'slug'] });
+    await expect(store.findPage(1, 20, undefined, { sort: 'sort_order' })).rejects.toBeInstanceOf(BadRequestException);
+  });
+});
+
+describe('EditorialStore : table sans published_at (navigation)', () => {
+  it('publie sans écrire published_at', async () => {
+    const { client, updates } = fakeClient({ id: 'id-1', status: 'draft', published_at: null, page_translations: [{ locale: 'fr' }] });
+    const audit = { record: vi.fn().mockResolvedValue(undefined) } as unknown as AuditService;
+    await new EditorialStore(client, audit, { ...config, hasPublishedAt: false }).setStatus(admin, 'id-1', 'published');
+    expect(updates).toEqual([{ status: 'published' }]);
   });
 });

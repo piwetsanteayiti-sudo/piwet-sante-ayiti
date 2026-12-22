@@ -20,7 +20,7 @@ export class AdminPublicationsController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: AdminListQueryDto) {
-    return this.publications.list(query.page ?? 1, query.limit ?? 20, query.status);
+    return this.publications.list(query.page ?? 1, query.limit ?? 20, query.status, query);
   }
 
   @Get(':id')

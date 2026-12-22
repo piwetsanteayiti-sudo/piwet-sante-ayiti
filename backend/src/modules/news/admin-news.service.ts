@@ -7,7 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
-import { EditorialStore, type EditorialRow, type PageMeta } from '../../common/editorial-store.js';
+import { EditorialStore, type EditorialRow, type ListOptions, type PageMeta } from '../../common/editorial-store.js';
 import { REFERENCE_LOCALE, toHttpError, type ContentStatus } from '../../common/editorial.js';
 import type { Locale } from '../../common/locale.js';
 import type { AdminContext } from '../../common/request-context.js';
@@ -80,8 +80,13 @@ export class AdminNewsService {
     this.store = new EditorialStore<AdminRow>(supabase, audit, NEWS_STORE);
   }
 
-  async list(page: number, limit: number, status?: ContentStatus): Promise<{ data: AdminNews[]; meta: PageMeta }> {
-    const { data, meta } = await this.store.findPage(page, limit, status);
+  async list(
+    page: number,
+    limit: number,
+    status?: ContentStatus,
+    options: ListOptions = {},
+  ): Promise<{ data: AdminNews[]; meta: PageMeta }> {
+    const { data, meta } = await this.store.findPage(page, limit, status, options);
     return { data: data.map(toAdmin), meta };
   }
 
@@ -139,11 +144,6 @@ export class AdminNewsService {
     const updated = await this.store.setStatus(admin, id, status);
     if (row.status === 'published') await this.releaseCover(admin, row);
     return toAdmin(updated);
-  }
-
-  /** Suppression : Administrateur, actualité jamais publiée (sinon 409 : archiver). */
-  async remove(admin: AdminContext, id: string): Promise<void> {
-    await this.store.remove(admin, id);
   }
 
   /**

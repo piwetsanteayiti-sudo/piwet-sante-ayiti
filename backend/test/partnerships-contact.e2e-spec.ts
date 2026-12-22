@@ -249,7 +249,6 @@ describe('Module M5 — Partenariats et contact (e2e)', () => {
         ['patch', `${c.path}/${c.published}`, { sortOrder: 5 }],
         ['put', `${c.path}/${c.published}/translations/ht`, { [c.label]: 'Tèks' }],
         ['patch', `${c.path}/${c.published}/status`, { status: 'archived' }],
-        ['delete', `${c.path}/${c.draft}`],
       ];
       for (const [method, url, body] of routes) {
         const call = () => (http() as unknown as Record<string, (u: string) => request.Test>)[method](url);
@@ -267,7 +266,6 @@ describe('Module M5 — Partenariats et contact (e2e)', () => {
       await http().post(c.path).set('Authorization', t).send({ slug: 'nouveau', icon: c.icon }).expect(403);
       await http().patch(`${c.path}/${c.published}`).set('Authorization', t).send({ sortOrder: 5 }).expect(403);
       await http().patch(`${c.path}/${c.published}/status`).set('Authorization', t).send({ status: 'archived' }).expect(403);
-      await http().delete(`${c.path}/${c.draft}`).set('Authorization', t).expect(403);
       await http().put(`${c.path}/${c.published}/translations/fr`).set('Authorization', t).send({ [c.label]: 'Texte' }).expect(403);
       const res = await http()
         .put(`${c.path}/${c.published}/translations/ht`)
@@ -340,18 +338,14 @@ describe('Module M5 — Partenariats et contact (e2e)', () => {
       await http().patch(`${c.path}/${UNKNOWN_ID}`).set('Authorization', a).send({ sortOrder: 1 }).expect(404);
       await http().put(`${c.path}/${UNKNOWN_ID}/translations/ht`).set('Authorization', a).send({ [c.label]: 'Ok' }).expect(404);
       await http().patch(`${c.path}/${UNKNOWN_ID}/status`).set('Authorization', a).send({ status: 'archived' }).expect(404);
-      await http().delete(`${c.path}/${UNKNOWN_ID}`).set('Authorization', a).expect(404);
     });
 
-    it('suppression : Administrateur seul, et seulement un élément jamais publié (sinon 409, archiver)', async () => {
-      await http().delete(`${c.path}/${c.draft}`).set('Authorization', await as('editor')).expect(403);
+    it('aucune suppression physique (M7) : la route DELETE n’existe plus, même pour l’Administrateur', async () => {
       const a = await as('admin');
-      const conflict = await http().delete(`${c.path}/${c.published}`).set('Authorization', a).expect(409);
-      expect(conflict.body.message).toMatch(/archivez/);
-      if (c.unpublished) await http().delete(`${c.path}/${c.unpublished}`).set('Authorization', a).expect(409);
-      await http().delete(`${c.path}/${c.draft}`).set('Authorization', a).expect(204);
-      expect(db.rows(c.table).some((r) => r.id === c.draft)).toBe(false);
-      expect(audit()).toEqual([[`${c.resource}.delete`, c.resource, c.draft, {}]]);
+      await http().delete(`${c.path}/${c.draft}`).set('Authorization', a).expect(404);
+      await http().delete(`${c.path}/${c.published}`).set('Authorization', a).expect(404);
+      expect(db.rows(c.table).some((r) => r.id === c.draft)).toBe(true);
+      expect(audit()).toEqual([]);
     });
 
     it('doublon de slug : 409 sans détail SQL', async () => {

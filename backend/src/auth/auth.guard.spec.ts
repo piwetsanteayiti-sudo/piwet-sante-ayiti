@@ -2,7 +2,7 @@ import { ExecutionContext, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import type { AdminProfilesService } from './admin-profiles.service.js';
 import { AuthGuard, extractBearerToken } from './auth.guard.js';
-import type { TokenVerifierService } from './token-verifier.service.js';
+import type { TokenVerifierService, VerifiedToken } from './token-verifier.service.js';
 
 const TOKEN = 'aaa.bbb.ccc';
 const USER_ID = '11111111-1111-4111-8111-111111111111';
@@ -20,7 +20,7 @@ function contextFor(headers: Record<string, string>, isPublic = false) {
 
 function guardWith(
   reflector: Reflector,
-  verify: () => Promise<string>,
+  verify: () => Promise<VerifiedToken>,
   profile: Awaited<ReturnType<AdminProfilesService['findByUserId']>>,
 ) {
   const verifyMock = vi.fn(verify);
@@ -47,14 +47,14 @@ describe('extractBearerToken', () => {
 describe('AuthGuard', () => {
   it('laisse passer une route @Public sans vérifier de jeton', async () => {
     const { reflector, context } = contextFor({}, true);
-    const { guard, verifyMock } = guardWith(reflector, async () => USER_ID, null);
+    const { guard, verifyMock } = guardWith(reflector, async () => ({ userId: USER_ID, aal: 'aal1' as const }), null);
     await expect(guard.canActivate(context)).resolves.toBe(true);
     expect(verifyMock).not.toHaveBeenCalled();
   });
 
   it('refuse (401) sans en-tête Authorization', async () => {
     const { reflector, context } = contextFor({});
-    const { guard } = guardWith(reflector, async () => USER_ID, null);
+    const { guard } = guardWith(reflector, async () => ({ userId: USER_ID, aal: 'aal1' as const }), null);
     await expect(guard.canActivate(context)).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
@@ -70,29 +70,31 @@ describe('AuthGuard', () => {
 
   it('refuse (401) un compte sans profil d’administration', async () => {
     const { reflector, context } = contextFor({ authorization: `Bearer ${TOKEN}` });
-    const { guard } = guardWith(reflector, async () => USER_ID, null);
+    const { guard } = guardWith(reflector, async () => ({ userId: USER_ID, aal: 'aal1' as const }), null);
     await expect(guard.canActivate(context)).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('refuse (401) un profil inactif', async () => {
     const { reflector, context } = contextFor({ authorization: `Bearer ${TOKEN}` });
-    const { guard } = guardWith(reflector, async () => USER_ID, {
+    const { guard } = guardWith(reflector, async () => ({ userId: USER_ID, aal: 'aal1' as const }), {
       id: 'p1',
       role: 'admin',
       isActive: false,
+      displayName: null,
     });
     await expect(guard.canActivate(context)).rejects.toBeInstanceOf(UnauthorizedException);
   });
 
   it('attache le contexte admin lu en base pour un profil actif', async () => {
     const { req, reflector, context } = contextFor({ authorization: `Bearer ${TOKEN}` });
-    const { guard, findByUserId } = guardWith(reflector, async () => USER_ID, {
+    const { guard, findByUserId } = guardWith(reflector, async () => ({ userId: USER_ID, aal: 'aal1' as const }), {
       id: 'p1',
       role: 'editor',
       isActive: true,
+      displayName: null,
     });
     await expect(guard.canActivate(context)).resolves.toBe(true);
     expect(findByUserId).toHaveBeenCalledWith(USER_ID);
-    expect(req.admin).toEqual({ profileId: 'p1', userId: USER_ID, role: 'editor' });
+    expect(req.admin).toEqual({ profileId: 'p1', userId: USER_ID, role: 'editor', aal: 'aal1', displayName: null });
   });
 });

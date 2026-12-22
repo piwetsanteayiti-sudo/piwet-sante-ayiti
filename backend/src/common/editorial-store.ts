@@ -1,4 +1,4 @@
-import { ConflictException, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { SupabaseClient } from '@supabase/supabase-js';
 import type { AuditService } from '../modules/audit/audit.service.js';
 import {
@@ -27,6 +27,29 @@ export interface EditorialTableConfig {
   resource: string;
   /** Ordre des listes d'administration (défaut : sort_order croissant). */
   orderBy?: { column: string; ascending: boolean };
+  /** Colonne de la recherche `q` des listes (défaut : slug). */
+  searchColumn?: string;
+  /** Colonnes de tri acceptées (défaut : updated_at, created_at, published_at, sort_order, slug). */
+  sortable?: readonly string[];
+  /** false : la table n'a pas de colonne published_at (ex. navigation). */
+  hasPublishedAt?: boolean;
+}
+
+/** Recherche et tri des listes d'administration (AdminListQueryDto). */
+export interface ListOptions {
+  q?: string;
+  sort?: string;
+  order?: 'asc' | 'desc';
+}
+
+const DEFAULT_SORTABLE = ['updated_at', 'created_at', 'published_at', 'sort_order', 'slug'];
+
+/**
+ * Motif ILIKE « contient » : %, _ et \ de la saisie sont échappés, la valeur
+ * est passée en paramètre lié (jamais concaténée dans une requête).
+ */
+export function containsPattern(q: string): string {
+  return `%${q.replace(/[\\%_]/g, (c) => `\\${c}`)}%`;
 }
 
 /** Ligne de contenu telle que lue par l'administration. */
@@ -80,24 +103,39 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     return data ?? [];
   }
 
-  /** Liste paginée (limit ≤ 50, contrôlé par le DTO), filtrable par statut. */
+  /**
+   * Liste paginée (limit ≤ 50, contrôlé par le DTO), filtrable par statut,
+   * recherche dans l'identifiant et tri sur une colonne autorisée.
+   */
   async findPage(
     page: number,
     limit: number,
     status?: ContentStatus,
+    options: ListOptions = {},
   ): Promise<{ data: Row[]; meta: PageMeta }> {
     const from = (page - 1) * limit;
+    const order = this.listOrder(options);
     let query = this.supabase
       .from(this.config.table)
       .select(this.selectWithTranslations, { count: 'exact' });
     if (status) query = query.eq('status', status);
+    const q = options.q?.trim();
+    if (q) query = query.ilike(this.config.searchColumn ?? 'slug', containsPattern(q));
     const { data, error, count } = await query
-      .order(this.order.column, { ascending: this.order.ascending })
+      .order(order.column, { ascending: order.ascending })
+      .order('id', { ascending: true })
       .range(from, from + limit - 1)
       .returns<Row[]>();
     if (error) throw toHttpError(error);
     const total = count ?? 0;
     return { data: data ?? [], meta: { page, limit, total, totalPages: Math.ceil(total / limit) } };
+  }
+
+  private listOrder(options: ListOptions): { column: string; ascending: boolean } {
+    if (!options.sort) return this.order;
+    const sortable = this.config.sortable ?? DEFAULT_SORTABLE;
+    if (!sortable.includes(options.sort)) throw new BadRequestException('Tri non disponible pour ce contenu');
+    return { column: options.sort, ascending: options.order !== 'desc' };
   }
 
   async findById(id: string): Promise<Row> {
@@ -188,7 +226,7 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     await check?.(row);
 
     const values: Record<string, unknown> = { status };
-    if (status === 'published') {
+    if (status === 'published' && this.config.hasPublishedAt !== false) {
       if (options.publishedAt) values.published_at = options.publishedAt;
       else if (!row.published_at) values.published_at = nowIso();
     }
@@ -201,21 +239,5 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
       ...(options.publishedAt ? { publishedAt: options.publishedAt } : {}),
     });
     return this.findById(id);
-  }
-
-  /**
-   * Suppression physique (matrice des permissions, note 2) : seulement un
-   * contenu qui n'a jamais été publié (published_at reste renseigné après une
-   * dépublication). Sinon 409 : il faut l'archiver. Les traductions suivent
-   * (ON DELETE CASCADE) ; une référence restante donne 409 (23503).
-   */
-  async remove(admin: AdminContext, id: string): Promise<void> {
-    const row = await this.findById(id);
-    if (row.published_at) {
-      throw new ConflictException('Un contenu déjà publié ne peut pas être supprimé : archivez-le');
-    }
-    const { error } = await this.supabase.from(this.config.table).delete().eq('id', id);
-    if (error) throw toHttpError(error);
-    await this.audit.record(admin, `${this.config.resource}.delete`, this.config.resource, id);
   }
 }

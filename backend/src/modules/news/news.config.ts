@@ -23,4 +23,5 @@ export const NEWS_STORE: EditorialTableConfig = {
   translationColumns: 'locale, title, summary, body, seo_title, seo_description, updated_at',
   resource: 'news',
   orderBy: { column: 'created_at', ascending: false },
+  sortable: ['updated_at', 'created_at', 'published_at', 'slug'],
 };

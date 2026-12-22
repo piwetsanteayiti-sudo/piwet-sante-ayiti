@@ -267,14 +267,13 @@ describe('Module M4 — Actualités (e2e)', () => {
 
   // ---------------------------------------------------------------------------
   describe('accès refusé aux routes d’administration', () => {
-    const routes: [method: 'get' | 'post' | 'patch' | 'put' | 'delete', url: string, send?: object][] = [
+    const routes: [method: 'get' | 'post' | 'patch' | 'put', url: string, send?: object][] = [
       ['get', adm],
       ['get', `${adm}/${ID.draft}`],
       ['post', adm, { slug: 'nouvelle' }],
       ['patch', `${adm}/${ID.draft}`, { slug: 'autre' }],
       ['put', `${adm}/${ID.draft}/translations/ht`, { title: 'Tit' }],
       ['patch', `${adm}/${ID.draft}/status`, { status: 'review' }],
-      ['delete', `${adm}/${ID.draft}`],
     ];
 
     it.each(routes)('%s %s sans jeton → 401', async (method, url, send) => {
@@ -290,13 +289,11 @@ describe('Module M4 — Actualités (e2e)', () => {
       ['translator', 'patch', `${adm}/${ID.draft}`, { slug: 'autre' }],
       ['translator', 'patch', `${adm}/${ID.draft}/status`, { status: 'review' }],
       ['translator', 'put', `${adm}/${ID.draft}/translations/fr`, { title: 'Texte de référence' }],
-      ['translator', 'delete', `${adm}/${ID.draft}`],
       ['editor', 'patch', `${adm}/${ID.draft}/status`, { status: 'published' }],
       ['editor', 'patch', `${adm}/${ID.draft}/status`, { status: 'published', publishedAt: inDays(7) }],
       ['editor', 'patch', `${adm}/${ID.recent}/status`, { status: 'published', publishedAt: inDays(7) }],
       ['editor', 'patch', `${adm}/${ID.recent}/status`, { status: 'draft' }],
       ['editor', 'patch', `${adm}/${ID.scheduled}/status`, { status: 'review' }],
-      ['editor', 'delete', `${adm}/${ID.draft}`],
     ] as const)('%s : %s %s → 403', async (user, method, url, send?: object) => {
       const res = await http()[method](url).set('Authorization', await as(user)).send(send).expect(403);
       expect(res.body.message).toBe('Accès refusé');
@@ -332,7 +329,6 @@ describe('Module M4 — Actualités (e2e)', () => {
       ['get', `${adm}?limit=51`],
       ['get', `${adm}?status=online`],
       ['get', `${adm}/pas-un-uuid`],
-      ['delete', `${adm}/pas-un-uuid`],
     ] as const)('admin : %s %s avec un champ interdit ou invalide → 400', async (method, url, send?: object) => {
       await http()[method](url).set('Authorization', await as('admin')).send(send).expect(400);
       expect(db.rows('audit_logs')).toHaveLength(0);
@@ -497,14 +493,13 @@ describe('Module M4 — Actualités (e2e)', () => {
       expect(db.rows('audit_logs')[0].metadata).toEqual({ locale: 'ht', fields: ['title'] });
     });
 
-    it('suppression : Administrateur seul, et seulement une actualité jamais publiée (sinon 409, archiver)', async () => {
+    it('aucune suppression physique (M7) : la route DELETE n’existe plus, même pour l’Administrateur', async () => {
       const admin = await as('admin');
-      await http().delete(`${adm}/${ID.recent}`).set('Authorization', admin).expect(409);
-      await http().delete(`${adm}/${ID.archived}`).set('Authorization', admin).expect(409);
-      await http().delete(`${adm}/${ID.draft}`).set('Authorization', admin).expect(204);
-      expect(newsRow(ID.draft)).toBeUndefined();
-      expect(actions()).toEqual(['news.delete']);
-      await http().delete(`${adm}/${ID.draft}`).set('Authorization', admin).expect(404);
+      for (const id of [ID.draft, ID.recent]) {
+        await http().delete(`${adm}/${id}`).set('Authorization', admin).expect(404);
+      }
+      expect(newsRow(ID.draft)).toMatchObject({ status: 'draft' });
+      expect(db.rows('audit_logs')).toHaveLength(0);
     });
 
     it('échec du journal d’audit : 500 générique, sans détail', async () => {
