@@ -165,12 +165,16 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
    * Change le statut. Publier exige la traduction de référence (sinon le
    * public ne verrait rien) et fixe published_at à la première publication.
    * `check` permet d'ajouter une règle propre au contenu (ex. hiérarchie).
+   * `options.publishedAt` (actualités) impose la date de parution, y compris
+   * future (programmation) ; le contrôleur en réserve l'usage aux rôles qui
+   * publient.
    */
   async setStatus(
     admin: AdminContext,
     id: string,
     status: ContentStatus,
     check?: (row: Row) => Promise<void> | void,
+    options: { publishedAt?: string } = {},
   ): Promise<Row> {
     const row = await this.findById(id);
     if (row.status === status) return row;
@@ -184,13 +188,17 @@ export class EditorialStore<Row extends EditorialRow = EditorialRow> {
     await check?.(row);
 
     const values: Record<string, unknown> = { status };
-    if (status === 'published' && !row.published_at) values.published_at = nowIso();
+    if (status === 'published') {
+      if (options.publishedAt) values.published_at = options.publishedAt;
+      else if (!row.published_at) values.published_at = nowIso();
+    }
 
     const { error } = await this.supabase.from(this.config.table).update(values).eq('id', id);
     if (error) throw toHttpError(error);
     await this.audit.record(admin, `${this.config.resource}.status`, this.config.resource, id, {
       from: row.status,
       to: status,
+      ...(options.publishedAt ? { publishedAt: options.publishedAt } : {}),
     });
     return this.findById(id);
   }

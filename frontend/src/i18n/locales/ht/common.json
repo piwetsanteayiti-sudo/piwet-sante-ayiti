@@ -104,6 +104,10 @@
       "title": "Rete enfòme",
       "text": "Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo.",
       "soon": "Enskripsyon an ap disponib byento"
+    },
+    "news": {
+      "title": "Dènye nouvèl yo",
+      "link": "Wè tout nouvèl yo"
     }
   },
   "about": {
@@ -202,7 +206,23 @@
       "Oktòb",
       "Novanm",
       "Desanm"
-    ]
+    ],
+    "monthsInDate": [
+      "janvye",
+      "fevriye",
+      "mas",
+      "avril",
+      "me",
+      "jen",
+      "jiyè",
+      "out",
+      "septanm",
+      "oktòb",
+      "novanm",
+      "desanm"
+    ],
+    "full": "{{day}} {{month}} {{year}}",
+    "firstDay": "1ye"
   },
   "units": {
     "kb": "{{value}} Ko",
@@ -283,6 +303,21 @@
         "tooLong": "Mesaj la pa ka depase {{max}} karaktè.",
         "invalid": "Mesaj la gen karaktè ki pa otorize."
       }
+    }
+  },
+  "news": {
+    "lead": "Dènye enfòmasyon, aktivite ak anons ofisyèl PIWÈT SANTE AYITI.",
+    "empty": "Pa gen okenn nouvèl ki disponib pou kounye a.",
+    "pageEmpty": "Paj sa a pa gen okenn nouvèl.",
+    "count": "{{shown}} nouvèl afiche sou {{total}}",
+    "readMore": "Li rès la",
+    "readLabel": "Li rès la : {{title}}",
+    "notFound": "Nouvèl sa a pa egziste oswa li poko pibliye.",
+    "backToList": "Wè tout nouvèl yo",
+    "pagination": "Paj nouvèl yo",
+    "share": {
+      "title": "Pataje nouvèl sa a",
+      "label": "Pataje sou {{network}} (nouvo onglè)"
     }
   }
 }

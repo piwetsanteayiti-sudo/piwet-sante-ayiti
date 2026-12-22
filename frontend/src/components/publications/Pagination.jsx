@@ -3,8 +3,11 @@ import { useTranslation } from 'react-i18next'
 import { T } from '../../i18n/T.jsx'
 import { filtersToSearch, pageNumbers } from './publication-filters.js'
 
-/** Pagination du catalogue (maquette) : « Précédent », numéros, « Suivant ». */
-export function Pagination({ filters, page, totalPages }) {
+/**
+ * Pagination (maquette) : « Précédent », numéros, « Suivant ». Sert au
+ * catalogue des publications et à la liste des actualités (`labelKey`).
+ */
+export function Pagination({ filters, page, totalPages, labelKey = 'publications.pagination.label' }) {
   const { t } = useTranslation()
   if (totalPages <= 1) return null
   const to = (p) => ({ search: filtersToSearch({ ...filters, page: p }) })
@@ -21,7 +24,7 @@ export function Pagination({ filters, page, totalPages }) {
     )
 
   return (
-    <nav className="pagination" aria-label={t('publications.pagination.label')}>
+    <nav className="pagination" aria-label={t(labelKey)}>
       <ul>
         <li>{step(page - 1, 'publications.pagination.previous', page > 1)}</li>
         {pageNumbers(page, totalPages).map((p, i) =>

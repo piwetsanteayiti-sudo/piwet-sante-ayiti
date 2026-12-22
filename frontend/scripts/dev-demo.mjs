@@ -24,6 +24,11 @@
  *   npm run dev:demo                    API + site (http://localhost:5173)
  *   npm run dev:demo -- --api-only      API seule
  *   DEMO_API_PORT=4000 npm run dev:demo port de l'API (3999 par défaut)
+ *   DEMO_SEED_FILE=/chemin/essai.sql npm run dev:demo
+ *                                       fichier SQL local exécuté après les
+ *                                       migrations (jeu d'essai du
+ *                                       développeur, jamais commité : le dépôt
+ *                                       ne contient aucune actualité fictive)
  *   npm run dev:demo -- --port 5180     options transmises à react-router dev
  */
 import { spawn } from 'node:child_process'
@@ -63,6 +68,17 @@ async function createDatabase() {
     } catch (error) {
       throw new Error(`Migration ${file} : ${error.message}`, { cause: error })
     }
+  }
+  // Jeu d'essai local facultatif (DEMO_SEED_FILE) : lu sur le disque du
+  // développeur, exécuté dans la base en mémoire seulement.
+  const seedFile = process.env.DEMO_SEED_FILE
+  if (seedFile) {
+    try {
+      await db.exec(readFileSync(seedFile, 'utf8'))
+    } catch (error) {
+      throw new Error(`DEMO_SEED_FILE : ${error.message}`, { cause: error })
+    }
+    console.log('[démo] jeu d\'essai local chargé (DEMO_SEED_FILE)')
   }
   return { db, files }
 }
@@ -207,6 +223,45 @@ function createHandlers(db) {
     }
   }
 
+  // Actualités (M4) : mêmes filtres que NewsService (publié, date atteinte),
+  // de la plus récente à la plus ancienne. Sans stockage de fichiers, la
+  // couverture est toujours null.
+  const newsColumns = (fields) => `select n.id, n.slug, to_json(n.published_at) #>> '{}' as published_at,
+      ${translations('news_translations', 'news_id', 'n', ['locale', 'title', 'summary', ...fields])} as translations
+    from public.news n where ${PUBLISHED('n')}`
+
+  function toNews(row, locale) {
+    const t = pickTranslation(row.translations, locale)
+    if (!t) return null
+    return {
+      slug: row.slug,
+      publishedAt: new Date(row.published_at).toISOString(),
+      title: t.title,
+      summary: t.summary,
+      cover: null,
+      locale: t.locale,
+      fallback: t.fallback,
+    }
+  }
+
+  const news = {
+    async list({ locale, page, limit }) {
+      const [{ total }] = await rows(`select count(*)::int as total from public.news n where ${PUBLISHED('n')}`)
+      const list = await rows(`${newsColumns([])} order by n.published_at desc, n.id limit $1 offset $2`, [limit, (page - 1) * limit])
+      return {
+        data: list.flatMap((row) => toNews(row, locale) ?? []),
+        meta: { page, limit, total, totalPages: Math.ceil(total / limit) },
+      }
+    },
+    async get(slug, locale) {
+      const [row] = await rows(`${newsColumns(['body', 'seo_title', 'seo_description'])} and n.slug = $1`, [slug])
+      const summary = row ? toNews(row, locale) : null
+      if (!summary) throw notFound()
+      const t = pickTranslation(row.translations, locale)
+      return { ...summary, body: t.body, seoTitle: t.seo_title, seoDescription: t.seo_description }
+    },
+  }
+
   const publications = {
     async list({ locale, category, year, q, page, limit }) {
       const search = (offset, size) =>
@@ -348,6 +403,7 @@ function createHandlers(db) {
     expertise,
     services,
     publications,
+    news,
 
     async partnerships(locale) {
       return {
@@ -454,12 +510,17 @@ function readJson(req) {
 // -----------------------------------------------------------------------------
 
 const CATALOG_PARAMS = ['category', 'year', 'q', 'page', 'limit']
+const NEWS_PARAMS = ['page', 'limit']
 const PUBLICATION_TYPES = ['scientific-article', 'technical-report', 'study', 'policy-brief', 'guide-tool']
 
-/** Paramètres de requête : `locale` partout, filtres du catalogue sur GET /publications seulement. */
+/**
+ * Paramètres de requête : `locale` partout, filtres du catalogue sur
+ * GET /publications, pagination sur GET /news.
+ */
 function parseQuery(url) {
   const path = url.pathname.replace(/^\/api\/v1/, '')
-  const allowed = new Set(['locale', ...(path === '/publications' ? CATALOG_PARAMS : [])])
+  const extra = path === '/publications' ? CATALOG_PARAMS : path === '/news' ? NEWS_PARAMS : []
+  const allowed = new Set(['locale', ...extra])
   for (const key of url.searchParams.keys()) {
     if (!allowed.has(key)) throw new HttpError(400, `property ${key} should not exist`)
     if (url.searchParams.getAll(key).length > 1) throw new HttpError(400, `${key} en double`)
@@ -495,6 +556,18 @@ function parseCatalogQuery(url, locale) {
   }
 }
 
+/** Mêmes règles que NewsQueryDto (backend) : page ≤ 1000, limit ≤ 50 (9 par défaut). */
+function parseNewsQuery(url, locale) {
+  const integer = (key, min, max, fallback) => {
+    const raw = url.searchParams.get(key)
+    if (raw === null) return fallback
+    const value = Number(raw)
+    if (!/^\d+$/.test(raw) || value < min || value > max) throw new HttpError(400, `${key} invalide`)
+    return value
+  }
+  return { locale, page: integer('page', 1, 1000, 1), limit: integer('limit', 1, 50, 9) }
+}
+
 function checkSlug(slug) {
   if (!SLUG_PATTERN.test(slug) || slug.length > 80) throw new HttpError(400, 'slug invalide')
   return slug
@@ -513,6 +586,8 @@ async function route(handlers, url, locale) {
   if (path === '/partnerships') return handlers.partnerships(locale)
   if (path === '/publications') return handlers.publications.list(parseCatalogQuery(url, locale))
   if ((match = path.match(/^\/publications\/([^/]+)$/))) return handlers.publications.get(checkSlug(match[1]), locale)
+  if (path === '/news') return handlers.news.list(parseNewsQuery(url, locale))
+  if ((match = path.match(/^\/news\/([^/]+)$/))) return handlers.news.get(checkSlug(match[1]), locale)
   for (const name of ['expertise', 'services']) {
     if (path === `/${name}`) return handlers[name].list(locale)
     if ((match = path.match(new RegExp(`^/${name}/([^/]+)$`)))) {

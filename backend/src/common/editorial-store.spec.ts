@@ -69,6 +69,18 @@ describe('EditorialStore.setStatus', () => {
     expect(updates[2]).toEqual({ status: 'published' });
   });
 
+  it('publishedAt impose la date de parution (première publication ou republication) et figure dans l’audit', async () => {
+    const { client, updates } = fakeClient({ ...draft([{ locale: 'fr' }]), published_at: '2026-01-01T00:00:00.000Z' });
+    const store = new EditorialStore(client, audit, config);
+    await store.setStatus(admin, 'id-1', 'published', undefined, { publishedAt: '2027-02-01T08:00:00.000Z' });
+    expect(updates[0]).toEqual({ status: 'published', published_at: '2027-02-01T08:00:00.000Z' });
+    expect(record).toHaveBeenCalledWith(admin, 'pages.status', 'pages', 'id-1', {
+      from: 'draft',
+      to: 'published',
+      publishedAt: '2027-02-01T08:00:00.000Z',
+    });
+  });
+
   it('ne fait rien si le statut est déjà celui demandé', async () => {
     const { client, updates } = fakeClient({ ...draft([{ locale: 'fr' }]), status: 'published', published_at: 'x' });
     await new EditorialStore(client, audit, config).setStatus(admin, 'id-1', 'published');

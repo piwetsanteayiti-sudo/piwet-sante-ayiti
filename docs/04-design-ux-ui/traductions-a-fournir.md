@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (200 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (227 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 200 | 0 |
-| Español (ES) | 200 | 0 |
-| English (EN) | 200 | 0 |
+| Kreyòl (HT) | 227 | 0 |
+| Español (ES) | 227 | 0 |
+| English (EN) | 227 | 0 |
 
 ## Textes
 
@@ -69,6 +69,8 @@ Référence : français (200 textes). Les cellules **à fournir** sont affichée
 | `contact.subjects.other` | Autre | Lòt | Otro | Other |
 | `contact.subjects.partnership` | Proposition de partenariat | Pwopozisyon patenarya | Propuesta de alianza | Partnership proposal |
 | `contact.subjects.technical-assistance` | Demande d'assistance technique | Demann asistans teknik | Solicitud de asistencia técnica | Technical assistance request |
+| `date.firstDay` | 1er | 1ye | 1 | 1 |
+| `date.full` | {{day}} {{month}} {{year}} | {{day}} {{month}} {{year}} | {{day}} de {{month}} de {{year}} | {{month}} {{day}}, {{year}} |
 | `date.months.0` | Janvier | Janvye | Enero | January |
 | `date.months.1` | Février | Fevriye | Febrero | February |
 | `date.months.10` | Novembre | Novanm | Noviembre | November |
@@ -81,6 +83,18 @@ Référence : français (200 textes). Les cellules **à fournir** sont affichée
 | `date.months.7` | Août | Out | Agosto | August |
 | `date.months.8` | Septembre | Septanm | Septiembre | September |
 | `date.months.9` | Octobre | Oktòb | Octubre | October |
+| `date.monthsInDate.0` | janvier | janvye | enero | January |
+| `date.monthsInDate.1` | février | fevriye | febrero | February |
+| `date.monthsInDate.10` | novembre | novanm | noviembre | November |
+| `date.monthsInDate.11` | décembre | desanm | diciembre | December |
+| `date.monthsInDate.2` | mars | mas | marzo | March |
+| `date.monthsInDate.3` | avril | avril | abril | April |
+| `date.monthsInDate.4` | mai | me | mayo | May |
+| `date.monthsInDate.5` | juin | jen | junio | June |
+| `date.monthsInDate.6` | juillet | jiyè | julio | July |
+| `date.monthsInDate.7` | août | out | agosto | August |
+| `date.monthsInDate.8` | septembre | septanm | septiembre | September |
+| `date.monthsInDate.9` | octobre | oktòb | octubre | October |
 | `expertise.backToList` | Voir tous les domaines | Wè tout domèn yo | Ver todas las áreas | See all areas |
 | `expertise.ctaTitle` | Un besoin dans ce domaine ? | Ou gen yon bezwen nan domèn sa a? | ¿Tiene una necesidad en esta área? | Need support in this area? |
 | `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
@@ -121,6 +135,8 @@ Référence : français (200 textes). Les cellules **à fournir** sont affichée
 | `home.hero.ctaServices` | Découvrir nos services | Dekouvri sèvis nou yo | Descubrir nuestros servicios | Discover our services |
 | `home.hero.text` | Nous mettons l'expertise, la recherche et l'innovation au service du renforcement du système de santé haïtien. | Nou mete ekspètiz, rechèch ak inovasyon nan sèvis ranfòsman sistèm sante ayisyen an. | Ponemos la experiencia, la investigación y la innovación al servicio del fortalecimiento del sistema de salud haitiano. | We put expertise, research and innovation at the service of strengthening the Haitian health system. |
 | `home.hero.title` | La connaissance pour transformer la santé. | Konesans pou transfòme sante. | El conocimiento para transformar la salud. | Knowledge to transform health. |
+| `home.news.link` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
+| `home.news.title` | Actualités récentes | Dènye nouvèl yo | Noticias recientes | Recent news |
 | `home.newsletter.soon` | Inscription bientôt disponible | Enskripsyon an ap disponib byento | Suscripción disponible próximamente | Subscription coming soon |
 | `home.newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo. | Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones. | Subscribe to our newsletter to receive our news and publications. |
 | `home.newsletter.title` | Restez informé(e) | Rete enfòme | Manténgase informado(a) | Stay informed |
@@ -153,6 +169,17 @@ Référence : français (200 textes). Les cellules **à fournir** sont affichée
 | `nav.research` | Recherche | Rechèch | Investigación | Research |
 | `nav.serviceDetail` | Service | Sèvis | Servicio | Service |
 | `nav.services` | Nos services | Sèvis nou yo | Nuestros servicios | Our services |
+| `news.backToList` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
+| `news.count` | {{shown}} actualité(s) affichée(s) sur {{total}} | {{shown}} nouvèl afiche sou {{total}} | {{shown}} noticia(s) mostrada(s) de {{total}} | {{shown}} of {{total}} news item(s) shown |
+| `news.empty` | Aucune actualité n'est disponible pour le moment. | Pa gen okenn nouvèl ki disponib pou kounye a. | No hay noticias disponibles por el momento. | No news is available at the moment. |
+| `news.lead` | Informations récentes, activités et annonces institutionnelles de PIWÈT SANTE AYITI. | Dènye enfòmasyon, aktivite ak anons ofisyèl PIWÈT SANTE AYITI. | Información reciente, actividades y anuncios institucionales de PIWÈT SANTE AYITI. | Recent information, activities and institutional announcements from PIWÈT SANTE AYITI. |
+| `news.notFound` | Cette actualité n'existe pas ou n'est pas encore publiée. | Nouvèl sa a pa egziste oswa li poko pibliye. | Esta noticia no existe o aún no se ha publicado. | This news item does not exist or has not been published yet. |
+| `news.pageEmpty` | Cette page ne contient aucune actualité. | Paj sa a pa gen okenn nouvèl. | Esta página no contiene ninguna noticia. | This page contains no news. |
+| `news.pagination` | Pagination des actualités | Paj nouvèl yo | Paginación de las noticias | News pagination |
+| `news.readLabel` | Lire la suite : {{title}} | Li rès la : {{title}} | Leer más: {{title}} | Read more: {{title}} |
+| `news.readMore` | Lire la suite | Li rès la | Leer más | Read more |
+| `news.share.label` | Partager sur {{network}} (nouvel onglet) | Pataje sou {{network}} (nouvo onglè) | Compartir en {{network}} (nueva pestaña) | Share on {{network}} (new tab) |
+| `news.share.title` | Partager cette actualité | Pataje nouvèl sa a | Compartir esta noticia | Share this news item |
 | `notFound.backHome` | Retour à l'accueil | Retounen nan paj akèy la | Volver al inicio | Back to home |
 | `notFound.text` | La page demandée n'existe pas ou a été déplacée. | Paj ou mande a pa egziste oswa yo deplase l. | La página solicitada no existe o ha sido trasladada. | The requested page does not exist or has been moved. |
 | `notFound.title` | Page introuvable | Nou pa jwenn paj la | Página no encontrada | Page not found |
@@ -271,3 +298,12 @@ Migration `0007_partenariats_contact.sql` : types de partenaires (§ 9.1) et axe
 | `partnership_axis_translations` | 4 axes de collaboration | description | vide (absente du cahier) | **à fournir en FR d’abord**, puis HT / ES / EN |
 
 Les messages de contact (`private.contact_messages`) ne se traduisent pas : ils sont conservés dans la langue du visiteur, enregistrée avec le message.
+
+## Contenus éditoriaux en base de données (module M4)
+
+Migration `0008_actualites.sql` : tables `news` et `news_translations`, **sans aucune actualité** (aucune donnée fictive, cahier § 22). Chaque actualité est saisie par l’administration avec son texte **français** de référence (obligatoire pour publier), puis traduite par `PUT /admin/news/:id/translations/:locale` (écrans en M7).
+
+| Table | Élément | Champs à traduire | Statut actuel | HT / ES / EN |
+|---|---|---|---|---|
+| `news_translations` | chaque actualité | titre, résumé, corps (texte riche), titre et description SEO | aucune actualité | **à fournir** avec chaque actualité, FR d’abord |
+| `media_assets` | couvertures | texte alternatif (une seule langue, saisi au dépôt) | aucun média | à rédiger en français, comme en M3 |
