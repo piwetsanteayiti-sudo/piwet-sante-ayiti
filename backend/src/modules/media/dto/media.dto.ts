@@ -1,5 +1,6 @@
 import { Type } from 'class-transformer';
-import { IsDefined, IsInt, IsOptional, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { IsDefined, IsIn, IsInt, IsOptional, IsString, Max, MaxLength, Min, ValidateIf } from 'class-validator';
+import { MEDIA_KINDS, type MediaKind } from '../media.config.js';
 
 /** Champs texte du formulaire POST /admin/media (multipart), en plus du fichier. */
 export class UploadMediaDto {
@@ -18,8 +19,15 @@ export class UpdateMediaDto {
   altText!: string | null;
 }
 
-/** GET /admin/media : liste paginée, limit plafonné à 50 (CLAUDE.md règle 1). */
+/**
+ * GET /admin/media : liste paginée, limit plafonné à 50 (CLAUDE.md règle 1),
+ * filtrable par catégorie (image ou PDF) pour les sélecteurs des éditeurs.
+ */
 export class MediaListQueryDto {
+  @IsOptional()
+  @IsIn(MEDIA_KINDS)
+  kind?: MediaKind;
+
   @IsOptional()
   @Type(() => Number)
   @IsInt()

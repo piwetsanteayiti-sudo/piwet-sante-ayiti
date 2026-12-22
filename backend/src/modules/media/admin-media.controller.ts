@@ -11,6 +11,8 @@ import { MediaService, type UploadedMediaFile } from './media.service.js';
  * /admin/media (cahier § 16.2). Rôles : matrice-permissions.md, ligne
  * « Médias » — lire : T E A ; téléverser, modifier le texte alternatif :
  * E A ; supprimer : A (refusé si le média est relié à un contenu, 409).
+ * Lecture (C2) : la liste donne le nombre d'utilisations et une miniature,
+ * la fiche les contenus qui utilisent le média (aucun nouveau droit).
  * Le fichier est lu en mémoire (jamais écrit sur le disque du serveur),
  * un seul fichier, 20 Mo au plus (413 au-delà, avant toute analyse).
  */
@@ -34,7 +36,7 @@ export class AdminMediaController {
   @Get()
   @Roles('translator', 'editor', 'admin')
   list(@Query() query: MediaListQueryDto) {
-    return this.media.list(query.page ?? 1, query.limit ?? 20);
+    return this.media.list(query.page ?? 1, query.limit ?? 20, query.kind);
   }
 
   @Get(':id')

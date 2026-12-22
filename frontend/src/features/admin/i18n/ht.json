@@ -197,7 +197,9 @@
     "role": "Fonksyon",
     "education": "Fòmasyon",
     "shortBio": "Biyografi kout",
-    "biography": "Biyografi"
+    "biography": "Biyografi",
+    "coverId": "Kouvèti",
+    "pdfId": "Dokiman PDF"
   },
   "pageTypes": {
     "home": "Akèy",
@@ -303,7 +305,8 @@
     "range": "Valè ant {{min}} ak {{max}}.",
     "tooManyItems": "{{items}} eleman pou pi plis.",
     "itemTooLong": "Chak eleman: {{itemMax}} karaktè pou pi plis.",
-    "form": "Korije chan ki make yo."
+    "form": "Korije chan ki make yo.",
+    "media": "Medya a pa valab : chwazi youn nan lis la."
   },
   "hints": {
     "slug": "Miniskil, chif ak tirè; {{max}} karaktè pou pi plis.",
@@ -326,5 +329,82 @@
     "invalid": "Sèvè a refize valè a: verifye chan yo.",
     "rateLimited": "Twòp demann. Eseye ankò nan yon ti moman.",
     "generic": "Anrejistreman an echwe. Eseye ankò."
+  },
+  "media": {
+    "intro": "Imaj (WebP, JPEG, PNG) ak PDF pou kontni yo. Tout fichye ou depoze rete prive jiskaske kontni ki itilize l la pibliye.",
+    "uploadTitle": "Depoze yon fichye",
+    "file": "Fichye",
+    "altText": "Tèks altènatif",
+    "altTitle": "Deskripsyon imaj la",
+    "upload": "Depoze",
+    "uploading": "N ap depoze…",
+    "uploaded": "Fichye a depoze.",
+    "unnamed": "(san non)",
+    "empty": "Pa gen medya.",
+    "kind": "Kategori",
+    "kinds": {
+      "all": "Tout",
+      "image": "Imaj",
+      "pdf": "PDF"
+    },
+    "usedBy_one": "{{count}} kontni itilize l",
+    "usedBy_other": "{{count}} kontni itilize l",
+    "unused": "Pa itilize",
+    "public": "Piblik",
+    "private": "Prive",
+    "type": "Tip",
+    "size": "Gwosè",
+    "visibility": "Vizibilite",
+    "createdAt": "Depoze le",
+    "openPdf": "Louvri PDF la",
+    "openImage": "Louvri imaj la",
+    "usagesTitle": "Kontni ki itilize medya sa a",
+    "noUsage": "Okenn kontni pa itilize medya sa a.",
+    "usageType": "Kontni",
+    "usageField": "Chan",
+    "fields": {
+      "cover": "Kouvèti",
+      "pdf": "PDF",
+      "image": "Imaj",
+      "portrait": "Pòtrè"
+    },
+    "deleteTitle": "Efase",
+    "delete": "Efase medya sa a",
+    "deleteInUse": "Medya sa a itilize : retire l nan kontni ki anlè yo anvan.",
+    "deleteConfirm": "Efase fichye sa a nèt ?",
+    "deleteYes": "Wi, efase",
+    "deleteNo": "Anile",
+    "picker": {
+      "none": "Ou poko chwazi fichye.",
+      "missing": "Medya a pa jwenn : chwazi yon lòt.",
+      "choose": "Chwazi yon fichye",
+      "change": "Chanje",
+      "remove": "Retire",
+      "close": "Fèmen",
+      "select": "Chwazi",
+      "uploadNew": "Depoze yon nouvo fichye",
+      "titleImage": "Chwazi yon imaj",
+      "titlePdf": "Chwazi yon PDF"
+    },
+    "hints": {
+      "any": "WebP, JPEG oswa PNG (5 Mo pi plis), oswa PDF (20 Mo pi plis). Nou refize SVG.",
+      "image": "WebP, JPEG oswa PNG, 5 Mo pi plis.",
+      "pdf": "PDF, 20 Mo pi plis, san script.",
+      "altText": "Dekri imaj la pou lektè ekran yo ({{max}} karaktè pi plis).",
+      "signed": "Fichye prive : lyen apèsi a bon pou 5 minit. Rechaje paj la si li ekspire.",
+      "imageField": "Imaj medya ou chwazi a ; li vin piblik lè kontni an pibliye.",
+      "pdfField": "Obligatwa pou pibliye ; li vin piblik lè kontni an pibliye."
+    },
+    "errors": {
+      "required": "Chwazi yon fichye.",
+      "type": "Tip refize : WebP, JPEG, PNG oswa PDF, ak bon ekstansyon an.",
+      "notImage": "Chwazi yon imaj (WebP, JPEG oswa PNG).",
+      "notPdf": "Chwazi yon PDF.",
+      "empty": "Fichye a vid.",
+      "imageTooLarge": "Imaj la twò gwo (5 Mo pi plis).",
+      "pdfTooLarge": "PDF la twò gwo (20 Mo pi plis).",
+      "tooLarge": "Fichye a twò gwo.",
+      "refused": "Fichye refize"
+    }
   }
 }

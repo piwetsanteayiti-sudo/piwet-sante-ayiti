@@ -1,6 +1,7 @@
 import { useId } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CatalogIcon } from '../../../components/catalog/CatalogIcon.jsx'
+import { MediaPicker } from '../media/MediaPicker.jsx'
 import { RichTextEditor } from './RichTextEditor.jsx'
 
 /**
@@ -59,6 +60,19 @@ export function ContentField({ field, value, onChange, error, disabled, parentOp
         </select>
       )
       break
+    case 'media':
+      control = (
+        <MediaPicker
+          labelledBy={`${id}-label`}
+          kind={field.kind}
+          value={value}
+          onChange={onChange}
+          disabled={disabled}
+          describedBy={describedBy}
+          invalid={Boolean(error)}
+        />
+      )
+      break
     case 'rich':
       control = (
         <RichTextEditor
@@ -98,12 +112,23 @@ export function ContentField({ field, value, onChange, error, disabled, parentOp
       )
   }
 
-  return (
-    <div className="admin-field">
+  // Un sélecteur de média est un groupe (aperçu + boutons) : son libellé
+  // nomme le groupe, les boutons gardent leur propre nom.
+  const labelElement =
+    field.type === 'media' ? (
+      <span id={`${id}-label`} className="admin-field__label">
+        {label}
+      </span>
+    ) : (
       <label htmlFor={id}>
         {label}
         {field.required && <span aria-hidden="true"> *</span>}
       </label>
+    )
+
+  return (
+    <div className="admin-field">
+      {labelElement}
       {control}
       {hint && (
         <p id={hintId} className="admin-field__hint">
@@ -135,6 +160,8 @@ function fieldHint(field, t) {
       return t('hints.rich', { max: field.max })
     case 'int':
       return t('hints.range', { min: field.min, max: field.max })
+    case 'media':
+      return t(field.kind === 'pdf' ? 'media.hints.pdfField' : 'media.hints.imageField')
     default:
       return field.max ? t('hints.max', { max: field.max }) : null
   }

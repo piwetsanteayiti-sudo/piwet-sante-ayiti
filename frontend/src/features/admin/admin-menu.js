@@ -3,8 +3,8 @@
  * seulement : l'API refuse (403) toute action d'un rôle non autorisé, quoi
  * qu'affiche le menu.
  *
- * `ready: false` : écran livré par une PR suivante de M7 (C2 : médias ;
- * D : messages, utilisateurs, journal, paramètres, traductions) ; l'entrée
+ * `ready: false` : écran livré par une PR suivante de M7 (D : messages,
+ * utilisateurs, journal, paramètres, traductions) ; l'entrée
  * est masquée jusque-là. `match` : préfixe d'URL qui active l'entrée (groupe
  * de contenus à onglets).
  */
@@ -19,7 +19,7 @@ export const ADMIN_MENU = [
   { key: 'publications', path: '/admin/publications', roles: ALL, ready: true },
   { key: 'news', path: '/admin/actualites', roles: ALL, ready: true },
   { key: 'partnerships', path: '/admin/partenariats/types', match: '/admin/partenariats', roles: ALL, ready: true },
-  { key: 'media', path: '/admin/medias', roles: ALL, ready: false },
+  { key: 'media', path: '/admin/medias', roles: ALL, ready: true },
   { key: 'translations', path: '/admin/traductions', roles: ALL, ready: false },
   { key: 'messages', path: '/admin/messages', roles: ['admin'], ready: false },
   { key: 'users', path: '/admin/utilisateurs', roles: ['admin'], ready: false },

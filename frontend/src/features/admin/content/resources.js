@@ -238,6 +238,9 @@ export const CONTENT_RESOURCES = [
       { name: 'keywords', type: 'list', maxItems: 20, itemMax: 60 },
       { name: 'doi', type: 'doi', max: 200 },
       { name: 'license', type: 'text', max: 120 },
+      { name: 'coverId', type: 'media', kind: 'image' },
+      // Requis par l'API pour publier (409 sinon), pas pour enregistrer.
+      { name: 'pdfId', type: 'media', kind: 'pdf' },
     ],
     translationFields: [
       { name: 'title', type: 'text', required: true, max: 250 },
@@ -258,7 +261,10 @@ export const CONTENT_RESOURCES = [
     labelField: 'title',
     sortable: ['updated_at', 'created_at', 'published_at', 'slug'],
     schedulable: true,
-    fields: [{ name: 'slug', type: 'slug', required: true, max: 80 }],
+    fields: [
+      { name: 'slug', type: 'slug', required: true, max: 80 },
+      { name: 'coverId', type: 'media', kind: 'image' },
+    ],
     translationFields: [
       { name: 'title', type: 'text', required: true, max: 250 },
       { name: 'summary', type: 'textarea', max: 400 },

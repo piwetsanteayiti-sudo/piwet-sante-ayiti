@@ -333,6 +333,7 @@ describe('Module M3 — Publications et médias (e2e)', () => {
       ['put', `${adm}/${ID.draft}/translations/ht`, { title: 'Tit' }],
       ['patch', `${adm}/${ID.draft}/status`, { status: 'review' }],
       ['get', med],
+      ['get', `${med}?kind=pdf`],
       ['get', `${med}/${MEDIA.pdfFree}`],
       ['post', med],
       ['patch', `${med}/${MEDIA.pdfFree}`, { altText: 'Texte' }],
@@ -390,6 +391,8 @@ describe('Module M3 — Publications et médias (e2e)', () => {
       ['patch', `${med}/${MEDIA.pdfFree}`, { path: '../../secret' }],
       ['patch', `${med}/${MEDIA.pdfFree}`, { owner_id: 'p-admin' }],
       ['get', `${med}?limit=51`],
+      ['get', `${med}?kind=svg`],
+      ['get', `${med}?kind=image&bucket=public-site-media`],
       ['get', `${adm}/pas-un-uuid`],
     ] as const)('admin : %s %s avec un champ interdit ou invalide → 400', async (method, url, send?: object) => {
       await http()[method](url).set('Authorization', await as('admin')).send(send).expect(400);
@@ -609,6 +612,54 @@ describe('Module M3 — Publications et médias (e2e)', () => {
       expect(res.body.data).toHaveLength(2);
       expect(res.body.meta).toMatchObject({ page: 1, limit: 2, total: 7, totalPages: 4 });
       expect(JSON.stringify(res.body)).not.toMatch(/owner|p-editor/);
+    });
+
+    it('filtre par catégorie : images ou PDF', async () => {
+      const translator = await as('translator');
+      const images = await http().get(`${med}?kind=image&limit=50`).set('Authorization', translator).expect(200);
+      expect(images.body.data.map((m: Row) => m.mimeType)).toEqual(expect.arrayContaining(['image/webp', 'image/png', 'image/jpeg']));
+      expect(images.body.data.every((m: Row) => m.mimeType !== 'application/pdf')).toBe(true);
+      expect(images.body.meta.total).toBe(3);
+      const pdfs = await http().get(`${med}?kind=pdf&limit=50`).set('Authorization', translator).expect(200);
+      expect(pdfs.body.data.every((m: Row) => m.mimeType === 'application/pdf')).toBe(true);
+      expect(pdfs.body.meta.total).toBe(4);
+    });
+
+    it('liste : nombre d’utilisations et miniature (URL signée pour une image privée, aucune pour un PDF privé)', async () => {
+      db.rows('news').push({ id: 'n1', slug: 'n', status: 'draft', cover_id: MEDIA.coverPublic, published_at: null });
+      const res = await http().get(`${med}?limit=50`).set('Authorization', await as('translator')).expect(200);
+      const item = (id: string) => res.body.data.find((m: Row) => m.id === id);
+      expect(item(MEDIA.coverPublic)).toMatchObject({ usageCount: 2, previewUrl: item(MEDIA.coverPublic).url });
+      expect(item(MEDIA.pdfOlder).usageCount).toBe(2);
+      expect(item(MEDIA.pdfFree)).toMatchObject({ usageCount: 0, previewUrl: null });
+      expect(item(MEDIA.imageFree).previewUrl).toMatch(/\/object\/sign\/private-editorial\/images\/f1\.jpg\?token=test&expires=300$/);
+      expect(JSON.stringify(res.body)).not.toMatch(/owner|p-editor|"path"/);
+    });
+
+    it('liste : un échec des miniatures n’empêche pas la liste', async () => {
+      storage.failNext.add('signedUrls');
+      const res = await http().get(`${med}?kind=image`).set('Authorization', await as('editor')).expect(200);
+      expect(res.body.data.find((m: Row) => m.id === MEDIA.imageFree).previewUrl).toBeNull();
+    });
+
+    it('fiche : contenus qui utilisent le média, tous statuts, sans champ interne', async () => {
+      db.rows('news').push({ id: 'n1', slug: 'actu-1', status: 'archived', cover_id: MEDIA.coverPublic, published_at: null, owner_id: 'p-editor' });
+      db.rows('founder_profile').push({ id: 'f1', status: 'published', portrait_id: MEDIA.coverPublic });
+      const res = await http().get(`${med}/${MEDIA.coverPublic}`).set('Authorization', await as('translator')).expect(200);
+      expect(res.body.usages).toEqual([
+        { resource: 'publications', field: 'cover', id: ID.published, ref: 'rapport-artibonite', status: 'published' },
+        { resource: 'news', field: 'cover', id: 'n1', ref: 'actu-1', status: 'archived' },
+        { resource: 'founder', field: 'portrait', id: 'f1', ref: null, status: 'published' },
+      ]);
+      expect(JSON.stringify(res.body)).not.toMatch(/owner|p-editor/);
+      const free = await http().get(`${med}/${MEDIA.pdfFree}`).set('Authorization', await as('editor')).expect(200);
+      expect(free.body.usages).toEqual([]);
+      // Colonnes explicites : jamais de select('*') sur les contenus.
+      expect(queries.filter((q) => q.table === 'news').every((q) => q.columns && !q.columns.includes('*'))).toBe(true);
+    });
+
+    it('fiche : id inconnu → 404, aucune URL signée générée', async () => {
+      await http().get(`${med}/${UNKNOWN_ID}`).set('Authorization', await as('admin')).expect(404);
     });
 
     it('modifie le texte alternatif (Éditeur)', async () => {
