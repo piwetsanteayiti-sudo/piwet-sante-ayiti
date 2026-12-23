@@ -157,7 +157,7 @@ export function Footer({ locale, navigation, settings }) {
               </Link>
             </li>
           </ul>
-          <LanguageSwitcher locale={locale} />
+          <LanguageSwitcher locale={locale} labelKey="footer.languageSwitcher" />
         </div>
       </div>
     </footer>

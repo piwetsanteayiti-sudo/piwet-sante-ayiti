@@ -46,7 +46,8 @@
     "email": "Email",
     "phone": "Phone",
     "rights": "All rights reserved.",
-    "sitemap": "Sitemap"
+    "sitemap": "Sitemap",
+    "languageSwitcher": "Choose language (footer)"
   },
   "sitemapPage": {
     "title": "Sitemap",

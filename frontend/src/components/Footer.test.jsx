@@ -87,7 +87,10 @@ describe('Footer (§ 4.4, maquette p. 9, décision du 23/12/2026)', () => {
     expect(within(footer).getByText(new RegExp(`© ${new Date().getFullYear()} PIWÈT SANTE AYITI`))).toBeTruthy()
     expect(within(footer).getByRole('link', { name: 'Kat sit la' }).getAttribute('href')).toBe('/ht/plan-du-site')
     expect(within(footer).queryByRole('link', { name: /mentions|konfidansyalite|confidentialité/i })).toBeNull()
-    expect(within(footer).getByRole('navigation', { name: 'Chwazi lang' })).toBeTruthy()
+    // Nom distinct de celui de l'en-tête : deux zones de navigation ne
+    // portent jamais le même nom (axe « landmark-unique »).
+    expect(within(footer).getByRole('navigation', { name: 'Chwazi lang (anba paj la)' })).toBeTruthy()
+    expect(within(footer).queryByRole('navigation', { name: 'Chwazi lang' })).toBeNull()
   })
 
   it('aucun réseau social sans URL ; les réseaux en base sont affichés', () => {
