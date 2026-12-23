@@ -84,7 +84,11 @@ describe('parseSiteSettings', () => {
       email: null,
       phones: null,
       socialLinks: [{ network: 'facebook', url: 'https://f.com/p' }],
+      newsletterEnabled: false,
     })
+    // Infolettre (M8) : seul un booléen true l'active.
+    expect(parseSiteSettings({ newsletterEnabled: 'true' }).newsletterEnabled).toBe(false)
+    expect(parseSiteSettings({ newsletterEnabled: true }).newsletterEnabled).toBe(true)
   })
 
   it('refuse une liste ou une valeur vide', () => {

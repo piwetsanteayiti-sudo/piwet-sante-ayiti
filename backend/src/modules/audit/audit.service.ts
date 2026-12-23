@@ -13,6 +13,8 @@ export interface AuditMetadata {
   publishedAt?: string;
   /** Réseau social modifié (paramètres). */
   network?: string;
+  /** Nombre de lignes concernées (export des abonnés à l'infolettre, M8). */
+  count?: number;
 }
 
 /**

@@ -339,6 +339,65 @@ export class MemoryDb {
     };
   }
 
+  /**
+   * Fonctions de l'infolettre (0013), mêmes règles : 'send' / 'skip' pour
+   * l'inscription (adresse confirmée, envoi de moins d'une heure, plafond
+   * quotidien), 'ok' / 'invalid' pour la confirmation et le désabonnement.
+   * Les contraintes CHECK sont vérifiées sur l'empreinte des jetons.
+   */
+  private newsletterRpc(fn: string, params: Record<string, unknown>): FakeResult {
+    const rows = this.rows('newsletter_subscribers');
+    const now = Date.now();
+    const iso = (t: number) => new Date(t).toISOString();
+    const isHash = (v: unknown) => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
+    if (fn === 'newsletter_subscribe') {
+      const email = text(params.p_email).trim().toLowerCase();
+      if (!isHash(params.p_confirm_hash) || !isHash(params.p_unsubscribe_hash)) {
+        return { data: null, error: { code: '23514', message: 'check constraint' } };
+      }
+      const current = rows.find((r) => r.email === email);
+      if (current?.status === 'confirmed') return { data: 'skip', error: null };
+      if (current?.status === 'pending' && Date.parse(text(current.confirmation_sent_at)) > now - 3_600_000) {
+        return { data: 'skip', error: null };
+      }
+      const sentToday = rows.filter((r) => Date.parse(text(r.confirmation_sent_at)) > now - 86_400_000).length;
+      if (sentToday >= Number(params.p_daily_cap)) return { data: 'skip', error: null };
+      const values = {
+        status: 'pending',
+        locale: params.p_locale,
+        consent_version: params.p_consent_version,
+        consent_at: iso(now),
+        confirm_token_hash: params.p_confirm_hash,
+        confirm_expires_at: iso(now + 48 * 3_600_000),
+        unsubscribe_token_hash: params.p_unsubscribe_hash,
+        confirmation_sent_at: iso(now),
+        confirmed_at: null,
+        unsubscribed_at: null,
+        updated_at: iso(now),
+      };
+      if (current) Object.assign(current, values);
+      else rows.push({ id: randomUUID(), email, created_at: iso(now), ...values });
+      return { data: 'send', error: null };
+    }
+    if (fn === 'newsletter_confirm') {
+      const row = rows.find(
+        (r) => r.confirm_token_hash === params.p_confirm_hash && r.status === 'pending' && Date.parse(text(r.confirm_expires_at)) > now,
+      );
+      if (!row) return { data: 'invalid', error: null };
+      Object.assign(row, { status: 'confirmed', confirmed_at: iso(now), confirm_token_hash: null, confirm_expires_at: null });
+      return { data: 'ok', error: null };
+    }
+    if (fn === 'newsletter_unsubscribe') {
+      const row = rows.find((r) => r.unsubscribe_token_hash === params.p_unsubscribe_hash);
+      if (!row) return { data: 'invalid', error: null };
+      if (row.status !== 'unsubscribed') {
+        Object.assign(row, { status: 'unsubscribed', unsubscribed_at: iso(now), confirm_token_hash: null, confirm_expires_at: null });
+      }
+      return { data: 'ok', error: null };
+    }
+    throw new Error(`Fonction inconnue : private.${fn}`);
+  }
+
   /** private.admin_users, admin_content_counts, translation_gaps (0009). */
   private adminRpc(query: RecordedQuery): FakeResult {
     const params = (query.payload ?? {}) as Record<string, unknown>;
@@ -404,6 +463,7 @@ export class MemoryDb {
       }
       return { data: out, error: null };
     }
+    if (query.table.startsWith('newsletter_')) return this.newsletterRpc(query.table, params);
     throw new Error(`Fonction inconnue : private.${query.table}`);
   }
 

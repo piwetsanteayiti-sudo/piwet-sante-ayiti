@@ -27,6 +27,7 @@
     "media": "Médias",
     "translations": "Traductions manquantes",
     "messages": "Messages",
+    "newsletter": "Infolettre",
     "users": "Utilisateurs",
     "audit": "Journal d’audit",
     "settings": "Paramètres",
@@ -497,6 +498,32 @@
       "notes": "Visibles seulement dans l’administration ({{max}} caractères au plus).",
       "active": "Un compte désactivé ne peut plus se connecter ; il reste dans le journal.",
       "phones": "Un numéro par ligne, {{max}} au plus (ex. +509 33 84 6346)."
+    },
+    "newsletter": {
+      "intro": "Abonnés à l’infolettre. Une inscription n’est confirmée qu’après le clic sur le lien reçu par e-mail. Les désabonnés sont supprimés 30 jours après leur désabonnement, les inscriptions non confirmées après 7 jours.",
+      "countsLabel": "Abonnés par statut",
+      "status": {
+        "pending": "En attente de confirmation",
+        "confirmed": "Confirmé",
+        "unsubscribed": "Désabonné"
+      },
+      "search": "Rechercher une adresse",
+      "empty": "Aucun abonné.",
+      "subscribedAt": "Inscrit le",
+      "confirmedAt": "Confirmé le",
+      "actions": "Actions",
+      "export": "Exporter les abonnés confirmés (CSV)",
+      "exportHint": "Fichier à charger dans l’outil d’envoi de l’infolettre ; l’export est inscrit au journal d’audit. Ne le conservez pas plus longtemps que nécessaire.",
+      "exported": "Export téléchargé.",
+      "unsubscribe": "Désabonner",
+      "delete": "Supprimer",
+      "unsubscribeConfirm": "Désabonner {{email}} ?",
+      "deleteConfirm": "Supprimer définitivement {{email}} ? À réserver aux demandes de la personne concernée.",
+      "unsubscribeYes": "Oui, désabonner",
+      "deleteYes": "Oui, supprimer",
+      "cancel": "Annuler",
+      "unsubscribed": "Abonné désabonné.",
+      "deleted": "Abonné supprimé."
     }
   }
 }

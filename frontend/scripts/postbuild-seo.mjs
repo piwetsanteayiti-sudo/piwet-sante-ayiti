@@ -5,7 +5,8 @@
  *   1. supprime les fiches de réserve pré-rendues (« -reserve ») ;
  *   2. écrit sitemap.xml : les pages publiques réellement pré-rendues, avec
  *      leurs équivalents dans les autres langues (hreflang) ;
- *   3. écrit robots.txt : /admin et les résultats de recherche exclus,
+ *   3. écrit robots.txt : /admin, les résultats de recherche et les pages
+ *      des liens de l'infolettre exclus,
  *      adresse du sitemap.
  * Les adresses absolues viennent de VITE_SITE_URL (adresse publique du site,
  * en https en production). Aucune donnée n'est lue ailleurs que dans le build.
@@ -16,8 +17,8 @@ import { fileURLToPath } from 'node:url'
 import { LOCALES } from '../src/config/site.js'
 import { CONTENT_SEGMENTS, PLACEHOLDER_SLUG } from './prerender-paths.mjs'
 
-/** Pages pré-rendues jamais listées dans le sitemap (sans préfixe de langue). */
-const EXCLUDED = new Set(['rechercher'])
+/** Pages pré-rendues jamais listées dans le sitemap : premier segment après la langue. */
+const EXCLUDED = new Set(['rechercher', 'infolettre'])
 
 const xmlEscape = (value) =>
   String(value).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c])
@@ -100,6 +101,7 @@ export function robotsTxt(origin) {
     'User-agent: *',
     'Disallow: /admin',
     ...LOCALES.map((l) => `Disallow: /${l}/rechercher`),
+    ...LOCALES.map((l) => `Disallow: /${l}/infolettre`),
     '',
     `Sitemap: ${origin}/sitemap.xml`,
     '',

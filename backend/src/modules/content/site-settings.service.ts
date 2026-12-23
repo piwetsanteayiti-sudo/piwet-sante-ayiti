@@ -1,4 +1,5 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { SupabaseClient } from '@supabase/supabase-js';
 import type { Locale } from '../../common/locale.js';
 import { SUPABASE_CLIENT } from '../../database/supabase.provider.js';
@@ -14,6 +15,8 @@ export interface SiteSettings {
   email: string;
   phones: string[];
   socialLinks: SocialLink[];
+  /** Infolettre activée (NEWSLETTER_ENABLED, M8) : le site affiche alors le formulaire d'inscription. */
+  newsletterEnabled: boolean;
 }
 
 interface SettingsRow {
@@ -26,7 +29,14 @@ interface SettingsRow {
 /** Paramètres publics du site et réseaux sociaux visibles. */
 @Injectable()
 export class SiteSettingsService {
-  constructor(@Inject(SUPABASE_CLIENT) private readonly supabase: SupabaseClient) {}
+  private readonly newsletterEnabled: boolean;
+
+  constructor(
+    @Inject(SUPABASE_CLIENT) private readonly supabase: SupabaseClient,
+    config: ConfigService,
+  ) {
+    this.newsletterEnabled = config.get<boolean>('NEWSLETTER_ENABLED') === true;
+  }
 
   /**
    * Les paramètres du socle ne sont pas encore localisés : `locale` est
@@ -60,6 +70,7 @@ export class SiteSettingsService {
       email: settings.data.email,
       phones: settings.data.phones,
       socialLinks: (links.data ?? []).filter((l) => l.url.startsWith('https://')),
+      newsletterEnabled: this.newsletterEnabled,
     };
   }
 }

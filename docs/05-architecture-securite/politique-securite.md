@@ -79,7 +79,7 @@ Niveaux :
 | `founder_profile` / `founder_translations` | Public si publié, sinon Interne | Si publié | Tous rôles | Illimitée |
 | `media_assets` (métadonnées) | Interne | Non (les fichiers publics sont servis par Storage) | Éditeur, Administrateur ; Traducteur en lecture | Durée d'usage du fichier ; fichiers privés supprimés 90 jours après archivage |
 | `contact_messages` | **Confidentiel** | **Jamais** | Administrateur (et Éditeur si décidé, § 12) | 24 mois, puis suppression ou anonymisation |
-| `newsletter_subscribers` | **Confidentiel** | **Jamais** | Administrateur | Jusqu'au désabonnement + 30 jours |
+| `newsletter_subscribers` | **Confidentiel** | **Jamais** | Administrateur | Jusqu'au désabonnement + 30 jours ; inscription jamais confirmée : 7 jours après le dernier e-mail de confirmation (purge `private.purge_newsletter_subscribers`, M8) |
 | `admin_profiles` | **Confidentiel** | **Jamais** | Administrateur ; chaque utilisateur lit sa propre ligne | Durée du compte (désactivé, jamais supprimé s'il a agi) |
 | `audit_logs` | **Confidentiel** | **Jamais** | Administrateur, lecture seule | 12 mois |
 
@@ -158,8 +158,8 @@ Actions inscrites depuis M1 (contenus institutionnels) : `<ressource>.create`, `
 |---|---|
 | Validation | `ValidationPipe` global : `whitelist: true`, `forbidNonWhitelisted: true`, `transform: true`. Un champ inconnu → **400** [M05]. |
 | DTO | **Un DTO pour chaque route**, y compris les paramètres de chemin et de requête (slug par regex, `locale` en enum, `year` entier borné, `q` ≤ 100 caractères). DTO de création, de mise à jour et de changement de statut distincts. |
-| Guards | Guard JWT **global**. `@Public()` n'est autorisé que sur : les `GET` publics du § 16.1, `POST /contact` et `POST /newsletter/subscriptions`. `RolesGuard` + `@Roles(...)` sur chaque route admin. |
-| Rate limiting | Limite globale (`THROTTLE_TTL` / `THROTTLE_LIMIT`, aujourd'hui 100 req/min/IP). Limites renforcées : `POST /contact` 5/min, `POST /newsletter/subscriptions` 5/min, `GET /search` 30/min. Dépassement → **429** [M10]. |
+| Guards | Guard JWT **global**. `@Public()` n'est autorisé que sur : les `GET` publics du § 16.1, `GET /health`, `POST /contact`, `POST /newsletter/subscriptions`, `POST /newsletter/confirmations` et `POST /newsletter/unsubscriptions` (M8, décision du 22/12/2026 : jeton dans le corps, jamais dans l'URL). `RolesGuard` + `@Roles(...)` sur chaque route admin. |
+| Rate limiting | Limite globale (`THROTTLE_TTL` / `THROTTLE_LIMIT`, aujourd'hui 100 req/min/IP). Limites renforcées : `POST /contact` 5/min, `POST /newsletter/subscriptions` 5/min, `POST /newsletter/confirmations` et `POST /newsletter/unsubscriptions` 10/min, `GET /search` 30/min. Dépassement → **429** [M10]. |
 | Anti-robot | Honeypot sur contact et newsletter ; captcha activable si le spam persiste ; double confirmation pour l'infolettre. |
 | CORS | Origines lues dans `CORS_ORIGINS` (production et préproduction uniquement en production). `credentials: false` tant que l'authentification se fait par en-tête Bearer. |
 | En-têtes | **helmet** : CSP stricte, HSTS, `X-Content-Type-Options: nosniff`, `frame-ancestors 'none'`, suppression de `X-Powered-By`. |

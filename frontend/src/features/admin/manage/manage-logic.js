@@ -67,6 +67,15 @@ export function readMessageParams(searchParams) {
   return { page: readPage(searchParams), status: CONTACT_STATUSES.includes(status) ? status : '' }
 }
 
+/** Statuts d'un abonné à l'infolettre (CHECK de 0013, M8). */
+export const SUBSCRIBER_STATUSES = ['pending', 'confirmed', 'unsubscribed']
+
+export function readNewsletterParams(searchParams) {
+  const status = searchParams.get('status')
+  const q = (searchParams.get('q') ?? '').trim().slice(0, 100)
+  return { page: readPage(searchParams), status: SUBSCRIBER_STATUSES.includes(status) ? status : '', q }
+}
+
 export function readUserParams(searchParams) {
   const q = (searchParams.get('q') ?? '').trim().slice(0, 100)
   return { page: readPage(searchParams), q }

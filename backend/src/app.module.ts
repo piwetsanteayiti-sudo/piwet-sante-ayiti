@@ -18,6 +18,7 @@ import { ExpertiseModule } from './modules/expertise/expertise.module.js';
 import { FounderModule } from './modules/founder/founder.module.js';
 import { MediaModule } from './modules/media/media.module.js';
 import { NewsModule } from './modules/news/news.module.js';
+import { NewsletterModule } from './modules/newsletter/newsletter.module.js';
 import { PartnershipsModule } from './modules/partnerships/partnerships.module.js';
 import { PublicationsModule } from './modules/publications/publications.module.js';
 import { SearchModule } from './modules/search/search.module.js';
@@ -54,6 +55,7 @@ import { ServicesModule } from './modules/services/services.module.js';
     NewsModule,
     PartnershipsModule,
     ContactModule,
+    NewsletterModule,
     SearchModule,
     AdminModule,
   ],

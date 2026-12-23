@@ -35,6 +35,9 @@ export const PAGES = [
  */
 export const SEARCH_PAGE_PATH = 'rechercher'
 
+/** Pages des liens de l'e-mail de l'infolettre (M8), hors menu et hors sitemap. */
+export const NEWSLETTER_PAGE_PATHS = ['infolettre/confirmation', 'infolettre/desabonnement']
+
 /** Chemin localisé : localizedPath('fr', 'a-propos') → '/fr/a-propos'. */
 export function localizedPath(locale, path = '') {
   return path ? `/${locale}/${path}` : `/${locale}`

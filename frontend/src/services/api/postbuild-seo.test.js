@@ -29,6 +29,7 @@ describe('fin de build : sitemap et robots (M9)', () => {
     await page('ht', 'services')
     await page('fr', 'expertise', 'sante-publique')
     await page('fr', 'rechercher')
+    await page('fr', 'infolettre', 'confirmation')
     await page('fr', 'publications', '-reserve')
     await writeFile(join(dir, 'fr', 'publications', '-reserve.data'), '[]')
     await mkdir(join(dir, 'assets'), { recursive: true })
@@ -48,10 +49,11 @@ describe('fin de build : sitemap et robots (M9)', () => {
     expect(xml).not.toContain('hreflang="es" href="https://piwet.org/es/services"')
   })
 
-  it('robots : administration et recherche exclues, adresse du sitemap', () => {
+  it('robots : administration, recherche et liens de l’infolettre exclus, adresse du sitemap', () => {
     const txt = robotsTxt('https://piwet.org')
     expect(txt).toContain('User-agent: *\nDisallow: /admin\n')
     expect(txt).toContain('Disallow: /ht/rechercher\nDisallow: /fr/rechercher\nDisallow: /es/rechercher\nDisallow: /en/rechercher')
+    expect(txt).toContain('Disallow: /ht/infolettre\nDisallow: /fr/infolettre\nDisallow: /es/infolettre\nDisallow: /en/infolettre')
     expect(txt.trim().endsWith('Sitemap: https://piwet.org/sitemap.xml')).toBe(true)
   })
 })
