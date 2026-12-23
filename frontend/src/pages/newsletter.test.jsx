@@ -29,10 +29,13 @@ beforeEach(() => {
 })
 
 describe('Formulaire d’inscription du pied de page (M8)', () => {
-  it('infolettre désactivée : « bientôt disponible », aucun formulaire', () => {
-    renderAt('/fr', <NewsletterTeaser enabled={false} locale="fr" />)
+  it('infolettre désactivée : aspect de la maquette, commandes désactivées, aucun formulaire', () => {
+    const { container } = renderAt('/fr', <NewsletterTeaser enabled={false} locale="fr" />)
     expect(screen.getByText('Inscription bientôt disponible')).toBeTruthy()
-    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(screen.getByRole('textbox', { name: 'Votre adresse e-mail' }).disabled).toBe(true)
+    expect(screen.getByRole('button', { name: 'S’inscrire' }).disabled).toBe(true)
+    expect(container.querySelector('form')).toBeNull()
+    expect(container.querySelector('input[name]')).toBeNull()
   })
 
   it('contrôle la saisie avant envoi : adresse et consentement obligatoires', async () => {

@@ -63,17 +63,20 @@ export function NewsletterForm({ locale }) {
   }
 
   const describe = (field) => (errors[field] ? `${id}-${field}-error` : undefined)
+  // Maquette p. 9 : champ et bouton accolés, sans libellé visible. Le libellé
+  // reste dans le code (lecteurs d'écran) et le texte d'aide sert d'exemple.
   return (
     <form className="newsletter-form" onSubmit={onSubmit} noValidate>
+      <label htmlFor={`${id}-email`} className="visually-hidden">
+        <T k="newsletter.emailLabel" />
+      </label>
       <div className="newsletter-form__row">
-        <label htmlFor={`${id}-email`} className="newsletter-form__label">
-          <T k="newsletter.emailLabel" />
-        </label>
         <input
           id={`${id}-email`}
           type="email"
           name="email"
           autoComplete="email"
+          placeholder={t('newsletter.emailLabel')}
           maxLength={EMAIL_MAX}
           value={email}
           onChange={(e) => setEmail(e.target.value)}

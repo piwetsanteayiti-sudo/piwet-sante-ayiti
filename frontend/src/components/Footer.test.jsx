@@ -3,14 +3,13 @@ import { renderAt } from '../test/render.jsx'
 import { Footer } from './Footer.jsx'
 import { usefulLinks } from './navigation.js'
 
-describe('Footer (§ 4.4, maquette, décisions du 22/12/2026)', () => {
-  it('affiche les quatre blocs : institution, liens utiles, nos coordonnées, infolettre', () => {
+describe('Footer (§ 4.4, maquette p. 9, décision du 23/12/2026)', () => {
+  it('affiche les quatre blocs de la maquette : institution, liens utiles, contactez-nous, infolettre', () => {
     renderAt('/fr', <Footer locale="fr" navigation={null} settings={null} />)
-    for (const name of ['PIWÈT SANTE AYITI', 'Liens utiles', 'Nos coordonnées', 'Restez informé(e)']) {
+    for (const name of ['PIWÈT SANTE AYITI', 'Liens utiles', 'Contactez-nous', 'Restez informé(e)']) {
       expect(screen.getByRole('heading', { level: 2, name })).toBeTruthy()
     }
-    // Plus de doublon « Contactez-nous », plus de bloc Fondateur.
-    expect(screen.queryByRole('heading', { name: 'Contactez-nous' })).toBeNull()
+    expect(screen.queryByRole('heading', { name: 'Nos coordonnées' })).toBeNull()
     expect(screen.queryByRole('heading', { name: 'Fondateur' })).toBeNull()
   })
 
@@ -23,7 +22,7 @@ describe('Footer (§ 4.4, maquette, décisions du 22/12/2026)', () => {
     expect(screen.getByRole('link', { name: '+1 (912) 915 1830' }).getAttribute('href')).toBe('tel:+19129151830')
   })
 
-  it('liste les 10 liens utiles dans l’ordre demandé, fondateur compris', () => {
+  it('liste les 8 liens utiles de la maquette, dans son ordre (2 colonnes de 4)', () => {
     renderAt('/fr', <Footer locale="fr" navigation={null} settings={null} />)
     const section = screen.getByRole('heading', { name: 'Liens utiles' }).closest('section')
     expect(within(section).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
@@ -31,41 +30,44 @@ describe('Footer (§ 4.4, maquette, décisions du 22/12/2026)', () => {
       '/fr/a-propos',
       '/fr/expertise',
       '/fr/services',
-      '/fr/recherche',
       '/fr/publications',
       '/fr/partenariats',
       '/fr/actualites',
       '/fr/contact',
-      '/fr/fondateur',
     ])
+    expect(within(section).getByRole('link', { name: 'Contactez-nous' }).getAttribute('href')).toBe('/fr/contact')
   })
 
-  it('une page ajoutée au menu par l’administration suit les liens prévus', () => {
+  it('ne garde que les liens prévus : les autres pages du menu restent dans le menu et le plan du site', () => {
     const pages = usefulLinks([
       { route: '/contact', label: 'Contact', children: [] },
       { route: null, label: 'Groupe', children: [{ route: '/nouvelle-page', label: 'Nouvelle', children: [] }] },
       { route: '/', label: 'Accueil', children: [] },
     ])
-    expect(pages.map((p) => p.route)).toEqual(['/', '/contact', '/nouvelle-page'])
+    expect(pages.map((p) => p.route)).toEqual(['/', '/contact'])
   })
 
-  it('logo PNG blanc, signature traduite et présentation', () => {
+  it('logo couleur (carte blanche), signature traduite et présentation de la maquette', () => {
     renderAt('/es', <Footer locale="es" navigation={null} settings={null} />)
     const footer = screen.getByRole('contentinfo')
     const img = footer.querySelector('.footer-logo img')
-    expect(img.getAttribute('src')).toMatch(/piwet-sante-ayiti-logo-blanc-200.*\.png/)
-    expect(img.getAttribute('srcset')).toMatch(/logo-blanc-400.*\.png 400w/)
+    expect(img.getAttribute('src')).toMatch(/piwet-sante-ayiti-logo-pied-180.*\.webp/)
+    expect(img.getAttribute('srcset')).toMatch(/logo-pied-360.*\.webp 360w/)
     expect(img.getAttribute('alt')).toBe('PIWÈT SANTE AYITI')
     expect(img.closest('a').getAttribute('href')).toBe('/es')
     expect(within(footer).getByText('Por un sistema de salud más eficaz, equitativo y sostenible.')).toBeTruthy()
-    expect(within(footer).getByText(/Organización de consultoría e investigación/)).toBeTruthy()
+    expect(within(footer).getByText(/Organización social y técnica sin fines de lucro/)).toBeTruthy()
   })
 
-  it('infolettre inactive : « bientôt disponible », aucun champ ; active : formulaire', () => {
-    const { unmount } = renderAt('/fr', <Footer locale="fr" navigation={null} settings={null} />)
+  it('infolettre inactive : champ et bouton désactivés, « bientôt disponible », aucun formulaire ; active : formulaire', () => {
+    const { container, unmount } = renderAt('/fr', <Footer locale="fr" navigation={null} settings={null} />)
     const block = screen.getByRole('region', { name: 'Restez informé(e)' })
     expect(within(block).getByText('Inscription bientôt disponible')).toBeTruthy()
-    expect(within(block).queryByRole('textbox')).toBeNull()
+    const field = within(block).getByRole('textbox', { name: 'Votre adresse e-mail' })
+    expect(field.disabled).toBe(true)
+    expect(field.getAttribute('aria-describedby')).toBe(within(block).getByText('Inscription bientôt disponible').id)
+    expect(within(block).getByRole('button', { name: 'S’inscrire' }).disabled).toBe(true)
+    expect(container.querySelector('form')).toBeNull()
     unmount()
 
     renderAt(
@@ -73,7 +75,10 @@ describe('Footer (§ 4.4, maquette, décisions du 22/12/2026)', () => {
       <Footer locale="fr" navigation={null} settings={{ email: null, phones: null, socialLinks: [], newsletterEnabled: true }} />,
     )
     const active = screen.getByRole('region', { name: 'Restez informé(e)' })
-    expect(within(active).getByLabelText('Votre adresse e-mail')).toBeTruthy()
+    const input = within(active).getByLabelText('Votre adresse e-mail')
+    expect(input.disabled).toBe(false)
+    expect(input.getAttribute('placeholder')).toBe('Votre adresse e-mail')
+    expect(input.closest('form')).toBeTruthy()
   })
 
   it('barre basse : copyright de l’année en cours, plan du site (aucun lien légal vers une 404), langues', () => {

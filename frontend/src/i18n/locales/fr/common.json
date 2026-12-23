@@ -36,8 +36,11 @@
     "searchPlaceholder": "Rechercher sur le site…",
     "more": "Plus"
   },
+  "seo": {
+    "defaultDescription": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien."
+  },
   "footer": {
-    "description": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien.",
+    "description": "Organisation sociale et technique à but non lucratif, spécialisée en conseil, recherche, formation et innovation pour le renforcement du système de santé haïtien.",
     "usefulLinks": "Liens utiles",
     "founderLink": "Découvrir le profil du fondateur",
     "email": "E-mail",

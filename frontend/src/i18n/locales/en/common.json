@@ -36,8 +36,11 @@
     "searchPlaceholder": "Search the site…",
     "more": "More"
   },
+  "seo": {
+    "defaultDescription": "A consulting and research organization dedicated to strengthening the Haitian health system."
+  },
   "footer": {
-    "description": "A consulting and research organization dedicated to strengthening the Haitian health system.",
+    "description": "A non-profit social and technical organization specializing in consulting, research, training and innovation to strengthen the Haitian health system.",
     "usefulLinks": "Useful links",
     "founderLink": "Discover the founder's profile",
     "email": "Email",
