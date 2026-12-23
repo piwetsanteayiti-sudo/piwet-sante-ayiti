@@ -153,6 +153,15 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     expect(search.getAttribute('maxLength')).toBe('100')
   })
 
+  it('pagination affichée même sur une seule page (maquette), précédent et suivant inactifs', async () => {
+    fetchPublications.mockResolvedValue(page(ITEMS))
+    renderCatalog('/fr/publications')
+    const nav = await screen.findByRole('navigation', { name: 'Pagination des publications' })
+    expect(within(nav).getByRole('link', { name: 'Page 1' }).getAttribute('aria-current')).toBe('page')
+    expect(within(nav).queryByRole('link', { name: '‹ Précédent' })).toBeNull()
+    expect(within(nav).queryByRole('link', { name: 'Suivant ›' })).toBeNull()
+  })
+
   it('pagination : page courante signalée, précédent et suivant', async () => {
     fetchPublications.mockResolvedValue(page(ITEMS, { page: 2, total: 14, totalPages: 3 }))
     renderCatalog('/fr/publications?year=2025&page=2')
@@ -163,15 +172,21 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     expect(within(nav).getByRole('link', { name: 'Suivant ›' }).getAttribute('href')).toBe('/fr/publications?year=2025&page=3')
   })
 
-  it('sans publication : état vide seul ; avec filtres sans résultat : message dédié', async () => {
+  it('sans publication : filtres à zéro et recherche (maquette), état vide ; avec filtres sans résultat : message dédié', async () => {
     const none = { ...page([]), facets: { categories: [], years: [], total: 0 } }
     fetchPublications.mockResolvedValueOnce(none)
     const { unmount } = renderCatalog('/fr/publications')
     expect(await screen.findByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: 'Pagination des publications' })).toBeNull()
-    // Ni filtres à zéro, ni recherche, ni compteur quand rien n'est publié.
-    expect(screen.queryByRole('complementary')).toBeNull()
-    expect(screen.queryByRole('searchbox')).toBeNull()
+    // Filtres affichés avec des compteurs à zéro, recherche disponible, aucun compteur de résultats.
+    const filters = screen.getByRole('complementary', { name: 'Filtrer les publications' })
+    const categories = within(within(filters).getByRole('list', { name: 'Catégorie' }))
+    expect(categories.getAllByRole('link')).toHaveLength(6)
+    expect(categories.getByRole('link', { name: /Toutes les publications/ }).textContent).toContain('(0)')
+    expect(categories.getByRole('link', { name: /Article scientifique/ }).textContent).toContain('(0)')
+    const years = within(within(filters).getByRole('list', { name: 'Année de publication' }))
+    expect(years.getAllByRole('link').map((l) => l.textContent)).toEqual(['Toutes(0)'])
+    expect(screen.getByRole('searchbox')).toBeTruthy()
     expect(screen.queryByText(/publication\(s\) affichée\(s\)/)).toBeNull()
     unmount()
 

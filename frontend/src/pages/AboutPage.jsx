@@ -92,7 +92,7 @@ function AboutContent({ about, locale }) {
           <div className="container">
             <ol className="card-grid card-grid--3">
               {pillars.map((pillar, index) => (
-                <li key={pillar.slug} id={`apropos-${pillar.slug}`} className="card" lang={contentLang(pillar, locale)}>
+                <li key={pillar.slug} id={`apropos-${pillar.slug}`} className="card pillar" lang={contentLang(pillar, locale)}>
                   <span className="pillar__number" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
@@ -107,7 +107,7 @@ function AboutContent({ about, locale }) {
       )}
 
       {about.values.length > 0 && (
-        <section className="section section--tinted" aria-labelledby="about-values-title">
+        <section className="section" aria-labelledby="about-values-title">
           <div className="container">
             <h2 id="about-values-title">
               <T k="about.valuesTitle" />
