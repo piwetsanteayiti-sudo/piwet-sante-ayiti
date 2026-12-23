@@ -15,6 +15,11 @@
     "publicationDetail": "Publication",
     "newsDetail": "Actualité"
   },
+  "navGroups": {
+    "about": "À propos",
+    "researchPublications": "Recherche et publications",
+    "partnershipsContact": "Partenariats et contact"
+  },
   "header": {
     "skipToContent": "Aller au contenu principal",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
@@ -26,7 +31,10 @@
     "languageSwitcher": "Choisir la langue",
     "search": "Rechercher sur le site",
     "searchClose": "Fermer la recherche",
-    "social": "Réseaux sociaux"
+    "social": "Réseaux sociaux",
+    "signature": "Pour un système de santé plus efficace, équitable et durable.",
+    "searchPlaceholder": "Rechercher sur le site…",
+    "more": "Plus"
   },
   "footer": {
     "description": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien.",

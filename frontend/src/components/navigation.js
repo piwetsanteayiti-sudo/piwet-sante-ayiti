@@ -16,12 +16,38 @@ export function normalizePath(pathname) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 }
 
+/**
+ * Structure du menu statique : 7 rubriques de la maquette, dont 3 regroupements
+ * (même arbre que la migration 0014 ; routes séparées, § 4.2).
+ */
+const STATIC_MENU = [
+  'home',
+  { group: 'about', children: ['about', 'founder'] },
+  'expertise',
+  'services',
+  { group: 'researchPublications', children: ['research', 'publications'] },
+  { group: 'partnershipsContact', children: ['partnerships', 'contact'] },
+  'news',
+]
+
+function staticEntry(t, key) {
+  const page = PAGES.find((p) => p.key === key)
+  const { res, usedLng } = translateWithDetails(t, `nav.${key}`)
+  return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
+}
+
 /** Menu statique (HTML pré-rendu, API indisponible) : pages du § 4.1. */
 export function staticNavigation(t) {
-  return PAGES.map((page) => {
-    const { res, usedLng } = translateWithDetails(t, `nav.${page.key}`)
-    return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
+  return STATIC_MENU.map((entry) => {
+    if (typeof entry === 'string') return staticEntry(t, entry)
+    const { res, usedLng } = translateWithDetails(t, `navGroups.${entry.group}`)
+    return { route: null, label: res, locale: usedLng, children: entry.children.map((key) => staticEntry(t, key)) }
   })
+}
+
+/** Toutes les pages du menu, regroupements dépliés (pied de page, menu « Plus »). */
+export function flattenNavigation(items) {
+  return items.flatMap((item) => [...(item.route ? [item] : []), ...flattenNavigation(item.children ?? [])])
 }
 
 /** Route de l'API (« /a-propos ») → chemin localisé (« /fr/a-propos »). */

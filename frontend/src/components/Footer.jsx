@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { DEFAULT_CONTACT, localizedPath, telHref } from '../config/site.js'
 import { LanguageSwitcher } from './LanguageSwitcher.jsx'
-import { navigationHref, staticNavigation } from './navigation.js'
+import { flattenNavigation, navigationHref, staticNavigation } from './navigation.js'
 import { SocialLinks } from './SocialLinks.jsx'
 import { T } from '../i18n/T.jsx'
 import logo200 from '../assets/piwet-sante-ayiti-logo-blanc-200.png'
@@ -58,17 +58,15 @@ export function Footer({ locale, navigation, settings }) {
         <section aria-labelledby="footer-links">
           <h2 id="footer-links"><T k="footer.usefulLinks" /></h2>
           <ul className="footer-links">
-            {items
-              .filter((item) => item.route)
-              .map((item) => (
-                <li key={item.route}>
-                  <Link to={navigationHref(locale, item.route)}>
-                    <span lang={item.locale && item.locale !== locale ? item.locale : undefined}>
-                      {item.label}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+            {flattenNavigation(items).map((item) => (
+              <li key={item.route}>
+                <Link to={navigationHref(locale, item.route)}>
+                  <span lang={item.locale && item.locale !== locale ? item.locale : undefined}>
+                    {item.label}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </section>
 

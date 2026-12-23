@@ -15,6 +15,11 @@
     "publicationDetail": "Publication",
     "newsDetail": "News item"
   },
+  "navGroups": {
+    "about": "About",
+    "researchPublications": "Research and publications",
+    "partnershipsContact": "Partnerships and contact"
+  },
   "header": {
     "skipToContent": "Skip to main content",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
@@ -26,7 +31,10 @@
     "languageSwitcher": "Choose language",
     "search": "Search the site",
     "searchClose": "Close search",
-    "social": "Social media"
+    "social": "Social media",
+    "signature": "For a more effective, equitable and sustainable health system.",
+    "searchPlaceholder": "Search the site…",
+    "more": "More"
   },
   "footer": {
     "description": "A consulting and research organization dedicated to strengthening the Haitian health system.",

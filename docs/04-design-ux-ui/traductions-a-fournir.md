@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (273 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (279 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 273 | 0 |
-| Español (ES) | 273 | 0 |
-| English (EN) | 273 | 0 |
+| Kreyòl (HT) | 279 | 0 |
+| Español (ES) | 279 | 0 |
+| English (EN) | 279 | 0 |
 
 ## Textes
 
@@ -120,8 +120,11 @@ Référence : français (273 textes). Les cellules **à fournir** sont affichée
 | `header.mainNav` | Navigation principale | Navigasyon prensipal | Navegación principal | Main navigation |
 | `header.menuClose` | Fermer le menu | Fèmen meni an | Cerrar el menú | Close menu |
 | `header.menuOpen` | Ouvrir le menu | Louvri meni an | Abrir el menú | Open menu |
+| `header.more` | Plus | Plis | Más | More |
 | `header.search` | Rechercher sur le site | Chèche sou sit la | Buscar en el sitio | Search the site |
 | `header.searchClose` | Fermer la recherche | Fèmen rechèch la | Cerrar la búsqueda | Close search |
+| `header.searchPlaceholder` | Rechercher sur le site… | Chèche sou sit la… | Buscar en el sitio… | Search the site… |
+| `header.signature` | Pour un système de santé plus efficace, équitable et durable. | Pou yon sistèm sante pi efikas, ekitab ak dirab. | Por un sistema de salud más eficaz, equitativo y sostenible. | For a more effective, equitable and sustainable health system. |
 | `header.skipToContent` | Aller au contenu principal | Ale dirèkteman nan kontni prensipal la | Ir al contenido principal | Skip to main content |
 | `header.social` | Réseaux sociaux | Rezo sosyal | Redes sociales | Social media |
 | `home.expertise.empty` | Les domaines d'expertise seront présentés ici prochainement. | Byento, n ap prezante domèn ekspètiz yo isit la. | Las áreas de especialización se presentarán aquí próximamente. | Our areas of expertise will be presented here soon. |
@@ -166,6 +169,9 @@ Référence : français (273 textes). Les cellules **à fournir** sont affichée
 | `nav.research` | Recherche | Rechèch | Investigación | Research |
 | `nav.serviceDetail` | Service | Sèvis | Servicio | Service |
 | `nav.services` | Nos services | Sèvis nou yo | Nuestros servicios | Our services |
+| `navGroups.about` | À propos | Konsènan nou | Nosotros | About |
+| `navGroups.partnershipsContact` | Partenariats et contact | Patenarya ak kontak | Alianzas y contacto | Partnerships and contact |
+| `navGroups.researchPublications` | Recherche et publications | Rechèch ak piblikasyon | Investigación y publicaciones | Research and publications |
 | `news.backToList` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
 | `news.count` | {{shown}} actualité(s) affichée(s) sur {{total}} | {{shown}} nouvèl afiche sou {{total}} | {{shown}} noticia(s) mostrada(s) de {{total}} | {{shown}} of {{total}} news item(s) shown |
 | `news.empty` | Aucune actualité n'est disponible pour le moment. | Pa gen okenn nouvèl ki disponib pou kounye a. | No hay noticias disponibles por el momento. | No news is available at the moment. |

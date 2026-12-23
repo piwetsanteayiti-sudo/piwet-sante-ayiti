@@ -15,6 +15,11 @@
     "publicationDetail": "Piblikasyon",
     "newsDetail": "Nouvèl"
   },
+  "navGroups": {
+    "about": "Konsènan nou",
+    "researchPublications": "Rechèch ak piblikasyon",
+    "partnershipsContact": "Patenarya ak kontak"
+  },
   "header": {
     "skipToContent": "Ale dirèkteman nan kontni prensipal la",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
@@ -26,7 +31,10 @@
     "languageSwitcher": "Chwazi lang",
     "search": "Chèche sou sit la",
     "searchClose": "Fèmen rechèch la",
-    "social": "Rezo sosyal"
+    "social": "Rezo sosyal",
+    "signature": "Pou yon sistèm sante pi efikas, ekitab ak dirab.",
+    "searchPlaceholder": "Chèche sou sit la…",
+    "more": "Plis"
   },
   "footer": {
     "description": "Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an.",
