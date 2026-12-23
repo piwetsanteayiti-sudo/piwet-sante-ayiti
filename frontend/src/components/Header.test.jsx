@@ -157,6 +157,8 @@ describe('Header', () => {
 
     await user.keyboard('{Escape}')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    // Le focus revient sur le bouton du menu (étape 6, navigation clavier)
+    expect(document.activeElement).toBe(toggle)
   })
 
   it('referme le menu mobile au changement de page', async () => {

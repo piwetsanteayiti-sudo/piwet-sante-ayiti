@@ -18,7 +18,7 @@
 - **Important** : structure ou composant différent de la maquette sur une page.
 - **Mineur** : finition (espacement, libellé, détail d'état).
 
-Rien n'est corrigé à cette étape.
+Rien n'est corrigé à cette étape. Le suivi des corrections des étapes 1 à 6 est au § 11.
 
 ---
 
@@ -55,7 +55,7 @@ Rien n'est corrigé à cette étape.
 | F2 | Barre basse : © · Mentions légales · Politique de confidentialité · Plan du site · HT FR ES EN | © et langues ; **aucun lien légal** | Important |
 | F3 | Pas de doublon | Lien « Contact » dans « Liens utiles » et titre « Contactez-nous » : à clarifier (consigne de l'étape 3) | Mineur |
 | F4 | Liens utiles alignés | Libellés sur 2 lignes (« Domaines d'expertise ») à 1024–1440 px ; grille irrégulière | Mineur |
-| F5 | E-mail et téléphones cliquables, avec icônes | Texte simple, sans `mailto:` ni `tel:` dans le pied de page (liens présents sur la page Contact) | Important |
+| F5 | E-mail et téléphones cliquables, avec icônes | ~~Texte simple, sans `mailto:` ni `tel:` dans le pied de page~~ **Constat erroné** : les liens `mailto:` et `tel:` existaient déjà dans le pied de page ; seules les icônes manquaient (voir § 11). | ~~Important~~ Mineur |
 | F6 | Téléphones `+509 3384-6346` et `+509 912 915-1830` (maquette) | `+(509) 33 84 6346` et `+1 (912) 915 1830` (format confirmé le 21/12/2026). **La maquette attribue l'indicatif +509 au second numéro** : à valider (consigne de l'étape 3). | Important (signalé, non modifié) |
 | F7 | Réseaux sociaux (5 icônes) | Aucun réseau affiché (aucune URL officielle en base) : comportement correct | Conforme |
 | F8 | Signature créole sur toutes les langues | Signature en créole sur toutes les langues (`lang="ht"` hors créole) : à confirmer à l'étape 3 | — |
@@ -132,3 +132,70 @@ Rien n'est corrigé à cette étape.
 **Non vérifiable dans l'état actuel**
 - Cartes de publications et filtres du catalogue : aucune publication publiée, et aucune donnée fictive ne doit être chargée. Je propose un jeu d'essai local (`DEMO_SEED_FILE`, jamais commité) pour les captures de l'étape 5.
 - Écrans d'administration : hors périmètre des captures publiques.
+
+---
+
+## 11. Suivi des corrections (étapes 1 à 6, mis à jour le 22/12/2026)
+
+Les commits de la branche `feature/ux-ui-v2` sont les suivants :
+
+| Commit | Étape | Contenu |
+|---|---|---|
+| `d675305` | 1 et 1b | Jetons de conception et alignement sur le Guide UI |
+| `20b371c` | 2 | En-tête en deux bandes et menu regroupé |
+| `8a61f36` | 3 | Pied de page en quatre blocs et plan du site |
+| `b25f458` | 4 | Icônes Health Icons des domaines d'expertise |
+| `21354bd` | 5 | Hero, bandeau de page et mises en page de la maquette |
+
+Les captures « après » se trouvent dans `apres/<page>--<largeur>.png`. Ce sont les mêmes 16 pages à 5 largeurs, prises sur la même démo, sans jeu d'essai. Le tableau avant/après et les contrôles de l'étape 6 sont dans `avant-apres.md`.
+
+### Écarts Bloquant et Important
+
+| # | Statut | Correction |
+|---|---|---|
+| T1 | **Corrigé** (1) | Poppins et Inter hébergées avec le site (@fontsource), sans CDN. |
+| T2 | **Corrigé** (1) | Rose action `#C8246E`. `--color-pink-strong` est supprimé. |
+| T3 | **Corrigé** (1) | Jeton `--color-pink-text` `#A3195B` pour les libellés et les numéros. |
+| T4 | **Corrigé** (1) | `tokens.css` complet (ombres, rayons, focus) ; valeurs codées en dur remplacées. |
+| H1 | **Corrigé** (2) | Deux bandes : bande blanche (logo, signature, langues, recherche, contact) et bande verte du menu. |
+| H2 | **Corrigé** (2) | Menu sur une ligne de 1024 à 1440 px. Entre 1024 et 1279 px, les dernières rubriques passent dans « Plus ▾ ». |
+| H3 | **Corrigé** (2) | 7 entrées regroupées (migration `0014_menu_regroupe.sql`). Les routes restent séparées (§ 4.2). |
+| H5 | **Corrigé** (2) | Champ « Rechercher sur le site… » visible sur ordinateur. |
+| H6 | **Corrigé** (2) | Sous-menus accessibles au clavier (bouton, `aria-expanded`, Échap). |
+| H7 | **Corrigé** (2) | Mobile : loupe et menu dans la barre ; langues et contact dans le menu. |
+| F1 | **Corrigé** (3) | 4ᵉ bloc : Infolettre (décision). |
+| F2 | **Corrigé en partie** (3) | Lien « Plan du site » et page `/plan-du-site`. Les mentions légales et la politique de confidentialité attendent leurs textes validés (décision). |
+| F6 | **Signalé, non modifié** | Indicatif du second téléphone, à valider par l'institution. |
+| A1 | **Corrigé** (5) | Hero vert clair en deux colonnes, avec le symbole du logo officiel recadré. |
+| A2 | **Corrigé** (5) | Titre « Nos services » visible, pictogrammes roses sur rose clair. |
+| A3 | **Corrigé** (4, 5) | Icône blanche sur pavé vert, chevron ›, fond blanc. |
+| A4 | **Corrigé** (5) | Publications récentes et carte partenariats côte à côte (2/3 et 1/3). |
+| A7 | **Corrigé** (3) | Infolettre dans le pied de page, bouton rose action. |
+| P1, D1, R1, C2 | **Corrigé** (5) | Bandeau vert foncé commun (`PageBanner`) : fil d'Ariane, H1, chapeau, croix et arc décoratifs. |
+| D2 | **Corrigé** (4, 5) | Pavé vert et bouton rose « En savoir plus › ». Les numéros restent en rose texte, car un rose clair serait illisible sur blanc. |
+| D3 | **Corrigé** (4) | Health Icons pleines (CC0), voir `identite-visuelle/LICENCES-ICONES.md`. |
+| R2 | **Vérifié, conforme** | Avec un jeu d'essai local (`DEMO_SEED_FILE`, titres « [ESSAI] », jamais commité), les filtres, les compteurs calculés en base, la recherche et les cartes s'affichent. Quand le catalogue est vide, ils restent masqués, comme prévu. |
+| R4 | **Vérifié** | Cartes : badge, titre, date et auteur, « Lire ». « Télécharger (PDF) » n'apparaît que si la publication a un PDF. |
+| C1, C4 | **Corrigé** (5) | `/partenariats` en deux colonnes : types en pavés, carte verte « Collaborons… » avec les axes cochés et le bouton blanc. `/contact` : formulaire et coordonnées. |
+
+### Écarts mineurs
+
+| # | Statut |
+|---|---|
+| T5 | Corrigé (1) : focus rose action `#C8246E`, blanc sur fond vert. |
+| H4 | Inchangé : filet rose sous l'onglet actif et `aria-current` (conforme à la consigne). |
+| H8, H9 | Non traités : menu compact dès moins de 1024 px ; marge latérale de 16 px à 1024 px. |
+| F3 | Corrigé (3) : titre « Nos coordonnées ». |
+| F4 | Corrigé en partie (3) : liens sur deux colonnes ; « Áreas de especialización » (es) passe encore sur deux lignes à 1024 px. |
+| F5 | Constat erroné (voir le tableau du § 3) ; icônes ajoutées (3). |
+| F8 | Corrigé (3) : signature traduite dans chaque langue. |
+| A8, P2, P3, C3 | Non traités : carrousel mobile, teinte des cartes d'À propos, couleur des icônes des valeurs. Pour C3, les pavés sont compacts mais gardent les descriptions de l'API. |
+
+### Conflits du § 9 : décisions prises
+
+1. Bloc Fondateur : décision du 22/12/2026 maintenue (liens seulement).
+2. 4ᵉ bloc du pied de page : Infolettre.
+3. Menu : 7 entrées regroupées, avec « Plus ▾ » entre 1024 et 1279 px.
+4. Surtitre du hero : « Fòmasyon · Rechèch ».
+5. Hero : fond vert clair avec le symbole du logo. Bandeau des pages intérieures : vert foncé du PDF.
+6. Second téléphone : non modifié, à valider.

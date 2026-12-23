@@ -52,6 +52,7 @@ export function Header({ locale, navigation, socialLinks }) {
   const searchId = useId()
   const searchInput = useRef(null)
   const searchToggle = useRef(null)
+  const menuToggle = useRef(null)
   const items = navigation ?? staticNavigation(t)
 
   // Le menu mobile et la recherche se referment à chaque changement de page.
@@ -72,6 +73,7 @@ export function Header({ locale, navigation, socialLinks }) {
         searchToggle.current?.focus()
       } else {
         setMenuOpen(false)
+        menuToggle.current?.focus()
       }
     }
     document.addEventListener('keydown', onKey)
@@ -136,6 +138,7 @@ export function Header({ locale, navigation, socialLinks }) {
 
           <button
             type="button"
+            ref={menuToggle}
             className="header-icon-button menu-toggle"
             aria-expanded={menuOpen}
             aria-controls={menuId}

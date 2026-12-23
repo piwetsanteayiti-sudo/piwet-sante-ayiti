@@ -92,6 +92,16 @@
   box-shadow: var(--shadow-card-hover);
 }
 
+/* Focus clavier : contour rose 3 px sur la carte entière (Guide UI) */
+.card--link:has(a:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.card--link a:focus-visible {
+  outline: none;
+}
+
 .card--link a {
   color: inherit;
   text-decoration: none;

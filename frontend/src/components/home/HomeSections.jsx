@@ -16,7 +16,8 @@ import './home.css'
  * répondu ; sinon (HTML pré-rendu, API indisponible) les mêmes textes de
  * référence depuis les traductions de l'interface.
  * Maquette PDF (refonte UX/UI, étape 5) : fond vert clair, deux colonnes,
- * symbole du logo officiel (recadré, décoratif) dans un disque blanc.
+ * symbole du logo officiel (recadré, décoratif) dans un disque blanc ;
+ * loading="lazy" : l'image, masquée sous 768 px, n'y est pas téléchargée.
  */
 export function HomeHero({ page, locale }) {
   const lang = contentLang(page, locale)
@@ -52,6 +53,7 @@ export function HomeHero({ page, locale }) {
             height="280"
             alt=""
             decoding="async"
+            loading="lazy"
           />
         </div>
       </div>
