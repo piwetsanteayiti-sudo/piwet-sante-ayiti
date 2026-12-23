@@ -6,7 +6,7 @@ Ordre conseillé : **base de données → API → site**. Le site se construit e
 
 ## 1. Base de données (Supabase)
 
-1. Appliquer les migrations de `supabase/migrations/` **dans l'ordre**, de `0001` à la dernière (`0012` au 22/12/2026).
+1. Appliquer les migrations de `supabase/migrations/` **dans l'ordre**, de `0001` à la dernière (`0013` au 22/12/2026).
 2. Exécuter `supabase/policies/rls/99_verifications.sql` : **chaque requête doit renvoyer zéro ligne**.
 3. Créer le premier compte Administrateur : [premier-administrateur.md](../05-architecture-securite/auth-rbac/premier-administrateur.md).
 4. Supabase Auth, sur le projet hébergé :
@@ -16,7 +16,8 @@ Ordre conseillé : **base de données → API → site**. Le site se construit e
    - double authentification TOTP activée.
 5. Planifier les purges, par exemple une fois par mois :
    - `select private.purge_contact_messages();` (messages de plus de 24 mois) ;
-   - `select private.purge_audit_logs();` (journal de plus de 12 mois).
+   - `select private.purge_audit_logs();` (journal de plus de 12 mois) ;
+   - `select private.purge_newsletter_subscribers();` (infolettre : désabonnés depuis plus de 30 jours, inscriptions jamais confirmées depuis plus de 7 jours).
 6. Régler un délai maximal d'exécution sur le rôle utilisé par l'API (par exemple `alter role service_role set statement_timeout = '5s';`), après avoir vérifié qu'il convient aux écrans d'administration.
 
 ## 2. API NestJS (`backend/`)
@@ -33,6 +34,37 @@ Ordre conseillé : **base de données → API → site**. Le site se construit e
   - le cache est vidé à chaque écriture d'administration ;
   - les réponses portent `Cache-Control: public, max-age=60`. Un CDN placé devant l'API peut donc les garder 60 secondes ; ne pas configurer de durée plus longue.
 - **Surveillance** : `GET /api/v1/health` répond `{"status":"ok"}`. Elle sert à la surveillance de disponibilité. L'outil de suivi des erreurs reste à choisir avec l'hébergement (cahier § 18.4).
+
+### Infolettre (M8)
+
+Elle est **désactivée par défaut**. Tant que `NEWSLETTER_ENABLED` vaut `false` :
+- le site affiche « Inscription bientôt disponible » ;
+- les routes publiques de l'infolettre répondent 404 ;
+- aucun e-mail ne peut partir.
+
+L'écran d'administration reste utilisable.
+
+Pour l'activer, une fois la décision de l'institution prise :
+1. **Choisir le fournisseur d'envoi** et créer l'adresse d'expédition (par exemple `infolettre@domaine`). Configurer **SPF, DKIM et DMARC** sur le domaine, sinon les e-mails arrivent en indésirables.
+2. **Renseigner les variables de l'API** :
+   - `NEWSLETTER_ENABLED=true` ;
+   - `SMTP_URL` (secret) : `smtp://utilisateur:motdepasse@hôte:587` avec STARTTLS, ou `smtps://…:465` ;
+   - `MAIL_FROM`, par exemple `PIWÈT SANTE AYITI <infolettre@domaine>` ;
+   - `NEWSLETTER_DAILY_CAP` : 200 par défaut.
+
+   Ces valeurs sont validées au démarrage : l'API refuse de démarrer si l'une est invalide.
+3. **Vérifier `CORS_ORIGINS`** : sa première origine doit être l'adresse publique du site. Les liens de l'e-mail pointent vers `/:langue/infolettre/confirmation` et `/:langue/infolettre/desabonnement`.
+4. **Tester en préproduction** :
+   - inscription ;
+   - réception de l'e-mail, et non en indésirables ;
+   - confirmation ;
+   - désabonnement ;
+   - export CSV depuis `/admin/infolettre`.
+5. **Fournir le lien vers la politique de confidentialité**, à ajouter au texte de consentement (version `v1`).
+
+Pour envoyer une infolettre, l'Administrateur exporte les abonnés confirmés (CSV) et les charge dans l'outil d'envoi choisi par l'institution. Les désabonnements faits dans cet outil sont à reporter dans l'administration, ou inversement, selon l'outil.
+
+En développement, la CLI Supabase fournit un serveur de test Mailpit : `SMTP_URL=smtp://127.0.0.1:54325`, boîte de réception sur http://127.0.0.1:54324.
 
 ## 3. Site React (`frontend/`)
 

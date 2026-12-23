@@ -10,7 +10,7 @@
 | Actualités | Contenus réels | À valider | | |
 | Traductions | Textes HT/FR/ES/EN | En cours : HT, ES et EN proposés par l’équipe de développement (interface, menu, contenus publiés M1-M2, interface des publications M3), à relire par des locuteurs natifs et à valider — voir `docs/04-design-ux-ui/traductions-a-fournir.md` | | 21/12/2026 (proposition) |
 | Réseaux sociaux | URL officielles | À valider | | |
-| Infolettre | Activation, fournisseur, consentement | À valider | | |
+| Infolettre | Activation, fournisseur, consentement | Module M8 livré **désactivé** (`NEWSLETTER_ENABLED=false`) : double confirmation, désabonnement, administration et export CSV. Restent à valider par l'institution : activation, fournisseur SMTP et expéditeur vérifié, texte de consentement (version `v1`), lien vers une politique de confidentialité | Équipe de développement | 22/12/2026 |
 | E-mails automatiques | Notification nouveau message | À valider | | |
 | Hébergement | Frontend, backend, domaine, région | À valider | | |
 | Administration | Qui administre / publie / traduit | À valider | | |

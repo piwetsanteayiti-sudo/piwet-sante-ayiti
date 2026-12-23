@@ -73,3 +73,47 @@ describe('parseCorsOrigins', () => {
     ]);
   });
 });
+
+describe('validateEnv : infolettre (M8)', () => {
+  const smtp = { NEWSLETTER_ENABLED: 'true', SMTP_URL: 'smtp://user:secret@smtp.exemple.org:587', MAIL_FROM: 'PIWÈT SANTE AYITI <infolettre@exemple.org>' };
+
+  it('désactivée par défaut, sans SMTP exigé ; plafond quotidien par défaut 200', () => {
+    const env = validateEnv(valid);
+    expect(env.NEWSLETTER_ENABLED).toBe(false);
+    expect(env.NEWSLETTER_DAILY_CAP).toBe(200);
+    expect(validateEnv({ ...valid, NEWSLETTER_ENABLED: 'false' }).NEWSLETTER_ENABLED).toBe(false);
+  });
+
+  it('activée : accepte smtp:// et smtps:// avec un expéditeur valide', () => {
+    expect(validateEnv({ ...valid, ...smtp }).NEWSLETTER_ENABLED).toBe(true);
+    expect(validateEnv({ ...valid, ...smtp, SMTP_URL: 'smtps://u:p@smtp.exemple.org:465', MAIL_FROM: 'a@b.org' }).NEWSLETTER_ENABLED).toBe(true);
+    expect(validateEnv({ ...valid, ...smtp, SMTP_URL: 'smtp://127.0.0.1:54325' }).NEWSLETTER_ENABLED).toBe(true);
+  });
+
+  it.each([
+    ['SMTP_URL', { SMTP_URL: undefined }],
+    ['SMTP_URL', { SMTP_URL: 'https://smtp.exemple.org' }],
+    ['SMTP_URL', { SMTP_URL: 'pas une url' }],
+    ['MAIL_FROM', { MAIL_FROM: undefined }],
+    ['MAIL_FROM', { MAIL_FROM: 'sans-arobase' }],
+    ['MAIL_FROM', { MAIL_FROM: 'Nom <a@b.org>\r\nBcc: x@y.org' }],
+  ])('activée : refuse un %s invalide', (name, override) => {
+    expect(() => validateEnv({ ...valid, ...smtp, ...override })).toThrow(name);
+  });
+
+  it('production : refuse un serveur SMTP local et ne cite jamais le mot de passe', () => {
+    const prod = { ...valid, NODE_ENV: 'production', SUPABASE_URL: 'https://p.supabase.co', CORS_ORIGINS: 'https://piwet.org' };
+    try {
+      validateEnv({ ...prod, ...smtp, SMTP_URL: 'smtp://user:motdepasse-secret@localhost:25' });
+      expect.unreachable();
+    } catch (error) {
+      expect((error as Error).message).toContain('SMTP_URL');
+      expect((error as Error).message).not.toContain('motdepasse-secret');
+    }
+  });
+
+  it('borne le plafond quotidien', () => {
+    expect(() => validateEnv({ ...valid, NEWSLETTER_DAILY_CAP: '0' })).toThrow('NEWSLETTER_DAILY_CAP');
+    expect(() => validateEnv({ ...valid, NEWSLETTER_DAILY_CAP: '20000' })).toThrow('NEWSLETTER_DAILY_CAP');
+  });
+});

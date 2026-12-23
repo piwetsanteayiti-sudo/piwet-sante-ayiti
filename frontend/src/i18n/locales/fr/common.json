@@ -346,5 +346,42 @@
       "publication": "Publication",
       "news": "Actualité"
     }
+  },
+  "newsletter": {
+    "emailLabel": "Votre adresse e-mail",
+    "submit": "S’inscrire",
+    "sending": "Envoi en cours…",
+    "consent": "J’accepte de recevoir l’infolettre de PIWÈT SANTE AYITI par e-mail. Je peux me désabonner à tout moment par le lien présent dans chaque message.",
+    "success": "Merci ! Si cette adresse n’est pas déjà inscrite, vous allez recevoir un e-mail : cliquez sur le lien qu’il contient pour confirmer votre inscription.",
+    "errors": {
+      "emailRequired": "Saisissez votre adresse e-mail.",
+      "emailInvalid": "Saisissez une adresse e-mail valide, par exemple nom@exemple.org.",
+      "consentRequired": "Cochez la case pour accepter de recevoir l’infolettre."
+    },
+    "failure": {
+      "rateLimit": "Trop de demandes en peu de temps. Réessayez dans une minute.",
+      "rejected": "Cette adresse n’a pas pu être acceptée. Vérifiez-la et réessayez.",
+      "unavailable": "L’inscription à l’infolettre n’est pas disponible pour le moment.",
+      "failed": "L’inscription n’a pas pu être envoyée. Réessayez plus tard."
+    },
+    "confirm": {
+      "title": "Confirmer mon inscription",
+      "lead": "Cliquez sur le bouton pour confirmer votre inscription à l’infolettre de PIWÈT SANTE AYITI.",
+      "action": "Confirmer mon inscription",
+      "success": "Votre inscription est confirmée. Merci ! Vous recevrez nos prochaines infolettres."
+    },
+    "unsubscribe": {
+      "title": "Me désabonner",
+      "lead": "Cliquez sur le bouton pour ne plus recevoir l’infolettre de PIWÈT SANTE AYITI à cette adresse.",
+      "action": "Me désabonner",
+      "success": "Votre désabonnement est enregistré. Vous ne recevrez plus notre infolettre."
+    },
+    "linkFailure": {
+      "invalid": "Ce lien n’est pas valide, a expiré ou a déjà été utilisé. Pour vous inscrire à nouveau, utilisez le formulaire de la page d’accueil.",
+      "rateLimit": "Trop de demandes en peu de temps. Réessayez dans une minute.",
+      "unavailable": "L’infolettre n’est pas disponible pour le moment.",
+      "failed": "La demande n’a pas pu aboutir. Réessayez plus tard."
+    },
+    "backHome": "Retour à l’accueil"
   }
 }

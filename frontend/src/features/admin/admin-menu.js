@@ -21,6 +21,7 @@ export const ADMIN_MENU = [
   { key: 'media', path: '/admin/medias', roles: ALL, ready: true },
   { key: 'translations', path: '/admin/traductions', roles: ALL, ready: true },
   { key: 'messages', path: '/admin/messages', roles: ['admin'], ready: true },
+  { key: 'newsletter', path: '/admin/infolettre', roles: ['admin'], ready: true },
   { key: 'users', path: '/admin/utilisateurs', roles: ['admin'], ready: true },
   { key: 'audit', path: '/admin/journal', roles: ['admin'], ready: true },
   { key: 'settings', path: '/admin/parametres', roles: ['admin'], ready: true },

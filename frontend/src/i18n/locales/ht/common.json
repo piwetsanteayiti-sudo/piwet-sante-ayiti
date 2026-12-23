@@ -346,5 +346,42 @@
       "publication": "Piblikasyon",
       "news": "Nouvèl"
     }
+  },
+  "newsletter": {
+    "emailLabel": "Adrès imèl ou",
+    "submit": "Enskri",
+    "sending": "N ap voye…",
+    "consent": "Mwen dakò resevwa bilten PIWÈT SANTE AYITI pa imèl. Mwen ka dezabòne nenpòt ki lè ak lyen ki nan chak mesaj.",
+    "success": "Mèsi ! Si adrès sa a poko enskri, w ap resevwa yon imèl : klike sou lyen ki ladan l lan pou konfime enskripsyon ou.",
+    "errors": {
+      "emailRequired": "Tape adrès imèl ou.",
+      "emailInvalid": "Tape yon adrès imèl ki valab, pa egzanp non@egzanp.org.",
+      "consentRequired": "Klike nan bwat la pou aksepte resevwa bilten an."
+    },
+    "failure": {
+      "rateLimit": "Twòp demann nan yon ti tan. Eseye ankò nan yon minit.",
+      "rejected": "Nou pa t ka aksepte adrès sa a. Verifye l epi eseye ankò.",
+      "unavailable": "Enskripsyon nan bilten an pa disponib kounye a.",
+      "failed": "Nou pa t ka voye enskripsyon an. Eseye ankò pita."
+    },
+    "confirm": {
+      "title": "Konfime enskripsyon mwen",
+      "lead": "Klike sou bouton an pou konfime enskripsyon ou nan bilten PIWÈT SANTE AYITI.",
+      "action": "Konfime enskripsyon mwen",
+      "success": "Enskripsyon ou konfime. Mèsi ! W ap resevwa pwochen bilten nou yo."
+    },
+    "unsubscribe": {
+      "title": "Dezabòne mwen",
+      "lead": "Klike sou bouton an pou w pa resevwa bilten PIWÈT SANTE AYITI nan adrès sa a ankò.",
+      "action": "Dezabòne mwen",
+      "success": "Nou anrejistre dezabònman ou. Ou p ap resevwa bilten nou an ankò."
+    },
+    "linkFailure": {
+      "invalid": "Lyen sa a pa valab, li ekspire oswa yo te deja itilize l. Pou w enskri ankò, sèvi ak fòmilè ki sou paj akèy la.",
+      "rateLimit": "Twòp demann nan yon ti tan. Eseye ankò nan yon minit.",
+      "unavailable": "Bilten an pa disponib kounye a.",
+      "failed": "Demann lan pa t ka fèt. Eseye ankò pita."
+    },
+    "backHome": "Retounen sou paj akèy la"
   }
 }

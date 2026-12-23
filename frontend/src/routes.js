@@ -26,6 +26,8 @@ export default [
     route('contact', 'pages/ContactPage.jsx'),
     route('fondateur', 'pages/FounderPage.jsx'),
     route('rechercher', 'pages/SearchPage.jsx'),
+    route('infolettre/confirmation', 'pages/NewsletterConfirmPage.jsx'),
+    route('infolettre/desabonnement', 'pages/NewsletterUnsubscribePage.jsx'),
     route('*', 'pages/NotFoundPage.jsx', { id: 'public-not-found' }),
   ]),
 
@@ -38,6 +40,7 @@ export default [
       route('traductions', 'pages/admin/TranslationsPage.jsx'),
       route('messages', 'pages/admin/MessagesListPage.jsx'),
       route('messages/:id', 'pages/admin/MessageDetailPage.jsx'),
+      route('infolettre', 'pages/admin/NewsletterAdminPage.jsx'),
       route('utilisateurs', 'pages/admin/UsersListPage.jsx'),
       route('utilisateurs/:id', 'pages/admin/UserDetailPage.jsx'),
       route('journal', 'pages/admin/AuditLogPage.jsx'),
