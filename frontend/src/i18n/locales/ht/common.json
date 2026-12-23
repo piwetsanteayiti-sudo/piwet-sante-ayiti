@@ -36,8 +36,11 @@
     "searchPlaceholder": "Chèche sou sit la…",
     "more": "Plis"
   },
+  "seo": {
+    "defaultDescription": "Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an."
+  },
   "footer": {
-    "description": "Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an.",
+    "description": "Òganizasyon sosyal ak teknik san bi likratif, ki espesyalize nan konsèy, rechèch, fòmasyon ak inovasyon pou ranfòse sistèm sante ayisyen an.",
     "usefulLinks": "Lyen itil",
     "founderLink": "Dekouvri pwofil fondatè a",
     "email": "Imèl",

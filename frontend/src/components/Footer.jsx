@@ -7,8 +7,8 @@ import { navigationHref, staticNavigation, usefulLinks } from './navigation.js'
 import { NewsletterTeaser } from './newsletter/NewsletterTeaser.jsx'
 import { SocialLinks } from './SocialLinks.jsx'
 import { T } from '../i18n/T.jsx'
-import logo200 from '../assets/piwet-sante-ayiti-logo-blanc-200.png'
-import logo400 from '../assets/piwet-sante-ayiti-logo-blanc-400.png'
+import logo180 from '../assets/piwet-sante-ayiti-logo-pied-180.webp'
+import logo360 from '../assets/piwet-sante-ayiti-logo-pied-360.webp'
 import './Footer.css'
 
 const BUILD_YEAR = Number(import.meta.env.VITE_BUILD_YEAR) || new Date().getFullYear()
@@ -49,18 +49,18 @@ function PhoneIcon() {
 }
 
 /**
- * Pied de page (§ 4.4, maquette p. 2, 4 et 9, WF-01) : institution (logo PNG
- * blanc, signature, présentation), liens utiles sur deux colonnes, nos
- * coordonnées (e-mail, téléphones, réseaux sociaux), infolettre ; barre basse
- * (copyright, plan du site, langues). 4 blocs ≥ 1024 px, 2 × 2 en tablette,
- * empilés sur mobile. Le logo est la version blanche du logo officiel : les
- * éléments roses ne sont jamais posés sur le vert (§ 18.2).
+ * Pied de page à l'identique de la maquette (p. 9 ; § 4.4, WF-01) : quatre
+ * colonnes égales — institution (logo couleur sur carte blanche, signature,
+ * présentation), liens utiles (2 × 4), « Contactez-nous » (e-mail, téléphones,
+ * réseaux sociaux), « Restez informé(e) » (champ et bouton accolés) — puis la
+ * barre basse (copyright, liens légaux, langues). 2 × 2 en tablette, empilés
+ * sur mobile.
  *
- * Décisions du 22/12/2026 (refonte UX/UI, étape 3) : 4e bloc « Infolettre »
- * (maquette) au lieu de « Fondateur » (§ 4.4), le fondateur restant dans les
- * liens utiles ; titre « Nos coordonnées » (pas de doublon avec « Contact ») ;
- * liens légaux : plan du site seulement, mentions légales et confidentialité
- * ajoutées quand leurs textes seront validés (§ 22).
+ * Décisions du 23/12/2026 (elles remplacent celles de l'étape 3) : logo
+ * couleur sur carte blanche (le rose reste sur le blanc, jamais sur le vert,
+ * § 18.2) ; titre « Contactez-nous » ; huit liens utiles de la maquette.
+ * Liens légaux : plan du site seulement tant que les textes des mentions
+ * légales et de la confidentialité ne sont pas validés (§ 22).
  */
 export function Footer({ locale, navigation, settings }) {
   const { t } = useTranslation()
@@ -76,11 +76,11 @@ export function Footer({ locale, navigation, settings }) {
           <h2 id="footer-institution" className="visually-hidden">PIWÈT SANTE AYITI</h2>
           <Link to={localizedPath(locale)} className="footer-logo" aria-label={t('header.homeLink')}>
             <img
-              src={logo200}
-              srcSet={`${logo200} 200w, ${logo400} 400w`}
+              src={logo180}
+              srcSet={`${logo180} 180w, ${logo360} 360w`}
               sizes="180px"
               width="180"
-              height="60"
+              height="66"
               alt="PIWÈT SANTE AYITI"
               loading="lazy"
               decoding="async"
@@ -102,7 +102,11 @@ export function Footer({ locale, navigation, settings }) {
             {usefulLinks(items).map((item) => (
               <li key={item.route}>
                 <Link to={navigationHref(locale, item.route)}>
-                  <span lang={item.locale && item.locale !== locale ? item.locale : undefined}>{item.label}</span>
+                  {item.route === '/contact' ? (
+                    <T k="contact.formTitle" />
+                  ) : (
+                    <span lang={item.locale && item.locale !== locale ? item.locale : undefined}>{item.label}</span>
+                  )}
                 </Link>
               </li>
             ))}
@@ -111,7 +115,7 @@ export function Footer({ locale, navigation, settings }) {
 
         <section aria-labelledby="footer-contact">
           <h2 id="footer-contact">
-            <T k="contact.detailsTitle" />
+            <T k="contact.formTitle" />
           </h2>
           <address>
             <p className="footer-contact-line">

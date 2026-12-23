@@ -36,7 +36,7 @@ export function PageMeta({ title, documentTitle: fullTitleOverride, description,
 
   const fullTitle = fullTitleOverride ? String(fullTitleOverride) : documentTitle(title)
   const published = isIsoDate(publishedTime) ? publishedTime : null
-  const desc = metaDescription(description) || metaDescription(t('footer.description'))
+  const desc = metaDescription(description) || metaDescription(t('seo.defaultDescription'))
   const cover = absoluteImageUrl(image?.src)
   const shared = cover ? { url: cover, alt: image?.alt ?? '' } : { url: absoluteImageUrl(DEFAULT_IMAGE.src), alt: SITE_NAME }
   const url = absoluteUrl(pathname)

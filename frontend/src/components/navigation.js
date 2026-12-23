@@ -46,33 +46,17 @@ export function staticNavigation(t) {
 }
 
 /**
- * Ordre des liens utiles du pied de page (refonte UX/UI, étape 3). Les pages
- * du menu qui n'y figurent pas (ajoutées par l'administration) suivent, dans
- * l'ordre du menu.
+ * Liens utiles du pied de page : les huit de la maquette (p. 9), deux colonnes
+ * de quatre (décision du 23/12/2026, pied de page à l'identique de la maquette).
+ * Les autres pages du menu (recherche, fondateur, pages ajoutées par
+ * l'administration) restent accessibles par le menu et le plan du site.
  */
-const USEFUL_LINKS_ORDER = [
-  '/',
-  '/a-propos',
-  '/expertise',
-  '/services',
-  '/recherche',
-  '/publications',
-  '/partenariats',
-  '/actualites',
-  '/contact',
-  '/fondateur',
-]
+const USEFUL_LINKS = ['/', '/a-propos', '/expertise', '/services', '/publications', '/partenariats', '/actualites', '/contact']
 
-/** Liens utiles du pied de page : pages du menu dans l'ordre ci-dessus. */
+/** Liens utiles du pied de page : pages du menu présentes dans la liste ci-dessus, dans son ordre. */
 export function usefulLinks(items) {
-  const rank = (route) => {
-    const index = USEFUL_LINKS_ORDER.indexOf(route)
-    return index === -1 ? USEFUL_LINKS_ORDER.length : index
-  }
-  return flattenNavigation(items)
-    .map((page, position) => ({ page, position }))
-    .sort((a, b) => rank(a.page.route) - rank(b.page.route) || a.position - b.position)
-    .map(({ page }) => page)
+  const pages = flattenNavigation(items)
+  return USEFUL_LINKS.map((route) => pages.find((page) => page.route === route)).filter(Boolean)
 }
 
 /** Toutes les pages du menu, regroupements dépliés (pied de page, menu « Plus »). */

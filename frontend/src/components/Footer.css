@@ -1,4 +1,8 @@
-/* Pied de page : texte blanc sur vert foncé (contraste 8,38). */
+/*
+ * Pied de page à l'identique de la maquette (p. 9, cadre de 1080 px ; mesures
+ * ramenées à l'écran d'ordinateur) : texte blanc sur vert foncé (contraste
+ * 8,38), textes secondaires en vert très clair (6,4, AA).
+ */
 .site-footer {
   background: var(--color-green-dark);
   color: var(--color-white);
@@ -18,40 +22,36 @@
 }
 
 .site-footer h2 {
+  margin: 0 0 1.25rem;
   color: var(--color-white);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   font-weight: var(--font-weight-bold);
-  margin-bottom: var(--space-4);
+  line-height: 1.3;
 }
 
+/*
+ * Quatre colonnes (maquette) à partir de 1200 px. Elles sont légèrement
+ * pondérées selon leur contenu : le conteneur du site (75rem) est plus étroit
+ * que celui de la maquette, et les libellés tiennent ainsi sur une ligne.
+ * En dessous : 2 × 2, puis une colonne sur mobile.
+ */
 .footer-blocks {
   display: grid;
-  /* Colonne des liens un peu plus large : libellés sur une ligne (écart F4) */
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: var(--space-8);
-  padding-block: var(--space-12) var(--space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-8) 2rem;
+  padding-block: 3.5rem var(--space-12);
+}
+
+@media (min-width: 75rem) {
+  .footer-blocks {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
 }
 
 .footer-blocks ul {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-
-/* Liens utiles sur deux colonnes, lus colonne par colonne (maquette). */
-.footer-links {
-  columns: 2;
-  column-gap: var(--space-4);
-  font-size: 0.875rem;
-}
-
-.footer-links li {
-  break-inside: avoid;
-  margin-bottom: var(--space-2);
-}
-
-.footer-blocks section > a {
-  font-size: 0.875rem;
 }
 
 .footer-blocks a {
@@ -62,24 +62,28 @@
   text-decoration: underline;
 }
 
-.footer-blocks address {
-  font-size: 0.875rem;
-  font-style: normal;
+/* Liens utiles : deux colonnes de quatre, lues colonne par colonne. */
+.footer-blocks .footer-links {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  grid-auto-columns: max-content;
+  gap: var(--space-2) var(--space-8);
+  font-size: 0.9375rem;
 }
 
-.footer-blocks address p {
-  margin: 0 0 var(--space-2);
-}
-
-/* Bloc institution : logo blanc (version monochrome du logo officiel). */
+/* Bloc institution : logo couleur sur carte blanche (le rose reste sur le blanc). */
 .footer-logo {
   display: inline-block;
+  padding: 0.8125rem 1.125rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
   line-height: 0;
 }
 
 .footer-logo img {
   display: block;
-  width: 180px;
+  width: 168px;
   height: auto;
 }
 
@@ -88,38 +92,51 @@
 }
 
 .footer-signature {
-  margin: var(--space-4) 0 var(--space-2);
-  font-weight: var(--font-weight-semibold);
+  margin: 1.25rem 0 var(--space-4);
+  font-family: var(--font-heading);
+  font-size: 1.0625rem;
+  font-weight: var(--font-weight-bold);
   font-style: italic;
   line-height: 1.35;
 }
 
-/* Vert très clair sur vert foncé : contraste 6,4 (AA). */
 .footer-description {
   margin: 0;
   color: var(--color-text-on-dark-muted);
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
-/* Coordonnées : icône + lien (mailto:, tel: au format international) */
+/* Contactez-nous : icône blanche + lien (mailto:, tel: au format international) */
+.footer-blocks address {
+  font-size: 0.9375rem;
+  font-style: normal;
+  overflow-wrap: anywhere;
+}
+
+.footer-blocks address p {
+  margin: 0 0 var(--space-3);
+}
+
 .footer-contact-line {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 .footer-contact-line svg {
   flex: none;
-  color: var(--color-text-on-dark-muted);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-white);
 }
 
 .footer-social {
-  margin-top: var(--space-4);
+  flex-wrap: wrap;
+  margin-top: 1.25rem;
 }
 
 .site-footer .footer-social a {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: var(--control-min-height);
@@ -128,49 +145,36 @@
   border-radius: var(--radius-round);
 }
 
+.site-footer .footer-social svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
 .site-footer .footer-social a:hover {
   background: var(--color-fill-on-dark);
   color: var(--color-white);
 }
 
-/* Infolettre sur fond vert foncé : texte blanc, jamais de rose en texte (§ 18.2) */
+/* Restez informé(e) : jamais de rose en texte sur le vert (§ 18.2). */
 .footer-newsletter__text {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 1.25rem;
+  color: var(--color-text-on-dark-muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.footer-newsletter__soon {
+  margin: var(--space-2) 0 0;
   color: var(--color-text-on-dark-muted);
   font-size: var(--font-size-sm);
 }
 
-.footer-newsletter__soon {
-  display: inline-block;
-  margin: 0;
-  padding: var(--space-1) var(--space-3);
-  border-radius: var(--radius-pill);
-  background: var(--color-white);
-  color: var(--color-green-dark);
-  font-size: var(--font-size-sm);
-  font-weight: var(--font-weight-bold);
-}
-
-.site-footer .newsletter-form {
-  font-size: var(--font-size-sm);
-}
-
-.site-footer .newsletter-form__label {
-  color: var(--color-white);
-}
-
 .site-footer .newsletter-form__row input {
   border-color: var(--color-white);
-  color: var(--color-text);
 }
 
-/* Bouton rose action à texte blanc (maquette), contraste 5,34:1 */
-.site-footer .newsletter-form__submit {
-  background: var(--color-pink-action);
-}
-
-.site-footer .newsletter-form__submit:hover {
-  background: var(--color-pink-text);
+.site-footer .newsletter-form__row input:focus-visible {
+  outline-color: var(--color-white);
 }
 
 .site-footer .newsletter-form__consent {
@@ -190,32 +194,29 @@
   font-size: var(--font-size-sm);
 }
 
-.site-footer .newsletter-form input:focus-visible {
-  outline-color: var(--color-white);
-}
-
+/* Barre basse : copyright, liens légaux, langues (maquette). */
 .footer-bottom {
   border-top: 1px solid var(--color-border-on-dark);
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
 }
 
 .footer-bottom-inner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: var(--space-4);
-  padding-block: var(--space-4);
+  gap: var(--space-2) var(--space-12);
+  padding-block: var(--space-1);
 }
 
 .footer-bottom-inner p {
-  margin: 0;
+  margin: 0 auto 0 0;
+  color: var(--color-text-on-dark-muted);
 }
 
 .footer-legal {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-4);
+  gap: 0 var(--space-6);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -225,39 +226,65 @@
   display: inline-flex;
   align-items: center;
   min-height: var(--control-min-height);
+  text-decoration: none;
 }
 
-/* Langues de la barre basse : blanc sur vert foncé, langue active en blanc plein */
+.footer-legal a:hover {
+  text-decoration: underline;
+}
+
+/* Langues : texte gras, langue active soulignée en blanc (maquette). */
+.site-footer .language-switcher ul {
+  gap: var(--space-1);
+}
+
 .site-footer .language-switcher a {
   min-width: var(--control-min-height);
   min-height: var(--control-min-height);
-  color: var(--color-white);
-  font-size: 0.8125rem;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--color-text-on-dark-muted);
+  font-size: 0.875rem;
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 
 .site-footer .language-switcher a:hover {
-  background: var(--color-fill-on-dark);
+  background: none;
   color: var(--color-white);
+  text-decoration: underline;
 }
 
 .site-footer .language-switcher a[aria-current='true'] {
-  background: var(--color-white);
-  color: var(--color-green-dark);
+  background: none;
+  color: var(--color-white);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
-/* Tablette : grille 2 x 2 (§ 18.1) */
-@media (max-width: 1023px) {
-  .footer-blocks {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-/* Mobile : blocs empilés */
+/* Mobile : blocs empilés, barre basse en colonne */
 @media (max-width: 767px) {
   .footer-blocks {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+    padding-block: var(--space-12) var(--space-8);
   }
 
+  .footer-bottom-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    padding-block: var(--space-4);
+  }
+
+  .footer-bottom-inner p {
+    margin: 0 0 var(--space-2);
+  }
+
+  /* Zones tactiles de 44 px : texte des langues aligné sur la marge gauche. */
+  .site-footer .language-switcher ul {
+    margin-left: -0.75rem;
+  }
 }

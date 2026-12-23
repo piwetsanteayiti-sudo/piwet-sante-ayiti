@@ -4,28 +4,30 @@
   max-width: 40rem;
 }
 
-.newsletter-form__label {
-  flex-basis: 100%;
-  font-weight: var(--font-weight-bold);
-}
-
+/* Maquette p. 9 : champ blanc et bouton rose accolés, même hauteur (≥ 44 px). */
 .newsletter-form__row {
   display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-  align-items: center;
+  align-items: stretch;
 }
 
 .newsletter-form__row input {
-  flex: 1 1 14rem;
+  flex: 1 1 auto;
   min-width: 0;
-  min-height: var(--control-min-height);
-  padding: var(--space-2) var(--space-4);
-  /* Contour 4,83:1 sur blanc (WCAG 1.4.11) */
+  min-height: 2.875rem;
+  padding: var(--space-2) var(--space-3);
+  /* Contour 4,83:1 sur blanc (WCAG 1.4.11) ; le pied de page le passe en blanc. */
   border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius);
+  border-right: 0;
+  border-radius: var(--radius) 0 0 var(--radius);
   background: var(--color-white);
+  color: var(--color-text);
   font: inherit;
+  font-size: 0.9375rem;
+}
+
+.newsletter-form__row input::placeholder {
+  color: var(--color-text-muted);
+  opacity: 1;
 }
 
 .newsletter-form__row input:focus-visible,
@@ -35,23 +37,35 @@
 }
 
 .newsletter-form__submit {
-  min-height: var(--control-min-height);
-  padding: var(--space-2) var(--space-6);
+  flex: none;
+  min-height: 2.875rem;
+  padding: var(--space-2) var(--space-4);
   border: 0;
-  border-radius: var(--radius);
-  background: var(--color-green);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--color-pink-action);
   color: var(--color-white);
+  font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
 .newsletter-form__submit:hover {
-  background: var(--color-green-dark);
+  background: var(--color-pink-text);
 }
 
 .newsletter-form__submit:disabled {
   cursor: wait;
   opacity: 0.8;
+}
+
+/* Infolettre désactivée : aspect de la maquette, commandes inactives. */
+.newsletter-form__row--disabled input,
+.newsletter-form__row--disabled .newsletter-form__submit {
+  cursor: not-allowed;
+}
+
+.newsletter-form__row--disabled .newsletter-form__submit:disabled {
+  opacity: 1;
 }
 
 .newsletter-form__consent {
