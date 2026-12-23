@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { Breadcrumb } from '../Breadcrumb.jsx'
 import { T } from '../../i18n/T.jsx'
@@ -29,17 +29,21 @@ export function NewsletterTokenPage({ kind }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
+  const location = useLocation()
+  const navigate = useNavigate()
   const token = useRef(null)
   const [state, setState] = useState({ status: 'ready' })
 
   // Lecture et effacement du jeton à l'arrivée (aucun rendu ne dépend du
   // jeton avant le clic : HTML pré-rendu et hydratation identiques).
+  // L'effacement passe par le routeur : l'adresse, l'historique et les liens
+  // qui dépendent de l'adresse (sélecteur de langue) sont mis à jour. Un jeton
+  // déjà lu n'est jamais écrasé : en mode strict, React rejoue cet effet après
+  // l'effacement.
   useEffect(() => {
-    token.current = readToken(window.location.hash)
-    if (window.location.hash) {
-      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search)
-    }
-  }, [])
+    token.current = readToken(location.hash) ?? token.current
+    if (location.hash) navigate({ pathname: location.pathname, search: location.search }, { replace: true, preventScrollReset: true })
+  }, [location.hash, location.pathname, location.search, navigate])
 
   async function act() {
     if (!token.current) {

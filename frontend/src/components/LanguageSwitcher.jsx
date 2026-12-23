@@ -8,7 +8,10 @@ const LANGUAGE_NAMES = { ht: 'Kreyòl', fr: 'Français', es: 'Español', en: 'En
 
 export function LanguageSwitcher({ locale, className = '' }) {
   const { t } = useTranslation()
-  const { pathname, search, hash } = useLocation()
+  // L'ancre (#…) n'est pas recopiée : elle peut porter un jeton (liens de
+  // l'infolettre, M8) et elle est absente du HTML pré-rendu (pas d'écart
+  // d'hydratation).
+  const { pathname, search } = useLocation()
 
   return (
     <nav className={`language-switcher ${className}`} aria-label={t('header.languageSwitcher')}>
@@ -16,7 +19,7 @@ export function LanguageSwitcher({ locale, className = '' }) {
         {LOCALES.map((code) => (
           <li key={code}>
             <Link
-              to={switchLocalePath(pathname, search, hash, code)}
+              to={switchLocalePath(pathname, search, '', code)}
               hrefLang={code}
               lang={code}
               aria-current={code === locale ? 'true' : undefined}
