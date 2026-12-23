@@ -1,5 +1,13 @@
 import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
 import './i18n/index.js'
+/* Polices du Guide UI, hébergées avec le site (aucun CDN) ; sous-ensemble latin
+   (créole, français, espagnol, anglais) et seules graisses utilisées.
+   Inter 600 n'est pas chargée (allègement, refonte UX/UI étape 6) : le
+   navigateur affiche le semi-gras d'Inter avec la graisse 700. */
+import '@fontsource/poppins/latin-600.css'
+import '@fontsource/poppins/latin-700.css'
+import '@fontsource/inter/latin-400.css'
+import '@fontsource/inter/latin-700.css'
 import './styles/tokens.css'
 import './styles/base.css'
 import { DEFAULT_LOCALE, isLocale } from './config/site.js'

@@ -13,12 +13,13 @@
 }
 
 .breadcrumb li + li::before {
-  content: '›';
+  content: '›'; /* repli des navigateurs sans texte de remplacement */
+  content: '›' / ''; /* séparateur décoratif : non lu par les lecteurs d'écran */
   margin-right: var(--space-2);
   color: var(--color-text);
 }
 
 .breadcrumb [aria-current='page'] {
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }

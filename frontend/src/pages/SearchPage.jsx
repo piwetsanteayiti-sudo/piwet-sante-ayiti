@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import { Pagination } from '../components/publications/Pagination.jsx'
 import '../components/publications/publications.css'
 import { SearchForm } from '../components/search/SearchForm.jsx'
@@ -48,20 +48,10 @@ export default function SearchPage() {
   return (
     <>
       <PageMeta title={`${searchable ? `${q} – ` : ''}${t('search.title')}`} description={t('search.lead')} noindex />
-      <section className="page-intro" aria-labelledby="search-title">
-        <div className="container">
-          <h1 id="search-title">
-            <T k="search.title" />
-          </h1>
-          <p className="page-intro__lead">
-            <T k="search.lead" />
-          </p>
-          <SearchForm key={q} locale={locale} defaultValue={q} className="search-form search-form--page" />
-        </div>
-      </section>
+      <PageBanner id="search-title" crumbs={crumbs} title={<T k="search.title" />} lead={<T k="search.lead" />} />
 
       <div className="container page search-page">
-        <Breadcrumb items={crumbs} />
+        <SearchForm key={q} locale={locale} defaultValue={q} className="search-form search-form--page" />
 
         {data && allCount > 0 && (
           <nav className="search-filters" aria-label={t('search.filters')}>

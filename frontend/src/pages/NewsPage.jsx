@@ -1,7 +1,7 @@
 import { useParams, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import '../components/institution/institution.css'
 import { NewsCard } from '../components/news/NewsCard.jsx'
 import { NEWS_PAGE_SIZE, readNewsPage } from '../components/news/news-format.js'
@@ -33,19 +33,9 @@ export default function NewsPage() {
   return (
     <>
       <PageMeta title={t('nav.news')} description={t('news.lead')} />
-      <section className="page-intro" aria-labelledby="news-title">
-        <div className="container">
-          <h1 id="news-title">
-            <T k="nav.news" />
-          </h1>
-          <p className="page-intro__lead">
-            <T k="news.lead" />
-          </p>
-        </div>
-      </section>
+      <PageBanner id="news-title" crumbs={crumbs} title={<T k="nav.news" />} lead={<T k="news.lead" />} />
 
       <div className="container page news-page">
-        <Breadcrumb items={crumbs} />
         <div aria-live="polite">
           {result.status === 'loading' && <LoadingState />}
           {result.status === 'error' && <ErrorState onRetry={result.retry} />}

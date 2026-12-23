@@ -1,7 +1,7 @@
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ErrorState, LoadingState } from '../components/AsyncState.jsx'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import { RichText } from '../components/RichText.jsx'
 import { GovernanceChart } from '../components/institution/GovernanceChart.jsx'
 import { ValueIcon } from '../components/institution/ValueIcon.jsx'
@@ -54,22 +54,25 @@ export default function AboutPage({ loaderData }) {
     <>
       <PageMeta title={intro?.seoTitle ?? intro?.title ?? t('nav.about')} description={intro?.seoDescription ?? intro?.summary} />
 
-      <div className="container page">
-        <Breadcrumb items={crumbs} />
-        <h1 lang={contentLang(intro, locale)}>{intro?.title ?? <T k="nav.about" />}</h1>
-        {intro?.summary && (
-          <p className="section__lead" lang={contentLang(intro, locale)}>
-            {intro.summary}
-          </p>
-        )}
-        {about.status === 'loading' && <LoadingState />}
-        {about.status === 'error' && <ErrorState onRetry={about.retry} />}
-        {(about.status === 'empty' || about.status === 'not-found') && (
-          <p>
-            <T k="about.empty" />
-          </p>
-        )}
-      </div>
+      <PageBanner
+        id="about-title"
+        crumbs={crumbs}
+        title={intro?.title ?? <T k="nav.about" />}
+        titleLang={contentLang(intro, locale)}
+        lead={intro?.summary}
+        leadLang={contentLang(intro, locale)}
+      />
+      {about.status !== 'success' && (
+        <div className="container page">
+          {about.status === 'loading' && <LoadingState />}
+          {about.status === 'error' && <ErrorState onRetry={about.retry} />}
+          {(about.status === 'empty' || about.status === 'not-found') && (
+            <p>
+              <T k="about.empty" />
+            </p>
+          )}
+        </div>
+      )}
 
       {about.status === 'success' && <AboutContent about={about.data} locale={locale} />}
     </>

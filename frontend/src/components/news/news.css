@@ -35,8 +35,8 @@
 .news-date {
   margin: 0;
   font-size: 0.9rem;
-  font-weight: 700;
-  color: var(--color-pink-strong);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-pink-text);
 }
 
 .news-card__title {
@@ -57,7 +57,7 @@
 
 .news-card__summary {
   margin: 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
 .news-card__more {
@@ -71,7 +71,7 @@
 
 .news-count {
   margin: 0 0 var(--space-4);
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
 /* Fiche */
@@ -135,12 +135,12 @@
 .news-share__link {
   display: inline-flex;
   align-items: center;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-1) var(--space-4);
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--color-green-dark);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 

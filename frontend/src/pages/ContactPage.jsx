@@ -1,6 +1,6 @@
 import { useOutletContext, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import { SocialLinks } from '../components/SocialLinks.jsx'
 import { ContactForm } from '../components/contact/ContactForm.jsx'
 import '../components/contact/contact.css'
@@ -25,59 +25,54 @@ export default function ContactPage() {
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="nav.contact" /> }]
 
   return (
-    <div className="container page">
+    <>
       <PageMeta title={t('nav.contact')} description={t('contact.lead')} />
-      <Breadcrumb items={crumbs} />
-      <h1>
-        <T k="nav.contact" />
-      </h1>
-      <p className="section__lead">
-        <T k="contact.lead" />
-      </p>
-
-      <div className="contact-layout">
-        <section className="contact-panel" aria-labelledby="contact-form-title">
-          <h2 id="contact-form-title">
-            <T k="contact.formTitle" />
-          </h2>
-          <p>
-            <T k="contact.formIntro" />
-          </p>
-          <ContactForm locale={locale} />
-        </section>
-
-        <div className="contact-aside">
-          <section className="contact-panel" aria-labelledby="contact-details-title">
-            <h2 id="contact-details-title">
-              <T k="contact.detailsTitle" />
+      <PageBanner id="contact-title" crumbs={crumbs} title={<T k="nav.contact" />} lead={<T k="contact.lead" />} />
+      <div className="container page">
+        <div className="contact-layout">
+          <section className="contact-panel" aria-labelledby="contact-form-title">
+            <h2 id="contact-form-title">
+              <T k="contact.formTitle" />
             </h2>
-            <address className="contact-details">
-              <h3>
-                <T k="contact.emailLabel" />
-              </h3>
-              <p>
-                <a href={`mailto:${email}`}>{email}</a>
-              </p>
-              <h3>
-                <T k="contact.phonesLabel" />
-              </h3>
-              {phones.map((phone) => (
-                <p key={phone}>
-                  <a href={telHref(phone)}>{phone}</a>
-                </p>
-              ))}
-            </address>
-            {settings?.socialLinks?.length > 0 && (
-              <div className="contact-social">
-                <h3>
-                  <T k="contact.socialLabel" />
-                </h3>
-                <SocialLinks links={settings.socialLinks} />
-              </div>
-            )}
+            <p>
+              <T k="contact.formIntro" />
+            </p>
+            <ContactForm locale={locale} />
           </section>
+
+          <div className="contact-aside">
+            <section className="contact-panel" aria-labelledby="contact-details-title">
+              <h2 id="contact-details-title">
+                <T k="contact.detailsTitle" />
+              </h2>
+              <address className="contact-details">
+                <h3>
+                  <T k="contact.emailLabel" />
+                </h3>
+                <p>
+                  <a href={`mailto:${email}`}>{email}</a>
+                </p>
+                <h3>
+                  <T k="contact.phonesLabel" />
+                </h3>
+                {phones.map((phone) => (
+                  <p key={phone}>
+                    <a href={telHref(phone)}>{phone}</a>
+                  </p>
+                ))}
+              </address>
+              {settings?.socialLinks?.length > 0 && (
+                <div className="contact-social">
+                  <h3>
+                    <T k="contact.socialLabel" />
+                  </h3>
+                  <SocialLinks links={settings.socialLinks} />
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </div>
-    </div>
+    </>
   )
 }

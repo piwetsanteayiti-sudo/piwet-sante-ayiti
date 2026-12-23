@@ -53,7 +53,7 @@
 .admin-lang button[aria-pressed='true'] {
   background: var(--color-white);
   color: var(--color-green-dark);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-logout {
@@ -64,8 +64,8 @@
 .admin-lang button:focus-visible,
 .admin-logout:focus-visible,
 .admin-header a:focus-visible {
-  outline: 3px solid var(--color-white);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--color-white);
+  outline-offset: var(--focus-offset);
 }
 
 /* Écrans de connexion, mot de passe et MFA */
@@ -91,11 +91,11 @@
 }
 
 .admin-field label {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-field input {
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -103,13 +103,13 @@
 }
 
 .admin-field input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset-tight);
 }
 
 .admin-field__hint,
 .admin-muted {
-  color: #4b5563;
+  color: var(--color-text-muted);
   font-size: 0.9375rem;
 }
 
@@ -121,7 +121,7 @@
 }
 
 .admin-alert--error {
-  border-left-color: var(--color-pink-strong);
+  border-left-color: var(--color-pink-text);
   background: var(--color-pink-light);
 }
 
@@ -183,7 +183,7 @@
 .admin-nav a[aria-current='page'] {
   background: var(--color-green);
   color: var(--color-white);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-main {
@@ -216,7 +216,7 @@
 .admin-card__value {
   margin: 0;
   font-size: 2rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-green-dark);
 }
 
@@ -263,7 +263,7 @@
 }
 
 .admin-details dt {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-details dd {
@@ -285,7 +285,7 @@
 /* Contenus (M7, PR C1) : listes, éditeurs, traductions */
 .admin-field select,
 .admin-field textarea {
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-3);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -295,26 +295,26 @@
 
 .admin-field select:focus-visible,
 .admin-field textarea:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset-tight);
 }
 
 .admin-field input:disabled,
 .admin-field select:disabled,
 .admin-field textarea:disabled {
   background: var(--color-gray-light);
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
 .admin-field [aria-invalid='true'] {
-  border-color: var(--color-pink-strong);
+  border-color: var(--color-pink-text);
 }
 
 .admin-field__error {
   margin: 0;
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
   font-size: 0.9375rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-field--check {
@@ -366,7 +366,7 @@
 .admin-tabs a[aria-current='page'] {
   border-bottom-color: var(--color-green);
   color: var(--color-green-dark);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-filters {
@@ -388,21 +388,21 @@
 .admin-badge {
   display: inline-block;
   padding: 0.125rem var(--space-2);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   white-space: nowrap;
 }
 
 .admin-badge--draft {
   background: var(--color-gray-light);
-  color: #374151;
+  color: var(--color-text-subtle);
   border: 1px solid var(--color-border);
 }
 
 .admin-badge--review {
-  background: #fef3c7;
-  color: #78350f;
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
 }
 
 .admin-badge--published {
@@ -412,7 +412,7 @@
 
 .admin-badge--archived {
   background: var(--color-pink-light);
-  color: #831843;
+  color: var(--color-pink-deep);
 }
 
 .admin-locales {
@@ -425,9 +425,9 @@
 
 .admin-locales li {
   padding: 0 var(--space-1);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
   font-size: 0.8125rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-locales .is-complete {
@@ -437,7 +437,7 @@
 
 .admin-locales .is-missing {
   background: var(--color-pink-light);
-  color: #831843;
+  color: var(--color-pink-deep);
   text-decoration: line-through;
 }
 
@@ -492,16 +492,16 @@
 .admin-tablist [role='tab'][aria-selected='true'] {
   border-bottom-color: var(--color-green);
   color: var(--color-green-dark);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-tablist [role='tab']:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 .admin-tab__missing {
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
   font-size: 0.875rem;
 }
 
@@ -530,9 +530,9 @@
 
 .admin-preview__label {
   margin: 0 0 var(--space-2);
-  color: #4b5563;
+  color: var(--color-text-muted);
   font-size: 0.875rem;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-transform: uppercase;
 }
 
@@ -552,7 +552,7 @@
   min-height: 2.25rem;
   padding: var(--space-1) var(--space-2);
   border: 1px solid var(--color-border);
-  border-radius: 0.25rem;
+  border-radius: var(--radius-sm);
   background: var(--color-white);
   font: inherit;
   font-size: 0.875rem;
@@ -561,8 +561,8 @@
 
 .admin-rich__toolbar button:focus-visible,
 .admin-rich__link button:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset-tight);
 }
 
 .admin-rich__link {
@@ -592,14 +592,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-6);
   border: 2px solid var(--color-green);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-white);
   color: var(--color-green-dark);
   font: inherit;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
@@ -614,8 +614,8 @@
 }
 
 .admin-shell .button-secondary:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 .admin-field {
@@ -630,7 +630,7 @@
 
 /* Médias (M7 PR C2) */
 .admin-field__label {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-media-upload {
@@ -660,7 +660,7 @@
 }
 
 .admin-media-card__name {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   overflow-wrap: anywhere;
 }
 
@@ -683,7 +683,7 @@
 
 .admin-media-thumb--placeholder {
   color: var(--color-green-dark);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.05em;
 }
 
@@ -721,19 +721,19 @@
 
 .admin-media-picker__upload summary {
   cursor: pointer;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-dialog-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-top);
   display: flex;
   align-items: flex-start;
   justify-content: center;
   padding: var(--space-6) var(--space-4);
   overflow-y: auto;
-  background: rgb(0 0 0 / 45%);
+  background: var(--color-overlay);
 }
 
 .admin-dialog {
@@ -745,8 +745,8 @@
 }
 
 .admin-dialog:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 .admin-media-detail {
@@ -765,7 +765,7 @@
 }
 
 .admin-media-facts dt {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-media-facts dd {
@@ -790,7 +790,7 @@
 
 .admin-badge--msg-new {
   background: var(--color-pink-light);
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
 }
 
 .admin-badge--msg-in_progress {
@@ -822,7 +822,7 @@
 }
 
 .admin-audit-details dt {
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .admin-audit-details dt::after {

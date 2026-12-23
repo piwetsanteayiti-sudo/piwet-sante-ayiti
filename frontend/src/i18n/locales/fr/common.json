@@ -15,6 +15,11 @@
     "publicationDetail": "Publication",
     "newsDetail": "Actualité"
   },
+  "navGroups": {
+    "about": "À propos",
+    "researchPublications": "Recherche et publications",
+    "partnershipsContact": "Partenariats et contact"
+  },
   "header": {
     "skipToContent": "Aller au contenu principal",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
@@ -26,17 +31,26 @@
     "languageSwitcher": "Choisir la langue",
     "search": "Rechercher sur le site",
     "searchClose": "Fermer la recherche",
-    "social": "Réseaux sociaux"
+    "social": "Réseaux sociaux",
+    "signature": "Pour un système de santé plus efficace, équitable et durable.",
+    "searchPlaceholder": "Rechercher sur le site…",
+    "more": "Plus"
+  },
+  "seo": {
+    "defaultDescription": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien."
   },
   "footer": {
-    "description": "Organisation de consultation et de recherche au service du renforcement du système de santé haïtien.",
+    "description": "Organisation sociale et technique à but non lucratif, spécialisée en conseil, recherche, formation et innovation pour le renforcement du système de santé haïtien.",
     "usefulLinks": "Liens utiles",
-    "contact": "Contactez-nous",
-    "founder": "Fondateur",
     "founderLink": "Découvrir le profil du fondateur",
     "email": "E-mail",
     "phone": "Téléphone",
-    "rights": "Tous droits réservés."
+    "rights": "Tous droits réservés.",
+    "sitemap": "Plan du site"
+  },
+  "sitemapPage": {
+    "title": "Plan du site",
+    "lead": "Toutes les pages du site, rubrique par rubrique."
   },
   "breadcrumb": {
     "label": "Fil d'Ariane"
@@ -99,11 +113,6 @@
       "title": "Construisons des partenariats pour la santé.",
       "text": "Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti.",
       "cta": "Devenez notre partenaire"
-    },
-    "newsletter": {
-      "title": "Restez informé(e)",
-      "text": "Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications.",
-      "soon": "Inscription bientôt disponible"
     },
     "news": {
       "title": "Actualités récentes",
@@ -348,6 +357,9 @@
     }
   },
   "newsletter": {
+    "title": "Restez informé(e)",
+    "text": "Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications.",
+    "soon": "Inscription bientôt disponible",
     "emailLabel": "Votre adresse e-mail",
     "submit": "S’inscrire",
     "sending": "Envoi en cours…",

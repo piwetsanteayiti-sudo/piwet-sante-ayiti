@@ -23,14 +23,14 @@ h2,
 h3,
 h4 {
   font-family: var(--font-heading);
-  font-weight: 700;
-  line-height: 1.25;
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-heading);
   color: var(--color-heading);
   margin: 0 0 var(--space-4);
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  font-size: var(--font-size-h1);
 }
 
 img {
@@ -49,8 +49,8 @@ a:hover {
 
 /* Focus visible et contrasté sur tous les éléments interactifs */
 :focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
 }
 
 button {
@@ -81,7 +81,7 @@ button {
   position: absolute;
   left: var(--space-4);
   top: -10rem;
-  z-index: 100;
+  z-index: var(--z-top);
   padding: var(--space-2) var(--space-4);
   background: var(--color-green-dark);
   color: var(--color-white);
@@ -98,12 +98,12 @@ button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-6);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-cta-bg);
   color: var(--color-cta-text);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -111,6 +111,80 @@ button {
 .button-cta:hover {
   background: var(--color-cta-bg-hover);
   color: var(--color-cta-text);
+}
+
+/* Boutons sur fond clair : vert plein (texte blanc 5,44:1), contour rose texte */
+.button-primary,
+.button-outline-pink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--control-min-height);
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid var(--color-green);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.button-primary {
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+.button-primary:hover {
+  border-color: var(--color-green-dark);
+  background: var(--color-green-dark);
+  color: var(--color-white);
+}
+
+.button-outline-pink {
+  border-color: var(--color-pink-text);
+  background: var(--color-white);
+  color: var(--color-pink-text);
+}
+
+.button-outline-pink:hover {
+  background: var(--color-pink-light);
+  color: var(--color-pink-deep);
+}
+
+/*
+ * Boutons sur fond vert. Le rose sur le vert est interdit (§ 18.2, 1,42:1) :
+ * bouton blanc à texte vert foncé (8,38:1) et bouton contour blanc.
+ */
+.button-light,
+.button-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control-min-height);
+  padding: var(--space-2) var(--space-6);
+  border: 2px solid var(--color-white);
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
+  text-decoration: none;
+}
+
+.button-light {
+  background: var(--color-white);
+  color: var(--color-green-dark);
+}
+
+.button-light:hover {
+  background: var(--color-green-light);
+  color: var(--color-green-dark);
+}
+
+.button-outline-light {
+  background: transparent;
+  color: var(--color-white);
+}
+
+.button-outline-light:hover {
+  background: var(--color-fill-on-dark);
+  color: var(--color-white);
 }
 
 .page {

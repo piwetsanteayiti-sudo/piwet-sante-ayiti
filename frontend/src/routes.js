@@ -26,6 +26,7 @@ export default [
     route('contact', 'pages/ContactPage.jsx'),
     route('fondateur', 'pages/FounderPage.jsx'),
     route('rechercher', 'pages/SearchPage.jsx'),
+    route('plan-du-site', 'pages/SitemapPage.jsx'),
     route('infolettre/confirmation', 'pages/NewsletterConfirmPage.jsx'),
     route('infolettre/desabonnement', 'pages/NewsletterUnsubscribePage.jsx'),
     route('*', 'pages/NotFoundPage.jsx', { id: 'public-not-found' }),

@@ -106,6 +106,7 @@ L'API doit donc être en ligne et accessible depuis la machine de build. Sinon, 
 - **En-têtes de sécurité du site**, CSP notamment :
   - `connect-src` : l'adresse de l'API et celle du projet Supabase ;
   - `img-src` : `'self'`, le domaine du stockage Supabase (couvertures, images) et `data:` (QR code de la double authentification) ;
+  - `font-src` : `'self'` seulement (Poppins et Inter hébergées avec le site, aucun CDN de polices) ;
   - aucun script tiers.
 
 ### Fraîcheur après une publication

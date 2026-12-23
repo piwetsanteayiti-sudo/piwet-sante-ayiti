@@ -35,6 +35,9 @@ export const PAGES = [
  */
 export const SEARCH_PAGE_PATH = 'rechercher'
 
+/** Plan du site (lien de la barre basse du pied de page), hors menu. */
+export const SITEMAP_PAGE_PATH = 'plan-du-site'
+
 /** Pages des liens de l'e-mail de l'infolettre (M8), hors menu et hors sitemap. */
 export const NEWSLETTER_PAGE_PATHS = ['infolettre/confirmation', 'infolettre/desabonnement']
 

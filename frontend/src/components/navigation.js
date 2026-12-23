@@ -16,12 +16,52 @@ export function normalizePath(pathname) {
   return pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname
 }
 
+/**
+ * Structure du menu statique : 7 rubriques de la maquette, dont 3 regroupements
+ * (même arbre que la migration 0014 ; routes séparées, § 4.2).
+ */
+const STATIC_MENU = [
+  'home',
+  { group: 'about', children: ['about', 'founder'] },
+  'expertise',
+  'services',
+  { group: 'researchPublications', children: ['research', 'publications'] },
+  { group: 'partnershipsContact', children: ['partnerships', 'contact'] },
+  'news',
+]
+
+function staticEntry(t, key) {
+  const page = PAGES.find((p) => p.key === key)
+  const { res, usedLng } = translateWithDetails(t, `nav.${key}`)
+  return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
+}
+
 /** Menu statique (HTML pré-rendu, API indisponible) : pages du § 4.1. */
 export function staticNavigation(t) {
-  return PAGES.map((page) => {
-    const { res, usedLng } = translateWithDetails(t, `nav.${page.key}`)
-    return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
+  return STATIC_MENU.map((entry) => {
+    if (typeof entry === 'string') return staticEntry(t, entry)
+    const { res, usedLng } = translateWithDetails(t, `navGroups.${entry.group}`)
+    return { route: null, label: res, locale: usedLng, children: entry.children.map((key) => staticEntry(t, key)) }
   })
+}
+
+/**
+ * Liens utiles du pied de page : les huit de la maquette (p. 9), deux colonnes
+ * de quatre (décision du 23/12/2026, pied de page à l'identique de la maquette).
+ * Les autres pages du menu (recherche, fondateur, pages ajoutées par
+ * l'administration) restent accessibles par le menu et le plan du site.
+ */
+const USEFUL_LINKS = ['/', '/a-propos', '/expertise', '/services', '/publications', '/partenariats', '/actualites', '/contact']
+
+/** Liens utiles du pied de page : pages du menu présentes dans la liste ci-dessus, dans son ordre. */
+export function usefulLinks(items) {
+  const pages = flattenNavigation(items)
+  return USEFUL_LINKS.map((route) => pages.find((page) => page.route === route)).filter(Boolean)
+}
+
+/** Toutes les pages du menu, regroupements dépliés (pied de page, menu « Plus »). */
+export function flattenNavigation(items) {
+  return items.flatMap((item) => [...(item.route ? [item] : []), ...flattenNavigation(item.children ?? [])])
 }
 
 /** Route de l'API (« /a-propos ») → chemin localisé (« /fr/a-propos »). */
