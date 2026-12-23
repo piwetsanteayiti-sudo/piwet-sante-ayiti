@@ -7,15 +7,21 @@
  *      leurs équivalents dans les autres langues (hreflang) ;
  *   3. écrit robots.txt : /admin, les résultats de recherche et les pages
  *      des liens de l'infolettre exclus,
- *      adresse du sitemap.
+ *      adresse du sitemap ;
+ *   4. ajoute à chaque page sa CSP et, en préproduction (SITE_NOINDEX=true),
+ *      l'interdiction d'indexation (securite-html.mjs).
  * Les adresses absolues viennent de VITE_SITE_URL (adresse publique du site,
- * en https en production). Aucune donnée n'est lue ailleurs que dans le build.
+ * en https en production) ; la CSP, de VITE_API_URL et VITE_SUPABASE_URL.
+ * Les variables sont lues comme le fait Vite (fichiers .env* puis
+ * environnement). Aucune donnée n'est lue ailleurs que dans le build.
  */
 import { readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { loadEnv } from 'vite'
 import { LOCALES } from '../src/config/site.js'
 import { CONTENT_SEGMENTS, PLACEHOLDER_SLUG } from './prerender-paths.mjs'
+import { isNoindex, secureBuild } from './securite-html.mjs'
 
 /** Pages pré-rendues jamais listées dans le sitemap : premier segment après la langue. */
 // « recherche » : ancienne page, redirigée vers /publications (décision du 23/12/2026).
@@ -96,8 +102,12 @@ export function sitemapXml(paths, origin) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`
 }
 
-/** robots.txt : administration et résultats de recherche exclus, adresse du sitemap. */
-export function robotsTxt(origin) {
+/**
+ * robots.txt : administration et résultats de recherche exclus, adresse du
+ * sitemap. Préproduction (noindex) : tout le site est exclu.
+ */
+export function robotsTxt(origin, { noindex = false } = {}) {
+  if (noindex) return 'User-agent: *\nDisallow: /\n'
   return [
     'User-agent: *',
     'Disallow: /admin',
@@ -110,16 +120,22 @@ export function robotsTxt(origin) {
 }
 
 async function main() {
-  const clientDir = resolve(fileURLToPath(new URL('..', import.meta.url)), 'build', 'client')
-  const origin = siteOrigin(process.env.VITE_SITE_URL) ?? 'http://localhost:5173'
+  const root = resolve(fileURLToPath(new URL('..', import.meta.url)))
+  const clientDir = resolve(root, 'build', 'client')
+  const env = { ...loadEnv('production', root, ''), ...process.env }
+  const origin = siteOrigin(env.VITE_SITE_URL) ?? 'http://localhost:5173'
+  const noindex = isNoindex(env.SITE_NOINDEX)
   if (!origin.startsWith('https://')) {
     console.warn(`[seo] VITE_SITE_URL n'est pas en https (${origin}) : à définir avec l'adresse publique pour la production.`)
   }
   const removed = await removePlaceholders(clientDir)
   const pages = await collectPages(clientDir)
   await writeFile(join(clientDir, 'sitemap.xml'), sitemapXml(pages, origin))
-  await writeFile(join(clientDir, 'robots.txt'), robotsTxt(origin))
+  await writeFile(join(clientDir, 'robots.txt'), robotsTxt(origin, { noindex }))
   console.log(`[seo] sitemap.xml : ${pages.length} pages ; robots.txt écrit ; ${removed.length} fichier(s) de réserve supprimé(s).`)
+  if (!env.VITE_API_URL) console.warn("[securite] VITE_API_URL absente : la CSP n'autorise aucune API.")
+  const secured = await secureBuild(clientDir, { apiUrl: env.VITE_API_URL, supabaseUrl: env.VITE_SUPABASE_URL, noindex })
+  console.log(`[securite] CSP ajoutée à ${secured} page(s)${noindex ? ' ; indexation interdite (SITE_NOINDEX)' : ''}.`)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
