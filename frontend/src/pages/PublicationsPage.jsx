@@ -17,8 +17,10 @@ import { fetchPublications } from '../services/api/content.js'
 import { PageMeta } from '../components/seo/PageMeta.jsx'
 
 /**
- * Catalogue des publications (cahier § 8, maquette « Recherche et
- * publications ») : filtres par catégorie et par année, recherche libre,
+ * Recherche et publications (cahier § 8, maquette « Recherche et
+ * publications ») : présentation de la plateforme de connaissances et
+ * catalogue des publications, qui reprend l'ancienne page « Recherche »
+ * (décision du 23/12/2026). Filtres par catégorie et par année, recherche libre,
  * 6 cartes par page. L'état des filtres est dans l'URL (lien partageable).
  * Aucune publication fictive (§ 5.3). Catalogue vide : les filtres (compteurs
  * à zéro) et la recherche restent affichés comme dans la maquette, et l'état
@@ -44,12 +46,12 @@ export default function PublicationsPage() {
   const data = result.status === 'success' ? result.data : null
   // Aucune publication publiée : message « aucune publication » au lieu du compteur.
   const catalogEmpty = facets?.total === 0
-  const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="nav.publications" /> }]
+  const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="research.title" /> }]
 
   return (
     <>
-      <PageMeta title={t('nav.publications')} description={t('research.lead')} />
-      <PageBanner id="publications-title" crumbs={crumbs} title={<T k="nav.publications" />} lead={<T k="research.lead" />} />
+      <PageMeta title={t('research.title')} description={t('research.lead')} />
+      <PageBanner id="publications-title" crumbs={crumbs} title={<T k="research.title" />} lead={<T k="research.lead" />} />
 
       <div className="container page publications-page">
         <div className="publications-layout">

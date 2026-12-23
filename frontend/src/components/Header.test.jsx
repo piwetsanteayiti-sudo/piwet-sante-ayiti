@@ -37,14 +37,17 @@ describe('Header', () => {
       '/fr',
       '/fr/expertise',
       '/fr/services',
+      '/fr/publications',
       '/fr/actualites',
     ])
+    // Page « Recherche » fusionnée : la rubrique mène directement au catalogue.
+    expect(within(nav).getByRole('link', { name: 'Recherche et publications' }).getAttribute('href')).toBe('/fr/publications')
   })
 
   it('ouvre un sous-menu au clavier, puis le referme par Échap en rendant le focus au bouton', async () => {
     const user = userEvent.setup()
     renderHeader('/fr')
-    const toggle = screen.getByRole('button', { name: 'Recherche et publications' })
+    const toggle = screen.getByRole('button', { name: 'À propos' })
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     const submenu = document.getElementById(toggle.getAttribute('aria-controls'))
     expect(submenu.hidden).toBe(true)
@@ -53,13 +56,11 @@ describe('Header', () => {
     await user.keyboard('{Enter}')
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
     expect(submenu.hidden).toBe(false)
-    expect(within(submenu).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
-      '/fr/recherche',
-      '/fr/publications',
-    ])
+    const links = within(submenu).getAllByRole('link')
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/fr/a-propos', '/fr/fondateur'])
 
     await user.tab()
-    expect(document.activeElement).toBe(within(submenu).getByRole('link', { name: 'Recherche' }))
+    expect(document.activeElement).toBe(links[0])
     await user.keyboard('{Escape}')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
     expect(document.activeElement).toBe(toggle)
@@ -96,12 +97,14 @@ describe('Header', () => {
 
   it('signale la page courante : aria-current sur le lien, filet sur sa rubrique', async () => {
     const user = userEvent.setup()
-    renderHeader('/fr/publications/un-article')
-    const toggle = screen.getByRole('button', { name: 'Recherche et publications' })
+    renderHeader('/fr/fondateur')
+    const toggle = screen.getByRole('button', { name: 'À propos' })
     expect(toggle.classList.contains('is-current')).toBe(true)
-    expect(screen.getByRole('button', { name: 'À propos' }).classList.contains('is-current')).toBe(false)
+    expect(screen.getByRole('button', { name: 'Partenariats et contact' }).classList.contains('is-current')).toBe(false)
     await user.click(toggle)
-    expect(screen.getByRole('link', { name: 'Publications' }).getAttribute('aria-current')).toBe('page')
+    const submenu = document.getElementById(toggle.getAttribute('aria-controls'))
+    const founder = within(submenu).getAllByRole('link').find((l) => l.getAttribute('href') === '/fr/fondateur')
+    expect(founder.getAttribute('aria-current')).toBe('page')
   })
 
   it('le menu « Plus » (1024–1279 px) reprend les pages des dernières rubriques', async () => {
@@ -131,7 +134,7 @@ describe('Header', () => {
   it('affiche le menu traduit sans marquage de repli', () => {
     renderHeader('/ht/recherche')
     const nav = screen.getByRole('navigation', { name: 'Navigasyon prensipal' })
-    expect(within(nav).getByText('Rechèch').closest('[lang]')).toBeNull()
+    expect(within(nav).getByText('Rechèch ak piblikasyon').closest('[lang]')).toBeNull()
     expect(within(nav).getByText('Akèy').closest('[lang]')).toBeNull()
   })
 

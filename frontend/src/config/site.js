@@ -21,7 +21,6 @@ export const PAGES = [
   { key: 'about', path: 'a-propos' },
   { key: 'expertise', path: 'expertise' },
   { key: 'services', path: 'services' },
-  { key: 'research', path: 'recherche' },
   { key: 'publications', path: 'publications' },
   { key: 'partnerships', path: 'partenariats' },
   { key: 'news', path: 'actualites' },
@@ -30,10 +29,19 @@ export const PAGES = [
 ]
 
 /**
- * Page de résultats de la recherche globale (M6), hors menu : /recherche est
- * déjà la page « Recherche » du § 13.4.
+ * Page de résultats de la recherche globale (M6), hors menu. /recherche était
+ * la page « Recherche » du § 13.4, fusionnée dans /publications (voir
+ * PAGE_REDIRECTS).
  */
 export const SEARCH_PAGE_PATH = 'rechercher'
+
+/**
+ * Anciennes pages redirigées (redirection permanente, pré-rendue) : la page
+ * « Recherche » ne présentait que les publications récentes et un lien vers
+ * le catalogue ; elle est fusionnée dans « Recherche et publications »
+ * (/publications, décision du 23/12/2026). Les liens existants restent valides.
+ */
+export const PAGE_REDIRECTS = { recherche: 'publications' }
 
 /** Plan du site (lien de la barre basse du pied de page), hors menu. */
 export const SITEMAP_PAGE_PATH = 'plan-du-site'

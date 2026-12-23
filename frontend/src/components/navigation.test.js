@@ -38,28 +38,29 @@ describe('chemins', () => {
 describe('menu statique (maquette : 7 rubriques)', () => {
   const t = (key) => ({ res: key, usedLng: 'fr' })
 
-  it('regroupe les pages comme la migration 0014, routes séparées', () => {
+  it('regroupe les pages comme les migrations 0014 et 0015, routes séparées', () => {
     const menu = staticNavigation(t)
     expect(menu.map((item) => item.route ?? item.label)).toEqual([
       '/',
       'navGroups.about',
       '/expertise',
       '/services',
-      'navGroups.researchPublications',
+      '/publications',
       'navGroups.partnershipsContact',
       '/actualites',
     ])
     expect(menu[1].children.map((c) => c.route)).toEqual(['/a-propos', '/fondateur'])
+    // « Recherche et publications » mène directement au catalogue (page « Recherche » fusionnée).
+    expect(menu[4]).toMatchObject({ label: 'navGroups.researchPublications', children: [] })
   })
 
-  it('flattenNavigation déplie les regroupements : les 10 pages du § 4.1', () => {
+  it('flattenNavigation déplie les regroupements : les pages du menu', () => {
     expect(flattenNavigation(staticNavigation(t)).map((item) => item.route)).toEqual([
       '/',
       '/a-propos',
       '/fondateur',
       '/expertise',
       '/services',
-      '/recherche',
       '/publications',
       '/partenariats',
       '/contact',
