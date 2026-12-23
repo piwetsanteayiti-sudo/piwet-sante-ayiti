@@ -1,0 +1,653 @@
+{
+  "base": "http://localhost:5173",
+  "date": "2026-12-23T02:13:12.316Z",
+  "widths": [
+    1440,
+    1024,
+    768,
+    390,
+    360
+  ],
+  "releve": [
+    {
+      "page": "accueil",
+      "path": "/fr",
+      "width": 1440,
+      "file": "accueil--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil",
+      "path": "/fr",
+      "width": 1024,
+      "file": "accueil--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil",
+      "path": "/fr",
+      "width": 768,
+      "file": "accueil--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil",
+      "path": "/fr",
+      "width": 390,
+      "file": "accueil--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil",
+      "path": "/fr",
+      "width": 360,
+      "file": "accueil--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil-ht",
+      "path": "/ht",
+      "width": 1440,
+      "file": "accueil-ht--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil-ht",
+      "path": "/ht",
+      "width": 1024,
+      "file": "accueil-ht--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil-ht",
+      "path": "/ht",
+      "width": 768,
+      "file": "accueil-ht--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil-ht",
+      "path": "/ht",
+      "width": 390,
+      "file": "accueil-ht--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "accueil-ht",
+      "path": "/ht",
+      "width": 360,
+      "file": "accueil-ht--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "a-propos",
+      "path": "/fr/a-propos",
+      "width": 1440,
+      "file": "a-propos--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "a-propos",
+      "path": "/fr/a-propos",
+      "width": 1024,
+      "file": "a-propos--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "a-propos",
+      "path": "/fr/a-propos",
+      "width": 768,
+      "file": "a-propos--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "a-propos",
+      "path": "/fr/a-propos",
+      "width": 390,
+      "file": "a-propos--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "a-propos",
+      "path": "/fr/a-propos",
+      "width": 360,
+      "file": "a-propos--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise",
+      "path": "/fr/expertise",
+      "width": 1440,
+      "file": "expertise--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise",
+      "path": "/fr/expertise",
+      "width": 1024,
+      "file": "expertise--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise",
+      "path": "/fr/expertise",
+      "width": 768,
+      "file": "expertise--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise",
+      "path": "/fr/expertise",
+      "width": 390,
+      "file": "expertise--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise",
+      "path": "/fr/expertise",
+      "width": 360,
+      "file": "expertise--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise-fiche",
+      "path": "/fr/expertise/sante-publique",
+      "width": 1440,
+      "file": "expertise-fiche--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise-fiche",
+      "path": "/fr/expertise/sante-publique",
+      "width": 1024,
+      "file": "expertise-fiche--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise-fiche",
+      "path": "/fr/expertise/sante-publique",
+      "width": 768,
+      "file": "expertise-fiche--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise-fiche",
+      "path": "/fr/expertise/sante-publique",
+      "width": 390,
+      "file": "expertise-fiche--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "expertise-fiche",
+      "path": "/fr/expertise/sante-publique",
+      "width": 360,
+      "file": "expertise-fiche--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services",
+      "path": "/fr/services",
+      "width": 1440,
+      "file": "services--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services",
+      "path": "/fr/services",
+      "width": 1024,
+      "file": "services--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services",
+      "path": "/fr/services",
+      "width": 768,
+      "file": "services--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services",
+      "path": "/fr/services",
+      "width": 390,
+      "file": "services--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services",
+      "path": "/fr/services",
+      "width": 360,
+      "file": "services--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services-fiche",
+      "path": "/fr/services/conseil-et-consultation-technique",
+      "width": 1440,
+      "file": "services-fiche--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services-fiche",
+      "path": "/fr/services/conseil-et-consultation-technique",
+      "width": 1024,
+      "file": "services-fiche--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services-fiche",
+      "path": "/fr/services/conseil-et-consultation-technique",
+      "width": 768,
+      "file": "services-fiche--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services-fiche",
+      "path": "/fr/services/conseil-et-consultation-technique",
+      "width": 390,
+      "file": "services-fiche--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "services-fiche",
+      "path": "/fr/services/conseil-et-consultation-technique",
+      "width": 360,
+      "file": "services-fiche--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche",
+      "path": "/fr/recherche",
+      "width": 1440,
+      "file": "recherche--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche",
+      "path": "/fr/recherche",
+      "width": 1024,
+      "file": "recherche--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche",
+      "path": "/fr/recherche",
+      "width": 768,
+      "file": "recherche--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche",
+      "path": "/fr/recherche",
+      "width": 390,
+      "file": "recherche--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche",
+      "path": "/fr/recherche",
+      "width": 360,
+      "file": "recherche--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "publications",
+      "path": "/fr/publications",
+      "width": 1440,
+      "file": "publications--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "publications",
+      "path": "/fr/publications",
+      "width": 1024,
+      "file": "publications--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "publications",
+      "path": "/fr/publications",
+      "width": 768,
+      "file": "publications--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "publications",
+      "path": "/fr/publications",
+      "width": 390,
+      "file": "publications--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "publications",
+      "path": "/fr/publications",
+      "width": 360,
+      "file": "publications--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "actualites",
+      "path": "/fr/actualites",
+      "width": 1440,
+      "file": "actualites--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "actualites",
+      "path": "/fr/actualites",
+      "width": 1024,
+      "file": "actualites--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "actualites",
+      "path": "/fr/actualites",
+      "width": 768,
+      "file": "actualites--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "actualites",
+      "path": "/fr/actualites",
+      "width": 390,
+      "file": "actualites--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "actualites",
+      "path": "/fr/actualites",
+      "width": 360,
+      "file": "actualites--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "partenariats",
+      "path": "/fr/partenariats",
+      "width": 1440,
+      "file": "partenariats--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "partenariats",
+      "path": "/fr/partenariats",
+      "width": 1024,
+      "file": "partenariats--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "partenariats",
+      "path": "/fr/partenariats",
+      "width": 768,
+      "file": "partenariats--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "partenariats",
+      "path": "/fr/partenariats",
+      "width": 390,
+      "file": "partenariats--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "partenariats",
+      "path": "/fr/partenariats",
+      "width": 360,
+      "file": "partenariats--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "contact",
+      "path": "/fr/contact",
+      "width": 1440,
+      "file": "contact--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "contact",
+      "path": "/fr/contact",
+      "width": 1024,
+      "file": "contact--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "contact",
+      "path": "/fr/contact",
+      "width": 768,
+      "file": "contact--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "contact",
+      "path": "/fr/contact",
+      "width": 390,
+      "file": "contact--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "contact",
+      "path": "/fr/contact",
+      "width": 360,
+      "file": "contact--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "fondateur",
+      "path": "/fr/fondateur",
+      "width": 1440,
+      "file": "fondateur--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "fondateur",
+      "path": "/fr/fondateur",
+      "width": 1024,
+      "file": "fondateur--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "fondateur",
+      "path": "/fr/fondateur",
+      "width": 768,
+      "file": "fondateur--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "fondateur",
+      "path": "/fr/fondateur",
+      "width": 390,
+      "file": "fondateur--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "fondateur",
+      "path": "/fr/fondateur",
+      "width": 360,
+      "file": "fondateur--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche-globale",
+      "path": "/fr/rechercher?q=sant%C3%A9",
+      "width": 1440,
+      "file": "recherche-globale--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche-globale",
+      "path": "/fr/rechercher?q=sant%C3%A9",
+      "width": 1024,
+      "file": "recherche-globale--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche-globale",
+      "path": "/fr/rechercher?q=sant%C3%A9",
+      "width": 768,
+      "file": "recherche-globale--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche-globale",
+      "path": "/fr/rechercher?q=sant%C3%A9",
+      "width": 390,
+      "file": "recherche-globale--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "recherche-globale",
+      "path": "/fr/rechercher?q=sant%C3%A9",
+      "width": 360,
+      "file": "recherche-globale--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "infolettre-confirmation",
+      "path": "/fr/infolettre/confirmation",
+      "width": 1440,
+      "file": "infolettre-confirmation--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "infolettre-confirmation",
+      "path": "/fr/infolettre/confirmation",
+      "width": 1024,
+      "file": "infolettre-confirmation--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "infolettre-confirmation",
+      "path": "/fr/infolettre/confirmation",
+      "width": 768,
+      "file": "infolettre-confirmation--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "infolettre-confirmation",
+      "path": "/fr/infolettre/confirmation",
+      "width": 390,
+      "file": "infolettre-confirmation--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "infolettre-confirmation",
+      "path": "/fr/infolettre/confirmation",
+      "width": 360,
+      "file": "infolettre-confirmation--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "page-introuvable",
+      "path": "/fr/page-inexistante",
+      "width": 1440,
+      "file": "page-introuvable--1440.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "page-introuvable",
+      "path": "/fr/page-inexistante",
+      "width": 1024,
+      "file": "page-introuvable--1024.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "page-introuvable",
+      "path": "/fr/page-inexistante",
+      "width": 768,
+      "file": "page-introuvable--768.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "page-introuvable",
+      "path": "/fr/page-inexistante",
+      "width": 390,
+      "file": "page-introuvable--390.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    },
+    {
+      "page": "page-introuvable",
+      "path": "/fr/page-inexistante",
+      "width": 360,
+      "file": "page-introuvable--360.png",
+      "externalOrigins": [],
+      "consoleErrors": []
+    }
+  ]
+}

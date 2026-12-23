@@ -21,9 +21,9 @@
 .catalog-card__number {
   font-family: var(--font-heading);
   font-size: 1.75rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   line-height: 1;
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
 }
 
 .catalog-card__title {
@@ -38,7 +38,7 @@
 .catalog-card__more {
   margin-top: auto;
   padding-top: var(--space-2);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-green);
 }
 

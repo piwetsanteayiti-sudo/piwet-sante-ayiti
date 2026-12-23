@@ -1,47 +1,98 @@
 /*
- * Variables de conception — cahier § 18.1 (responsive) et § 18.2 (identité).
+ * Jetons de conception — source unique des couleurs, de la typographie, des
+ * espacements, des rayons, des ombres, des durées, de l'empilement et du
+ * focus. Référence : Guide UI (docs/04-design-ux-ui/composants/guide-ui.pdf),
+ * cahier § 18.1 (responsive) et § 18.2 (identité).
  *
- * Contrastes calculés (WCAG 2.x) le 21/12/2026 :
+ * Règles du Guide UI :
+ *   - le rose accent #E83E8C reste un accent (filets, éléments actifs),
+ *     jamais un fond de petit texte blanc ;
+ *   - bouton à texte blanc : rose action #C8246E ; libellé rose sur blanc :
+ *     rose texte #A3195B ;
+ *   - jamais de texte rose sur fond vert.
+ *
+ * Contrastes (WCAG 2.x, calculés le 21/12/2026 et le 22/12/2026) :
  *   vert principal / blanc 5,44 (AA) · vert foncé / blanc 8,38 (AA)
- *   rose #E83E8C / blanc 3,82 : grands textes et accents SEULEMENT
- *   rose assombri #C2185B / blanc 5,87 (AA) : boutons à texte blanc
- *   rose sur vert 1,42 : INTERDIT (§ 18.2)
+ *   rose accent / blanc 3,82 : grands textes et accents SEULEMENT
+ *   rose action #C8246E / blanc 5,34 (AA) · rose texte #A3195B / blanc 7,38 (AA)
+ *   rose texte #A3195B / rose clair #FCE4EF 6,14 (AA)
+ *   rose sur vert 1,42 : INTERDIT
+ *
+ * Polices : Poppins (titres) et Inter (texte), hébergées avec le site par les
+ * paquets @fontsource (OFL-1.1), importées dans src/root.jsx : sous-ensemble
+ * latin, graisses 400 (Inter), 600 et 700. Aucun CDN.
  *
  * Points de rupture (les variables CSS ne fonctionnent pas dans @media :
  * valeurs à reprendre telles quelles) :
- *   mobile  < 768px · tablette 768px–1023px · ordinateur ≥ 1024px
+ *   mobile < 768px · tablette 768px–1023px · ordinateur ≥ 1024px
+ *   (@media (max-width: 767px), (min-width: 768px), (max-width: 1023px),
+ *   (min-width: 1024px)).
  */
 :root {
-  /* Couleurs de l'identité (§ 18.2) */
-  --color-green: #087a3e;
-  --color-green-dark: #055a2d;
-  --color-pink: #e83e8c;
-  --color-pink-strong: #c2185b;
+  /* --- Couleurs de l'identité (Guide UI) ------------------------------- */
+  --color-green: #087a3e; /* vert principal : navigation, titres, bouton primaire */
+  --color-green-dark: #055a2d; /* vert foncé : survols, H1/H2, pied de page */
+  --color-pink: #e83e8c; /* rose accent : filets, états actifs */
+  --color-pink-action: #c8246e; /* rose action : fonds sous texte blanc (boutons, badges) */
+  --color-pink-text: #a3195b; /* rose texte : libellés, filets et survol du bouton rose */
+  --color-text: #1f2937; /* encre */
+  --color-green-light: #e6f3eb; /* fonds de section, icônes */
+  --color-pink-light: #fce4ef; /* bloc fondateur, badges */
+  --color-gray-light: #f3f4f6; /* fonds neutres */
   --color-white: #ffffff;
-  --color-green-light: #e6f3eb;
-  --color-pink-light: #fce4ef;
-  --color-gray-light: #f3f4f6;
-  --color-text: #1f2937;
 
-  /* Usages */
+  --color-pink-deep: #831843; /* texte rose foncé sur rose clair (badges, survols) */
+
+  /* --- Neutres et états ------------------------------------------------ */
+  --color-text-muted: #4b5563; /* texte secondaire, 7,56:1 sur blanc */
+  --color-text-subtle: #374151;
+  --color-border: #d1d5db; /* séparateurs, contours décoratifs */
+  --color-border-strong: #6b7280; /* contour des champs, 4,83:1 sur blanc (WCAG 1.4.11) */
+  --color-highlight: #fff3b0; /* surlignage des mots cherchés */
+  --color-error: #b91c1c; /* 6,47:1 sur blanc */
+  --color-error-strong: #991b1b; /* 8,0:1 sur fond d'erreur */
+  --color-error-bg: #fef2f2;
+  --color-warning-bg: #fef3c7;
+  --color-warning-text: #78350f;
+
+  /* Sur fond vert foncé (pied de page, bandeaux) */
+  --color-text-on-dark-muted: #d1e9da;
+  --color-border-on-dark: rgb(255 255 255 / 0.2);
+  --color-fill-on-dark: rgb(255 255 255 / 0.12);
+  --color-overlay: rgb(0 0 0 / 45%); /* fond des fenêtres de dialogue */
+
+  /* --- Usages ---------------------------------------------------------- */
   --color-bg: var(--color-white);
   --color-heading: var(--color-green);
   --color-link: var(--color-green);
   --color-link-hover: var(--color-green-dark);
-  --color-cta-bg: var(--color-pink-strong);
-  --color-cta-bg-hover: #a3134c;
+  --color-cta-bg: var(--color-pink-action);
+  --color-cta-bg-hover: var(--color-pink-text);
   --color-cta-text: var(--color-white);
-  --color-focus: var(--color-pink-strong);
-  --color-border: #d1d5db;
 
-  /* Typographie : sans-serif géométrique pour les titres (police à valider ;
-     pile système en attendant, aucune police chargée depuis un tiers). */
-  --font-heading: 'Montserrat', 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
-  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  /* --- Focus (Guide UI : contour rose 3 px) ----------------------------- */
+  --focus-color: var(--color-pink-action);
+  --focus-width: 3px;
+  --focus-offset: 2px;
+  --focus-offset-tight: 1px; /* champs de saisie */
+  --color-focus: var(--focus-color); /* alias historique */
+
+  /* --- Typographie (Guide UI : Poppins titres, Inter texte) ------------- */
+  --font-heading: 'Poppins', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-weight-regular: 400;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
   --font-size-base: 1rem; /* 16 px minimum (§ 18.2) */
+  --font-size-sm: 0.875rem;
+  --font-size-nav: 0.9375rem;
+  --font-size-lead: 1.15rem;
+  --font-size-h1: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+  --font-size-display: clamp(2rem, 1.3rem + 3vw, 3.25rem); /* titre du hero */
   --line-height-base: 1.6;
+  --line-height-heading: 1.25;
 
-  /* Espacements et mise en page */
+  /* --- Espacements et mise en page -------------------------------------- */
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -50,6 +101,25 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --container-max: 75rem;
-  --radius: 0.5rem;
   --header-height: 5rem;
+  --control-min-height: 2.75rem; /* boutons et champs ≥ 44 px (Guide UI) */
+
+  /* --- Rayons ------------------------------------------------------------ */
+  --radius-sm: 0.25rem;
+  --radius: 0.5rem; /* rayon par défaut (cartes, champs, boutons rectangulaires) */
+  --radius-lg: 0.875rem;
+  --radius-pill: 999px;
+  --radius-round: 50%;
+
+  /* --- Ombres ------------------------------------------------------------ */
+  --shadow-dropdown: 0 8px 16px rgb(0 0 0 / 0.08); /* panneaux et menus déroulants */
+  --shadow-card-hover: 0 4px 14px rgb(5 90 45 / 0.12); /* cartes cliquables au survol */
+
+  /* --- Durées (neutralisées par prefers-reduced-motion, base.css) -------- */
+  --duration-fast: 0.15s;
+
+  /* --- Empilement -------------------------------------------------------- */
+  --z-menu: 50;
+  --z-panel: 60;
+  --z-top: 100; /* lien d'évitement, fenêtres de dialogue */
 }

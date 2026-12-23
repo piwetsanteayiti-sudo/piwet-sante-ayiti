@@ -18,12 +18,12 @@
 .home-hero h1 {
   max-width: 40rem;
   color: var(--color-white);
-  font-size: clamp(2rem, 1.3rem + 3vw, 3.25rem);
+  font-size: var(--font-size-display);
 }
 
 .home-hero__eyebrow {
   margin: 0 0 var(--space-3);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
@@ -49,11 +49,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-6);
   border: 2px solid var(--color-white);
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: var(--radius-pill);
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 
@@ -73,7 +73,7 @@
 }
 
 .button-outline-light:hover {
-  background: rgb(255 255 255 / 0.12);
+  background: var(--color-fill-on-dark);
   color: var(--color-white);
 }
 
@@ -124,8 +124,8 @@
   display: inline-block;
   margin: 0;
   padding: var(--space-1) var(--space-3);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--color-white);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   color: var(--color-text);
 }

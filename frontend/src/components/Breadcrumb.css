@@ -20,5 +20,5 @@
 
 .breadcrumb [aria-current='page'] {
   color: var(--color-text);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
