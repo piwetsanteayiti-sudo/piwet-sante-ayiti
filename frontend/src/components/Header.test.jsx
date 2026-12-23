@@ -124,4 +124,16 @@ describe('Header', () => {
     expect(input.getAttribute('name')).toBe('q')
     expect(input.getAttribute('maxlength')).toBe('100')
   })
+
+  it('le sélecteur de langue ne recopie pas l’ancre de l’adresse (jeton de l’infolettre, M8)', () => {
+    renderHeader('/fr/infolettre/confirmation?x=1#jeton=secret')
+    const switcher = screen.getAllByRole('navigation', { name: 'Choisir la langue' })[0]
+    const hrefs = within(switcher).getAllByRole('link').map((link) => link.getAttribute('href'))
+    expect(hrefs).toEqual([
+      '/ht/infolettre/confirmation?x=1',
+      '/fr/infolettre/confirmation?x=1',
+      '/es/infolettre/confirmation?x=1',
+      '/en/infolettre/confirmation?x=1',
+    ])
+  })
 })

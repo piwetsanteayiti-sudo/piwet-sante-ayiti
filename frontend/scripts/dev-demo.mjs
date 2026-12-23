@@ -31,9 +31,17 @@
  *                                       développeur, jamais commité : le dépôt
  *                                       ne contient aucune actualité fictive)
  *   npm run dev:demo -- --port 5180     options transmises à react-router dev
+ *   DEMO_NEWSLETTER=0 npm run dev:demo  infolettre désactivée (activée par défaut)
+ *
+ * Infolettre (M8) : simulée et activée par défaut. Les inscriptions passent
+ * par les vraies fonctions SQL de 0013 (PGlite) ; AUCUN e-mail n'est envoyé :
+ * les liens de confirmation et de désabonnement sont affichés dans ce
+ * terminal, à la place de l'e-mail. Réservé au poste de développement (base
+ * en mémoire, données d'essai) : l'API réelle n'écrit jamais de jeton dans
+ * un journal.
  */
 import { spawn } from 'node:child_process'
-import { randomBytes } from 'node:crypto'
+import { createHash, randomBytes } from 'node:crypto'
 import { readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { createRequire } from 'node:module'
@@ -52,6 +60,7 @@ const DEFAULT_LOCALE = 'ht'
 const FALLBACK_LOCALE = 'fr'
 const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const HOST = '127.0.0.1'
+const NEWSLETTER_ENABLED = process.env.DEMO_NEWSLETTER !== '0'
 const PORT = Number(process.env.DEMO_API_PORT ?? 3999)
 const NOT_FOUND = 'Ressource introuvable'
 
@@ -364,6 +373,7 @@ function createHandlers(db) {
         email: settings.email,
         phones: settings.phones,
         socialLinks: links.filter((l) => l.url.startsWith('https://')),
+        newsletterEnabled: NEWSLETTER_ENABLED,
       }
     },
 
@@ -440,6 +450,35 @@ function createHandlers(db) {
       }
     },
 
+    /**
+     * POST /newsletter/subscriptions (M8) : décision par private.newsletter_subscribe
+     * (0013) ; si un e-mail doit partir, les liens sont affichés dans le terminal.
+     */
+    async newsletterSubscribe({ email, locale, website }, origin) {
+      if (website) return { status: 'pending' }
+      const tokens = { confirm: randomBytes(32).toString('base64url'), unsubscribe: randomBytes(32).toString('base64url') }
+      const [{ decision }] = await rows('select private.newsletter_subscribe($1, $2, $3, $4, $5, $6) as decision', [
+        email, locale, 'v1', sha256(tokens.confirm), sha256(tokens.unsubscribe), 200,
+      ])
+      if (decision === 'send') {
+        console.log(`[démo] infolettre : e-mail de confirmation NON envoyé à ${maskEmail(email)} (simulation). Liens :`)
+        console.log(`        confirmer     ${origin}/${locale}/infolettre/confirmation#jeton=${tokens.confirm}`)
+        console.log(`        se désabonner ${origin}/${locale}/infolettre/desabonnement#jeton=${tokens.unsubscribe}`)
+      } else {
+        console.log(`[démo] infolettre : aucun e-mail pour ${maskEmail(email)} (déjà confirmée, envoi récent ou plafond)`)
+      }
+      return { status: 'pending' }
+    },
+
+    /** POST /newsletter/confirmations et /unsubscriptions (M8). */
+    async newsletterToken(kind, token) {
+      const fn = kind === 'confirm' ? 'newsletter_confirm' : 'newsletter_unsubscribe'
+      const [{ result }] = await rows(`select private.${fn}($1) as result`, [sha256(token)])
+      if (result !== 'ok') throw new HttpError(400, 'Lien invalide ou expiré')
+      console.log(`[démo] infolettre : ${kind === 'confirm' ? 'inscription confirmée' : 'désabonnement enregistré'}`)
+      return { status: kind === 'confirm' ? 'confirmed' : 'unsubscribed' }
+    },
+
     /** POST /contact : message enregistré dans PGlite (en mémoire, perdu à l'arrêt de la démo). */
     async contact(message) {
       if (message.website) return { reference: `C-${randomBytes(4).toString('hex').toUpperCase()}` }
@@ -494,6 +533,56 @@ function validateContact(body) {
     locale: body.locale,
     website: body.website,
   }
+}
+
+// -----------------------------------------------------------------------------
+// Infolettre (M8) : mêmes règles que SubscribeDto et NewsletterTokenDto
+// -----------------------------------------------------------------------------
+
+const NEWSLETTER_FIELDS = new Set(['email', 'locale', 'consent', 'website'])
+const TOKEN_PATTERN = /^[A-Za-z0-9_-]{43}$/
+
+const sha256 = (value) => createHash('sha256').update(value, 'utf8').digest('hex')
+
+/** Adresse masquée, comme maskEmail (backend). */
+function maskEmail(value) {
+  const at = value.lastIndexOf('@')
+  const dot = value.lastIndexOf('.')
+  return at > 0 && dot > at + 1 ? `${value[0]}***@${value[at + 1]}***${value.slice(dot)}` : '***'
+}
+
+function validateSubscription(body) {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'Corps invalide')
+  for (const key of Object.keys(body)) {
+    if (!NEWSLETTER_FIELDS.has(key)) throw new HttpError(400, `property ${key} should not exist`)
+  }
+  const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : ''
+  if (email.length > 254 || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(email)) throw new HttpError(400, 'email invalide')
+  if (!LOCALES.includes(body.locale)) throw new HttpError(400, 'locale invalide')
+  if (body.consent !== true) throw new HttpError(400, 'consent must be equal to true')
+  if (body.website !== undefined && (typeof body.website !== 'string' || body.website.length > 200)) {
+    throw new HttpError(400, 'website invalide')
+  }
+  return { email, locale: body.locale, website: body.website }
+}
+
+function validateToken(body) {
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new HttpError(400, 'Corps invalide')
+  for (const key of Object.keys(body)) {
+    if (key !== 'token') throw new HttpError(400, `property ${key} should not exist`)
+  }
+  if (typeof body.token !== 'string' || !TOKEN_PATTERN.test(body.token)) throw new HttpError(400, 'token invalide')
+  return body.token
+}
+
+/** Limites de débit de l'infolettre, comme l'API : 5 inscriptions et 10 liens par minute (ici pour tout le poste). */
+const subscribeHits = []
+const tokenHits = []
+function checkRate(hits, limit) {
+  const now = Date.now()
+  while (hits.length && now - hits[0] > 60_000) hits.shift()
+  if (hits.length >= limit) throw new HttpError(429, 'ThrottlerException: Too Many Requests')
+  hits.push(now)
 }
 
 /** Limite de débit de POST /contact, comme l'API : 5 envois par minute (ici pour tout le poste). */
@@ -717,7 +806,31 @@ function startApi(handlers) {
         return send(500, { statusCode: 500, message: 'Une erreur interne est survenue. Merci de réessayer plus tard.' })
       }
     }
-    if (req.method !== 'GET') return send(405, { statusCode: 405, message: 'Méthode non autorisée (démo : GET et POST /contact seulement)' })
+    // Infolettre simulée (M8) : 404 si DEMO_NEWSLETTER=0, comme l'API désactivée.
+    const newsletterRoute = {
+      '/api/v1/newsletter/subscriptions': 'subscribe',
+      '/api/v1/newsletter/confirmations': 'confirm',
+      '/api/v1/newsletter/unsubscriptions': 'unsubscribe',
+    }[url.pathname]
+    if (req.method === 'POST' && newsletterRoute && url.search === '') {
+      try {
+        if (!NEWSLETTER_ENABLED) throw notFound()
+        if (newsletterRoute === 'subscribe') {
+          checkRate(subscribeHits, 5)
+          const body = validateSubscription(await readJson(req))
+          // Liens vers le site qui a fait la demande (poste local seulement).
+          const siteOrigin = origin && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ? origin : 'http://localhost:5173'
+          return send(202, await handlers.newsletterSubscribe(body, siteOrigin))
+        }
+        checkRate(tokenHits, 10)
+        return send(200, await handlers.newsletterToken(newsletterRoute, validateToken(await readJson(req))))
+      } catch (error) {
+        if (error instanceof HttpError) return send(error.status, { statusCode: error.status, message: error.message })
+        console.error('[démo] erreur interne (infolettre)')
+        return send(500, { statusCode: 500, message: 'Une erreur interne est survenue. Merci de réessayer plus tard.' })
+      }
+    }
+    if (req.method !== 'GET') return send(405, { statusCode: 405, message: 'Méthode non autorisée (démo : GET, POST /contact et /newsletter/* seulement)' })
 
     try {
       const locale = parseQuery(url)
@@ -757,6 +870,9 @@ try {
 const apiUrl = `http://localhost:${PORT}/api/v1`
 console.log(`[démo] ${files.length} migrations appliquées dans PGlite (${Date.now() - started} ms)`)
 console.log(`[démo] API locale (lecture, et POST /contact en mémoire) : ${apiUrl}`)
+console.log(NEWSLETTER_ENABLED
+  ? '[démo] infolettre simulée : aucun e-mail envoyé, liens affichés dans ce terminal (DEMO_NEWSLETTER=0 pour la désactiver)'
+  : '[démo] infolettre désactivée (DEMO_NEWSLETTER=0)')
 
 const stop = async (code = 0) => {
   server.close()
