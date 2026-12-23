@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (279 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (280 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 279 | 0 |
-| Español (ES) | 279 | 0 |
-| English (EN) | 279 | 0 |
+| Kreyòl (HT) | 280 | 0 |
+| Español (ES) | 280 | 0 |
+| English (EN) | 280 | 0 |
 
 ## Textes
 
@@ -99,13 +99,12 @@ Référence : français (279 textes). Les cellules **à fournir** sont affichée
 | `expertise.empty` | Les domaines d'expertise seront publiés prochainement. | Domèn ekspètiz yo ap pibliye byento. | Las áreas de especialización se publicarán próximamente. | Our areas of expertise will be published soon. |
 | `expertise.lead` | Une expertise multidisciplinaire au service du renforcement du système de santé haïtien. | Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an. | Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano. | Multidisciplinary expertise to strengthen the Haitian health system. |
 | `expertise.notFound` | Ce domaine d'expertise n'existe pas ou n'est pas encore publié. | Domèn ekspètiz sa a pa egziste oswa li poko pibliye. | Esta área de especialización no existe o aún no ha sido publicada. | This area of expertise does not exist or has not been published yet. |
-| `footer.contact` | Contactez-nous | Kontakte nou | Contáctenos | Contact us |
 | `footer.description` | Organisation de consultation et de recherche au service du renforcement du système de santé haïtien. | Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an. | Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano. | A consulting and research organization dedicated to strengthening the Haitian health system. |
 | `footer.email` | E-mail | Imèl | Correo electrónico | Email |
-| `footer.founder` | Fondateur | Fondatè | Fundador | Founder |
 | `footer.founderLink` | Découvrir le profil du fondateur | Dekouvri pwofil fondatè a | Conocer el perfil del fundador | Discover the founder's profile |
 | `footer.phone` | Téléphone | Telefòn | Teléfono | Phone |
 | `footer.rights` | Tous droits réservés. | Tout dwa rezève. | Todos los derechos reservados. | All rights reserved. |
+| `footer.sitemap` | Plan du site | Kat sit la | Mapa del sitio | Sitemap |
 | `footer.usefulLinks` | Liens utiles | Lyen itil | Enlaces útiles | Useful links |
 | `founder.backToAbout` | Découvrir l'institution | Dekouvri enstitisyon an | Conocer la institución | Discover the institution |
 | `founder.biography` | Biographie | Biyografi | Biografía | Biography |
@@ -137,9 +136,6 @@ Référence : français (279 textes). Les cellules **à fournir** sont affichée
 | `home.hero.title` | La connaissance pour transformer la santé. | Konesans pou transfòme sante. | El conocimiento para transformar la salud. | Knowledge to transform health. |
 | `home.news.link` | Voir toutes les actualités | Wè tout nouvèl yo | Ver todas las noticias | See all news |
 | `home.news.title` | Actualités récentes | Dènye nouvèl yo | Noticias recientes | Recent news |
-| `home.newsletter.soon` | Inscription bientôt disponible | Enskripsyon an ap disponib byento | Suscripción disponible próximamente | Subscription coming soon |
-| `home.newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo. | Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones. | Subscribe to our newsletter to receive our news and publications. |
-| `home.newsletter.title` | Restez informé(e) | Rete enfòme | Manténgase informado(a) | Stay informed |
 | `home.partnership.cta` | Devenez notre partenaire | Vin patnè nou | Conviértase en nuestro socio | Become our partner |
 | `home.partnership.text` | Collaborez avec nous pour développer des solutions innovantes, durables et à fort impact en santé en Haïti. | Kolabore avè nou pou devlope solisyon inovan, dirab e ki gen gwo enpak nan sante ann Ayiti. | Colabore con nosotros para desarrollar soluciones innovadoras, sostenibles y de alto impacto en salud en Haití. | Work with us to develop innovative, sustainable and high-impact health solutions in Haiti. |
 | `home.partnership.title` | Construisons des partenariats pour la santé. | Ann bati patenarya pou sante. | Construyamos alianzas para la salud. | Let's build partnerships for health. |
@@ -202,8 +198,11 @@ Référence : français (279 textes). Les cellules **à fournir** sont affichée
 | `newsletter.linkFailure.rateLimit` | Trop de demandes en peu de temps. Réessayez dans une minute. | Twòp demann nan yon ti tan. Eseye ankò nan yon minit. | Demasiadas solicitudes en poco tiempo. Vuelva a intentarlo en un minuto. | Too many requests in a short time. Please try again in a minute. |
 | `newsletter.linkFailure.unavailable` | L’infolettre n’est pas disponible pour le moment. | Bilten an pa disponib kounye a. | El boletín no está disponible por el momento. | The newsletter is not available at the moment. |
 | `newsletter.sending` | Envoi en cours… | N ap voye… | Enviando… | Sending… |
+| `newsletter.soon` | Inscription bientôt disponible | Enskripsyon an ap disponib byento | Suscripción disponible próximamente | Subscription coming soon |
 | `newsletter.submit` | S’inscrire | Enskri | Suscribirme | Subscribe |
 | `newsletter.success` | Merci ! Si cette adresse n’est pas déjà inscrite, vous allez recevoir un e-mail : cliquez sur le lien qu’il contient pour confirmer votre inscription. | Mèsi ! Si adrès sa a poko enskri, w ap resevwa yon imèl : klike sou lyen ki ladan l lan pou konfime enskripsyon ou. | ¡Gracias! Si esta dirección aún no está suscrita, recibirá un correo: haga clic en el enlace que contiene para confirmar su suscripción. | Thank you! If this address is not already subscribed, you will receive an email: click the link it contains to confirm your subscription. |
+| `newsletter.text` | Inscrivez-vous à notre infolettre pour recevoir nos actualités et publications. | Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo. | Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones. | Subscribe to our newsletter to receive our news and publications. |
+| `newsletter.title` | Restez informé(e) | Rete enfòme | Manténgase informado(a) | Stay informed |
 | `newsletter.unsubscribe.action` | Me désabonner | Dezabòne mwen | Darme de baja | Unsubscribe |
 | `newsletter.unsubscribe.lead` | Cliquez sur le bouton pour ne plus recevoir l’infolettre de PIWÈT SANTE AYITI à cette adresse. | Klike sou bouton an pou w pa resevwa bilten PIWÈT SANTE AYITI nan adrès sa a ankò. | Haga clic en el botón para dejar de recibir el boletín de PIWÈT SANTE AYITI en esta dirección. | Click the button to stop receiving the PIWÈT SANTE AYITI newsletter at this address. |
 | `newsletter.unsubscribe.success` | Votre désabonnement est enregistré. Vous ne recevrez plus notre infolettre. | Nou anrejistre dezabònman ou. Ou p ap resevwa bilten nou an ankò. | Su baja ha sido registrada. Ya no recibirá nuestro boletín. | Your unsubscription has been recorded. You will no longer receive our newsletter. |
@@ -288,6 +287,8 @@ Référence : français (279 textes). Les cellules **à fournir** sont affichée
 | `services.ctaTitle` | Intéressé(e) par ce service ? | Sèvis sa a enterese w? | ¿Le interesa este servicio? | Interested in this service? |
 | `services.empty` | Les services seront publiés prochainement. | Sèvis yo ap pibliye byento. | Los servicios se publicarán próximamente. | Our services will be published soon. |
 | `services.notFound` | Ce service n'existe pas ou n'est pas encore publié. | Sèvis sa a pa egziste oswa li poko pibliye. | Este servicio no existe o aún no ha sido publicado. | This service does not exist or has not been published yet. |
+| `sitemapPage.lead` | Toutes les pages du site, rubrique par rubrique. | Tout paj sit la, ribrik pa ribrik. | Todas las páginas del sitio, sección por sección. | Every page of the site, section by section. |
+| `sitemapPage.title` | Plan du site | Kat sit la | Mapa del sitio | Sitemap |
 | `state.error` | Le contenu n'a pas pu être chargé. Vérifiez votre connexion puis réessayez. | Nou pa t ka chaje kontni an. Verifye koneksyon ou, epi eseye ankò. | No se pudo cargar el contenido. Compruebe su conexión e inténtelo de nuevo. | The content could not be loaded. Check your connection and try again. |
 | `state.loading` | Chargement du contenu… | N ap chaje kontni an… | Cargando el contenido… | Loading content… |
 | `state.retry` | Réessayer | Eseye ankò | Reintentar | Try again |

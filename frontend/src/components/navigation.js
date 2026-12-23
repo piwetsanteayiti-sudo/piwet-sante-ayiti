@@ -45,6 +45,36 @@ export function staticNavigation(t) {
   })
 }
 
+/**
+ * Ordre des liens utiles du pied de page (refonte UX/UI, étape 3). Les pages
+ * du menu qui n'y figurent pas (ajoutées par l'administration) suivent, dans
+ * l'ordre du menu.
+ */
+const USEFUL_LINKS_ORDER = [
+  '/',
+  '/a-propos',
+  '/expertise',
+  '/services',
+  '/recherche',
+  '/publications',
+  '/partenariats',
+  '/actualites',
+  '/contact',
+  '/fondateur',
+]
+
+/** Liens utiles du pied de page : pages du menu dans l'ordre ci-dessus. */
+export function usefulLinks(items) {
+  const rank = (route) => {
+    const index = USEFUL_LINKS_ORDER.indexOf(route)
+    return index === -1 ? USEFUL_LINKS_ORDER.length : index
+  }
+  return flattenNavigation(items)
+    .map((page, position) => ({ page, position }))
+    .sort((a, b) => rank(a.page.route) - rank(b.page.route) || a.position - b.position)
+    .map(({ page }) => page)
+}
+
 /** Toutes les pages du menu, regroupements dépliés (pied de page, menu « Plus »). */
 export function flattenNavigation(items) {
   return items.flatMap((item) => [...(item.route ? [item] : []), ...flattenNavigation(item.children ?? [])])

@@ -7,7 +7,6 @@ import '../catalog/catalog.css'
 import { contentLang } from '../institution/content-lang.js'
 import '../institution/institution.css'
 import './home.css'
-import { NewsletterForm } from '../newsletter/NewsletterForm.jsx'
 
 /**
  * Hero (§ 5.1, § 5.2). Textes de la page « accueil » de l'API quand elle a
@@ -138,33 +137,6 @@ export function PartnershipBanner({ locale }) {
         <Link to={localizedPath(locale, 'partenariats')} className="button-light">
           <T k="home.partnership.cta" />
         </Link>
-      </div>
-    </section>
-  )
-}
-
-/**
- * Infolettre (§ 5.1, fonction « à valider », module M5) : aucun champ tant
- * que l'inscription n'existe pas ; aucun e-mail n'est collecté.
- */
-export function NewsletterTeaser({ enabled = false, locale }) {
-  return (
-    <section className="section newsletter-teaser" aria-labelledby="home-newsletter-title">
-      <div className="container">
-        <h2 id="home-newsletter-title">
-          <T k="home.newsletter.title" />
-        </h2>
-        <p>
-          <T k="home.newsletter.text" />
-        </p>
-        {/* Formulaire seulement si l'infolettre est activée (paramètres du site, M8). */}
-        {enabled ? (
-          <NewsletterForm locale={locale} />
-        ) : (
-          <p className="newsletter-teaser__soon">
-            <T k="home.newsletter.soon" />
-          </p>
-        )}
       </div>
     </section>
   )

@@ -39,12 +39,15 @@
   "footer": {
     "description": "Organización de consultoría e investigación al servicio del fortalecimiento del sistema de salud haitiano.",
     "usefulLinks": "Enlaces útiles",
-    "contact": "Contáctenos",
-    "founder": "Fundador",
     "founderLink": "Conocer el perfil del fundador",
     "email": "Correo electrónico",
     "phone": "Teléfono",
-    "rights": "Todos los derechos reservados."
+    "rights": "Todos los derechos reservados.",
+    "sitemap": "Mapa del sitio"
+  },
+  "sitemapPage": {
+    "title": "Mapa del sitio",
+    "lead": "Todas las páginas del sitio, sección por sección."
   },
   "breadcrumb": {
     "label": "Ruta de navegación"
@@ -107,11 +110,6 @@
       "title": "Construyamos alianzas para la salud.",
       "text": "Colabore con nosotros para desarrollar soluciones innovadoras, sostenibles y de alto impacto en salud en Haití.",
       "cta": "Conviértase en nuestro socio"
-    },
-    "newsletter": {
-      "title": "Manténgase informado(a)",
-      "text": "Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones.",
-      "soon": "Suscripción disponible próximamente"
     },
     "news": {
       "title": "Noticias recientes",
@@ -356,6 +354,9 @@
     }
   },
   "newsletter": {
+    "title": "Manténgase informado(a)",
+    "text": "Suscríbase a nuestro boletín para recibir nuestras noticias y publicaciones.",
+    "soon": "Suscripción disponible próximamente",
     "emailLabel": "Su correo electrónico",
     "submit": "Suscribirme",
     "sending": "Enviando…",

@@ -1,0 +1,35 @@
+/* Plan du site : arbre des rubriques et pages (jetons de styles/tokens.css). */
+.sitemap-tree,
+.sitemap-tree ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sitemap-tree {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+  margin-top: var(--space-6);
+}
+
+.sitemap-tree > li > a,
+.sitemap-tree__group {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-lead);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-green-dark);
+}
+
+.sitemap-tree ul {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--color-green-light);
+}
+
+.sitemap-tree a {
+  display: inline-block;
+  padding-block: var(--space-1);
+}

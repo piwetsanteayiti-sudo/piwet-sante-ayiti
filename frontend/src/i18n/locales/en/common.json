@@ -39,12 +39,15 @@
   "footer": {
     "description": "A consulting and research organization dedicated to strengthening the Haitian health system.",
     "usefulLinks": "Useful links",
-    "contact": "Contact us",
-    "founder": "Founder",
     "founderLink": "Discover the founder's profile",
     "email": "Email",
     "phone": "Phone",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "sitemap": "Sitemap"
+  },
+  "sitemapPage": {
+    "title": "Sitemap",
+    "lead": "Every page of the site, section by section."
   },
   "breadcrumb": {
     "label": "Breadcrumb"
@@ -107,11 +110,6 @@
       "title": "Let's build partnerships for health.",
       "text": "Work with us to develop innovative, sustainable and high-impact health solutions in Haiti.",
       "cta": "Become our partner"
-    },
-    "newsletter": {
-      "title": "Stay informed",
-      "text": "Subscribe to our newsletter to receive our news and publications.",
-      "soon": "Subscription coming soon"
     },
     "news": {
       "title": "Recent news",
@@ -356,6 +354,9 @@
     }
   },
   "newsletter": {
+    "title": "Stay informed",
+    "text": "Subscribe to our newsletter to receive our news and publications.",
+    "soon": "Subscription coming soon",
     "emailLabel": "Your email address",
     "submit": "Subscribe",
     "sending": "Sending…",

@@ -4,7 +4,7 @@ import { I18nextProvider } from 'react-i18next'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import i18n from '../i18n/index.js'
 import userEvent from '@testing-library/user-event'
-import { NewsletterTeaser } from '../components/home/HomeSections.jsx'
+import { NewsletterTeaser } from '../components/newsletter/NewsletterTeaser.jsx'
 import {
   NewsletterInvalidLinkError,
   confirmNewsletter,
@@ -28,7 +28,7 @@ beforeEach(() => {
   vi.resetAllMocks()
 })
 
-describe('Formulaire d’inscription de l’accueil (M8)', () => {
+describe('Formulaire d’inscription du pied de page (M8)', () => {
   it('infolettre désactivée : « bientôt disponible », aucun formulaire', () => {
     renderAt('/fr', <NewsletterTeaser enabled={false} locale="fr" />)
     expect(screen.getByText('Inscription bientôt disponible')).toBeTruthy()
