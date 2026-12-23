@@ -75,7 +75,8 @@ En cas de doute ou de conflit avec une demande, **appliquer la règle, puis sign
   - les `GET` publics du cahier § 16.1 ;
   - `GET /health` (réponse minimale `{status:'ok'}`, décision du 21/12/2026) ;
   - `POST /contact` ;
-  - `POST /newsletter/subscriptions`.
+  - `POST /newsletter/subscriptions` ;
+  - `POST /newsletter/confirmations` et `POST /newsletter/unsubscriptions` (double confirmation et désabonnement par lien, jeton dans le corps, décision du 22/12/2026).
   
   Toute autre utilisation est interdite.
 - Chaque route admin porte `@Roles(...)` avec la liste exacte des rôles de la matrice. Un rôle non listé est refusé.
@@ -83,7 +84,7 @@ En cas de doute ou de conflit avec une demande, **appliquer la règle, puis sign
 - Les champs `role`, `status`, `owner_id`, `handled_by` ne sont acceptés que dans les DTO dédiés des routes qui y sont autorisées.
 - Le rôle et `admin_profiles.is_active` sont **lus en base à chaque requête**. Ils ne sont jamais pris dans le frontend, le corps ou une revendication modifiable du jeton.
 - Tout accès par id vérifie le rôle **et** le statut de la ressource. Un UUID ne protège rien.
-- Les routes publiques à risque d'abus (`/contact`, `/newsletter/subscriptions`, `/search`) ont un `@Throttle` renforcé.
+- Les routes publiques à risque d'abus (`/contact`, `/newsletter/*`, `/search`) ont un `@Throttle` renforcé.
 - Les listes paginées plafonnent `limit` à 50.
 
 ### 2. Toute requête de contenu public filtre `status = 'published'`

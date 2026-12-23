@@ -245,6 +245,35 @@ export async function deleteContactMessage(id) {
   await adminClient.delete(`/admin/contact-messages/${encodeId(id)}`)
 }
 
+// ---------------------------------------------------------------------------
+// Infolettre (/admin/newsletter, M8) : Administrateur seul.
+// ---------------------------------------------------------------------------
+
+/** params : { page, limit, status?, q? }. */
+export async function listNewsletterSubscribers(params, { signal } = {}) {
+  const { data } = await adminClient.get('/admin/newsletter', { params, signal })
+  return data
+}
+
+export async function unsubscribeNewsletterSubscriber(id) {
+  const { data } = await adminClient.post(`/admin/newsletter/${encodeId(id)}/unsubscribe`)
+  return data
+}
+
+export async function deleteNewsletterSubscriber(id) {
+  await adminClient.delete(`/admin/newsletter/${encodeId(id)}`)
+}
+
+/**
+ * Export CSV des abonnés confirmés : téléchargé avec le jeton (en-tête
+ * Authorization), puis proposé à l'enregistrement. Le contenu n'est gardé
+ * ni dans le stockage du navigateur, ni dans l'URL.
+ */
+export async function exportNewsletterCsv() {
+  const { data } = await adminClient.get('/admin/newsletter/export', { responseType: 'blob' })
+  return data
+}
+
 /** params : { page, limit, q }. */
 export async function listAdminUsers(params, { signal } = {}) {
   const { data } = await adminClient.get('/admin/users', { params, signal })

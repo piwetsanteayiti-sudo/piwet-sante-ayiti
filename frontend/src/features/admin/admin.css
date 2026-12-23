@@ -865,3 +865,13 @@
 .admin-field--check .admin-field__hint {
   flex-basis: 100%;
 }
+
+/* Infolettre (M8) : compteurs par statut */
+.admin-newsletter-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: 0 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}

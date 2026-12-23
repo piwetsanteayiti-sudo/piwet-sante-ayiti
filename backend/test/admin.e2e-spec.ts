@@ -216,6 +216,11 @@ const MATRIX: MatrixRow[] = [
   ['get', `/admin/contact-messages/${U}`, A],
   ['patch', `/admin/contact-messages/${U}`, A],
   ['delete', `/admin/contact-messages/${U}`, A],
+  // Infolettre (M8) : Administrateur seul.
+  ['get', '/admin/newsletter', A],
+  ['get', '/admin/newsletter/export', A],
+  ['post', `/admin/newsletter/${U}/unsubscribe`, A],
+  ['delete', `/admin/newsletter/${U}`, A],
   ['get', '/admin/settings', A],
   ['patch', '/admin/settings', A],
   ['patch', '/admin/settings/social-links/facebook', A],

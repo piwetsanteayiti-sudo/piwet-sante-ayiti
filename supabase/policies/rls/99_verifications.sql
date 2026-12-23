@@ -155,3 +155,12 @@ cross join (values ('public'), ('anon'), ('authenticated')) as r(rolname)
 where n.nspname in ('public', 'private')
   and p.proname in ('search_site', 'search_text', 'search_config')
   and has_function_privilege(r.rolname, p.oid, 'EXECUTE');
+
+-- 17. Colonnes de newsletter_subscribers qui garderaient un jeton en clair
+--     (M8 : seules les empreintes SHA-256 sont stockées, colonnes *_hash)
+select column_name
+from information_schema.columns
+where table_schema = 'private'
+  and table_name = 'newsletter_subscribers'
+  and column_name ~* 'token'
+  and column_name !~ '_hash$';

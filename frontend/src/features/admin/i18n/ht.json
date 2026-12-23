@@ -27,6 +27,7 @@
     "media": "Medya",
     "translations": "Tradiksyon ki manke",
     "messages": "Mesaj",
+    "newsletter": "Bilten",
     "users": "Itilizatè",
     "audit": "Jounal odit",
     "settings": "Paramèt",
@@ -497,6 +498,32 @@
       "notes": "Se sèlman nan administrasyon an yo parèt ({{max}} karaktè pi plis).",
       "active": "Yon kont dezaktive pa ka konekte ankò ; li rete nan jounal la.",
       "phones": "Yon nimewo pa liy, {{max}} pi plis (egz. +509 33 84 6346)."
+    },
+    "newsletter": {
+      "intro": "Moun ki abòne nan bilten an. Yon enskripsyon konfime sèlman apre moun nan klike sou lyen li resevwa pa imèl. Moun ki dezabòne yo efase 30 jou apre dezabònman yo, enskripsyon ki pa konfime yo apre 7 jou.",
+      "countsLabel": "Abòne yo selon estati",
+      "status": {
+        "pending": "Ap tann konfimasyon",
+        "confirmed": "Konfime",
+        "unsubscribed": "Dezabòne"
+      },
+      "search": "Chèche yon adrès",
+      "empty": "Pa gen abòne.",
+      "subscribedAt": "Enskri le",
+      "confirmedAt": "Konfime le",
+      "actions": "Aksyon",
+      "export": "Ekspòte abòne ki konfime yo (CSV)",
+      "exportHint": "Fichye pou chaje nan zouti ki voye bilten an ; ekspòtasyon an anrejistre nan jounal odit la. Pa kenbe l pi lontan pase sa nesesè.",
+      "exported": "Ekspòtasyon an telechaje.",
+      "unsubscribe": "Dezabòne",
+      "delete": "Efase",
+      "unsubscribeConfirm": "Dezabòne {{email}} ?",
+      "deleteConfirm": "Efase {{email}} nèt ? Se sèlman lè moun nan mande sa.",
+      "unsubscribeYes": "Wi, dezabòne",
+      "deleteYes": "Wi, efase",
+      "cancel": "Anile",
+      "unsubscribed": "Abòne a dezabòne.",
+      "deleted": "Abòne a efase."
     }
   }
 }

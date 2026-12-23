@@ -47,6 +47,7 @@ export function parseSiteSettings(data) {
     email: isString(data.email) ? data.email : null,
     phones: Array.isArray(data.phones) ? data.phones.filter(isString) : null,
     socialLinks: parseSocialLinks(data.socialLinks),
+    newsletterEnabled: data.newsletterEnabled === true,
   }
 }
 

@@ -1,5 +1,5 @@
 import type { INestApplication } from '@nestjs/common';
-import { Test } from '@nestjs/testing';
+import { Test, type TestingModuleBuilder } from '@nestjs/testing';
 import { ThrottlerStorage, ThrottlerStorageService } from '@nestjs/throttler';
 import { createLocalJWKSet, exportJWK, generateKeyPair, SignJWT, type CryptoKey, type JWK } from 'jose';
 import type { App } from 'supertest/types.js';
@@ -23,7 +23,11 @@ export const ISSUER = `${SUPABASE_URL}/auth/v1`;
  * Application complète (AppModule, guards, pipes, filtre) avec un faux
  * client Supabase et une clé de signature ES256 générée pour le test.
  */
-export async function createTestApp(resolve: Resolver): Promise<{
+export async function createTestApp(
+  resolve: Resolver,
+  /** Remplacements supplémentaires (ex. transport d'e-mails en mémoire, M8). */
+  override: (builder: TestingModuleBuilder) => TestingModuleBuilder = (builder) => builder,
+): Promise<{
   app: INestApplication<App>;
   queries: RecordedQuery[];
   storage: FakeStorage;
@@ -42,14 +46,15 @@ export async function createTestApp(resolve: Resolver): Promise<{
   const fake = createFakeSupabase(resolve);
   const throttle = new ResettableThrottlerStorage();
 
-  const moduleRef = await Test.createTestingModule({ imports: [AppModule] })
-    .overrideProvider(SUPABASE_CLIENT)
-    .useValue(fake.client)
-    .overrideProvider(JWT_KEY_RESOLVER)
-    .useValue(createLocalJWKSet({ keys: [jwk] }))
-    .overrideProvider(ThrottlerStorage)
-    .useValue(throttle)
-    .compile();
+  const moduleRef = await override(
+    Test.createTestingModule({ imports: [AppModule] })
+      .overrideProvider(SUPABASE_CLIENT)
+      .useValue(fake.client)
+      .overrideProvider(JWT_KEY_RESOLVER)
+      .useValue(createLocalJWKSet({ keys: [jwk] }))
+      .overrideProvider(ThrottlerStorage)
+      .useValue(throttle),
+  ).compile();
 
   const app = moduleRef.createNestApplication<INestApplication<App>>();
   configureApp(app);

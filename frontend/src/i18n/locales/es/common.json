@@ -346,5 +346,42 @@
       "publication": "Publicación",
       "news": "Noticia"
     }
+  },
+  "newsletter": {
+    "emailLabel": "Su correo electrónico",
+    "submit": "Suscribirme",
+    "sending": "Enviando…",
+    "consent": "Acepto recibir el boletín de PIWÈT SANTE AYITI por correo electrónico. Puedo darme de baja en cualquier momento con el enlace incluido en cada mensaje.",
+    "success": "¡Gracias! Si esta dirección aún no está suscrita, recibirá un correo: haga clic en el enlace que contiene para confirmar su suscripción.",
+    "errors": {
+      "emailRequired": "Escriba su correo electrónico.",
+      "emailInvalid": "Escriba un correo electrónico válido, por ejemplo nombre@ejemplo.org.",
+      "consentRequired": "Marque la casilla para aceptar recibir el boletín."
+    },
+    "failure": {
+      "rateLimit": "Demasiadas solicitudes en poco tiempo. Vuelva a intentarlo en un minuto.",
+      "rejected": "No se pudo aceptar esta dirección. Verifíquela e inténtelo de nuevo.",
+      "unavailable": "La suscripción al boletín no está disponible por el momento.",
+      "failed": "No se pudo enviar la suscripción. Vuelva a intentarlo más tarde."
+    },
+    "confirm": {
+      "title": "Confirmar mi suscripción",
+      "lead": "Haga clic en el botón para confirmar su suscripción al boletín de PIWÈT SANTE AYITI.",
+      "action": "Confirmar mi suscripción",
+      "success": "Su suscripción está confirmada. ¡Gracias! Recibirá nuestros próximos boletines."
+    },
+    "unsubscribe": {
+      "title": "Darme de baja",
+      "lead": "Haga clic en el botón para dejar de recibir el boletín de PIWÈT SANTE AYITI en esta dirección.",
+      "action": "Darme de baja",
+      "success": "Su baja ha sido registrada. Ya no recibirá nuestro boletín."
+    },
+    "linkFailure": {
+      "invalid": "Este enlace no es válido, ha caducado o ya fue utilizado. Para suscribirse de nuevo, use el formulario de la página de inicio.",
+      "rateLimit": "Demasiadas solicitudes en poco tiempo. Vuelva a intentarlo en un minuto.",
+      "unavailable": "El boletín no está disponible por el momento.",
+      "failed": "No se pudo completar la solicitud. Vuelva a intentarlo más tarde."
+    },
+    "backHome": "Volver al inicio"
   }
 }

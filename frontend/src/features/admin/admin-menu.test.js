@@ -1,7 +1,7 @@
 import { ADMIN_MENU, menuForRole } from './admin-menu.js'
 
 const keys = (items) => items.map((item) => item.key)
-const ADMIN_ONLY = ['messages', 'users', 'audit', 'settings']
+const ADMIN_ONLY = ['messages', 'newsletter', 'users', 'audit', 'settings']
 
 describe('menu par rôle (matrice-permissions.md)', () => {
   it('l’Administrateur voit toutes les entrées', () => {
@@ -32,6 +32,7 @@ describe('menu par rôle (matrice-permissions.md)', () => {
       'media',
       'translations',
       'messages',
+      'newsletter',
       'users',
       'audit',
       'settings',

@@ -1,4 +1,4 @@
-import { useParams } from 'react-router'
+import { useOutletContext, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { isLocale } from '../config/site.js'
 import {
@@ -42,6 +42,7 @@ export default function HomePage({ loaderData }) {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
+  const { settings } = useOutletContext() ?? {}
 
   const built = loaderData ?? {}
   const hero = useApiResource((signal) => fetchPage('accueil', locale, { signal }), [locale], { initial: built.hero })
@@ -72,7 +73,7 @@ export default function HomePage({ loaderData }) {
       <RecentNews id="home-news-title" locale={locale} resource={news} tinted />
       <PartnershipBanner locale={locale} />
 
-      <NewsletterTeaser />
+      <NewsletterTeaser enabled={settings?.newsletterEnabled === true} locale={locale} />
     </>
   )
 }

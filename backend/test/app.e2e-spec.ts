@@ -271,6 +271,8 @@ describe('API socle M0 (e2e)', () => {
         email: 'piwetsanteayiti@gmail.com',
         phones: ['+(509) 33 84 6346', '+1 (912) 915 1830'],
         socialLinks: [{ network: 'facebook', url: 'https://facebook.com/exemple' }],
+        // Infolettre désactivée par défaut (M8).
+        newsletterEnabled: false,
       });
       const links = queries.find((q) => q.table === 'social_links');
       expect(links?.filters).toContainEqual(['eq', 'visible', true]);

@@ -1,7 +1,9 @@
-import { plainToInstance, Type } from 'class-transformer';
+import { plainToInstance, Transform, Type } from 'class-transformer';
 import {
+  IsBoolean,
   IsEnum,
   IsInt,
+  IsOptional,
   IsNotEmpty,
   IsString,
   IsUrl,
@@ -53,6 +55,51 @@ export class EnvironmentVariables {
   @IsInt()
   @Min(1)
   THROTTLE_LIMIT = 100;
+
+  /**
+   * Infolettre (M8) : désactivée par défaut, tant que l'institution ne l'a pas
+   * validée et n'a pas fourni son SMTP. Désactivée, ses routes publiques
+   * répondent 404 et aucun e-mail n'est envoyé.
+   */
+  @Transform(({ value }) => value === true || value === 'true')
+  @IsBoolean()
+  NEWSLETTER_ENABLED = false;
+
+  /**
+   * Serveur d'envoi (secret) : smtp://utilisateur:motdepasse@hôte:587
+   * (STARTTLS exigé) ou smtps://…:465. Obligatoire si l'infolettre est active.
+   */
+  @IsOptional()
+  @IsString()
+  SMTP_URL?: string;
+
+  /** Expéditeur vérifié, par exemple « PIWÈT SANTE AYITI <infolettre@domaine> ». */
+  @IsOptional()
+  @IsString()
+  MAIL_FROM?: string;
+
+  /** Plafond quotidien d'e-mails de confirmation (contre le bombardement d'adresses). */
+  @Type(() => Number)
+  @IsInt()
+  @Min(1)
+  @Max(10000)
+  NEWSLETTER_DAILY_CAP = 200;
+}
+
+/** Adresse d'expéditeur : « Nom <adresse> » ou adresse seule, sans retour à la ligne. */
+const MAIL_FROM_PATTERN = /^(?:[^<>\r\n]{1,100}<[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+>|[^@\s<>]+@[^@\s<>]+\.[^@\s<>]+)$/;
+
+/** URL SMTP : smtp:// ou smtps://, avec un hôte. En production, pas de serveur local. */
+function isValidSmtpUrl(value: string | undefined, production: boolean): boolean {
+  if (!value) return false;
+  let url: URL;
+  try {
+    url = new URL(value);
+  } catch {
+    return false;
+  }
+  if (!['smtp:', 'smtps:'].includes(url.protocol) || !url.hostname) return false;
+  return !(production && ['localhost', '127.0.0.1', '::1'].includes(url.hostname));
 }
 
 /** Découpe CORS_ORIGINS en une liste d'origines non vides. */
@@ -97,6 +144,11 @@ export function validateEnv(config: Record<string, unknown>): EnvironmentVariabl
     if (origins.length === 0 || !origins.every((o) => isValidOrigin(o, production))) {
       invalid.add('CORS_ORIGINS');
     }
+  }
+
+  if (env.NEWSLETTER_ENABLED) {
+    if (!isValidSmtpUrl(env.SMTP_URL, production)) invalid.add('SMTP_URL');
+    if (!env.MAIL_FROM || !MAIL_FROM_PATTERN.test(env.MAIL_FROM.trim())) invalid.add('MAIL_FROM');
   }
 
   if (invalid.size > 0) {

@@ -346,5 +346,42 @@
       "publication": "Publication",
       "news": "News"
     }
+  },
+  "newsletter": {
+    "emailLabel": "Your email address",
+    "submit": "Subscribe",
+    "sending": "Sending…",
+    "consent": "I agree to receive the PIWÈT SANTE AYITI newsletter by email. I can unsubscribe at any time using the link in every message.",
+    "success": "Thank you! If this address is not already subscribed, you will receive an email: click the link it contains to confirm your subscription.",
+    "errors": {
+      "emailRequired": "Enter your email address.",
+      "emailInvalid": "Enter a valid email address, for example name@example.org.",
+      "consentRequired": "Tick the box to agree to receive the newsletter."
+    },
+    "failure": {
+      "rateLimit": "Too many requests in a short time. Please try again in a minute.",
+      "rejected": "This address could not be accepted. Please check it and try again.",
+      "unavailable": "Newsletter subscription is not available at the moment.",
+      "failed": "Your subscription could not be sent. Please try again later."
+    },
+    "confirm": {
+      "title": "Confirm my subscription",
+      "lead": "Click the button to confirm your subscription to the PIWÈT SANTE AYITI newsletter.",
+      "action": "Confirm my subscription",
+      "success": "Your subscription is confirmed. Thank you! You will receive our next newsletters."
+    },
+    "unsubscribe": {
+      "title": "Unsubscribe",
+      "lead": "Click the button to stop receiving the PIWÈT SANTE AYITI newsletter at this address.",
+      "action": "Unsubscribe",
+      "success": "Your unsubscription has been recorded. You will no longer receive our newsletter."
+    },
+    "linkFailure": {
+      "invalid": "This link is not valid, has expired or has already been used. To subscribe again, use the form on the home page.",
+      "rateLimit": "Too many requests in a short time. Please try again in a minute.",
+      "unavailable": "The newsletter is not available at the moment.",
+      "failed": "The request could not be completed. Please try again later."
+    },
+    "backHome": "Back to home"
   }
 }

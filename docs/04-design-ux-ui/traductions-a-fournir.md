@@ -2,13 +2,13 @@
 
 > Fichier généré par `npm run i18n:report` (frontend) à partir de `frontend/src/i18n/locales/`. Ne pas modifier à la main : remplir les fichiers JSON, puis régénérer.
 
-Référence : français (248 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
+Référence : français (273 textes). Les cellules **à fournir** sont affichées en français sur le site. Les traductions HT, ES et EN présentes ont été **proposées par l’équipe de développement** (décision du 21/12/2026) : elles restent **à relire** par des locuteurs natifs et à valider par l’institution (cahier § 22, « Traductions »), qui peut les corriger dans les fichiers JSON.
 
 | Langue | Traduits | À fournir |
 |---|---|---|
-| Kreyòl (HT) | 248 | 0 |
-| Español (ES) | 248 | 0 |
-| English (EN) | 248 | 0 |
+| Kreyòl (HT) | 273 | 0 |
+| Español (ES) | 273 | 0 |
+| English (EN) | 273 | 0 |
 
 ## Textes
 
@@ -177,6 +177,31 @@ Référence : français (248 textes). Les cellules **à fournir** sont affichée
 | `news.readMore` | Lire la suite | Li rès la | Leer más | Read more |
 | `news.share.label` | Partager sur {{network}} (nouvel onglet) | Pataje sou {{network}} (nouvo onglè) | Compartir en {{network}} (nueva pestaña) | Share on {{network}} (new tab) |
 | `news.share.title` | Partager cette actualité | Pataje nouvèl sa a | Compartir esta noticia | Share this news item |
+| `newsletter.backHome` | Retour à l’accueil | Retounen sou paj akèy la | Volver al inicio | Back to home |
+| `newsletter.confirm.action` | Confirmer mon inscription | Konfime enskripsyon mwen | Confirmar mi suscripción | Confirm my subscription |
+| `newsletter.confirm.lead` | Cliquez sur le bouton pour confirmer votre inscription à l’infolettre de PIWÈT SANTE AYITI. | Klike sou bouton an pou konfime enskripsyon ou nan bilten PIWÈT SANTE AYITI. | Haga clic en el botón para confirmar su suscripción al boletín de PIWÈT SANTE AYITI. | Click the button to confirm your subscription to the PIWÈT SANTE AYITI newsletter. |
+| `newsletter.confirm.success` | Votre inscription est confirmée. Merci ! Vous recevrez nos prochaines infolettres. | Enskripsyon ou konfime. Mèsi ! W ap resevwa pwochen bilten nou yo. | Su suscripción está confirmada. ¡Gracias! Recibirá nuestros próximos boletines. | Your subscription is confirmed. Thank you! You will receive our next newsletters. |
+| `newsletter.confirm.title` | Confirmer mon inscription | Konfime enskripsyon mwen | Confirmar mi suscripción | Confirm my subscription |
+| `newsletter.consent` | J’accepte de recevoir l’infolettre de PIWÈT SANTE AYITI par e-mail. Je peux me désabonner à tout moment par le lien présent dans chaque message. | Mwen dakò resevwa bilten PIWÈT SANTE AYITI pa imèl. Mwen ka dezabòne nenpòt ki lè ak lyen ki nan chak mesaj. | Acepto recibir el boletín de PIWÈT SANTE AYITI por correo electrónico. Puedo darme de baja en cualquier momento con el enlace incluido en cada mensaje. | I agree to receive the PIWÈT SANTE AYITI newsletter by email. I can unsubscribe at any time using the link in every message. |
+| `newsletter.emailLabel` | Votre adresse e-mail | Adrès imèl ou | Su correo electrónico | Your email address |
+| `newsletter.errors.consentRequired` | Cochez la case pour accepter de recevoir l’infolettre. | Klike nan bwat la pou aksepte resevwa bilten an. | Marque la casilla para aceptar recibir el boletín. | Tick the box to agree to receive the newsletter. |
+| `newsletter.errors.emailInvalid` | Saisissez une adresse e-mail valide, par exemple nom@exemple.org. | Tape yon adrès imèl ki valab, pa egzanp non@egzanp.org. | Escriba un correo electrónico válido, por ejemplo nombre@ejemplo.org. | Enter a valid email address, for example name@example.org. |
+| `newsletter.errors.emailRequired` | Saisissez votre adresse e-mail. | Tape adrès imèl ou. | Escriba su correo electrónico. | Enter your email address. |
+| `newsletter.failure.failed` | L’inscription n’a pas pu être envoyée. Réessayez plus tard. | Nou pa t ka voye enskripsyon an. Eseye ankò pita. | No se pudo enviar la suscripción. Vuelva a intentarlo más tarde. | Your subscription could not be sent. Please try again later. |
+| `newsletter.failure.rateLimit` | Trop de demandes en peu de temps. Réessayez dans une minute. | Twòp demann nan yon ti tan. Eseye ankò nan yon minit. | Demasiadas solicitudes en poco tiempo. Vuelva a intentarlo en un minuto. | Too many requests in a short time. Please try again in a minute. |
+| `newsletter.failure.rejected` | Cette adresse n’a pas pu être acceptée. Vérifiez-la et réessayez. | Nou pa t ka aksepte adrès sa a. Verifye l epi eseye ankò. | No se pudo aceptar esta dirección. Verifíquela e inténtelo de nuevo. | This address could not be accepted. Please check it and try again. |
+| `newsletter.failure.unavailable` | L’inscription à l’infolettre n’est pas disponible pour le moment. | Enskripsyon nan bilten an pa disponib kounye a. | La suscripción al boletín no está disponible por el momento. | Newsletter subscription is not available at the moment. |
+| `newsletter.linkFailure.failed` | La demande n’a pas pu aboutir. Réessayez plus tard. | Demann lan pa t ka fèt. Eseye ankò pita. | No se pudo completar la solicitud. Vuelva a intentarlo más tarde. | The request could not be completed. Please try again later. |
+| `newsletter.linkFailure.invalid` | Ce lien n’est pas valide, a expiré ou a déjà été utilisé. Pour vous inscrire à nouveau, utilisez le formulaire de la page d’accueil. | Lyen sa a pa valab, li ekspire oswa yo te deja itilize l. Pou w enskri ankò, sèvi ak fòmilè ki sou paj akèy la. | Este enlace no es válido, ha caducado o ya fue utilizado. Para suscribirse de nuevo, use el formulario de la página de inicio. | This link is not valid, has expired or has already been used. To subscribe again, use the form on the home page. |
+| `newsletter.linkFailure.rateLimit` | Trop de demandes en peu de temps. Réessayez dans une minute. | Twòp demann nan yon ti tan. Eseye ankò nan yon minit. | Demasiadas solicitudes en poco tiempo. Vuelva a intentarlo en un minuto. | Too many requests in a short time. Please try again in a minute. |
+| `newsletter.linkFailure.unavailable` | L’infolettre n’est pas disponible pour le moment. | Bilten an pa disponib kounye a. | El boletín no está disponible por el momento. | The newsletter is not available at the moment. |
+| `newsletter.sending` | Envoi en cours… | N ap voye… | Enviando… | Sending… |
+| `newsletter.submit` | S’inscrire | Enskri | Suscribirme | Subscribe |
+| `newsletter.success` | Merci ! Si cette adresse n’est pas déjà inscrite, vous allez recevoir un e-mail : cliquez sur le lien qu’il contient pour confirmer votre inscription. | Mèsi ! Si adrès sa a poko enskri, w ap resevwa yon imèl : klike sou lyen ki ladan l lan pou konfime enskripsyon ou. | ¡Gracias! Si esta dirección aún no está suscrita, recibirá un correo: haga clic en el enlace que contiene para confirmar su suscripción. | Thank you! If this address is not already subscribed, you will receive an email: click the link it contains to confirm your subscription. |
+| `newsletter.unsubscribe.action` | Me désabonner | Dezabòne mwen | Darme de baja | Unsubscribe |
+| `newsletter.unsubscribe.lead` | Cliquez sur le bouton pour ne plus recevoir l’infolettre de PIWÈT SANTE AYITI à cette adresse. | Klike sou bouton an pou w pa resevwa bilten PIWÈT SANTE AYITI nan adrès sa a ankò. | Haga clic en el botón para dejar de recibir el boletín de PIWÈT SANTE AYITI en esta dirección. | Click the button to stop receiving the PIWÈT SANTE AYITI newsletter at this address. |
+| `newsletter.unsubscribe.success` | Votre désabonnement est enregistré. Vous ne recevrez plus notre infolettre. | Nou anrejistre dezabònman ou. Ou p ap resevwa bilten nou an ankò. | Su baja ha sido registrada. Ya no recibirá nuestro boletín. | Your unsubscription has been recorded. You will no longer receive our newsletter. |
+| `newsletter.unsubscribe.title` | Me désabonner | Dezabòne mwen | Darme de baja | Unsubscribe |
 | `notFound.backHome` | Retour à l'accueil | Retounen nan paj akèy la | Volver al inicio | Back to home |
 | `notFound.text` | La page demandée n'existe pas ou a été déplacée. | Paj ou mande a pa egziste oswa yo deplase l. | La página solicitada no existe o ha sido trasladada. | The requested page does not exist or has been moved. |
 | `notFound.title` | Page introuvable | Nou pa jwenn paj la | Página no encontrada | Page not found |
@@ -283,6 +308,10 @@ Ces textes sont servis par l’API dans la langue demandée, avec repli sur le f
 | `founder_translations` | profil du fondateur (§ 6.2) | formation (avec universités), présentation courte, biographie complète | publié (fourni par l’institution le 22/12/2026, migration 0011) | formation HT fournie par l’institution ; formation ES / EN et biographie HT / ES / EN proposées (0011), **à relire** |
 
 Les champs SEO (`seo_title` ≤ 70, `seo_description` ≤ 160 caractères) sont vides dans toutes les langues, y compris le français.
+
+## E-mail de confirmation de l’infolettre (module M8)
+
+Textes de l’e-mail envoyé à l’inscription (`backend/src/modules/newsletter/mail/confirmation-mail.ts`) : français de référence ; versions HT, ES et EN **proposées** par l’équipe de développement, **à relire** par des locuteurs natifs. Le texte de consentement du formulaire (`newsletter.consent`, version `v1`) est à valider par l’institution, avec le lien vers sa politique de confidentialité.
 
 ## Contenus éditoriaux en base de données (module M2)
 

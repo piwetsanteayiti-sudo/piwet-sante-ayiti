@@ -85,6 +85,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 |---|---|
 | `GET` publics du § 16.1 | `@Public()` ; service filtré `status = 'published'` |
 | `POST /contact`, `POST /newsletter/subscriptions` | `@Public()` ; `@Throttle` renforcé |
+| `POST /newsletter/confirmations`, `POST /newsletter/unsubscriptions` (M8) | `@Public()` ; `@Throttle` renforcé ; jeton dans le corps, comparé par son empreinte (note 14) |
 | `/admin/pages`, `/admin/about`, `/admin/expertise`, `/admin/services`, `/admin/partnerships` | `@Roles` selon la ligne correspondante ; route de changement de statut séparée |
 | `/admin/publications`, `/admin/news` | Idem ; `PATCH …/:id/status` vers `published` : `@Roles('admin')` |
 | `/admin/navigation` (M7) | Lecture (`GET`, `GET /:id`) : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id`, `PATCH /:id/status` : `admin` ; `PUT /:id/translations/:locale` : `translator`, `editor`, `admin` (`fr` : `editor`, `admin`) ; pas de suppression (archiver) |
@@ -99,7 +100,7 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/media` (M3, lecture enrichie M7 PR C2) | Lecture (`GET` filtrable par `kind` image ou pdf, avec nombre d'utilisations et miniature ; `GET /:id` avec URL signée d'aperçu et contenus qui utilisent le média) : `translator`, `editor`, `admin` (note 7) ; `POST` (dépôt) et `PATCH /:id` (texte alternatif seulement) : `editor`, `admin` ; `DELETE /:id` : `admin` (note 9 ; 409 si le média est relié à un contenu). Le déplacement vers un bucket public n'a pas de route : il suit la publication du contenu (note 8) |
 | `/admin/partnerships/types`, `/admin/partnerships/axes` (M5) | Lecture : `translator`, `editor`, `admin` ; `POST`, `PATCH /:id`, `PATCH /:id/status` (publier, dépublier, archiver) : `editor`, `admin` (note 1) ; traductions : comme `/admin/pages` ; pas de suppression (note 2, route retirée en M7) |
 | `/admin/contact-messages` (M5) | `@Roles('admin')` sur chaque route (note 10) : `GET`, `GET /:id`, `PATCH /:id` (état et notes internes seulement, note 12 ; `handled_by` fixé par l'API), `DELETE /:id` (note 13) |
-| `/admin/newsletter` | `@Roles('admin')` |
+| `/admin/newsletter` (M8 : `GET`, `GET /export`, `POST /:id/unsubscribe`, `DELETE /:id`) | `@Roles('admin')` ; audit sans adresse |
 | `/admin/users` (M7, à ajouter au § 16.2) | `@Roles('admin')` sur `GET`, `GET /:id`, `POST` (invitation, 10/min) et `PATCH /:id` (rôle, activation, nom ; jamais sur soi-même pour le rôle et l'activation, note 17) ; pas de `DELETE` (note 19) ; `GET /admin/me` pour son propre profil : tous rôles authentifiés, accessible avant la validation du code MFA |
 | `/admin/audit-logs` (M7, à ajouter au § 16.2) | `@Roles('admin')`, `GET` seulement (lecture seule, notes 20 et 21) |
 | Toutes les routes `/admin/*` (M7) | Administrateur : jeton `aal2` exigé (double authentification validée), sauf `GET /admin/me` ; testé sur chaque route par `backend/test/admin.e2e-spec.ts` |
