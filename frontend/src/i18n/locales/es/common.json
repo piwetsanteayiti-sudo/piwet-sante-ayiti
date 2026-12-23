@@ -46,7 +46,8 @@
     "email": "Correo electrónico",
     "phone": "Teléfono",
     "rights": "Todos los derechos reservados.",
-    "sitemap": "Mapa del sitio"
+    "sitemap": "Mapa del sitio",
+    "languageSwitcher": "Elegir el idioma (pie de página)"
   },
   "sitemapPage": {
     "title": "Mapa del sitio",

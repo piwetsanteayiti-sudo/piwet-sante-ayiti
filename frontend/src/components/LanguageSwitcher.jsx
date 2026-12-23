@@ -6,7 +6,12 @@ import { switchLocalePath } from './navigation.js'
 /** Noms des langues dans leur propre langue (endonymes, non traduits). */
 const LANGUAGE_NAMES = { ht: 'Kreyòl', fr: 'Français', es: 'Español', en: 'English' }
 
-export function LanguageSwitcher({ locale, className = '' }) {
+/**
+ * Sélecteur de langue. `labelKey` : nom de la zone de navigation ; il doit
+ * être différent pour chaque sélecteur affiché sur la page (en-tête, pied de
+ * page), pour que les lecteurs d'écran distinguent les deux zones.
+ */
+export function LanguageSwitcher({ locale, className = '', labelKey = 'header.languageSwitcher' }) {
   const { t } = useTranslation()
   // L'ancre (#…) n'est pas recopiée : elle peut porter un jeton (liens de
   // l'infolettre, M8) et elle est absente du HTML pré-rendu (pas d'écart
@@ -14,7 +19,7 @@ export function LanguageSwitcher({ locale, className = '' }) {
   const { pathname, search } = useLocation()
 
   return (
-    <nav className={`language-switcher ${className}`} aria-label={t('header.languageSwitcher')}>
+    <nav className={`language-switcher ${className}`} aria-label={t(labelKey)}>
       <ul>
         {LOCALES.map((code) => (
           <li key={code}>
