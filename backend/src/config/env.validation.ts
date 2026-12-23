@@ -57,6 +57,19 @@ export class EnvironmentVariables {
   THROTTLE_LIMIT = 100;
 
   /**
+   * Nombre de proxys de confiance devant l'API (réglage « trust proxy »
+   * d'Express) : 0 en local (adresse de la connexion), 1 derrière le
+   * répartiteur de charge de l'hébergeur (Render), 2 si le proxy Cloudflare
+   * est activé en plus. Sert à la limite de débit par adresse IP. Trop élevé,
+   * un visiteur pourrait choisir son adresse avec l'en-tête X-Forwarded-For.
+   */
+  @Type(() => Number)
+  @IsInt()
+  @Min(0)
+  @Max(3)
+  TRUST_PROXY = 0;
+
+  /**
    * Infolettre (M8) : désactivée par défaut, tant que l'institution ne l'a pas
    * validée et n'a pas fourni son SMTP. Désactivée, ses routes publiques
    * répondent 404 et aucun e-mail n'est envoyé.

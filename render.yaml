@@ -1,0 +1,42 @@
+# API NestJS sur Render (Blueprint). Guide : docs/02-architecture-systeme/deploiement.md
+#
+# Aucune valeur secrète dans ce fichier : les variables « sync: false » sont
+# saisies dans le tableau de bord de Render, jamais dans Git.
+# Préproduction (décision du 23/12/2026) : branche develop, offre gratuite
+# (mise en veille après 15 minutes sans requête, réveil en une minute environ).
+# Production : passer à une offre payante, et à la branche main.
+services:
+  - type: web
+    name: piwet-sante-ayiti-api
+    runtime: node
+    # Même région que le projet Supabase (us-east-1, Virginie).
+    region: virginia
+    plan: free
+    branch: develop
+    rootDir: backend
+    # --include=dev : le compilateur Nest est une dépendance de développement,
+    # et NODE_ENV=production les exclurait de l'installation.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run start:prod
+    healthCheckPath: /api/v1/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      # Un proxy de confiance : le répartiteur de charge de Render
+      # (2 si le proxy Cloudflare est activé devant l'API).
+      - key: TRUST_PROXY
+        value: "1"
+      - key: NEWSLETTER_ENABLED
+        value: "false"
+      # Secrets et adresses propres au projet : saisis dans Render.
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # Adresse du site sur Vercel, en https, par exemple
+      # https://piwet-sante-ayiti.vercel.app (plusieurs : séparées par des virgules).
+      - key: CORS_ORIGINS
+        sync: false
