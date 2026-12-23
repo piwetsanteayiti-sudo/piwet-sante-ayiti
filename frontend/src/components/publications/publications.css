@@ -5,30 +5,6 @@
  * étiquettes roses utilisent le rose assombri sur blanc ou texte blanc.
  */
 
-/* Bandeau d'introduction (titre souligné de rose, fond vert très clair) */
-.page-intro {
-  padding-block: var(--space-8);
-  border-bottom: 3px solid var(--color-pink);
-  background: linear-gradient(90deg, var(--color-white) 40%, var(--color-green-light));
-}
-
-.page-intro h1 {
-  margin: 0 0 var(--space-4);
-  padding-left: var(--space-4);
-  border-left: 6px solid var(--color-pink);
-  color: var(--color-green-dark);
-}
-
-.page-intro__lead {
-  max-width: 40rem;
-  margin: 0 0 var(--space-6);
-  font-size: 1.1rem;
-}
-
-.page-intro__lead:last-child {
-  margin-bottom: 0;
-}
-
 .publications-page {
   padding-top: var(--space-4);
 }

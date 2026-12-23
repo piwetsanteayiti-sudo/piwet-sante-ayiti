@@ -1,12 +1,25 @@
 /* Accueil (§ 5.1) */
 
+/*
+ * Hero (maquette PDF) : fond vert clair, H1 vert foncé, surtitre rose texte
+ * (#A3195B sur #E6F3EB : 6,5:1), symbole du logo à droite.
+ */
 .home-hero {
-  background: linear-gradient(135deg, var(--color-green-dark), var(--color-green));
-  color: var(--color-white);
+  background: var(--color-green-light);
+  color: var(--color-text);
 }
 
 .home-hero__inner {
+  display: grid;
+  align-items: center;
+  gap: var(--space-8);
   padding-block: var(--space-12);
+}
+
+@media (min-width: 768px) {
+  .home-hero__inner {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -17,12 +30,13 @@
 
 .home-hero h1 {
   max-width: 40rem;
-  color: var(--color-white);
+  color: var(--color-green-dark);
   font-size: var(--font-size-display);
 }
 
 .home-hero__eyebrow {
   margin: 0 0 var(--space-3);
+  color: var(--color-pink-text);
   font-weight: var(--font-weight-bold);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -40,80 +54,109 @@
   gap: var(--space-3);
 }
 
-/*
- * Boutons sur fond vert. Le rose sur le vert est interdit (§ 18.2, 1,42:1) :
- * bouton blanc à texte vert foncé (8,38:1) et bouton contour blanc.
- */
-.button-light,
-.button-outline-light {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: var(--control-min-height);
-  padding: var(--space-2) var(--space-6);
-  border: 2px solid var(--color-white);
-  border-radius: var(--radius-pill);
-  font-weight: var(--font-weight-bold);
-  text-decoration: none;
-}
-
-.button-light {
+.home-hero__art {
+  display: grid;
+  place-items: center;
+  width: 20rem;
+  aspect-ratio: 1;
+  border-radius: var(--radius-round);
   background: var(--color-white);
-  color: var(--color-green-dark);
+  box-shadow: var(--shadow-card-hover);
 }
 
-.button-light:hover {
-  background: var(--color-green-light);
-  color: var(--color-green-dark);
+.home-hero__art img {
+  width: 17.5rem;
+  height: auto;
 }
 
-.button-outline-light {
-  background: transparent;
-  color: var(--color-white);
+@media (max-width: 1023px) {
+  .home-hero__art {
+    width: 15rem;
+  }
+
+  .home-hero__art img {
+    width: 13rem;
+  }
 }
 
-.button-outline-light:hover {
-  background: var(--color-fill-on-dark);
-  color: var(--color-white);
+@media (max-width: 767px) {
+  .home-hero__art {
+    display: none;
+  }
 }
 
-.home-hero :focus-visible,
 .partnership-banner :focus-visible {
   outline-color: var(--color-white);
 }
 
 @media (max-width: 767px) {
-  .home-hero__actions a {
+  .home-hero__actions a,
+  .partnership-banner .button-light {
     width: 100%;
   }
+}
+
+/* Accès rapides : pictogramme rose texte sur rose clair (6,14:1) */
+.quick-card {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.quick-card__icon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+  background: var(--color-pink-light);
+}
+
+.quick-card__icon .catalog-icon {
+  color: var(--color-pink-text);
+}
+
+.quick-card h3 {
+  margin-top: 0;
 }
 
 .quick-card h3 a {
   color: var(--color-green);
 }
 
-/* Bandeau partenariats : fond vert foncé, texte blanc ; jamais de rose sur vert */
+/* Publications récentes et carte partenariats côte à côte (maquette PDF) */
+.recent-with-aside {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .recent-with-aside {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+/* Carte partenariats : fond vert, texte blanc ; jamais de rose sur vert */
 .partnership-banner {
-  background: var(--color-green-dark);
+  padding: var(--space-8);
+  border-radius: var(--radius-lg);
+  background: var(--color-green);
   color: var(--color-white);
 }
 
-.partnership-banner__inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-6);
-  padding-block: var(--space-12);
-}
-
 .partnership-banner h2 {
+  margin-top: 0;
   color: var(--color-white);
 }
 
 .partnership-banner p {
-  max-width: 40rem;
-  margin: 0;
+  margin: 0 0 var(--space-6);
+}
+
+.partnership-banner .button-light {
+  color: var(--color-pink-text);
 }
 
 .newsletter-teaser {

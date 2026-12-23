@@ -1,29 +1,112 @@
-/* Page Partenariats (cahier § 9.1, 9.2) */
+/*
+ * Page Partenariats (cahier § 9.1, 9.2) ; maquette PDF (refonte UX/UI,
+ * étape 5) : types de partenaires en pavés compacts à gauche, carte verte
+ * « Collaborons… » à droite (texte blanc, jamais de rose sur vert).
+ */
 
-.partnership-section {
-  margin-top: var(--space-8);
+.partnership-layout {
+  display: grid;
+  gap: var(--space-8);
+}
+
+@media (min-width: 1024px) {
+  .partnership-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.partnership-panel {
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-white);
+}
+
+.partnership-panel > h2 {
+  margin-top: 0;
+}
+
+.partnership-types {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .partnership-card {
   display: grid;
   gap: var(--space-2);
   align-content: start;
+  justify-items: center;
+  padding: var(--space-4) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--color-gray-light);
+  text-align: center;
+}
+
+.partnership-card .catalog-icon {
+  color: var(--color-green);
 }
 
 .partnership-card h3 {
   margin: 0;
-  font-size: 1.125rem;
-  color: var(--color-heading);
+  font-size: 0.9375rem;
+  color: var(--color-text);
 }
 
 .partnership-card p {
   margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Carte verte « Collaborons… » */
+.partnership-cta {
+  padding: var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-green);
+  color: var(--color-white);
+}
+
+@media (min-width: 768px) {
+  .partnership-cta {
+    padding: var(--space-8);
+  }
+}
+
+.partnership-cta h2,
+.partnership-cta h3 {
+  margin-top: 0;
+  color: var(--color-white);
+}
+
+.partnership-cta__subtitle {
+  margin-bottom: var(--space-3);
+  font-size: 1rem;
+}
+
+.partnership-cta :focus-visible {
+  outline-color: var(--color-white);
+}
+
+.partnership-cta .button-light {
+  gap: var(--space-2);
+  color: var(--color-pink-text);
+}
+
+@media (max-width: 767px) {
+  .partnership-cta .button-light {
+    width: 100%;
+  }
 }
 
 .partnership-axes {
   display: grid;
-  gap: var(--space-4);
-  margin: var(--space-4) 0 0;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-6);
   padding: 0;
   list-style: none;
 }
@@ -36,34 +119,30 @@
 
 .partnership-axis {
   display: flex;
-  gap: var(--space-3);
-  align-items: center;
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--color-green-light);
+  gap: var(--space-2);
+  align-items: flex-start;
 }
 
-.partnership-axis .catalog-icon {
+.partnership-axis__check {
   flex: none;
-  color: var(--color-green-dark);
-}
-
-.partnership-axis h3 {
-  margin: 0;
-  font-size: 1.0625rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.15rem;
+  fill: none;
+  stroke: var(--color-white);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
 }
 
 .partnership-axis p {
-  margin: var(--space-1) 0 0;
+  margin: 0;
+  color: var(--color-white); /* #D1E9DA sur vert principal : 4,3:1, insuffisant */
+  font-size: 0.9375rem;
 }
 
-.partnership-cta {
-  margin-top: var(--space-8);
-  padding: var(--space-6);
-  border-radius: var(--radius);
-  background: var(--color-pink-light);
-}
-
-.partnership-cta h2 {
-  margin-top: 0;
+.partnership-axis .partnership-axis__label {
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+  font-size: 1rem;
 }

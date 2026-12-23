@@ -73,27 +73,63 @@
   margin: 0;
 }
 
+/* Repère « En savoir plus › » en bouton rose action (texte blanc 5,34:1) */
 .catalog-card__more {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
   margin-top: auto;
-  padding-top: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-pink-action);
+  color: var(--color-white);
+  font-size: 0.9rem;
   font-weight: var(--font-weight-bold);
-  color: var(--color-green);
 }
 
 .catalog-card__more::after {
-  content: ' →';
+  content: '›';
 }
 
 .card--link:hover .catalog-card__more {
-  text-decoration: underline;
+  background: var(--color-pink-text);
 }
 
+/* Carte compacte (accueil) : pavé, titre et description, chevron */
 .catalog-card--compact {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr;
+  column-gap: var(--space-4);
+  row-gap: var(--space-1);
+  align-items: start;
   padding: var(--space-4);
 }
 
+.catalog-card--compact .catalog-card__top {
+  grid-row: 1 / span 2;
+}
+
 .catalog-card--compact .catalog-card__title {
+  grid-column: 2;
+  margin: 0;
   font-size: 1.05rem;
+}
+
+.catalog-card--compact p {
+  grid-column: 2;
+  font-size: 0.9375rem;
+}
+
+.catalog-card__chevron {
+  grid-column: 3;
+  grid-row: 1 / span 2;
+  align-self: center;
+  color: var(--color-pink-text);
+  font-size: 1.5rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
 }
 
 /* Fiche détaillée */

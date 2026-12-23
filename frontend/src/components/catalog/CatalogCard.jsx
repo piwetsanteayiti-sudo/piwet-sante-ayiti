@@ -9,6 +9,8 @@ import { CatalogIcon } from './CatalogIcon.jsx'
  * (le lien du titre la recouvre) avec un seul arrêt de tabulation ; le
  * focus clavier est visible sur la carte entière (institution.css).
  * « En savoir plus » est un repère visuel : le nom du lien est le titre.
+ * Maquette PDF (refonte UX/UI, étape 5) : « En savoir plus › » en bouton
+ * rose ; carte compacte (accueil) en ligne, avec un chevron décoratif.
  */
 export function CatalogCard({ entry, href, pageLocale, number, headingLevel = 2, compact = false }) {
   const Heading = `h${headingLevel}`
@@ -27,6 +29,11 @@ export function CatalogCard({ entry, href, pageLocale, number, headingLevel = 2,
         <Link to={href}>{entry.label}</Link>
       </Heading>
       {entry.shortDescription && <p lang={lang}>{entry.shortDescription}</p>}
+      {compact && (
+        <span className="catalog-card__chevron" aria-hidden="true">
+          ›
+        </span>
+      )}
       {!compact && (
         <span className="catalog-card__more" aria-hidden="true">
           <T k="catalog.readMore" />

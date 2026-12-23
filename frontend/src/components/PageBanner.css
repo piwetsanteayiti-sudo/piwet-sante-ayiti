@@ -1,0 +1,104 @@
+/*
+ * Bandeau des pages intérieures (maquette PDF) : vert foncé, texte blanc.
+ * Rose sur vert interdit pour le texte (§ 18.2) : seul l'arc décoratif est
+ * rose. Focus blanc sur le fond vert (le rose n'y contraste pas).
+ */
+.page-banner {
+  position: relative;
+  overflow: hidden;
+  padding-block: var(--space-8) var(--space-12);
+  background: var(--color-green-dark);
+  color: var(--color-white);
+}
+
+.page-banner__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.page-banner__inner > * {
+  max-width: 44rem;
+}
+
+.page-banner h1 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-white);
+}
+
+.page-banner__lead {
+  margin: 0;
+  color: var(--color-white);
+  font-size: 1.1rem;
+}
+
+.page-banner .breadcrumb {
+  margin-bottom: var(--space-4);
+}
+
+.page-banner .breadcrumb a,
+.page-banner .breadcrumb [aria-current='page'],
+.page-banner .breadcrumb li + li::before {
+  color: var(--color-white);
+}
+
+.page-banner .breadcrumb a:hover {
+  color: var(--color-text-on-dark-muted);
+}
+
+.page-banner a:focus-visible {
+  outline-color: var(--color-white);
+}
+
+.page-banner__action {
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 767px) {
+  .page-banner__action {
+    width: 100%;
+  }
+}
+
+.page-banner__art {
+  position: absolute;
+  top: 50%;
+  right: max(var(--space-4), calc((100% - var(--container-max)) / 2));
+  width: 16rem;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.page-banner__cross {
+  fill: var(--color-green);
+}
+
+.page-banner__arc {
+  fill: none;
+  stroke: var(--color-pink);
+  stroke-linecap: round;
+  stroke-width: 14;
+}
+
+/* Contenu des pages qui suivent le bandeau */
+.page-banner + .page,
+.page-banner + .container.page {
+  padding-top: var(--space-8);
+}
+
+@media (max-width: 1023px) {
+  .page-banner__art {
+    width: 11rem;
+    opacity: 0.6;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-banner {
+    padding-block: var(--space-6) var(--space-8);
+  }
+
+  .page-banner__art {
+    display: none;
+  }
+}

@@ -1,6 +1,6 @@
 import { Link, useOutletContext, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import { navigationHref, staticNavigation } from '../components/navigation.js'
 import '../components/publications/publications.css'
 import '../components/sitemap.css'
@@ -28,19 +28,9 @@ export default function SitemapPage() {
   return (
     <>
       <PageMeta title={t('sitemapPage.title')} description={t('sitemapPage.lead')} />
-      <section className="page-intro" aria-labelledby="sitemap-title">
-        <div className="container">
-          <h1 id="sitemap-title">
-            <T k="sitemapPage.title" />
-          </h1>
-          <p className="page-intro__lead">
-            <T k="sitemapPage.lead" />
-          </p>
-        </div>
-      </section>
+      <PageBanner id="sitemap-title" crumbs={crumbs} title={<T k="sitemapPage.title" />} lead={<T k="sitemapPage.lead" />} />
 
       <div className="container page sitemap-page">
-        <Breadcrumb items={crumbs} />
         <ul className="sitemap-tree">
           {items.map((item, index) => (
             <li key={item.route ?? `groupe-${index}`}>

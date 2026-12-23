@@ -55,10 +55,12 @@ describe('PartnershipsPage (§ 9.1, § 9.2)', () => {
     ])
     expect(within(partners).getByText('Administrations et organismes publics.')).toBeTruthy()
 
-    const axes = screen.getByRole('region', { name: 'Axes de collaboration' })
+    // Axes en liste cochée dans la carte verte « Collaborons… » (maquette PDF)
+    const collab = screen.getByRole('region', { name: 'Collaborons pour améliorer la santé' })
+    const axes = within(collab).getByRole('list', { name: 'Axes de collaboration' })
     expect(within(axes).getAllByRole('listitem')).toHaveLength(2)
 
-    const cta = screen.getByRole('link', { name: 'Devenir partenaire' })
+    const cta = within(collab).getByRole('link', { name: 'Devenir partenaire' })
     expect(cta.getAttribute('href')).toBe('/fr/contact?objet=partenariat')
     expect(fetchPartnerships).toHaveBeenCalledWith('fr', expect.anything())
   })

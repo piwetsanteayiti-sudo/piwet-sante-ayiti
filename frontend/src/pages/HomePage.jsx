@@ -67,9 +67,13 @@ export default function HomePage({ loaderData }) {
       <HomeHero page={hero.status === 'success' ? hero.data : null} locale={locale} />
       <QuickAccess locale={locale} />
       <ExpertisePreview locale={locale} domains={domains} />
-      <RecentPublications id="home-publications-title" locale={locale} resource={publications} />
+      <RecentPublications
+        id="home-publications-title"
+        locale={locale}
+        resource={publications}
+        aside={<PartnershipBanner locale={locale} />}
+      />
       <RecentNews id="home-news-title" locale={locale} resource={news} tinted />
-      <PartnershipBanner locale={locale} />
     </>
   )
 }

@@ -97,7 +97,8 @@ describe('HomePage (§ 5)', () => {
     fetchFounder.mockImplementation(notFound)
     renderAt('/fr', <HomePage />)
 
-    const quick = screen.getByRole('region', { name: 'Accès rapides' })
+    // Titre visible « Nos services » (maquette PDF, refonte UX/UI étape 5)
+    const quick = screen.getByRole('region', { name: 'Nos services' })
     expect(within(quick).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
       '/fr/services/conseil-et-consultation-technique',
       '/fr/recherche',

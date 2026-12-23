@@ -1,7 +1,7 @@
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import { CatalogIcon } from '../components/catalog/CatalogIcon.jsx'
 import '../components/catalog/catalog.css'
 import { contentLang } from '../components/institution/content-lang.js'
@@ -42,81 +42,88 @@ export default function PartnershipsPage({ loaderData }) {
   const data = content.status === 'success' ? content.data : null
 
   return (
-    <div className="container page">
+    <>
       <PageMeta title={t('nav.partnerships')} description={t('partnerships.lead')} />
-      <Breadcrumb items={crumbs} />
-      <h1>
-        <T k="nav.partnerships" />
-      </h1>
-      <p className="section__lead">
-        <T k="partnerships.lead" />
-      </p>
+      <PageBanner
+        id="partnerships-title"
+        crumbs={crumbs}
+        title={<T k="nav.partnerships" />}
+        lead={<T k="partnerships.lead" />}
+      />
+      <div className="container page">
+        {content.status === 'loading' && <LoadingState />}
+        {content.status === 'error' && <ErrorState onRetry={content.retry} />}
+        {(content.status === 'empty' || content.status === 'not-found') && <EmptyState messageKey="partnerships.empty" />}
 
-      {content.status === 'loading' && <LoadingState />}
-      {content.status === 'error' && <ErrorState onRetry={content.retry} />}
-      {(content.status === 'empty' || content.status === 'not-found') && <EmptyState messageKey="partnerships.empty" />}
+        {content.status !== 'loading' && (
+          <div className="partnership-layout">
+            {data && data.types.length > 0 && (
+              <section className="partnership-panel" aria-labelledby="partners-title">
+                <h2 id="partners-title">
+                  <T k="partnerships.typesTitle" />
+                </h2>
+                <p>
+                  <T k="partnerships.typesText" />
+                </p>
+                <ul className="partnership-types">
+                  {data.types.map((type) => {
+                    const typeLang = contentLang(type, locale)
+                    return (
+                      <li key={type.slug} className="partnership-card">
+                        <CatalogIcon name={type.icon} size={32} />
+                        <h3 lang={typeLang}>{type.label}</h3>
+                        {type.description && <p lang={typeLang}>{type.description}</p>}
+                      </li>
+                    )
+                  })}
+                </ul>
+              </section>
+            )}
 
-      {data && data.types.length > 0 && (
-        <section className="partnership-section" aria-labelledby="partners-title">
-          <h2 id="partners-title">
-            <T k="partnerships.typesTitle" />
-          </h2>
-          <p>
-            <T k="partnerships.typesText" />
-          </p>
-          <ul className="card-grid card-grid--3">
-            {data.types.map((type) => {
-              const typeLang = contentLang(type, locale)
-              return (
-                <li key={type.slug} className="card partnership-card">
-                  <CatalogIcon name={type.icon} size={40} />
-                  <h3 lang={typeLang}>{type.label}</h3>
-                  {type.description && <p lang={typeLang}>{type.description}</p>}
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
-
-      {data && data.axes.length > 0 && (
-        <section className="partnership-section" aria-labelledby="axes-title">
-          <h2 id="axes-title">
-            <T k="partnerships.axesTitle" />
-          </h2>
-          <p>
-            <T k="partnerships.axesText" />
-          </p>
-          <ul className="partnership-axes">
-            {data.axes.map((axis) => {
-              const axisLang = contentLang(axis, locale)
-              return (
-                <li key={axis.slug} className="partnership-axis">
-                  <CatalogIcon name={axis.icon} size={32} />
-                  <div>
-                    <h3 lang={axisLang}>{axis.label}</h3>
-                    {axis.description && <p lang={axisLang}>{axis.description}</p>}
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      )}
-
-      {content.status !== 'loading' && (
-        <section className="partnership-cta" aria-labelledby="partnership-cta-title">
-          <h2 id="partnership-cta-title">
-            <T k="partnerships.ctaTitle" />
-          </h2>
-          <p>
-            <T k="partnerships.ctaText" />
-          </p>
-          <Link to={`${localizedPath(locale, 'contact')}?objet=partenariat`} className="button-cta">
-            <T k="partnerships.cta" />
-          </Link>
-        </section>
-      )}
-    </div>
+            {/* Carte verte « Collaborons… » : axes en liste cochée et CTA (maquette PDF) */}
+            <section className="partnership-cta" aria-labelledby="partnership-cta-title">
+              <h2 id="partnership-cta-title">
+                <T k="partnerships.ctaTitle" />
+              </h2>
+              <p>
+                <T k="partnerships.axesText" />
+              </p>
+              {data && data.axes.length > 0 && (
+                <>
+                  <h3 id="axes-title" className="partnership-cta__subtitle">
+                    <T k="partnerships.axesTitle" />
+                  </h3>
+                  <ul className="partnership-axes" aria-labelledby="axes-title">
+                    {data.axes.map((axis) => {
+                      const axisLang = contentLang(axis, locale)
+                      return (
+                        <li key={axis.slug} className="partnership-axis">
+                          <svg className="partnership-axis__check" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                            <path d="m5 12.5 4.5 4.5L19 7.5" />
+                          </svg>
+                          <div>
+                            <p className="partnership-axis__label" lang={axisLang}>
+                              {axis.label}
+                            </p>
+                            {axis.description && <p lang={axisLang}>{axis.description}</p>}
+                          </div>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </>
+              )}
+              <p>
+                <T k="partnerships.ctaText" />
+              </p>
+              <Link to={`${localizedPath(locale, 'contact')}?objet=partenariat`} className="button-light">
+                <T k="partnerships.cta" />
+                <span aria-hidden="true">→</span>
+              </Link>
+            </section>
+          </div>
+        )}
+      </div>
+    </>
   )
 }
