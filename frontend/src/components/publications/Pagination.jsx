@@ -7,10 +7,18 @@ import { filtersToSearch, pageNumbers } from './publication-filters.js'
  * Pagination (maquette) : « Précédent », numéros, « Suivant ». Sert au
  * catalogue des publications, à la liste des actualités et aux résultats de
  * recherche (`labelKey`, `toSearch` pour d'autres paramètres d'URL).
+ * `alwaysShow` : affichée même sur une seule page (catalogue, maquette).
  */
-export function Pagination({ filters, page, totalPages, labelKey = 'publications.pagination.label', toSearch = filtersToSearch }) {
+export function Pagination({
+  filters,
+  page,
+  totalPages,
+  labelKey = 'publications.pagination.label',
+  toSearch = filtersToSearch,
+  alwaysShow = false,
+}) {
   const { t } = useTranslation()
-  if (totalPages <= 1) return null
+  if (totalPages < 1 || (totalPages === 1 && !alwaysShow)) return null
   const to = (p) => ({ search: toSearch({ ...filters, page: p }) })
 
   const step = (target, key, enabled) =>

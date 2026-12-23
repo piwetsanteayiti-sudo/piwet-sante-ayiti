@@ -20,7 +20,9 @@ import { PageMeta } from '../components/seo/PageMeta.jsx'
  * Catalogue des publications (cahier § 8, maquette « Recherche et
  * publications ») : filtres par catégorie et par année, recherche libre,
  * 6 cartes par page. L'état des filtres est dans l'URL (lien partageable).
- * Aucune publication fictive (§ 5.3) : sans contenu publié, état vide.
+ * Aucune publication fictive (§ 5.3). Catalogue vide : les filtres (compteurs
+ * à zéro) et la recherche restent affichés comme dans la maquette, et l'état
+ * vide occupe la zone des résultats (décision du 23/12/2026).
  */
 export default function PublicationsPage() {
   const { t } = useTranslation()
@@ -40,7 +42,7 @@ export default function PublicationsPage() {
   if (loadedFacets && loadedFacets !== facets) setFacets(loadedFacets)
 
   const data = result.status === 'success' ? result.data : null
-  // Aucune publication publiée : ni filtres à zéro, ni recherche, seulement l'état vide.
+  // Aucune publication publiée : message « aucune publication » au lieu du compteur.
   const catalogEmpty = facets?.total === 0
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k="nav.publications" /> }]
 
@@ -51,10 +53,10 @@ export default function PublicationsPage() {
 
       <div className="container page publications-page">
         <div className="publications-layout">
-          {facets && !catalogEmpty && <PublicationFilters filters={filters} facets={facets} />}
+          {facets && <PublicationFilters filters={filters} facets={facets} />}
 
           <div className="publications-results">
-            {!catalogEmpty && <PublicationSearch filters={filters} />}
+            <PublicationSearch filters={filters} />
             <div aria-live="polite">
               {result.status === 'loading' && <LoadingState />}
               {result.status === 'error' && <ErrorState onRetry={result.retry} />}
@@ -80,7 +82,9 @@ export default function PublicationsPage() {
                 ))}
               </ul>
             )}
-            {data && <Pagination filters={filters} page={filters.page} totalPages={data.meta.totalPages} />}
+            {data && data.items.length > 0 && (
+              <Pagination filters={filters} page={filters.page} totalPages={data.meta.totalPages} alwaysShow />
+            )}
           </div>
         </div>
       </div>
