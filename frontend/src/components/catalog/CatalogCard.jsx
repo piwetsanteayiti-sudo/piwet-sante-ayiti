@@ -16,7 +16,7 @@ export function CatalogCard({ entry, href, pageLocale, number, headingLevel = 2,
   return (
     <li className={`card card--link catalog-card${compact ? ' catalog-card--compact' : ''}`}>
       <div className="catalog-card__top">
-        <CatalogIcon name={entry.icon} size={compact ? 32 : 40} />
+        <CatalogIcon name={entry.icon} size={compact ? 32 : 40} tile />
         {number && (
           <span className="catalog-card__number" aria-hidden="true">
             {number}

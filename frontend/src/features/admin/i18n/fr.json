@@ -217,6 +217,17 @@
     "policy-brief": "Note de politique",
     "guide-tool": "Guide ou outil"
   },
+  "expertiseIcons": {
+    "public-health": "Personnes (santé publique)",
+    "health-policy": "Ministère (politique sanitaire)",
+    "health-economics": "Courbe (économie de la santé)",
+    "quality-management": "Sceau (gestion de la qualité)",
+    "medical-audit": "Documents validés (audit médical)",
+    "health-services": "Hôpital (services de santé)",
+    "health-communication": "Mégaphone (communication sanitaire)",
+    "digital-health": "Télémédecine (santé numérique)",
+    "scientific-research": "Tubes à essai (recherche scientifique)"
+  },
   "locales": {
     "ht": "Kreyòl",
     "fr": "Français",

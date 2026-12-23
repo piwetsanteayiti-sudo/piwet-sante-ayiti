@@ -116,7 +116,7 @@ export function CatalogDetailPage({ kind, initial = null }) {
         <>
           <article className="catalog-detail">
             <header className="catalog-detail__header">
-              <CatalogIcon name={data.icon} size={56} />
+              <CatalogIcon name={data.icon} size={56} tile />
               <h1 lang={lang}>{data.label}</h1>
             </header>
             {data.shortDescription && (

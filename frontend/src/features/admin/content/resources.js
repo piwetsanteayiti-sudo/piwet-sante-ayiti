@@ -188,7 +188,7 @@ export const CONTENT_RESOURCES = [
     sortable: ['sort_order', 'updated_at', 'created_at', 'published_at', 'slug'],
     fields: [
       { name: 'slug', type: 'slug', required: true, max: 80 },
-      { name: 'icon', type: 'select', required: true, options: EXPERTISE_ICONS, iconPreview: true },
+      { name: 'icon', type: 'select', required: true, options: EXPERTISE_ICONS, optionPrefix: 'expertiseIcons', iconPreview: true },
       SORT_ORDER,
     ],
     translationFields: [

@@ -17,6 +17,44 @@
   color: var(--color-green);
 }
 
+/* Pavé vert, icône pleine blanche (maquette ; Health Icons, étape 4) */
+.catalog-icon-tile {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-green);
+}
+
+.catalog-icon-tile .catalog-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  color: var(--color-white);
+}
+
+.catalog-card--compact .catalog-icon-tile {
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius);
+}
+
+.catalog-card--compact .catalog-icon-tile .catalog-icon {
+  width: 2.125rem;
+  height: 2.125rem;
+}
+
+.catalog-detail__header .catalog-icon-tile {
+  width: 4.5rem;
+  height: 4.5rem;
+}
+
+.catalog-detail__header .catalog-icon-tile .catalog-icon {
+  width: 3.25rem;
+  height: 3.25rem;
+}
+
 /* Numéros 01 à 09 (maquette) : grand texte décoratif */
 .catalog-card__number {
   font-family: var(--font-heading);
