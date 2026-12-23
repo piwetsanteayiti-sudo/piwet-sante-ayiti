@@ -12,6 +12,15 @@ import { parseCorsOrigins } from './config/env.validation.js';
 export function configureApp(app: INestApplication): void {
   const config = app.get(ConfigService);
 
+  // Derrière un proxy (Render, Cloudflare) : adresse réelle du visiteur, lue
+  // dans X-Forwarded-For sur TRUST_PROXY sauts, pour la limite de débit par IP.
+  // 0 (par défaut) : adresse de la connexion, X-Forwarded-For ignoré.
+  const trustProxy = config.get<number>('TRUST_PROXY') ?? 0;
+  if (trustProxy > 0) {
+    const express = app.getHttpAdapter().getInstance() as { set(name: string, value: unknown): void };
+    express.set('trust proxy', trustProxy);
+  }
+
   app.use(requestIdMiddleware);
   // API JSON : la CSP par défaut de helmet convient (aucune page HTML servie).
   app.use(helmet());

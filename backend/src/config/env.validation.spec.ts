@@ -14,6 +14,15 @@ describe('validateEnv', () => {
     expect(env.PORT).toBe(3000);
     expect(env.THROTTLE_TTL).toBe(60000);
     expect(env.THROTTLE_LIMIT).toBe(100);
+    expect(env.TRUST_PROXY).toBe(0);
+  });
+
+  it('TRUST_PROXY : nombre de proxys de confiance, de 0 à 3', () => {
+    expect(validateEnv({ ...valid, TRUST_PROXY: '1' }).TRUST_PROXY).toBe(1);
+    expect(validateEnv({ ...valid, TRUST_PROXY: '2' }).TRUST_PROXY).toBe(2);
+    for (const bad of ['-1', '4', 'true', 'abc', '1.5']) {
+      expect(() => validateEnv({ ...valid, TRUST_PROXY: bad })).toThrow('TRUST_PROXY');
+    }
   });
 
   it('convertit les nombres fournis sous forme de texte', () => {

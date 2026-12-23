@@ -56,4 +56,8 @@ describe('fin de build : sitemap et robots (M9)', () => {
     expect(txt).toContain('Disallow: /ht/infolettre\nDisallow: /fr/infolettre\nDisallow: /es/infolettre\nDisallow: /en/infolettre')
     expect(txt.trim().endsWith('Sitemap: https://piwet.org/sitemap.xml')).toBe(true)
   })
+
+  it('robots en préproduction (SITE_NOINDEX) : tout le site exclu, sans sitemap', () => {
+    expect(robotsTxt('https://piwet.vercel.app', { noindex: true })).toBe('User-agent: *\nDisallow: /\n')
+  })
 })
