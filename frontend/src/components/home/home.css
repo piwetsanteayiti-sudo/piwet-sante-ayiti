@@ -117,8 +117,22 @@
   color: var(--color-pink-text);
 }
 
+.quick-card > div {
+  min-width: 0;
+}
+
 .quick-card h3 {
   margin-top: 0;
+  overflow-wrap: break-word;
+}
+
+/* 1024–1139 px : quatre cartes de moins de 260 px ; pictogramme au-dessus du
+   texte pour que les titres (« Formation professionnelle ») tiennent sans coupure. */
+@media (min-width: 1024px) and (max-width: 1139px) {
+  .quick-card {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
 }
 
 .quick-card h3 a {
