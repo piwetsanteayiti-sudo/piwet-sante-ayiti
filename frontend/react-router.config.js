@@ -1,4 +1,12 @@
-import { LOCALES, NEWSLETTER_PAGE_PATHS, PAGES, SEARCH_PAGE_PATH, SITEMAP_PAGE_PATH, localizedPath } from './src/config/site.js'
+import {
+  LOCALES,
+  NEWSLETTER_PAGE_PATHS,
+  PAGES,
+  PAGE_REDIRECTS,
+  SEARCH_PAGE_PATH,
+  SITEMAP_PAGE_PATH,
+  localizedPath,
+} from './src/config/site.js'
 import { contentPaths } from './scripts/prerender-paths.mjs'
 
 /**
@@ -24,6 +32,8 @@ const staticPaths = [
   ...LOCALES.map((locale) => localizedPath(locale, SITEMAP_PAGE_PATH)),
   // Pages des liens de l'infolettre (M8) : coquilles pré-rendues, noindex.
   ...LOCALES.flatMap((locale) => NEWSLETTER_PAGE_PATHS.map((path) => localizedPath(locale, path))),
+  // Anciennes pages : HTML de redirection permanente (meta refresh), hors sitemap.
+  ...LOCALES.flatMap((locale) => Object.keys(PAGE_REDIRECTS).map((path) => localizedPath(locale, path))),
 ]
 
 export default {

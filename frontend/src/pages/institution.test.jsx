@@ -101,7 +101,7 @@ describe('HomePage (§ 5)', () => {
     const quick = screen.getByRole('region', { name: 'Nos services' })
     expect(within(quick).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
       '/fr/services/conseil-et-consultation-technique',
-      '/fr/recherche',
+      '/fr/services/recherche-et-etudes-scientifiques',
       '/fr/services/formation-et-renforcement-des-capacites',
       '/fr/partenariats',
     ])

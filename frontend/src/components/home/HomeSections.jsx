@@ -63,13 +63,14 @@ export function HomeHero({ page, locale }) {
 
 /**
  * Accès rapides (§ 5.1) : quatre cartes vers les pages de destination ;
- * conseil et formation mènent à la fiche du service correspondant (M2).
+ * conseil, recherche et formation mènent à la fiche du service correspondant
+ * (M2 ; la page « Recherche » est fusionnée dans les publications).
  * Maquette : titre « Nos services » visible, pictogramme rose sur rose clair
  * (icônes linéaires du catalogue, décoratives).
  */
 const QUICK_ACCESS = [
   { key: 'consulting', path: 'services/conseil-et-consultation-technique', icon: 'consulting' },
-  { key: 'research', path: 'recherche', icon: 'research-studies' },
+  { key: 'research', path: 'services/recherche-et-etudes-scientifiques', icon: 'research-studies' },
   { key: 'training', path: 'services/formation-et-renforcement-des-capacites', icon: 'training' },
   { key: 'partnerships', path: 'partenariats', icon: 'public-institutions' },
 ]
