@@ -11,13 +11,16 @@
 
 .publications-layout {
   display: grid;
+  /* minmax(0, 1fr) : sans modèle, la colonne prenait la largeur minimale de la
+     recherche et des filtres (395 px) et la page débordait sur mobile. */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   margin-top: var(--space-4);
 }
 
 @media (min-width: 1024px) {
   .publications-layout {
-    grid-template-columns: 16rem 1fr;
+    grid-template-columns: 16rem minmax(0, 1fr);
     align-items: start;
   }
 }

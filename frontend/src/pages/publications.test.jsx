@@ -4,7 +4,7 @@ import { ContentNotFoundError, fetchPublication, fetchPublications } from '../se
 import { renderAt } from '../test/render.jsx'
 import PublicationDetailPage from './PublicationDetailPage.jsx'
 import PublicationsPage from './PublicationsPage.jsx'
-import ResearchPage from './ResearchPage.jsx'
+import { loader as researchRedirect } from './ResearchPage.jsx'
 
 vi.mock('../services/api/content.js', async (importOriginal) => ({
   ...(await importOriginal()),
@@ -68,7 +68,8 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     fetchPublications.mockResolvedValue(page(ITEMS))
     renderCatalog('/fr/publications')
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Publications' })).toBeTruthy()
+    // Page « Recherche » fusionnée : titre « Recherche et publications » (décision du 23/12/2026).
+    expect(screen.getByRole('heading', { level: 1, name: 'Recherche et publications' })).toBeTruthy()
     expect(screen.getByRole('status').textContent).toContain('Chargement du contenu…')
     const title = await screen.findByRole('link', { name: 'Rapport Artibonite' })
     expect(title.getAttribute('href')).toBe('/fr/publications/rapport-artibonite')
@@ -153,6 +154,15 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     expect(search.getAttribute('maxLength')).toBe('100')
   })
 
+  it('pagination affichée même sur une seule page (maquette), précédent et suivant inactifs', async () => {
+    fetchPublications.mockResolvedValue(page(ITEMS))
+    renderCatalog('/fr/publications')
+    const nav = await screen.findByRole('navigation', { name: 'Pagination des publications' })
+    expect(within(nav).getByRole('link', { name: 'Page 1' }).getAttribute('aria-current')).toBe('page')
+    expect(within(nav).queryByRole('link', { name: '‹ Précédent' })).toBeNull()
+    expect(within(nav).queryByRole('link', { name: 'Suivant ›' })).toBeNull()
+  })
+
   it('pagination : page courante signalée, précédent et suivant', async () => {
     fetchPublications.mockResolvedValue(page(ITEMS, { page: 2, total: 14, totalPages: 3 }))
     renderCatalog('/fr/publications?year=2025&page=2')
@@ -163,15 +173,21 @@ describe('PublicationsPage (maquette « Publications »)', () => {
     expect(within(nav).getByRole('link', { name: 'Suivant ›' }).getAttribute('href')).toBe('/fr/publications?year=2025&page=3')
   })
 
-  it('sans publication : état vide seul ; avec filtres sans résultat : message dédié', async () => {
+  it('sans publication : filtres à zéro et recherche (maquette), état vide ; avec filtres sans résultat : message dédié', async () => {
     const none = { ...page([]), facets: { categories: [], years: [], total: 0 } }
     fetchPublications.mockResolvedValueOnce(none)
     const { unmount } = renderCatalog('/fr/publications')
     expect(await screen.findByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.queryByRole('navigation', { name: 'Pagination des publications' })).toBeNull()
-    // Ni filtres à zéro, ni recherche, ni compteur quand rien n'est publié.
-    expect(screen.queryByRole('complementary')).toBeNull()
-    expect(screen.queryByRole('searchbox')).toBeNull()
+    // Filtres affichés avec des compteurs à zéro, recherche disponible, aucun compteur de résultats.
+    const filters = screen.getByRole('complementary', { name: 'Filtrer les publications' })
+    const categories = within(within(filters).getByRole('list', { name: 'Catégorie' }))
+    expect(categories.getAllByRole('link')).toHaveLength(6)
+    expect(categories.getByRole('link', { name: /Toutes les publications/ }).textContent).toContain('(0)')
+    expect(categories.getByRole('link', { name: /Article scientifique/ }).textContent).toContain('(0)')
+    const years = within(within(filters).getByRole('list', { name: 'Année de publication' }))
+    expect(years.getAllByRole('link').map((l) => l.textContent)).toEqual(['Toutes(0)'])
+    expect(screen.getByRole('searchbox')).toBeTruthy()
     expect(screen.queryByText(/publication\(s\) affichée\(s\)/)).toBeNull()
     unmount()
 
@@ -216,7 +232,7 @@ describe('PublicationDetailPage', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Rapport Artibonite' })).toBeTruthy()
     expect(fetchPublication).toHaveBeenCalledWith('rapport-artibonite', 'fr', expect.anything())
     const crumbs = within(screen.getByRole('navigation', { name: "Fil d'Ariane" }))
-    expect(crumbs.getByRole('link', { name: 'Publications' }).getAttribute('href')).toBe('/fr/publications')
+    expect(crumbs.getByRole('link', { name: 'Recherche et publications' }).getAttribute('href')).toBe('/fr/publications')
 
     expect(screen.getByText('Rapport Artibonite : résumé')).toBeTruthy()
     expect(container.querySelector('script')).toBeNull()
@@ -244,17 +260,16 @@ describe('PublicationDetailPage', () => {
   })
 })
 
-describe('ResearchPage', () => {
-  it('présentation, publications récentes et accès au catalogue', async () => {
-    fetchPublications.mockResolvedValue(page(ITEMS))
-    renderAt('/fr/recherche', <ResearchPage />)
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Recherche et publications' })).toBeTruthy()
-    expect(screen.getByRole('link', { name: 'Consulter toutes les publications' }).getAttribute('href')).toBe('/fr/publications')
-    const recent = screen.getByRole('region', { name: 'Publications récentes' })
-    expect(await within(recent).findByRole('link', { name: 'Rapport Artibonite' })).toBeTruthy()
-    expect(within(recent).getByRole('link', { name: 'Rapport Artibonite' }).closest('h3')).toBeTruthy()
-    expect(fetchPublications).toHaveBeenCalledWith({ locale: 'fr', limit: 3 }, expect.anything())
+describe('ResearchPage (fusionnée dans les publications, décision du 23/12/2026)', () => {
+  it.each([
+    ['fr', '/fr/publications'],
+    ['ht', '/ht/publications'],
+    ['xx', '/fr/publications'],
+  ])('/%s/recherche : redirection permanente vers le catalogue', (lang, target) => {
+    const response = researchRedirect({ params: { lang } })
+    expect(response.status).toBe(301)
+    expect(response.headers.get('Location')).toBe(target)
+    expect(fetchPublications).not.toHaveBeenCalled()
   })
 })
 
@@ -264,7 +279,7 @@ describe('Publications en HT, ES et EN (sous-étape 4)', () => {
     const { container } = renderCatalog('/ht/publications')
     await screen.findByRole('link', { name: 'Rapport Artibonite' })
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Piblikasyon' })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: 'Rechèch ak piblikasyon' })).toBeTruthy()
     expect(screen.getByRole('complementary', { name: 'Filtre piblikasyon yo' })).toBeTruthy()
     expect(screen.getByRole('searchbox', { name: 'Chèche yon piblikasyon' })).toBeTruthy()
     expect(screen.getByText('2 piblikasyon afiche sou 2')).toBeTruthy()

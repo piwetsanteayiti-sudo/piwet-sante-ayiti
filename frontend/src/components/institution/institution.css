@@ -43,7 +43,9 @@
 .card-grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr) : colonnes toujours égales ; avec 1fr seul, un mot long
+     (« professionnelle ») élargissait sa colonne et la page débordait. */
+  grid-template-columns: minmax(0, 1fr);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -51,16 +53,16 @@
 
 @media (min-width: 768px) {
   .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1024px) {
   .card-grid--3 {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .card-grid--4 {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
@@ -130,12 +132,25 @@
 }
 
 /* Histoire, mission, vision : numérotées 01, 02, 03 */
+/* Histoire, mission, vision (maquette p. 3) : cartes blanche, vert clair et
+   rose clair, petit numéro rose texte (6,1:1 sur rose clair, 7:1 sur blanc). */
+.pillar:nth-child(3n + 2) {
+  border-color: var(--color-green-light);
+  background: var(--color-green-light);
+}
+
+.pillar:nth-child(3n + 3) {
+  border-color: var(--color-pink-light);
+  background: var(--color-pink-light);
+}
+
 .pillar__number {
   display: block;
   margin-bottom: var(--space-2);
   font-family: var(--font-heading);
-  font-size: 2rem;
+  font-size: 0.875rem;
   font-weight: var(--font-weight-bold);
+  letter-spacing: 0.04em;
   color: var(--color-pink-text);
 }
 
@@ -167,14 +182,16 @@
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-4) var(--space-2);
+  border: 1px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-white);
   text-align: center;
   font-weight: var(--font-weight-semibold);
 }
 
+/* Icônes des valeurs en rose texte sur blanc (maquette p. 3), 7:1. */
 .value-icon {
-  color: var(--color-green);
+  color: var(--color-pink-text);
 }
 
 /* Nature de l'organisation */

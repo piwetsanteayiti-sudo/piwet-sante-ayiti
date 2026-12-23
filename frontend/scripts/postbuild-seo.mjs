@@ -18,7 +18,8 @@ import { LOCALES } from '../src/config/site.js'
 import { CONTENT_SEGMENTS, PLACEHOLDER_SLUG } from './prerender-paths.mjs'
 
 /** Pages pré-rendues jamais listées dans le sitemap : premier segment après la langue. */
-const EXCLUDED = new Set(['rechercher', 'infolettre'])
+// « recherche » : ancienne page, redirigée vers /publications (décision du 23/12/2026).
+const EXCLUDED = new Set(['rechercher', 'infolettre', 'recherche'])
 
 const xmlEscape = (value) =>
   String(value).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c])

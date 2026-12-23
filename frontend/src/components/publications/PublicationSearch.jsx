@@ -19,7 +19,13 @@ export function PublicationSearch({ filters }) {
   }
 
   return (
-    <form role="search" method="get" className="publication-search" onSubmit={onSubmit}>
+    <form
+      role="search"
+      aria-label={t('publications.search.label')}
+      method="get"
+      className="publication-search"
+      onSubmit={onSubmit}
+    >
       <label htmlFor="publication-search-q" className="visually-hidden">
         <T k="publications.search.label" />
       </label>

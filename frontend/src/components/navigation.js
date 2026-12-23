@@ -17,22 +17,24 @@ export function normalizePath(pathname) {
 }
 
 /**
- * Structure du menu statique : 7 rubriques de la maquette, dont 3 regroupements
- * (même arbre que la migration 0014 ; routes séparées, § 4.2).
+ * Structure du menu statique : 7 rubriques de la maquette, dont 2 regroupements
+ * (même arbre que les migrations 0014 et 0015 ; routes séparées, § 4.2).
+ * « Recherche et publications » mène directement au catalogue : la page
+ * « Recherche » y est fusionnée (décision du 23/12/2026).
  */
 const STATIC_MENU = [
   'home',
   { group: 'about', children: ['about', 'founder'] },
   'expertise',
   'services',
-  { group: 'researchPublications', children: ['research', 'publications'] },
+  { key: 'publications', label: 'navGroups.researchPublications' },
   { group: 'partnershipsContact', children: ['partnerships', 'contact'] },
   'news',
 ]
 
-function staticEntry(t, key) {
+function staticEntry(t, key, label = `nav.${key}`) {
   const page = PAGES.find((p) => p.key === key)
-  const { res, usedLng } = translateWithDetails(t, `nav.${key}`)
+  const { res, usedLng } = translateWithDetails(t, label)
   return { route: page.path ? `/${page.path}` : '/', label: res, locale: usedLng, children: [] }
 }
 
@@ -40,6 +42,7 @@ function staticEntry(t, key) {
 export function staticNavigation(t) {
   return STATIC_MENU.map((entry) => {
     if (typeof entry === 'string') return staticEntry(t, entry)
+    if (entry.key) return staticEntry(t, entry.key, entry.label)
     const { res, usedLng } = translateWithDetails(t, `navGroups.${entry.group}`)
     return { route: null, label: res, locale: usedLng, children: entry.children.map((key) => staticEntry(t, key)) }
   })

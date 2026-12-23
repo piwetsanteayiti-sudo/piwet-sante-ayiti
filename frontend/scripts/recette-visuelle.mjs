@@ -29,7 +29,6 @@ export const PAGES = [
   ['expertise-fiche', '/fr/expertise/sante-publique'],
   ['services', '/fr/services'],
   ['services-fiche', '/fr/services/conseil-et-consultation-technique'],
-  ['recherche', '/fr/recherche'],
   ['publications', '/fr/publications'],
   ['actualites', '/fr/actualites'],
   ['partenariats', '/fr/partenariats'],

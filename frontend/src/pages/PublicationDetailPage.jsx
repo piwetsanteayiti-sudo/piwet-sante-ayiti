@@ -41,7 +41,7 @@ export default function PublicationDetailPage({ loaderData }) {
   const listPath = localizedPath(locale, 'publications')
   const crumbs = [
     { label: <T k="nav.home" />, to: localizedPath(locale) },
-    { label: <T k="nav.publications" />, to: listPath },
+    { label: <T k="research.title" />, to: listPath },
     { label: data ? <span lang={contentLocale}>{data.title}</span> : <T k="nav.publicationDetail" /> },
   ]
   const pageTitle = data?.seoTitle ?? data?.title ?? t('nav.publicationDetail')
