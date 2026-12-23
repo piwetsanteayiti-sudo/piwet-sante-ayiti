@@ -5,6 +5,7 @@ import { useApiResource } from '../../hooks/useApiResource.js'
 import { T } from '../../i18n/T.jsx'
 import { EmptyState, ErrorState, LoadingState } from '../AsyncState.jsx'
 import { Breadcrumb } from '../Breadcrumb.jsx'
+import { PageBanner } from '../PageBanner.jsx'
 import { RichText } from '../RichText.jsx'
 import { contentLang } from '../institution/content-lang.js'
 import '../institution/institution.css'
@@ -37,35 +38,33 @@ export function CatalogListPage({ kind, initial = null }) {
   const crumbs = [{ label: <T k="nav.home" />, to: localizedPath(locale) }, { label: <T k={`nav.${config.navKey}`} /> }]
 
   return (
-    <div className="container page">
+    <>
       <PageMeta title={t(`nav.${config.navKey}`)} description={config.hasLead ? t(`${config.i18n}.lead`) : undefined} />
-      <Breadcrumb items={crumbs} />
-      <h1>
-        <T k={`nav.${config.navKey}`} />
-      </h1>
-      {config.hasLead && (
-        <p className="section__lead">
-          <T k={`${config.i18n}.lead`} />
-        </p>
-      )}
-
-      {list.status === 'loading' && <LoadingState />}
-      {list.status === 'error' && <ErrorState onRetry={list.retry} />}
-      {(list.status === 'empty' || list.status === 'not-found') && <EmptyState messageKey={`${config.i18n}.empty`} />}
-      {list.status === 'success' && (
-        <ul className="card-grid card-grid--3 catalog-grid">
-          {list.data.map((entry, index) => (
-            <CatalogCard
-              key={entry.slug}
-              entry={entry}
-              href={localizedPath(locale, `${config.path}/${entry.slug}`)}
-              pageLocale={locale}
-              number={config.numbered ? cardNumber(index) : undefined}
-            />
-          ))}
-        </ul>
-      )}
-    </div>
+      <PageBanner
+        id={`${kind}-title`}
+        crumbs={crumbs}
+        title={<T k={`nav.${config.navKey}`} />}
+        lead={config.hasLead ? <T k={`${config.i18n}.lead`} /> : null}
+      />
+      <div className="container page">
+        {list.status === 'loading' && <LoadingState />}
+        {list.status === 'error' && <ErrorState onRetry={list.retry} />}
+        {(list.status === 'empty' || list.status === 'not-found') && <EmptyState messageKey={`${config.i18n}.empty`} />}
+        {list.status === 'success' && (
+          <ul className="card-grid card-grid--3 catalog-grid">
+            {list.data.map((entry, index) => (
+              <CatalogCard
+                key={entry.slug}
+                entry={entry}
+                href={localizedPath(locale, `${config.path}/${entry.slug}`)}
+                pageLocale={locale}
+                number={config.numbered ? cardNumber(index) : undefined}
+              />
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
   )
 }
 
@@ -116,7 +115,7 @@ export function CatalogDetailPage({ kind, initial = null }) {
         <>
           <article className="catalog-detail">
             <header className="catalog-detail__header">
-              <CatalogIcon name={data.icon} size={56} />
+              <CatalogIcon name={data.icon} size={56} tile />
               <h1 lang={lang}>{data.label}</h1>
             </header>
             {data.shortDescription && (

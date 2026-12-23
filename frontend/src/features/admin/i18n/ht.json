@@ -217,6 +217,17 @@
     "policy-brief": "Nòt politik",
     "guide-tool": "Gid oswa zouti"
   },
+  "expertiseIcons": {
+    "public-health": "Moun (sante piblik)",
+    "health-policy": "Ministè (politik sanitè)",
+    "health-economics": "Koub (ekonomi sante)",
+    "quality-management": "So (jesyon kalite)",
+    "medical-audit": "Dokiman valide (odit medikal)",
+    "health-services": "Lopital (sèvis sante)",
+    "health-communication": "Megafòn (kominikasyon sanitè)",
+    "digital-health": "Telemedsin (sante dijital)",
+    "scientific-research": "Tib tès (rechèch syantifik)"
+  },
   "locales": {
     "ht": "Kreyòl",
     "fr": "Français",

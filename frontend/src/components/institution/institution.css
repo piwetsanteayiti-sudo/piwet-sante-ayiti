@@ -27,7 +27,7 @@
 }
 
 .link-arrow {
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   text-decoration: none;
 }
 
@@ -83,13 +83,23 @@
 /* Carte cliquable : tout le bloc est le lien, focus visible sur la carte */
 .card--link {
   position: relative;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color var(--duration-fast), box-shadow var(--duration-fast);
 }
 
 .card--link:hover,
 .card--link:focus-within {
   border-color: var(--color-green);
-  box-shadow: 0 4px 14px rgb(5 90 45 / 0.12);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Focus clavier : contour rose 3 px sur la carte entière (Guide UI) */
+.card--link:has(a:focus-visible) {
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset);
+}
+
+.card--link a:focus-visible {
+  outline: none;
 }
 
 .card--link a {
@@ -110,7 +120,7 @@
  */
 @supports selector(:has(a:focus-visible)) {
   .card--link:has(a:focus-visible) {
-    outline: 3px solid var(--color-focus);
+    outline: var(--focus-width) solid var(--focus-color);
     outline-offset: 3px;
   }
 
@@ -125,8 +135,8 @@
   margin-bottom: var(--space-2);
   font-family: var(--font-heading);
   font-size: 2rem;
-  font-weight: 700;
-  color: var(--color-pink-strong);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-pink-text);
 }
 
 /* Valeurs : icône + libellé */
@@ -160,7 +170,7 @@
   border-radius: var(--radius);
   background: var(--color-white);
   text-align: center;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .value-icon {
@@ -198,7 +208,7 @@
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
-  border-radius: 0.875rem;
+  border-radius: var(--radius-lg);
   background: var(--color-pink-light);
 }
 
@@ -208,7 +218,7 @@
 
 .founder-card__role {
   margin-top: 0;
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
 }
 
 .founder-card__education {

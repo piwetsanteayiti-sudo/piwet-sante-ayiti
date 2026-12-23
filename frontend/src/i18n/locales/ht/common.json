@@ -15,6 +15,11 @@
     "publicationDetail": "Piblikasyon",
     "newsDetail": "Nouvèl"
   },
+  "navGroups": {
+    "about": "Konsènan nou",
+    "researchPublications": "Rechèch ak piblikasyon",
+    "partnershipsContact": "Patenarya ak kontak"
+  },
   "header": {
     "skipToContent": "Ale dirèkteman nan kontni prensipal la",
     "logoAlt": "PIWÈT SANTE AYITI — Fòmasyon · Rechèch — « Pou yon sistèm sante pi efikas, ekitab ak dirab »",
@@ -26,17 +31,23 @@
     "languageSwitcher": "Chwazi lang",
     "search": "Chèche sou sit la",
     "searchClose": "Fèmen rechèch la",
-    "social": "Rezo sosyal"
+    "social": "Rezo sosyal",
+    "signature": "Pou yon sistèm sante pi efikas, ekitab ak dirab.",
+    "searchPlaceholder": "Chèche sou sit la…",
+    "more": "Plis"
   },
   "footer": {
     "description": "Òganizasyon konsiltasyon ak rechèch k ap travay pou ranfòse sistèm sante ayisyen an.",
     "usefulLinks": "Lyen itil",
-    "contact": "Kontakte nou",
-    "founder": "Fondatè",
     "founderLink": "Dekouvri pwofil fondatè a",
     "email": "Imèl",
     "phone": "Telefòn",
-    "rights": "Tout dwa rezève."
+    "rights": "Tout dwa rezève.",
+    "sitemap": "Kat sit la"
+  },
+  "sitemapPage": {
+    "title": "Kat sit la",
+    "lead": "Tout paj sit la, ribrik pa ribrik."
   },
   "breadcrumb": {
     "label": "Chemen navigasyon"
@@ -99,11 +110,6 @@
       "title": "Ann bati patenarya pou sante.",
       "text": "Kolabore avè nou pou devlope solisyon inovan, dirab e ki gen gwo enpak nan sante ann Ayiti.",
       "cta": "Vin patnè nou"
-    },
-    "newsletter": {
-      "title": "Rete enfòme",
-      "text": "Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo.",
-      "soon": "Enskripsyon an ap disponib byento"
     },
     "news": {
       "title": "Dènye nouvèl yo",
@@ -348,6 +354,9 @@
     }
   },
   "newsletter": {
+    "title": "Rete enfòme",
+    "text": "Enskri nan bilten nou an pou w resevwa nouvèl ak piblikasyon nou yo.",
+    "soon": "Enskripsyon an ap disponib byento",
     "emailLabel": "Adrès imèl ou",
     "submit": "Enskri",
     "sending": "N ap voye…",

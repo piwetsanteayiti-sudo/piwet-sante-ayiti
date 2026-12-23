@@ -13,11 +13,13 @@ export const RECENT_COUNT = 3
  * Publications récentes (accueil § 5.1, page Recherche) : les dernières
  * publications publiées, ou un état vide (aucune donnée fictive, § 5.3).
  * `resource` est le résultat de useApiResource(fetchPublications…).
+ * `aside` : bloc affiché à droite sur ordinateur (accueil : carte
+ * partenariats, maquette PDF), sous la liste ailleurs.
  */
-export function RecentPublications({ id, locale, resource, tinted = false }) {
-  return (
-    <section className={`section${tinted ? ' section--tinted' : ''}`} aria-labelledby={id}>
-      <div className="container">
+export function RecentPublications({ id, locale, resource, tinted = false, aside = null }) {
+  const list = (
+    <section className={aside ? 'recent-publications' : `section${tinted ? ' section--tinted' : ''}`} aria-labelledby={id}>
+      <div className={aside ? undefined : 'container'}>
         <div className="section__header">
           <h2 id={id}>
             <T k="home.publications.title" />
@@ -46,5 +48,14 @@ export function RecentPublications({ id, locale, resource, tinted = false }) {
         )}
       </div>
     </section>
+  )
+  if (!aside) return list
+  return (
+    <div className={`section${tinted ? ' section--tinted' : ''}`}>
+      <div className="container recent-with-aside">
+        {list}
+        {aside}
+      </div>
+    </div>
   )
 }

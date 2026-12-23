@@ -12,28 +12,28 @@
 .search-form input {
   flex: 1 1 12rem;
   min-width: 0;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-4);
   /* Contour du champ : 4,83:1 sur blanc (WCAG 1.4.11) */
-  border: 1px solid #6b7280;
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius);
   background: var(--color-white);
   font: inherit;
 }
 
 .search-form input:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 1px;
+  outline: var(--focus-width) solid var(--focus-color);
+  outline-offset: var(--focus-offset-tight);
 }
 
 .search-form__submit {
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-6);
   border: 0;
   border-radius: var(--radius);
   background: var(--color-green);
   color: var(--color-white);
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   cursor: pointer;
 }
 
@@ -44,7 +44,7 @@
 .search-form__hint {
   flex-basis: 100%;
   margin: 0;
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
   font-size: 0.95rem;
 }
 
@@ -69,12 +69,12 @@
 
 .search-filters a {
   display: inline-block;
-  min-height: 2.75rem;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-4);
   border: 1px solid var(--color-green);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   color: var(--color-green-dark);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   text-decoration: none;
 }
 
@@ -88,12 +88,12 @@
 }
 
 .search-filters__count {
-  font-weight: 400;
+  font-weight: var(--font-weight-regular);
 }
 
 .search-count {
   margin: var(--space-3) 0;
-  color: #4b5563;
+  color: var(--color-text-muted);
 }
 
 /* Résultats */
@@ -121,7 +121,7 @@
   background: var(--color-green-light);
   color: var(--color-green-dark);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
@@ -129,7 +129,7 @@
 .search-result__type--publication,
 .search-result__type--news {
   background: var(--color-pink-light);
-  color: var(--color-pink-strong);
+  color: var(--color-pink-text);
 }
 
 .search-result__title {
@@ -149,6 +149,6 @@
 .search-result mark {
   padding: 0 0.1em;
   border-radius: 0.2em;
-  background: #fff3b0;
+  background: var(--color-highlight);
   color: inherit;
 }

@@ -1,4 +1,4 @@
-import { LOCALES, NEWSLETTER_PAGE_PATHS, PAGES, SEARCH_PAGE_PATH, localizedPath } from './src/config/site.js'
+import { LOCALES, NEWSLETTER_PAGE_PATHS, PAGES, SEARCH_PAGE_PATH, SITEMAP_PAGE_PATH, localizedPath } from './src/config/site.js'
 import { contentPaths } from './scripts/prerender-paths.mjs'
 
 /**
@@ -20,6 +20,8 @@ const staticPaths = [
   // Page de résultats de la recherche (M6) : coquille pré-rendue, résultats
   // chargés dans le navigateur à partir de ?q=.
   ...LOCALES.map((locale) => localizedPath(locale, SEARCH_PAGE_PATH)),
+  // Plan du site (étape 3 de la refonte UX/UI) : indexable, dans sitemap.xml.
+  ...LOCALES.map((locale) => localizedPath(locale, SITEMAP_PAGE_PATH)),
   // Pages des liens de l'infolettre (M8) : coquilles pré-rendues, noindex.
   ...LOCALES.flatMap((locale) => NEWSLETTER_PAGE_PATHS.map((path) => localizedPath(locale, path))),
 ]

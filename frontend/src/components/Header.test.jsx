@@ -11,10 +11,121 @@ function renderHeader(url, props = {}) {
 describe('Header', () => {
   it('affiche le bouton de contact dans la langue de la page', () => {
     renderHeader('/ht/recherche')
-    // Rubrique du menu et bouton principal portent le même libellé en HT.
-    const links = screen.getAllByRole('link', { name: 'Kontakte Nou' })
-    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/ht/contact', '/ht/contact'])
-    expect(links.some((link) => link.classList.contains('button-cta'))).toBe(true)
+    // La page Contact du menu est dans un sous-menu fermé : seul le bouton est visible.
+    const link = screen.getByRole('link', { name: 'Kontakte Nou' })
+    expect(link.getAttribute('href')).toBe('/ht/contact')
+    expect(link.classList.contains('button-cta')).toBe(true)
+  })
+
+  it('présente les 7 rubriques de la maquette, routes séparées (§ 4.2)', () => {
+    renderHeader('/fr')
+    const nav = screen.getByRole('navigation', { name: 'Navigation principale' })
+    const top = within(nav).getAllByRole('listitem').filter((li) => li.parentElement === nav.firstElementChild)
+    const labels = top.map((li) => li.firstElementChild.textContent)
+    expect(labels).toEqual([
+      'Accueil',
+      'À propos',
+      "Domaines d'expertise",
+      'Nos services',
+      'Recherche et publications',
+      'Partenariats et contact',
+      'Actualités',
+      'Plus',
+    ])
+    // Sous-menus fermés : leurs liens ne sont pas atteignables.
+    expect(within(nav).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
+      '/fr',
+      '/fr/expertise',
+      '/fr/services',
+      '/fr/actualites',
+    ])
+  })
+
+  it('ouvre un sous-menu au clavier, puis le referme par Échap en rendant le focus au bouton', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const toggle = screen.getByRole('button', { name: 'Recherche et publications' })
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    const submenu = document.getElementById(toggle.getAttribute('aria-controls'))
+    expect(submenu.hidden).toBe(true)
+
+    toggle.focus()
+    await user.keyboard('{Enter}')
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    expect(submenu.hidden).toBe(false)
+    expect(within(submenu).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
+      '/fr/recherche',
+      '/fr/publications',
+    ])
+
+    await user.tab()
+    expect(document.activeElement).toBe(within(submenu).getByRole('link', { name: 'Recherche' }))
+    await user.keyboard('{Escape}')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.activeElement).toBe(toggle)
+  })
+
+  it('ordinateur à la souris : le survol ouvre et referme, le clic épingle le sous-menu', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const toggle = screen.getByRole('button', { name: 'À propos' })
+    await user.hover(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    await user.unhover(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+
+    await user.click(toggle)
+    await user.unhover(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    await user.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('un seul sous-menu ouvert à la fois ; un clic ailleurs le referme', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const about = screen.getByRole('button', { name: 'À propos' })
+    const contact = screen.getByRole('button', { name: 'Partenariats et contact' })
+    await user.click(about)
+    await user.click(contact)
+    expect(about.getAttribute('aria-expanded')).toBe('false')
+    expect(contact.getAttribute('aria-expanded')).toBe('true')
+    await user.click(document.body)
+    expect(contact.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('signale la page courante : aria-current sur le lien, filet sur sa rubrique', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr/publications/un-article')
+    const toggle = screen.getByRole('button', { name: 'Recherche et publications' })
+    expect(toggle.classList.contains('is-current')).toBe(true)
+    expect(screen.getByRole('button', { name: 'À propos' }).classList.contains('is-current')).toBe(false)
+    await user.click(toggle)
+    expect(screen.getByRole('link', { name: 'Publications' }).getAttribute('aria-current')).toBe('page')
+  })
+
+  it('le menu « Plus » (1024–1279 px) reprend les pages des dernières rubriques', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const more = screen.getByRole('button', { name: 'Plus' })
+    await user.click(more)
+    const submenu = document.getElementById(more.getAttribute('aria-controls'))
+    expect(within(submenu).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
+      '/fr/partenariats',
+      '/fr/contact',
+      '/fr/actualites',
+    ])
+  })
+
+  it('le menu mobile ajoute le sélecteur de langue et le bouton « Kontakte Nou »', async () => {
+    const user = userEvent.setup()
+    renderHeader('/ht')
+    const toggle = screen.getByRole('button', { name: 'Louvri meni an' })
+    expect(screen.getAllByRole('navigation', { name: 'Chwazi lang' })).toHaveLength(1)
+    await user.click(toggle)
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+    expect(within(panel).getByRole('navigation', { name: 'Chwazi lang' })).toBeTruthy()
+    expect(within(panel).getByRole('link', { name: 'Kontakte Nou' }).classList.contains('button-cta')).toBe(true)
   })
 
   it('affiche le menu traduit sans marquage de repli', () => {
@@ -46,6 +157,8 @@ describe('Header', () => {
 
     await user.keyboard('{Escape}')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    // Le focus revient sur le bouton du menu (étape 6, navigation clavier)
+    expect(document.activeElement).toBe(toggle)
   })
 
   it('referme le menu mobile au changement de page', async () => {
@@ -96,7 +209,8 @@ describe('Header', () => {
     await user.click(toggle)
     expect(toggle.getAttribute('aria-expanded')).toBe('true')
     expect(screen.getByRole('button', { name: 'Fermer la recherche' })).toBe(toggle)
-    expect(document.activeElement).toBe(screen.getByRole('searchbox'))
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+    expect(document.activeElement).toBe(within(panel).getByRole('searchbox'))
 
     await user.keyboard('{Escape}')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
@@ -108,11 +222,19 @@ describe('Header', () => {
     const { router } = renderHeader('/ht/expertise')
     const toggle = screen.getByRole('button', { name: 'Chèche sou sit la' })
     await user.click(toggle)
-    await user.type(screen.getByRole('searchbox'), '  rechèch  ')
-    await user.click(screen.getByRole('button', { name: 'Chèche' }))
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'))
+    await user.type(within(panel).getByRole('searchbox'), '  rechèch  ')
+    await user.click(within(panel).getByRole('button', { name: 'Chèche' }))
     expect(router.state.location.pathname).toBe('/ht/rechercher')
     expect(router.state.location.search).toBe('?q=rech%C3%A8ch')
     expect(toggle.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('champ de recherche visible en mode ordinateur, avec le texte indicatif de l’en-tête', () => {
+    renderHeader('/fr')
+    const input = screen.getByRole('searchbox')
+    expect(input.getAttribute('placeholder')).toBe('Rechercher sur le site…')
+    expect(within(input.closest('form')).getByRole('button', { name: 'Rechercher' })).toBeTruthy()
   })
 
   it('formulaire GET vers /:lang/rechercher (fonctionne sans JavaScript), saisie limitée à 100 caractères', () => {

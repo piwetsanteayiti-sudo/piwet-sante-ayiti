@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import '../components/institution/institution.css'
 import { Pagination } from '../components/publications/Pagination.jsx'
 import { PublicationCard } from '../components/publications/PublicationCard.jsx'
@@ -47,19 +47,9 @@ export default function PublicationsPage() {
   return (
     <>
       <PageMeta title={t('nav.publications')} description={t('research.lead')} />
-      <section className="page-intro" aria-labelledby="publications-title">
-        <div className="container">
-          <h1 id="publications-title">
-            <T k="nav.publications" />
-          </h1>
-          <p className="page-intro__lead">
-            <T k="research.lead" />
-          </p>
-        </div>
-      </section>
+      <PageBanner id="publications-title" crumbs={crumbs} title={<T k="nav.publications" />} lead={<T k="research.lead" />} />
 
       <div className="container page publications-page">
-        <Breadcrumb items={crumbs} />
         <div className="publications-layout">
           {facets && !catalogEmpty && <PublicationFilters filters={filters} facets={facets} />}
 

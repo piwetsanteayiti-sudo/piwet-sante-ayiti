@@ -1,6 +1,6 @@
 import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { PageBanner } from '../components/PageBanner.jsx'
 import '../components/institution/institution.css'
 import { RECENT_COUNT, RecentPublications } from '../components/publications/RecentPublications.jsx'
 import '../components/publications/publications.css'
@@ -39,21 +39,12 @@ export default function ResearchPage({ loaderData }) {
   return (
     <>
       <PageMeta title={t('research.title')} description={t('research.lead')} />
-      <section className="page-intro" aria-labelledby="research-title">
-        <div className="container">
-          <h1 id="research-title">
-            <T k="research.title" />
-          </h1>
-          <p className="page-intro__lead">
-            <T k="research.lead" />
-          </p>
-          <Link to={localizedPath(locale, 'publications')} className="button-cta">
-            <T k="research.cta" />
-          </Link>
-        </div>
-      </section>
+      <PageBanner id="research-title" crumbs={crumbs} title={<T k="research.title" />} lead={<T k="research.lead" />}>
+        <Link to={localizedPath(locale, 'publications')} className="button-light page-banner__action">
+          <T k="research.cta" />
+        </Link>
+      </PageBanner>
       <div className="container">
-        <Breadcrumb items={crumbs} />
       </div>
       <RecentPublications id="research-publications-title" locale={locale} resource={recent} />
     </>

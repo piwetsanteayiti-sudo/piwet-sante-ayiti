@@ -20,13 +20,14 @@
 .site-footer h2 {
   color: var(--color-white);
   font-size: 1.0625rem;
-  font-weight: 700;
+  font-weight: var(--font-weight-bold);
   margin-bottom: var(--space-4);
 }
 
 .footer-blocks {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  /* Colonne des liens un peu plus large : libellés sur une ligne (écart F4) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1.1fr);
   gap: var(--space-8);
   padding-block: var(--space-12) var(--space-8);
 }
@@ -88,7 +89,7 @@
 
 .footer-signature {
   margin: var(--space-4) 0 var(--space-2);
-  font-weight: 600;
+  font-weight: var(--font-weight-semibold);
   font-style: italic;
   line-height: 1.35;
 }
@@ -96,17 +97,105 @@
 /* Vert très clair sur vert foncé : contraste 6,4 (AA). */
 .footer-description {
   margin: 0;
-  color: #d1e9da;
+  color: var(--color-text-on-dark-muted);
   font-size: 0.875rem;
   line-height: 1.6;
+}
+
+/* Coordonnées : icône + lien (mailto:, tel: au format international) */
+.footer-contact-line {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.footer-contact-line svg {
+  flex: none;
+  color: var(--color-text-on-dark-muted);
 }
 
 .footer-social {
   margin-top: var(--space-4);
 }
 
+.site-footer .footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-min-height);
+  height: var(--control-min-height);
+  border: 1px solid var(--color-border-on-dark);
+  border-radius: var(--radius-round);
+}
+
+.site-footer .footer-social a:hover {
+  background: var(--color-fill-on-dark);
+  color: var(--color-white);
+}
+
+/* Infolettre sur fond vert foncé : texte blanc, jamais de rose en texte (§ 18.2) */
+.footer-newsletter__text {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-sm);
+}
+
+.footer-newsletter__soon {
+  display: inline-block;
+  margin: 0;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--color-green-dark);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+}
+
+.site-footer .newsletter-form {
+  font-size: var(--font-size-sm);
+}
+
+.site-footer .newsletter-form__label {
+  color: var(--color-white);
+}
+
+.site-footer .newsletter-form__row input {
+  border-color: var(--color-white);
+  color: var(--color-text);
+}
+
+/* Bouton rose action à texte blanc (maquette), contraste 5,34:1 */
+.site-footer .newsletter-form__submit {
+  background: var(--color-pink-action);
+}
+
+.site-footer .newsletter-form__submit:hover {
+  background: var(--color-pink-text);
+}
+
+.site-footer .newsletter-form__consent {
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--font-size-sm);
+}
+
+.site-footer .newsletter-form__error,
+.site-footer .newsletter-form__failure {
+  padding-left: var(--space-2);
+  border-left: 3px solid var(--color-white);
+  color: var(--color-white);
+}
+
+.site-footer .newsletter-form__success {
+  color: var(--color-text);
+  font-size: var(--font-size-sm);
+}
+
+.site-footer .newsletter-form input:focus-visible {
+  outline-color: var(--color-white);
+}
+
 .footer-bottom {
-  border-top: 1px solid rgb(255 255 255 / 0.2);
+  border-top: 1px solid var(--color-border-on-dark);
   font-size: 0.8125rem;
 }
 
@@ -123,22 +212,36 @@
   margin: 0;
 }
 
-.footer-bottom .language-switcher ul {
+.footer-legal {
   display: flex;
-  gap: var(--space-1);
-  list-style: none;
+  flex-wrap: wrap;
+  gap: var(--space-4);
   margin: 0;
   padding: 0;
+  list-style: none;
 }
 
-.footer-bottom .language-switcher a {
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius);
-  font-weight: 600;
+.footer-legal a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--control-min-height);
+}
+
+/* Langues de la barre basse : blanc sur vert foncé, langue active en blanc plein */
+.site-footer .language-switcher a {
+  min-width: var(--control-min-height);
+  min-height: var(--control-min-height);
+  color: var(--color-white);
+  font-size: 0.8125rem;
   text-decoration: none;
 }
 
-.footer-bottom .language-switcher a[aria-current='true'] {
+.site-footer .language-switcher a:hover {
+  background: var(--color-fill-on-dark);
+  color: var(--color-white);
+}
+
+.site-footer .language-switcher a[aria-current='true'] {
   background: var(--color-white);
   color: var(--color-green-dark);
 }

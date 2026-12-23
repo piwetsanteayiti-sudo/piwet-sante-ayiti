@@ -92,12 +92,13 @@ describe('HomePage (§ 5)', () => {
     expect(h1.getAttribute('lang')).toBe('fr')
   })
 
-  it('présente les 4 accès rapides, des états vides sans données fictives et l’infolettre inactive (aucun domaine publié)', async () => {
+  it('présente les 4 accès rapides et des états vides sans données fictives ; l’infolettre est dans le pied de page (aucun domaine publié)', async () => {
     fetchPage.mockRejectedValue(new Error('réseau'))
     fetchFounder.mockImplementation(notFound)
     renderAt('/fr', <HomePage />)
 
-    const quick = screen.getByRole('region', { name: 'Accès rapides' })
+    // Titre visible « Nos services » (maquette PDF, refonte UX/UI étape 5)
+    const quick = screen.getByRole('region', { name: 'Nos services' })
     expect(within(quick).getAllByRole('link').map((l) => l.getAttribute('href'))).toEqual([
       '/fr/services/conseil-et-consultation-technique',
       '/fr/recherche',
@@ -107,9 +108,8 @@ describe('HomePage (§ 5)', () => {
     expect(await screen.findByText("Les domaines d'expertise seront présentés ici prochainement.")).toBeTruthy()
     expect(await screen.findByText("Aucune publication n'est disponible pour le moment.")).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Devenez notre partenaire' }).getAttribute('href')).toBe('/fr/partenariats')
-    const newsletter = screen.getByRole('region', { name: 'Restez informé(e)' })
-    expect(within(newsletter).queryByRole('textbox')).toBeNull()
-    expect(within(newsletter).getByText('Inscription bientôt disponible')).toBeTruthy()
+    // Décision du 22/12/2026 (refonte UX/UI, étape 3) : bloc du pied de page, plus de section sur l’accueil.
+    expect(screen.queryByRole('region', { name: 'Restez informé(e)' })).toBeNull()
   })
 
   it('n’affiche pas le profil du fondateur : il n’est présenté que sur sa page dédiée', async () => {
