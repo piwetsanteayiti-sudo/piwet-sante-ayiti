@@ -185,6 +185,11 @@ const editorial = (base: string, create: Role[], status: Role[]): MatrixRow[] =>
 
 const MATRIX: MatrixRow[] = [
   ['get', '/admin/me', ALL],
+  // Double authentification du compte connecté (« Mon compte ») : tous les rôles.
+  ['get', '/admin/me/mfa', ALL],
+  ['post', '/admin/me/mfa/recovery-codes', ALL],
+  ['post', '/admin/me/mfa/recovery', ALL],
+  ['post', '/admin/me/mfa/totp/rotate', ALL],
   ['get', '/admin/dashboard', ALL],
   ['get', '/admin/translations', ALL],
   ...editorial('/admin/pages', EA, EA),
@@ -300,7 +305,9 @@ describe('Module M7 — Administration (e2e)', () => {
       await call(method, path).set('Authorization', await as('inactive')).send({}).expect(401);
     });
 
-    it.each(MATRIX.filter(([, p, allowed]) => allowed.includes('admin') && p !== '/admin/me').map(([m, p]) => [m, p] as const))(
+    // Routes @MfaOptional : /admin/me et l'utilisation d'un code de secours.
+    const MFA_OPTIONAL = ['/admin/me', '/admin/me/mfa/recovery'];
+    it.each(MATRIX.filter(([, p, allowed]) => allowed.includes('admin') && !MFA_OPTIONAL.includes(p)).map(([m, p]) => [m, p] as const))(
       'Administrateur sans code MFA (aal1) : %s %s → 403',
       async (method, path) => {
         const res = await call(method, path).set('Authorization', await as('admin', 'aal1')).send({});

@@ -13,6 +13,8 @@ export interface RecordedQuery {
   order: [string, boolean][];
   range?: [number, number];
   payload?: Record<string, unknown>;
+  /** Insertion de plusieurs lignes en une requête (insert([...])). */
+  rows?: Record<string, unknown>[];
   onConflict?: string;
   /** Filtres « in » : colonne → valeurs. */
   inFilters?: [string, unknown[]][];
@@ -42,9 +44,10 @@ export function createFakeSupabase(resolve: Resolver) {
         if (options?.count) query.count = true;
         return chain;
       },
-      insert(payload: Record<string, unknown>) {
+      insert(payload: Record<string, unknown> | Record<string, unknown>[]) {
         query.op = 'insert';
-        query.payload = payload;
+        if (Array.isArray(payload)) query.rows = payload;
+        else query.payload = payload;
         return chain;
       },
       update(payload: Record<string, unknown>) {
@@ -68,6 +71,10 @@ export function createFakeSupabase(resolve: Resolver) {
       },
       eq(column: string, value: unknown) {
         query.filters.push(['eq', column, value]);
+        return chain;
+      },
+      is(column: string, value: null) {
+        query.filters.push(['is', column, value]);
         return chain;
       },
       lte(column: string, value: unknown) {
@@ -229,7 +236,24 @@ export class FakeAuthAdmin {
   readonly updates: { id: string; attributes: Record<string, unknown> }[] = [];
   readonly deletes: string[] = [];
   readonly existing = new Set<string>();
-  readonly failNext = new Set<'invite' | 'update' | 'delete'>();
+  readonly failNext = new Set<'invite' | 'update' | 'delete' | 'listFactors' | 'deleteFactor'>();
+  /** Facteurs MFA simulés, par identifiant d'utilisateur Supabase Auth. */
+  readonly factors = new Map<string, { id: string; factor_type: string; status: string; created_at: string }[]>();
+  readonly deletedFactors: { userId: string; id: string }[] = [];
+  readonly mfa = {
+    listFactors: ({ userId }: { userId: string }) =>
+      Promise.resolve(
+        this.failNext.delete('listFactors')
+          ? { data: null, error: { status: 500, message: 'auth indisponible' } }
+          : { data: { factors: [...(this.factors.get(userId) ?? [])] }, error: null },
+      ),
+    deleteFactor: ({ userId, id }: { userId: string; id: string }) => {
+      if (this.failNext.delete('deleteFactor')) return Promise.resolve({ data: null, error: { status: 500, message: 'auth indisponible' } });
+      this.factors.set(userId, (this.factors.get(userId) ?? []).filter((f) => f.id !== id));
+      this.deletedFactors.push({ userId, id });
+      return Promise.resolve({ data: { id }, error: null });
+    },
+  };
   onInvite?: (id: string, email: string) => void;
   private counter = 0;
 

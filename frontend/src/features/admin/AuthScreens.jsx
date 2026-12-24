@@ -20,7 +20,8 @@ const ERROR_KEYS = {
     failed: 'password.failed',
     'rate-limited': 'login.rateLimited',
   },
-  mfa: { invalid: 'mfa.invalid', 'rate-limited': 'mfa.rateLimited' },
+  mfa: { invalid: 'mfa.invalid', 'rate-limited': 'mfa.rateLimited', 'rotate-failed': 'mfa.rotateFailed' },
+  recovery: { invalid: 'recovery.invalid', 'rate-limited': 'recovery.rateLimited', failed: 'recovery.failed' },
 }
 
 function Field({ label, hint, ...input }) {
@@ -246,7 +247,41 @@ export function MfaChallengeScreen() {
   const { t } = useTranslation()
   const session = useAdminSession()
   const [code, setCode] = useState('')
+  const [recovery, setRecovery] = useState(false)
+  const [recoveryCode, setRecoveryCode] = useState('')
   const form = useSubmit(() => session.verifyMfa(code))
+  const recover = useSubmit(() => session.recoverWithCode(recoveryCode))
+
+  if (recovery) {
+    return (
+      <AuthCard title={t('recovery.title')}>
+        <form onSubmit={recover.submit}>
+          <p>{t('recovery.text')}</p>
+          <Field
+            label={t('recovery.code')}
+            hint={t('recovery.hint')}
+            type="text"
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            required
+            maxLength={19}
+            value={recoveryCode}
+            onChange={(e) => setRecoveryCode(e.target.value)}
+          />
+          <FormError message={recover.error && t(ERROR_KEYS.recovery[recover.error] ?? 'recovery.failed')} />
+          <button type="submit" className="button-cta" disabled={recover.pending}>
+            {t('recovery.submit')}
+          </button>
+        </form>
+        <p>
+          <button type="button" className="admin-link-button" onClick={() => setRecovery(false)}>
+            {t('recovery.back')}
+          </button>
+        </p>
+      </AuthCard>
+    )
+  }
 
   return (
     <AuthCard title={t('mfa.challengeTitle')}>
@@ -259,6 +294,11 @@ export function MfaChallengeScreen() {
         </button>
       </form>
       <p>
+        <button type="button" className="admin-link-button" onClick={() => setRecovery(true)}>
+          {t('recovery.open')}
+        </button>
+      </p>
+      <p>
         <button type="button" className="admin-link-button" onClick={session.signOut}>
           {t('session.logout')}
         </button>
@@ -270,19 +310,25 @@ export function MfaChallengeScreen() {
 /**
  * Activation du TOTP. required : rôle Administrateur (obligatoire, écran
  * plein) ; sinon proposé depuis « Mon compte », avec un bouton Annuler.
+ * rotate : régénération de la clé depuis « Mon compte » ; l'ancienne clé
+ * fonctionne jusqu'à la vérification de la nouvelle. onDone : après succès.
  */
-export function MfaEnrollment({ required = false, onCancel }) {
+export function MfaEnrollment({ required = false, rotate = false, onCancel, onDone }) {
   const { t } = useTranslation()
   const session = useAdminSession()
   const [enrollment, setEnrollment] = useState(null)
   const [startError, setStartError] = useState(false)
   const [code, setCode] = useState('')
-  const form = useSubmit(() => session.confirmEnrollment(enrollment.factorId, code))
+  const form = useSubmit(async () => {
+    const result = await session.confirmEnrollment(enrollment.factorId, code, { rotate })
+    if (!result.error) onDone?.()
+    return result
+  })
 
   const { startEnrollment } = session
   useEffect(() => {
     let active = true
-    startEnrollment().then(
+    startEnrollment({ rotate }).then(
       (result) => {
         if (!active) return
         if (result.error) setStartError(true)
@@ -293,7 +339,7 @@ export function MfaEnrollment({ required = false, onCancel }) {
     return () => {
       active = false
     }
-  }, [startEnrollment])
+  }, [startEnrollment, rotate])
 
   return (
     <>

@@ -9,6 +9,7 @@ Aucune inscription libre n'existe (`enable_signup = false`). Le premier compte A
 
 | Réglage | Valeur |
 |---|---|
+| Project Settings → Data API → Exposed schemas | `public`, `graphql_public` **et `private`**. L'API lit `private.admin_profiles` par l'API REST : sans ce schéma, `GET /api/v1/admin/me` répond 500 et aucune connexion n'aboutit. `anon` et `authenticated` n'ont aucun droit sur `private`. Voir [deploiement.md](../../02-architecture-systeme/deploiement.md) § 1. |
 | Authentication → Sign In / Providers → Email | Activé ; **« Allow new users to sign up » désactivé** |
 | Authentication → Multi-Factor | **TOTP activé** (inscription et vérification). L'API refuse un Administrateur sans jeton `aal2`. |
 | Authentication → URL Configuration → Site URL | Origine publique du site, par exemple `https://<domaine>` |
@@ -34,6 +35,7 @@ Le frontend reçoit seulement `VITE_SUPABASE_URL` et la clé **publique** `VITE_
    Vérifier qu'une ligne et une seule a été insérée. Sans ce profil, l'API refuse le compte (401) et l'écran affiche « Ce compte n'a pas accès à l'administration ou il est désactivé ».
 3. **Première connexion.** La personne ouvre le lien de l'e-mail : elle arrive sur `/admin`, choisit son mot de passe (12 caractères au minimum), puis **doit activer la double authentification**. Elle scanne le code QR avec une application TOTP (Aegis, Google Authenticator, Microsoft Authenticator…) et saisit le code. Avant cette étape, aucun écran ni aucune donnée d'administration n'est accessible.
 4. **Contrôle.** Le tableau de bord s'affiche. « Mon compte » indique le rôle Administrateur et la double authentification activée.
+5. **Codes de secours.** Dans « Mon compte », section « Double authentification », générer les 10 codes de secours et les garder hors ligne (papier, gestionnaire de mots de passe). Ils sont montrés une seule fois. Chacun permet, une seule fois, de retirer la clé TOTP si le téléphone est perdu.
 
 Il est recommandé de créer **deux** comptes Administrateur nominatifs : l'API et la base refusent de rétrograder ou de désactiver le dernier Administrateur actif. Un second compte évite donc de dépendre d'une seule personne ou d'un seul téléphone.
 
@@ -56,7 +58,8 @@ Un Administrateur invite les autres personnes depuis l'administration : écran �
 
 | Situation | Action |
 |---|---|
-| Téléphone TOTP perdu (Éditeur, Traducteur ou Administrateur avec un second Administrateur actif) | L'autre Administrateur désactive le compte (PR D). Le détenteur du projet Supabase retire le facteur dans Authentication → Users → *utilisateur* → MFA. Le compte est ensuite réactivé, et la personne réactive le TOTP à sa connexion suivante. |
-| Téléphone perdu par le **seul** Administrateur | Le détenteur du projet Supabase retire le facteur dans le tableau de bord. La personne se reconnecte et active un nouveau TOTP. Créer ensuite un second Administrateur. |
+| Téléphone TOTP perdu, avec un **code de secours** | Sur l'écran du code, choisir « Utiliser un code de secours » et saisir un code non utilisé : la clé TOTP est retirée, puis la personne active une nouvelle clé. Générer ensuite un nouveau lot de codes dans « Mon compte » (l'ancien lot reste valable jusque-là, moins le code utilisé). |
+| Téléphone TOTP perdu sans code de secours (Éditeur, Traducteur ou Administrateur avec un second Administrateur actif) | L'autre Administrateur désactive le compte (PR D). Le détenteur du projet Supabase retire le facteur dans Authentication → Users → *utilisateur* → MFA. Le compte est ensuite réactivé, et la personne réactive le TOTP à sa connexion suivante. |
+| Téléphone perdu par le **seul** Administrateur, sans code de secours | Le détenteur du projet Supabase retire le facteur dans le tableau de bord. La personne se reconnecte et active un nouveau TOTP. Créer ensuite un second Administrateur. |
 | Départ d'un membre | Désactivation le jour même (PR D) : effet immédiat sur l'API et blocage du compte Supabase Auth. |
 | Clé `service_role` exposée | Rotation immédiate (politique-securite.md § 10). |

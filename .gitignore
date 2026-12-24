@@ -14,3 +14,5 @@ coverage/
 
 # Archive source des livrables (contenu déjà classé dans docs/)
 docs/piwet_sante.rar
+# Notes locales de connexion à l'administration (jamais versionnées)
+/AdminLoggin.MD

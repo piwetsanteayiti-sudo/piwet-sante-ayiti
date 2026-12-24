@@ -41,7 +41,7 @@
 
 .admin-lang button,
 .admin-logout {
-  min-height: 2.25rem;
+  min-height: var(--control-min-height);
   padding: var(--space-1) var(--space-3);
   border: 0;
   background: transparent;
@@ -87,6 +87,7 @@
 
 .admin-field {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-1);
 }
 
@@ -123,6 +124,12 @@
 .admin-alert--error {
   border-left-color: var(--color-pink-text);
   background: var(--color-pink-light);
+}
+
+.admin-alert--warning {
+  border-left-color: var(--color-warning-text);
+  background: var(--color-warning-bg);
+  color: var(--color-warning-text);
 }
 
 .admin-link-button {
@@ -168,8 +175,14 @@
   list-style: none;
 }
 
+.admin-nav__toggle {
+  display: none;
+}
+
 .admin-nav a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: var(--control-min-height);
   padding: var(--space-2) var(--space-3);
   border-radius: var(--radius);
   color: var(--color-text);
@@ -226,6 +239,9 @@
 }
 
 .admin-table-wrap {
+  /* position : retient dans le défilement les textes masqués (visually-hidden,
+     en position absolue), qui élargissaient sinon toute la page sur mobile. */
+  position: relative;
   overflow-x: auto;
   background: var(--color-white);
   border-radius: var(--radius);
@@ -271,14 +287,85 @@
 }
 
 @media (max-width: 48rem) {
+  /* minmax(0, 1fr) : sans lui, la colonne s'élargit au contenu le plus long
+     (menu, tableaux) et toute la page défile horizontalement. */
   .admin-body {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+    padding-block: var(--space-4);
+  }
+
+  .admin-nav__toggle {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: var(--control-min-height);
+    padding: var(--space-2) var(--space-4);
+    border: 1px solid var(--color-border-strong);
+    border-radius: var(--radius);
+    background: var(--color-white);
+    color: var(--color-text);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .admin-nav__toggle::after {
+    content: '';
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: auto;
+    border-right: 2px solid currentcolor;
+    border-bottom: 2px solid currentcolor;
+    transform: translateY(-25%) rotate(45deg);
+  }
+
+  .admin-nav[data-open='true'] .admin-nav__toggle::after {
+    transform: translateY(25%) rotate(-135deg);
+  }
+
+  .admin-nav__toggle:focus-visible {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-offset);
+  }
+
+  .admin-nav__toggle-label {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-green-dark);
+  }
+
+  .admin-nav__current {
+    overflow: hidden;
+    color: var(--color-text-muted);
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .admin-nav ul {
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    overflow-x: auto;
+    display: none;
+    margin-top: var(--space-2);
+    padding: var(--space-2);
+    background: var(--color-white);
+    border-radius: var(--radius);
+  }
+
+  .admin-nav[data-open='true'] ul {
+    display: grid;
+  }
+
+  .admin-details {
+    grid-template-columns: 1fr;
+    gap: 0 var(--space-6);
+    padding: var(--space-4);
+  }
+
+  .admin-details dd + dt {
+    margin-top: var(--space-3);
+  }
+
+  .admin-card {
+    padding: var(--space-4);
   }
 }
 
@@ -635,8 +722,13 @@
 
 .admin-media-upload {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
   max-width: 40rem;
+}
+
+.admin-media-upload input[type='file'] {
+  max-width: 100%;
 }
 
 .admin-media-grid {
@@ -874,4 +966,36 @@
   margin: 0 0 var(--space-4);
   padding: 0;
   list-style: none;
+}
+
+/* Double authentification (Mon compte) */
+.admin-mfa {
+  margin-top: var(--space-6);
+}
+
+.admin-mfa__block + .admin-mfa__block {
+  margin-top: var(--space-6);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-border);
+}
+
+.admin-mfa h3 {
+  margin: 0 0 var(--space-2);
+  font-size: 1rem;
+}
+
+.admin-recovery__codes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-4) 0;
+  padding: var(--space-4) var(--space-4) var(--space-4) var(--space-8);
+  background: var(--color-gray-light);
+  border-radius: var(--radius);
+}
+
+.admin-recovery__codes code {
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  overflow-wrap: anywhere;
 }

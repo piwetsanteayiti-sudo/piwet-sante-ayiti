@@ -102,8 +102,9 @@ Chaque case liste les rôles autorisés. `—` = refusé à tous ; `n/a` = actio
 | `/admin/contact-messages` (M5) | `@Roles('admin')` sur chaque route (note 10) : `GET`, `GET /:id`, `PATCH /:id` (état et notes internes seulement, note 12 ; `handled_by` fixé par l'API), `DELETE /:id` (note 13) |
 | `/admin/newsletter` (M8 : `GET`, `GET /export`, `POST /:id/unsubscribe`, `DELETE /:id`) | `@Roles('admin')` ; audit sans adresse |
 | `/admin/users` (M7, à ajouter au § 16.2) | `@Roles('admin')` sur `GET`, `GET /:id`, `POST` (invitation, 10/min) et `PATCH /:id` (rôle, activation, nom ; jamais sur soi-même pour le rôle et l'activation, note 17) ; pas de `DELETE` (note 19) ; `GET /admin/me` pour son propre profil : tous rôles authentifiés, accessible avant la validation du code MFA |
+| `/admin/me/mfa` (M7, « Mon compte », 23/12/2026) | Tous rôles authentifiés, **sur leur propre compte seulement** : `GET` (état de la clé TOTP, codes de secours restants) ; `POST /recovery-codes` (nouveau lot de 10 codes, session aal2 exigée) ; `POST /totp/rotate` (régénération de la clé, session aal2 exigée) ; `POST /recovery` (utilisation d'un code de secours, accessible avant la validation du code MFA, 5 essais par quart d'heure) |
 | `/admin/audit-logs` (M7, à ajouter au § 16.2) | `@Roles('admin')`, `GET` seulement (lecture seule, notes 20 et 21) |
-| Toutes les routes `/admin/*` (M7) | Administrateur : jeton `aal2` exigé (double authentification validée), sauf `GET /admin/me` ; testé sur chaque route par `backend/test/admin.e2e-spec.ts` |
+| Toutes les routes `/admin/*` (M7) | Administrateur : jeton `aal2` exigé (double authentification validée), sauf `GET /admin/me` et `POST /admin/me/mfa/recovery` ; testé sur chaque route par `backend/test/admin.e2e-spec.ts` |
 
 ## Tests d'accès refusé obligatoires
 

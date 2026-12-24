@@ -46,7 +46,8 @@
     "email": "E-mail",
     "phone": "Téléphone",
     "rights": "Tous droits réservés.",
-    "sitemap": "Plan du site"
+    "sitemap": "Plan du site",
+    "languageSwitcher": "Choisir la langue (pied de page)"
   },
   "sitemapPage": {
     "title": "Plan du site",
