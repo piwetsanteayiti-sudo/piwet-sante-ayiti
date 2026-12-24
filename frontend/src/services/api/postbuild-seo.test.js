@@ -1,7 +1,15 @@
-import { mkdir, mkdtemp, readdir, rm, writeFile } from 'node:fs/promises'
+import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { collectPages, removePlaceholders, robotsTxt, siteOrigin, sitemapXml } from '../../../scripts/postbuild-seo.mjs'
+import {
+  collectPages,
+  removePlaceholders,
+  robotsTxt,
+  siteOrigin,
+  sitemapXml,
+  writeNotFoundPage,
+} from '../../../scripts/postbuild-seo.mjs'
+import vercel from '../../../vercel.json'
 
 let dir
 const page = async (...parts) => {
@@ -59,5 +67,33 @@ describe('fin de build : sitemap et robots (M9)', () => {
 
   it('robots en préproduction (SITE_NOINDEX) : tout le site exclu, sans sitemap', () => {
     expect(robotsTxt('https://piwet.vercel.app', { noindex: true })).toBe('User-agent: *\nDisallow: /\n')
+  })
+})
+
+describe('adresses inconnues : statut 404 (ANO-04)', () => {
+  // Vercel n'applique une réécriture qu'à un chemin sans fichier ; sans
+  // réécriture, il sert 404.html avec le statut 404.
+  const rewritten = (path) =>
+    vercel.rewrites.some(({ source, destination }) => destination === '/__spa-fallback.html' && new RegExp(`^${source}$`).test(path))
+
+  it('404.html est la coquille de l’application, hors sitemap', async () => {
+    dir = await mkdtemp(join(tmpdir(), 'piwet-build-'))
+    try {
+      await writeFile(join(dir, '__spa-fallback.html'), '<!doctype html><div id="coquille"></div>')
+      await mkdir(join(dir, 'fr', 'contact'), { recursive: true })
+      await writeFile(join(dir, 'fr', 'contact', 'index.html'), '<!doctype html>')
+      await writeNotFoundPage(dir)
+      expect(await readFile(join(dir, '404.html'), 'utf8')).toBe('<!doctype html><div id="coquille"></div>')
+      expect(await collectPages(dir)).toEqual(['/fr/contact'])
+    } finally {
+      await rm(dir, { recursive: true, force: true })
+    }
+  })
+
+  it('réécriture limitée à /admin et aux fiches publiées après le build', () => {
+    for (const path of ['/admin', '/admin/messages/42', '/fr/publications/nouvelle-etude', '/ht/actualites/nouvel', '/en/expertise/x', '/es/services/y'])
+      expect(rewritten(path), path).toBe(true)
+    for (const path of ['/fr/inconnu', '/fr/a-propos/x/y', '/de', '/de/contact', '/xx/publications/a', '/fr/publications/a.data', '/fr/publications/a/b', '/administration', '/assets/x.js'])
+      expect(rewritten(path), path).toBe(false)
   })
 })

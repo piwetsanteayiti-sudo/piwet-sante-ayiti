@@ -5,8 +5,10 @@
   "outputDirectory": "build/client",
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/admin", "destination": "/__spa-fallback.html" },
+    { "source": "/admin/(.*)", "destination": "/__spa-fallback.html" },
     {
-      "source": "/((?!assets/|.*\\.data$).*)",
+      "source": "/(ht|fr|es|en)/(expertise|services|publications|actualites)/([^/.]+)",
       "destination": "/__spa-fallback.html"
     }
   ],

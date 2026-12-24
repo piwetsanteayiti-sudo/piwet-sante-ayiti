@@ -8,14 +8,16 @@
  *   3. écrit robots.txt : /admin, les résultats de recherche et les pages
  *      des liens de l'infolettre exclus,
  *      adresse du sitemap ;
- *   4. ajoute à chaque page sa CSP et, en préproduction (SITE_NOINDEX=true),
+ *   4. écrit 404.html (copie de la coquille __spa-fallback.html), que
+ *      l'hébergement sert avec le statut 404 aux adresses inconnues (ANO-04) ;
+ *   5. ajoute à chaque page sa CSP et, en préproduction (SITE_NOINDEX=true),
  *      l'interdiction d'indexation (securite-html.mjs).
  * Les adresses absolues viennent de VITE_SITE_URL (adresse publique du site,
  * en https en production) ; la CSP, de VITE_API_URL et VITE_SUPABASE_URL.
  * Les variables sont lues comme le fait Vite (fichiers .env* puis
  * environnement). Aucune donnée n'est lue ailleurs que dans le build.
  */
-import { readdir, rm, stat, writeFile } from 'node:fs/promises'
+import { copyFile, readdir, rm, stat, writeFile } from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { loadEnv } from 'vite'
@@ -34,6 +36,16 @@ const xmlEscape = (value) =>
 export function siteOrigin(value) {
   const url = String(value ?? '').trim().replace(/\/+$/, '')
   return /^https?:\/\/[^\s/?#]+(:\d+)?$/.test(url) ? url : null
+}
+
+/**
+ * Page des adresses inconnues (ANO-04) : la coquille de l'application, qui
+ * affiche « page introuvable » dans la langue de l'adresse. vercel.json ne
+ * réécrit plus que /admin et les fiches publiées après le build : tout autre
+ * chemin sans fichier reçoit cette page avec le statut HTTP 404.
+ */
+export async function writeNotFoundPage(clientDir) {
+  await copyFile(join(clientDir, '__spa-fallback.html'), join(clientDir, '404.html'))
 }
 
 /** Supprime les fichiers des fiches de réserve ; renvoie les chemins supprimés. */
@@ -132,7 +144,8 @@ async function main() {
   const pages = await collectPages(clientDir)
   await writeFile(join(clientDir, 'sitemap.xml'), sitemapXml(pages, origin))
   await writeFile(join(clientDir, 'robots.txt'), robotsTxt(origin, { noindex }))
-  console.log(`[seo] sitemap.xml : ${pages.length} pages ; robots.txt écrit ; ${removed.length} fichier(s) de réserve supprimé(s).`)
+  await writeNotFoundPage(clientDir)
+  console.log(`[seo] sitemap.xml : ${pages.length} pages ; robots.txt écrit ; 404.html écrit ; ${removed.length} fichier(s) de réserve supprimé(s).`)
   if (!env.VITE_API_URL) console.warn("[securite] VITE_API_URL absente : la CSP n'autorise aucune API.")
   const secured = await secureBuild(clientDir, { apiUrl: env.VITE_API_URL, supabaseUrl: env.VITE_SUPABASE_URL, noindex })
   console.log(`[securite] CSP ajoutée à ${secured} page(s)${noindex ? ' ; indexation interdite (SITE_NOINDEX)' : ''}.`)
