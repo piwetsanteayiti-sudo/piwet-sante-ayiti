@@ -1,0 +1,8 @@
+# Faux positifs de gitleaks, relus pendant la recette v1.0.0 (24/12/2026, OBS-20).
+# Une ligne par empreinte (commit:fichier:règle:ligne). N'ajouter une empreinte
+# qu'après avoir vérifié que la valeur n'est pas un secret.
+
+# Mot de passe fictif d'un test unitaire de l'écran « mot de passe ».
+37dc29e5bceb2fd913d4bcd9fdf529b5c5142dda:frontend/src/layouts/admin-layout.test.jsx:generic-api-key:292
+# Jeton public du badge CircleCI du README modèle de NestJS (projet nestjs/nest).
+40789cc8062718e28c1c038d551c7aa55904c309:backend/README.md:generic-api-key:5
