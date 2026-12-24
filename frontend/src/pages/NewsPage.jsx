@@ -1,6 +1,7 @@
 import { useParams, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
+import { ContactCta } from '../components/ContactCta.jsx'
 import { PageBanner } from '../components/PageBanner.jsx'
 import '../components/institution/institution.css'
 import { NewsCard } from '../components/news/NewsCard.jsx'
@@ -55,6 +56,7 @@ export default function NewsPage() {
           </ul>
         )}
         {data && <Pagination filters={{}} page={page} totalPages={data.meta.totalPages} labelKey="news.pagination" />}
+        <ContactCta locale={locale} />
       </div>
     </>
   )

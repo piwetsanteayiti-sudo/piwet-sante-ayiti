@@ -137,6 +137,9 @@
     "readMore": "Más información",
     "ctaText": "Nuestro equipo le responderá para estudiar sus necesidades y las modalidades de acompañamiento."
   },
+  "contactCta": {
+    "title": "¿Una pregunta, un proyecto?"
+  },
   "expertise": {
     "lead": "Una especialización multidisciplinaria al servicio del fortalecimiento del sistema de salud haitiano.",
     "empty": "Las áreas de especialización se publicarán próximamente.",

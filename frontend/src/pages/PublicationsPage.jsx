@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useParams, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
+import { ContactCta } from '../components/ContactCta.jsx'
 import { PageBanner } from '../components/PageBanner.jsx'
 import '../components/institution/institution.css'
 import { Pagination } from '../components/publications/Pagination.jsx'
@@ -87,6 +88,7 @@ export default function PublicationsPage() {
             {data && data.items.length > 0 && (
               <Pagination filters={filters} page={filters.page} totalPages={data.meta.totalPages} alwaysShow />
             )}
+            <ContactCta locale={locale} />
           </div>
         </div>
       </div>
