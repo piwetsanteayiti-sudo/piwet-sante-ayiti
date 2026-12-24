@@ -97,6 +97,28 @@ export function MainNav({ items, locale }) {
   const toggles = useRef(new Map())
   // Sous-menu ouvert par le survol (et non épinglé par un clic).
   const hoverKey = useRef(null)
+  // Appui en cours dans le menu : la perte de focus qu'il provoque ne referme
+  // pas le sous-menu ouvert. Sinon, au toucher d'une autre rubrique, la liste
+  // se replie avant le clic, le bouton visé remonte et le clic le manque
+  // (recette ANO-01). Le clic qui suit fait le changement de rubrique.
+  // Au toucher, le focus ne bouge qu'après pointerup (événements souris
+  // émulés) : l'appui prend fin au clic, ou au plus tard après une seconde.
+  const pressing = useRef(false)
+  const pressTimer = useRef(null)
+  const endPress = () => {
+    pressing.current = false
+    clearTimeout(pressTimer.current)
+  }
+  useEffect(() => {
+    const onEnd = () => setTimeout(endPress, 0)
+    document.addEventListener('click', onEnd, true)
+    document.addEventListener('pointercancel', onEnd, true)
+    return () => {
+      document.removeEventListener('click', onEnd, true)
+      document.removeEventListener('pointercancel', onEnd, true)
+      clearTimeout(pressTimer.current)
+    }
+  }, [])
 
   // Sous-menu refermé à chaque changement de page.
   const [lastPath, setLastPath] = useState(pathname)
@@ -154,7 +176,9 @@ export function MainNav({ items, locale }) {
       hoverKey.current = null
       setOpenKey(openKey === key ? null : key)
     },
-    onClose: () => close(key),
+    onClose: () => {
+      if (!pressing.current) close(key)
+    },
     toggleRef: (element) => {
       if (element) toggles.current.set(key, element)
       else toggles.current.delete(key)
@@ -165,7 +189,16 @@ export function MainNav({ items, locale }) {
   const moreLinks = flattenNavigation(overflow)
 
   return (
-    <nav ref={nav} className="main-nav" aria-label={t('header.mainNav')}>
+    <nav
+      ref={nav}
+      className="main-nav"
+      aria-label={t('header.mainNav')}
+      onPointerDown={() => {
+        pressing.current = true
+        clearTimeout(pressTimer.current)
+        pressTimer.current = setTimeout(endPress, 1000)
+      }}
+    >
       <ul>
         {items.map((item, index) => {
           const className = index >= VISIBLE_BEFORE_MORE ? 'nav-overflow' : ''

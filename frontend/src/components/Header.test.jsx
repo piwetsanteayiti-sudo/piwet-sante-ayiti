@@ -95,6 +95,38 @@ describe('Header', () => {
     expect(contact.getAttribute('aria-expanded')).toBe('false')
   })
 
+  it('appui sur une autre rubrique : la perte de focus ne replie pas la liste avant le clic (ANO-01)', async () => {
+    const { fireEvent } = await import('@testing-library/react')
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const first = screen.getByRole('button', { name: 'À propos' })
+    const second = screen.getByRole('button', { name: 'Partenariats et contact' })
+    await user.click(first)
+    expect(first.getAttribute('aria-expanded')).toBe('true')
+    // Appui sur la 2e rubrique : le focus quitte la 1re pendant l'appui.
+    // Ordre du toucher : pointerdown, pointerup, puis focus (souris émulée), clic.
+    fireEvent.pointerDown(second)
+    fireEvent.pointerUp(second)
+    fireEvent.blur(first, { relatedTarget: second })
+    expect(first.getAttribute('aria-expanded')).toBe('true')
+    fireEvent.click(second)
+    expect(second.getAttribute('aria-expanded')).toBe('true')
+    expect(first.getAttribute('aria-expanded')).toBe('false')
+  })
+
+  it('clavier : Tab hors d’un sous-menu le referme toujours', async () => {
+    const user = userEvent.setup()
+    renderHeader('/fr')
+    const first = screen.getByRole('button', { name: 'À propos' })
+    first.focus()
+    await user.keyboard('{Enter}')
+    expect(first.getAttribute('aria-expanded')).toBe('true')
+    await user.tab()
+    await user.tab()
+    await user.tab()
+    expect(first.getAttribute('aria-expanded')).toBe('false')
+  })
+
   it('signale la page courante : aria-current sur le lien, filet sur sa rubrique', async () => {
     const user = userEvent.setup()
     renderHeader('/fr/fondateur')
