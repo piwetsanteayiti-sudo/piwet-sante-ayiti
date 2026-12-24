@@ -217,7 +217,9 @@
     "minimum_password_length": 12,
     // Passwords that do not meet the following requirements will be rejected as weak. Supported values
     // are: `letters_digits`, `lower_upper_letters_digits`, `lower_upper_letters_digits_symbols`
-    "password_requirements": "",
+    // Aligné sur le projet hébergé (23/12/2026) et sur le contrôle du frontend
+    // (missingPasswordClasses, frontend/src/features/admin/session-logic.js).
+    "password_requirements": "lower_upper_letters_digits_symbols",
 
     // Configure passkey sign-ins.
     // "passkey": {

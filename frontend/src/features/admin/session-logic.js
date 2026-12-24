@@ -15,6 +15,25 @@ export const PASSWORD_SETUP_KEY = 'piwet.admin.passwordSetup'
 /** Longueur minimale du mot de passe (supabase/config.jsonc : minimum_password_length). */
 export const PASSWORD_MIN_LENGTH = 12
 
+/**
+ * Classes de caractères exigées par Supabase Auth (réglage « Password
+ * requirements » = lower_upper_letters_digits_symbols, aligné sur
+ * supabase/config.jsonc). Mêmes ensembles que GoTrue : lettres non accentuées,
+ * chiffres, symboles ASCII.
+ */
+const PASSWORD_CLASSES = [
+  ['lower', /[a-z]/],
+  ['upper', /[A-Z]/],
+  ['digit', /[0-9]/],
+  ['symbol', /[!@#$%^&*()_+\-=[\]{};'\\:"|<>?,./`~]/],
+]
+
+/** Classes absentes du mot de passe (vide si toutes sont présentes). */
+export function missingPasswordClasses(password) {
+  const value = String(password ?? '')
+  return PASSWORD_CLASSES.filter(([, pattern]) => !pattern.test(value)).map(([name]) => name)
+}
+
 /** États de la session où l'utilisateur a un jeton Supabase. */
 export const SIGNED_IN_STATUSES = ['password-setup', 'mfa-challenge', 'mfa-enroll', 'authenticated']
 
