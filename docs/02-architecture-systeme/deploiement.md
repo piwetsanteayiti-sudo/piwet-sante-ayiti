@@ -143,10 +143,11 @@ L'API doit donc être en ligne et accessible depuis la machine de build. Sinon, 
 ### Mettre en ligne
 
 - **Déployer uniquement `frontend/build/client/`.** Le dossier `build/server/` ne sert qu'au pré-rendu.
-- **Repli** : toute adresse sans fichier doit servir `build/client/__spa-fallback.html` avec le code 200. C'est le cas de `/admin/*` et des fiches publiées après le dernier build.
+- **Repli** : seules `/admin`, `/admin/*` et les fiches publiées après le dernier build (`/{langue}/{expertise|services|publications|actualites}/{slug}`) servent `build/client/__spa-fallback.html` avec le code 200.
+- **Adresses inconnues** : toute autre adresse sans fichier, y compris une langue inconnue, sert `build/client/404.html` avec le code **404**. Ce fichier est écrit par `npm run build` ; c'est la coquille de l'application, qui affiche « page introuvable » dans la langue de l'adresse (ANO-04 de la recette v1.0.0).
 - **Fichiers `.data`** : ils doivent être servis tels quels. Une adresse `.data` absente doit répondre 404, et non par le repli.
 - **`sitemap.xml` et `robots.txt`** : ils sont à la racine de `build/client/`. Après la mise en ligne, déclarer le sitemap dans Google Search Console et Bing Webmaster Tools.
-- **Sur Vercel** : `frontend/vercel.json` fait déjà ce qui précède (dossier `build/client`, repli vers `__spa-fallback.html` sauf pour `assets/` et les `.data`, adresses sans barre finale) et envoie les en-têtes de sécurité.
+- **Sur Vercel** : `frontend/vercel.json` fait déjà ce qui précède (dossier `build/client`, repli vers `__spa-fallback.html` limité aux adresses ci-dessus, `404.html` servi par Vercel pour les autres, adresses sans barre finale) et envoie les en-têtes de sécurité.
 - **CSP** : l'hébergement est statique, sans nonce possible. La fin de build (`scripts/securite-html.mjs`) ajoute donc à **chaque page** sa propre CSP dans une balise `<meta>` :
   - `script-src` : les fichiers du site et, par leur empreinte SHA-256, les seuls scripts intégrés de la page (données du pré-rendu), **sans `'unsafe-inline'`** ;
   - `connect-src` : le site, l'API (`VITE_API_URL`) et le projet Supabase (`VITE_SUPABASE_URL`), adresses **exactes** lues au build ;
