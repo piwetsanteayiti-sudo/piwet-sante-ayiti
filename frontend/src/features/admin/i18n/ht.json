@@ -316,6 +316,12 @@
     "published": "Pibliye",
     "archived": "Achive"
   },
+  "schedule": {
+    "newDate": "Nouvo dat ak lè piblikasyon",
+    "hint": "Nouvèl pwograme: chwazi yon lòt dat, oswa pibliye l touswit.",
+    "reschedule": "Chanje dat la",
+    "publishNow": "Pibliye kounye a"
+  },
   "validation": {
     "required": "Chan sa a obligatwa.",
     "tooLong": "{{max}} karaktè pou pi plis.",

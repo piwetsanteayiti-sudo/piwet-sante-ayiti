@@ -239,8 +239,23 @@ function StatusActions({ resource, item, role, onSaved }) {
   const titleId = useId()
   const dateId = useId()
   const targets = allowedStatusTargets(resource, item.status, role)
+  // Contenu programmé (ANO-05) : l'Administrateur peut changer la date ou
+  // publier tout de suite (matrice, note 4 ; l'API journalise news.reschedule).
+  const reschedulable = Boolean(resource.schedulable && item.scheduled && can(resource, 'publish', role))
   const [publishAt, setPublishAt] = useState('')
   const [state, setState] = useState({ status: 'idle' })
+
+  const reschedule = async (iso) => {
+    setState({ status: 'saving' })
+    try {
+      const saved = await setAdminContentStatus(resource, item.id, 'published', iso)
+      setState({ status: 'saved' })
+      setPublishAt('')
+      onSaved(saved)
+    } catch (error) {
+      setState({ status: 'error', ...describeAdminError(error) })
+    }
+  }
 
   const change = async (target) => {
     setState({ status: 'saving' })
@@ -260,11 +275,38 @@ function StatusActions({ resource, item, role, onSaved }) {
       <p>
         {t('editor.currentStatus')} <StatusBadge status={item.status} />
       </p>
+      {reschedulable && (
+        <div className="admin-schedule">
+          <div className="admin-field">
+            <label htmlFor={dateId}>{t('schedule.newDate')}</label>
+            <input id={dateId} type="datetime-local" value={publishAt} onChange={(e) => setPublishAt(e.target.value)} />
+            <p className="admin-field__hint">{t('schedule.hint')}</p>
+          </div>
+          <div className="admin-actions">
+            <button
+              type="button"
+              className="button-secondary"
+              disabled={state.status === 'saving' || !toIsoDateTime(publishAt)}
+              onClick={() => reschedule(toIsoDateTime(publishAt))}
+            >
+              {t('schedule.reschedule')}
+            </button>
+            <button
+              type="button"
+              className="button-cta"
+              disabled={state.status === 'saving'}
+              onClick={() => reschedule(new Date().toISOString())}
+            >
+              {t('schedule.publishNow')}
+            </button>
+          </div>
+        </div>
+      )}
       {targets.length === 0 ? (
         <p className="admin-muted">{t('editor.noStatusAction')}</p>
       ) : (
         <>
-          {resource.schedulable && targets.includes('published') && (
+          {resource.schedulable && targets.includes('published') && !reschedulable && (
             <div className="admin-field">
               <label htmlFor={dateId}>{t('editor.publishAt')}</label>
               <input id={dateId} type="datetime-local" value={publishAt} onChange={(e) => setPublishAt(e.target.value)} />

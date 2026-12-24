@@ -253,6 +253,44 @@ describe('Éditeur de contenu', () => {
     expect(body.publishedAt).toBe(new Date('2027-01-15T09:30').toISOString())
   })
 
+  it('Administrateur : actualité programmée, nouvelle date ou publication immédiate (ANO-05)', async () => {
+    const FUTURE = '2027-01-23T07:30:00.000Z'
+    const calls = mockApi({
+      [`GET /admin/news/${ID}`]: () => [200, { ...page({ status: 'published', publishedAt: FUTURE }), slug: 'nouvelle', scheduled: true }],
+      [`PATCH /admin/news/${ID}/status`]: ({ body }) => [200, { ...page({ status: 'published', publishedAt: body.publishedAt }), slug: 'nouvelle', scheduled: Date.parse(body.publishedAt) > Date.now() }],
+    })
+    const user = userEvent.setup()
+    renderAdmin(`/admin/actualites/${ID}`, 'admin')
+    const section = (await screen.findByRole('heading', { name: 'Statut et publication' })).closest('section')
+    const reschedule = within(section).getByRole('button', { name: 'Modifier la date' })
+    expect(reschedule.disabled).toBe(true)
+    await user.type(within(section).getByLabelText('Nouvelle date et heure de publication'), '2027-02-01T10:00')
+    await user.click(reschedule)
+    let body = calls.filter((c) => c.method === 'patch').at(-1).body
+    expect(body).toEqual({ status: 'published', publishedAt: new Date('2027-02-01T10:00').toISOString() })
+
+    const before = Date.now()
+    await user.click(await within(section).findByRole('button', { name: 'Publier maintenant' }))
+    body = calls.filter((c) => c.method === 'patch').at(-1).body
+    expect(body.status).toBe('published')
+    expect(Date.parse(body.publishedAt)).toBeGreaterThanOrEqual(before - 1000)
+    expect(Date.parse(body.publishedAt)).toBeLessThanOrEqual(Date.now())
+    // Publiée : plus de contrôle de programmation.
+    await screen.findByText(/Statut actuel/)
+    expect(within(section).queryByRole('button', { name: 'Publier maintenant' })).toBeNull()
+  })
+
+  it('Éditeur : aucune modification de la date d’une actualité programmée (note 4)', async () => {
+    mockApi({
+      [`GET /admin/news/${ID}`]: () => [200, { ...page({ status: 'published', publishedAt: '2027-01-23T07:30:00.000Z' }), slug: 'nouvelle', scheduled: true }],
+    })
+    renderAdmin(`/admin/actualites/${ID}`, 'editor')
+    const section = (await screen.findByRole('heading', { name: 'Statut et publication' })).closest('section')
+    expect(within(section).queryByRole('button', { name: 'Publier maintenant' })).toBeNull()
+    expect(within(section).queryByRole('button', { name: 'Modifier la date' })).toBeNull()
+    expect(within(section).queryByLabelText('Nouvelle date et heure de publication')).toBeNull()
+  })
+
   it('conflit (409) : message de l’API affiché', async () => {
     mockApi({
       [`GET /admin/pages/${ID}`]: () => [200, page({ translations: [] })],

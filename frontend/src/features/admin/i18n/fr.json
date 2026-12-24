@@ -316,6 +316,12 @@
     "published": "Publier",
     "archived": "Archiver"
   },
+  "schedule": {
+    "newDate": "Nouvelle date et heure de publication",
+    "hint": "Actualité programmée : choisissez une autre date, ou publiez-la tout de suite.",
+    "reschedule": "Modifier la date",
+    "publishNow": "Publier maintenant"
+  },
   "validation": {
     "required": "Ce champ est obligatoire.",
     "tooLong": "{{max}} caractères au maximum.",
