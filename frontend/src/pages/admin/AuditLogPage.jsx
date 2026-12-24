@@ -42,7 +42,7 @@ function AuditLog() {
 
   return (
     <>
-      <h1>{t('nav.audit')}</h1>
+      <h1 id={`${id}-title`}>{t('nav.audit')}</h1>
       <p className="admin-muted">{t('manage.auditIntro')}</p>
       <form className="admin-filters" role="search" onSubmit={apply}>
         <div className="admin-field">
@@ -83,7 +83,8 @@ function AuditLog() {
         {rows.length === 0 ? (
           <p className="admin-muted">{t('manage.noAudit')}</p>
         ) : (
-          <div className="admin-table-wrap">
+          // Zone défilante sur petit écran, sans lien : focalisable pour défiler au clavier (WCAG 2.1.1).
+          <div className="admin-table-wrap" tabIndex={0} role="group" aria-labelledby={`${id}-title`}>
             <table className="admin-table admin-table--list">
               <thead>
                 <tr>
