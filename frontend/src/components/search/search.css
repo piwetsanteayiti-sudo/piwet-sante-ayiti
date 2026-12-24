@@ -41,6 +41,24 @@
   background: var(--color-green-dark);
 }
 
+/*
+ * Bouton réduit à la loupe (en-tête). Placé ici, juste après la règle de
+ * base : dans Header.css, il était chargé AVANT search.css en production
+ * (découpage du CSS par Vite), et le padding de .search-form__submit
+ * (2 × 24 px) écrasait la loupe à 0 px de large dans un bouton de 44 px.
+ */
+.search-form__submit--icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--control-min-height);
+  padding: 0;
+}
+
+.search-form__submit--icon svg {
+  flex: none;
+}
+
 .search-form__hint {
   flex-basis: 100%;
   margin: 0;
