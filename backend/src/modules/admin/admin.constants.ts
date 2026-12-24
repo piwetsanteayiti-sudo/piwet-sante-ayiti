@@ -22,3 +22,12 @@ export const PRIVATE_SCHEMA = 'private';
 
 /** Débit des invitations (chaque invitation envoie un e-mail) : 10 par minute. */
 export const USER_INVITE_THROTTLE = { limit: 10, ttl: 60_000 };
+
+/**
+ * Utilisation d'un code de secours (téléphone perdu) : 5 essais par quart
+ * d'heure. Avec ~79 bits par code, aucune recherche exhaustive n'aboutit.
+ */
+export const MFA_RECOVERY_THROTTLE = { limit: 5, ttl: 15 * 60_000 };
+
+/** Génération des codes de secours et régénération de la clé TOTP : 5 par minute. */
+export const MFA_CODES_THROTTLE = { limit: 5, ttl: 60_000 };

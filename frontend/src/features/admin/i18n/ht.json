@@ -16,6 +16,7 @@
   },
   "nav": {
     "label": "Meni administrasyon",
+    "menu": "Meni",
     "dashboard": "Tablo bò",
     "pages": "Paj yo",
     "institution": "Apwopo ak fondatè",
@@ -101,7 +102,8 @@
     "qrAlt": "Kòd QR otantifikasyon de etap",
     "enrollFailed": "Aktivasyon an pa t ka kòmanse. Eseye ankò.",
     "start": "Aktive",
-    "cancel": "Anile"
+    "cancel": "Anile",
+    "rotateFailed": "Nouvo kle a verifye, men nou pa t ka retire ansyen an. Eseye regenere ankò."
   },
   "dashboard": {
     "title": "Tablo bò",
@@ -536,5 +538,42 @@
       "unsubscribed": "Abòne a dezabòne.",
       "deleted": "Abòne a efase."
     }
+  },
+  "recovery": {
+    "open": "Ou pèdi telefòn ou ? Sèvi ak yon kòd sekou",
+    "title": "Kòd sekou",
+    "text": "Antre youn nan kòd sekou ou yo. Li sèvi yon sèl fwa : n ap retire kle ou genyen kounye a, epi w ap aktive yon nouvo kle.",
+    "code": "Kòd sekou",
+    "hint": "16 karaktè, pa egzanp ABCD-EFGH-JKMN-PQRS.",
+    "submit": "Sèvi ak kòd sa a",
+    "back": "Retounen nan kòd 6 chif la",
+    "invalid": "Kòd sekou a pa bon oswa li te deja sèvi.",
+    "rateLimited": "Twòp esè. Eseye ankò nan 15 minit.",
+    "failed": "Nou pa t ka verifye kòd la. Eseye ankò."
+  },
+  "mfaSettings": {
+    "title": "Otantifikasyon de etap",
+    "loading": "N ap chaje…",
+    "error": "Nou pa t ka chaje eta otantifikasyon de etap la.",
+    "enabled": "Otantifikasyon de etap la aktive. Kounye a, jenere kòd sekou ou yo.",
+    "rotated": "Nouvo kle a aktive : ansyen an pa mache ankò.",
+    "keyTitle": "Kle aplikasyon otantifikasyon an",
+    "keySince": "Aktive {{date}}.",
+    "keyText": "Regenere kle a si ou chanje telefòn oswa si yon moun te ka wè l. Ansyen kle a mache jiskaske ou valide nouvo a.",
+    "rotate": "Regenere kle a",
+    "codesTitle": "Kòd sekou",
+    "codesRemaining": "Kòd sekou ki disponib : {{count}} sou 10.",
+    "codesNone": "Pa gen okenn kòd sekou disponib.",
+    "codesGenerated": "Jenere {{date}}.",
+    "codesText": "Chak kòd pèmèt ou, yon sèl fwa, jwenn aksè ankò si ou pèdi telefòn ou. Kenbe yo deyò entènèt (sou papye, nan yon jesyonè modpas).",
+    "generate": "Jenere nouvo kòd",
+    "confirmText": "Kòd ou genyen kounye a ({{count}}) p ap mache ankò. Kontinye ?",
+    "confirm": "Jenere",
+    "codesOnce": "Note kòd sa yo kounye a : nou p ap janm montre yo ankò.",
+    "copy": "Kopye",
+    "copied": "Kopye",
+    "download": "Telechaje (.txt)",
+    "saved": "Mwen sere kòd mwen yo yon kote ki an sekirite",
+    "fileHeader": "PIWÈT SANTE AYITI — kòd sekou otantifikasyon de etap (chak kòd sèvi yon sèl fwa)"
   }
 }

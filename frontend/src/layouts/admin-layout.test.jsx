@@ -74,6 +74,18 @@ function mockApi({ role = 'editor', meStatus = 200 } = {}) {
         config,
       }
     }
+    if (config.url === '/admin/me/mfa') {
+      const enabled = fake.auth.state.levels.currentLevel === 'aal2'
+      return {
+        status: 200,
+        data: {
+          totp: { enabled, enrolledAt: enabled ? '2026-12-20T15:00:00Z' : null },
+          recoveryCodes: { remaining: 0, generatedAt: null },
+        },
+        headers: {},
+        config,
+      }
+    }
     return { status: 200, data: {}, headers: {}, config }
   }
   return calls
@@ -300,6 +312,23 @@ describe('AdminLayout : liens reçus par e-mail', () => {
 })
 
 describe('AdminLayout : langue et compte', () => {
+  it('menu mobile : bouton avec la page courante, replié après navigation', async () => {
+    fake.auth = createFakeAuth({ session: { access_token: 'jeton-test' } })
+    mockApi({ role: 'editor' })
+    const user = userEvent.setup()
+    renderAdmin('/admin')
+    const toggle = await screen.findByRole('button', { name: /Menu/ })
+    expect(toggle.textContent).toBe('MenuTableau de bord')
+    expect(toggle.getAttribute('aria-expanded')).toBe('false')
+    expect(document.getElementById(toggle.getAttribute('aria-controls')).tagName).toBe('UL')
+    await user.click(toggle)
+    expect(toggle.getAttribute('aria-expanded')).toBe('true')
+    await user.click(screen.getByRole('link', { name: 'Mon compte' }))
+    expect(await screen.findByRole('heading', { name: 'Mon compte' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: /Menu/ }).getAttribute('aria-expanded')).toBe('false')
+    expect(screen.getByRole('button', { name: /Menu/ }).textContent).toBe('MenuMon compte')
+  })
+
   it('bascule l’interface en créole et mémorise le choix', async () => {
     fake.auth = createFakeAuth()
     mockApi()
@@ -319,7 +348,7 @@ describe('AdminLayout : langue et compte', () => {
     renderAdmin('/admin/compte')
     expect(await screen.findByRole('heading', { name: 'Mon compte' })).toBeTruthy()
     expect(screen.getByText('Non activée')).toBeTruthy()
-    await user.click(screen.getByRole('button', { name: 'Activer' }))
+    await user.click(await screen.findByRole('button', { name: 'Activer' }))
     await user.type(await screen.findByLabelText('Code à 6 chiffres'), GOOD_CODE)
     await user.click(screen.getByRole('button', { name: 'Valider' }))
     expect(await screen.findByText('Activée')).toBeTruthy()

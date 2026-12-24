@@ -149,6 +149,49 @@ export async function setAdminContentStatus(resource, id, status, publishedAt) {
   return data
 }
 
+// ---------------------------------------------------------------------------
+// Double authentification du compte connecté (/admin/me/mfa) : tous les
+// rôles, sur leur propre compte. Les codes de secours ne sont reçus qu'une
+// fois (génération) et ne sont jamais stockés par le navigateur.
+// ---------------------------------------------------------------------------
+
+const RECOVERY_CODE = /^[A-Z0-9]{4}(-[A-Z0-9]{4}){3}$/
+const isDate = (value) => typeof value === 'string' && !Number.isNaN(Date.parse(value))
+
+/** GET /admin/me/mfa : clé TOTP active et codes de secours restants. */
+export async function fetchMfaStatus({ signal } = {}) {
+  const { data } = await adminClient.get('/admin/me/mfa', { signal })
+  const remaining = Number(data?.recoveryCodes?.remaining)
+  if (typeof data?.totp?.enabled !== 'boolean' || !Number.isInteger(remaining) || remaining < 0) {
+    throw new Error('Réponse inattendue')
+  }
+  return {
+    totpEnabled: data.totp.enabled,
+    enrolledAt: isDate(data.totp.enrolledAt) ? data.totp.enrolledAt : null,
+    remaining,
+    generatedAt: isDate(data.recoveryCodes.generatedAt) ? data.recoveryCodes.generatedAt : null,
+  }
+}
+
+/** POST /admin/me/mfa/recovery-codes : nouveau lot (l'ancien ne fonctionne plus). */
+export async function generateRecoveryCodes() {
+  const { data } = await adminClient.post('/admin/me/mfa/recovery-codes')
+  const codes = Array.isArray(data?.codes) ? data.codes.filter((c) => typeof c === 'string' && RECOVERY_CODE.test(c)) : []
+  if (codes.length === 0 || codes.length !== data.codes.length) throw new Error('Réponse inattendue')
+  return { codes, generatedAt: isDate(data.generatedAt) ? data.generatedAt : null }
+}
+
+/** POST /admin/me/mfa/recovery : téléphone perdu ; la clé TOTP du compte est retirée. */
+export async function redeemRecoveryCode(code) {
+  const { data } = await adminClient.post('/admin/me/mfa/recovery', { code })
+  return { remaining: Number.isInteger(data?.remaining) ? data.remaining : 0 }
+}
+
+/** POST /admin/me/mfa/totp/rotate : garde la nouvelle clé vérifiée, retire les autres. */
+export async function rotateTotpKey(factorId) {
+  await adminClient.post('/admin/me/mfa/totp/rotate', { factorId })
+}
+
 /**
  * Message d'erreur d'une écriture : clé i18n (errors.*) et, pour un conflit
  * (409), le message de l'API, rédigé par le backend (jamais de détail SQL).

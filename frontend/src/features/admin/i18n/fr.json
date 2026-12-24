@@ -16,6 +16,7 @@
   },
   "nav": {
     "label": "Menu d’administration",
+    "menu": "Menu",
     "dashboard": "Tableau de bord",
     "pages": "Pages",
     "institution": "À propos et fondateur",
@@ -101,7 +102,8 @@
     "qrAlt": "Code QR de la double authentification",
     "enrollFailed": "L’activation n’a pas pu démarrer. Réessayez.",
     "start": "Activer",
-    "cancel": "Annuler"
+    "cancel": "Annuler",
+    "rotateFailed": "La nouvelle clé est vérifiée, mais l’ancienne n’a pas pu être retirée. Réessayez la régénération."
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -536,5 +538,42 @@
       "unsubscribed": "Abonné désabonné.",
       "deleted": "Abonné supprimé."
     }
+  },
+  "recovery": {
+    "open": "Téléphone perdu ? Utiliser un code de secours",
+    "title": "Code de secours",
+    "text": "Saisissez un de vos codes de secours. Il ne servira qu’une fois : votre clé actuelle sera retirée et vous activerez une nouvelle clé.",
+    "code": "Code de secours",
+    "hint": "16 caractères, par exemple ABCD-EFGH-JKMN-PQRS.",
+    "submit": "Utiliser ce code",
+    "back": "Revenir au code à 6 chiffres",
+    "invalid": "Code de secours invalide ou déjà utilisé.",
+    "rateLimited": "Trop d’essais. Réessayez dans 15 minutes.",
+    "failed": "Le code n’a pas pu être vérifié. Réessayez."
+  },
+  "mfaSettings": {
+    "title": "Double authentification",
+    "loading": "Chargement…",
+    "error": "L’état de la double authentification n’a pas pu être chargé.",
+    "enabled": "La double authentification est activée. Générez maintenant vos codes de secours.",
+    "rotated": "Nouvelle clé activée : l’ancienne ne fonctionne plus.",
+    "keyTitle": "Clé de l’application d’authentification",
+    "keySince": "Activée le {{date}}.",
+    "keyText": "Régénérez la clé si vous changez de téléphone ou si elle a pu être vue. L’ancienne clé fonctionne jusqu’à ce que vous validiez la nouvelle.",
+    "rotate": "Régénérer la clé",
+    "codesTitle": "Codes de secours",
+    "codesRemaining": "Codes de secours disponibles : {{count}} sur 10.",
+    "codesNone": "Aucun code de secours disponible.",
+    "codesGenerated": "Générés le {{date}}.",
+    "codesText": "Chaque code permet, une seule fois, de retrouver l’accès si votre téléphone est perdu. Gardez-les hors ligne (papier, gestionnaire de mots de passe).",
+    "generate": "Générer de nouveaux codes",
+    "confirmText": "Les codes actuels ({{count}}) ne fonctionneront plus. Continuer ?",
+    "confirm": "Générer",
+    "codesOnce": "Notez ces codes maintenant : ils ne seront plus jamais affichés.",
+    "copy": "Copier",
+    "copied": "Copiés",
+    "download": "Télécharger (.txt)",
+    "saved": "J’ai mis mes codes en lieu sûr",
+    "fileHeader": "PIWÈT SANTE AYITI — codes de secours de la double authentification (chaque code ne sert qu’une fois)"
   }
 }

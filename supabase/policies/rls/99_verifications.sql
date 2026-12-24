@@ -24,14 +24,16 @@ where schemaname in ('public', 'private')
 select schemaname, tablename, policyname, cmd, roles
 from pg_policies
 where tablename in ('contact_messages', 'newsletter_subscribers',
-                    'admin_profiles', 'audit_logs', 'media_assets');
+                    'admin_profiles', 'audit_logs', 'media_assets',
+                    'mfa_recovery_codes');
 
 -- 4. Droits SQL résiduels d'anon / authenticated sur les tables confidentielles
 select table_name, grantee, privilege_type
 from information_schema.role_table_grants
 where table_schema in ('public', 'private')
   and table_name in ('contact_messages', 'newsletter_subscribers',
-                     'admin_profiles', 'audit_logs', 'media_assets')
+                     'admin_profiles', 'audit_logs', 'media_assets',
+                     'mfa_recovery_codes')
   and grantee in ('anon', 'authenticated');
 
 -- 5. Droits de modification de service_role sur audit_logs (interdits)
