@@ -1,7 +1,13 @@
+import { useSyncExternalStore } from 'react'
 import { Link, useLocation } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { LOCALES } from '../config/site.js'
 import { switchLocalePath } from './navigation.js'
+
+/** Vrai après l'hydratation (faux pendant le pré-rendu et l'hydratation). */
+const noSubscription = () => () => {}
+const inBrowser = () => true
+const inPrerender = () => false
 
 /** Noms des langues dans leur propre langue (endonymes, non traduits). */
 const LANGUAGE_NAMES = { ht: 'Kreyòl', fr: 'Français', es: 'Español', en: 'English' }
@@ -17,6 +23,11 @@ export function LanguageSwitcher({ locale, className = '', labelKey = 'header.la
   // l'infolettre, M8) et elle est absente du HTML pré-rendu (pas d'écart
   // d'hydratation).
   const { pathname, search } = useLocation()
+  // Le HTML pré-rendu n'a pas de paramètres d'URL, et React ne corrige pas
+  // un `href` différent à l'hydratation (ANO-07) : les paramètres (filtres,
+  // recherche) sont ajoutés au rendu qui suit l'hydratation.
+  const hydrated = useSyncExternalStore(noSubscription, inBrowser, inPrerender)
+  const query = hydrated ? search : ''
 
   return (
     <nav className={`language-switcher ${className}`} aria-label={t(labelKey)}>
@@ -24,7 +35,7 @@ export function LanguageSwitcher({ locale, className = '', labelKey = 'header.la
         {LOCALES.map((code) => (
           <li key={code}>
             <Link
-              to={switchLocalePath(pathname, search, '', code)}
+              to={switchLocalePath(pathname, query, '', code)}
               hrefLang={code}
               lang={code}
               aria-current={code === locale ? 'true' : undefined}
