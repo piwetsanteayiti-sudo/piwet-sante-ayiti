@@ -11,7 +11,8 @@
     "preview": "vite preview --outDir build/client",
     "i18n:check": "node scripts/i18n-check.mjs",
     "i18n:report": "node scripts/i18n-check.mjs --markdown ../docs/04-design-ux-ui/traductions-a-fournir.md",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.2",
@@ -27,6 +28,7 @@
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.3",
+    "@playwright/test": "^1.66.1",
     "@react-router/dev": "^8.5.5",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.15",

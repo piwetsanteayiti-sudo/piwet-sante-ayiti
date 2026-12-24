@@ -26,3 +26,7 @@ dist-ssr
 # React Router (mode framework)
 build/
 .react-router/
+
+# Tests de bout en bout (Playwright)
+/test-results/
+/playwright-report/
