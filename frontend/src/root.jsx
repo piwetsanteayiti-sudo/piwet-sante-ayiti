@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation } from 'react-router'
+import { Links, Meta, Outlet, Scripts, ScrollRestoration } from 'react-router'
 import './i18n/index.js'
 /* Polices du Guide UI, hébergées avec le site (aucun CDN) ; sous-ensemble latin
    (créole, français, espagnol, anglais) et seules graisses utilisées.
@@ -10,13 +10,7 @@ import '@fontsource/inter/latin-400.css'
 import '@fontsource/inter/latin-700.css'
 import './styles/tokens.css'
 import './styles/base.css'
-import { DEFAULT_LOCALE, isLocale } from './config/site.js'
-
-/** Langue du document, déduite du premier segment de l'URL. */
-function useDocumentLang() {
-  const segment = useLocation().pathname.split('/')[1]
-  return isLocale(segment) ? segment : DEFAULT_LOCALE
-}
+import { useDocumentLang } from './hooks/useDocumentLang.js'
 
 export function Layout({ children }) {
   const lang = useDocumentLang()
