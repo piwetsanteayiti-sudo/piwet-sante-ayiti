@@ -333,12 +333,13 @@ export function MfaEnrollment({ required = false, rotate = false, onCancel, onDo
     return result
   })
 
-  const { startEnrollment } = session
+  const { startEnrollment, cancelEnrollment } = session
   useEffect(() => {
     let active = true
     startEnrollment({ rotate }).then(
       (result) => {
-        if (!active) return
+        // Annulé avant la fin de l'enrôlement : la clé créée est retirée.
+        if (!active) return void cancelEnrollment(result?.factorId)
         if (result.error) setStartError(true)
         else setEnrollment(result)
       },
@@ -347,7 +348,12 @@ export function MfaEnrollment({ required = false, rotate = false, onCancel, onDo
     return () => {
       active = false
     }
-  }, [startEnrollment, rotate])
+  }, [startEnrollment, cancelEnrollment, rotate])
+
+  const cancel = () => {
+    cancelEnrollment(enrollment?.factorId)
+    onCancel?.()
+  }
 
   return (
     <>
@@ -380,7 +386,7 @@ export function MfaEnrollment({ required = false, rotate = false, onCancel, onDo
             {t('session.logout')}
           </button>
         ) : (
-          <button type="button" className="admin-link-button" onClick={onCancel}>
+          <button type="button" className="admin-link-button" onClick={cancel}>
             {t('mfa.cancel')}
           </button>
         )}
