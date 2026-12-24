@@ -79,8 +79,15 @@
     "titleRecovery": "Nouvo modpas",
     "new": "Nouvo modpas",
     "confirm": "Konfime modpas la",
-    "hint": "Omwen 12 karaktè.",
+    "hint": "Omwen 12 karaktè, ak omwen yon lèt miniskil, yon lèt majiskil, yon chif ak yon senbòl (lèt san aksan).",
     "tooShort": "Modpas la dwe gen omwen 12 karaktè.",
+    "missing": "Modpas la manke : {{list}}.",
+    "classes": {
+      "lower": "yon lèt miniskil",
+      "upper": "yon lèt majiskil",
+      "digit": "yon chif",
+      "symbol": "yon senbòl (! ? - _ @ # …)"
+    },
     "mismatch": "De modpas yo pa menm.",
     "weak": "Modpas sa a refize: chwazi youn ki pi solid.",
     "same": "Chwazi yon modpas ki diferan de ansyen an.",

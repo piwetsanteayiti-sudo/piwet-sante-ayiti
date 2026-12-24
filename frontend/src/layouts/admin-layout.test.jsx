@@ -262,7 +262,7 @@ describe('AdminLayout : fin de session', () => {
 })
 
 describe('AdminLayout : liens reçus par e-mail', () => {
-  it('invitation : choix du mot de passe (12 caractères, confirmation)', async () => {
+  it('invitation : choix du mot de passe (12 caractères, classes exigées, confirmation)', async () => {
     window.history.replaceState(null, '', '/admin#access_token=x&type=invite')
     fake.auth = createFakeAuth({ session: { access_token: 'jeton-test' } })
     mockApi()
@@ -280,8 +280,16 @@ describe('AdminLayout : liens reçus par e-mail', () => {
     await user.type(screen.getByLabelText('Nouveau mot de passe'), 'un-mot-de-passe-long')
     await user.type(screen.getByLabelText('Confirmer le mot de passe'), 'un-mot-de-passe-long')
     await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
+    expect(await screen.findByText('Il manque au mot de passe : une majuscule, un chiffre.')).toBeTruthy()
+    expect(fake.auth.updateUser).not.toHaveBeenCalled()
+
+    await user.clear(screen.getByLabelText('Nouveau mot de passe'))
+    await user.clear(screen.getByLabelText('Confirmer le mot de passe'))
+    await user.type(screen.getByLabelText('Nouveau mot de passe'), 'Un-Mot-de-Passe-Long9')
+    await user.type(screen.getByLabelText('Confirmer le mot de passe'), 'Un-Mot-de-Passe-Long9')
+    await user.click(screen.getByRole('button', { name: 'Enregistrer' }))
     expect(await screen.findByRole('heading', { name: 'Tableau secret' })).toBeTruthy()
-    expect(fake.auth.updateUser).toHaveBeenCalledWith({ password: 'un-mot-de-passe-long' })
+    expect(fake.auth.updateUser).toHaveBeenCalledWith({ password: 'Un-Mot-de-Passe-Long9' })
     expect(window.sessionStorage.getItem('piwet.admin.passwordSetup')).toBeNull()
     window.history.replaceState(null, '', '/')
   })

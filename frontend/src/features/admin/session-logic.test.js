@@ -2,6 +2,7 @@ import {
   IDLE_TIMEOUT_MS,
   authErrorReason,
   isIdle,
+  missingPasswordClasses,
   normalizeRecoveryCode,
   normalizeTotpCode,
   safeQrCode,
@@ -71,6 +72,19 @@ describe('saisies et réponses Supabase', () => {
     expect(authErrorReason({ code: 'same_password' })).toBe('same')
     expect(authErrorReason({ message: 'Database error: relation…' })).toBe('failed')
     expect(authErrorReason(null)).toBeNull()
+  })
+})
+
+describe('missingPasswordClasses', () => {
+  it('signale les classes absentes, dans l’ordre', () => {
+    expect(missingPasswordClasses('Un-Mot-de-Passe-Long9')).toEqual([])
+    expect(missingPasswordClasses('un-mot-de-passe-long')).toEqual(['upper', 'digit'])
+    expect(missingPasswordClasses('ABCDEFGHIJKL')).toEqual(['lower', 'digit', 'symbol'])
+    expect(missingPasswordClasses('Abcdefghijk1~')).toEqual([])
+    expect(missingPasswordClasses('Abcdefghijk1\\')).toEqual([])
+    // Lettres accentuées : ni minuscule ni symbole pour Supabase.
+    expect(missingPasswordClasses('ééééééééééé1A')).toEqual(['lower', 'symbol'])
+    expect(missingPasswordClasses(undefined)).toEqual(['lower', 'upper', 'digit', 'symbol'])
   })
 })
 
