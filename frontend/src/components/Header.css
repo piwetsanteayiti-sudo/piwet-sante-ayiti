@@ -145,14 +145,6 @@
   border-radius: 0 var(--radius-pill) var(--radius-pill) 0;
 }
 
-.search-form__submit--icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--control-min-height);
-  padding: 0;
-}
-
 .header-tools .search-form__hint {
   position: absolute;
   top: 100%;
