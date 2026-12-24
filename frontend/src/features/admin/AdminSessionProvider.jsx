@@ -2,6 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   AdminUnauthorizedError,
   fetchAdminMe,
+  redeemRecoveryCode,
+  rotateTotpKey,
   setAdminTokenProvider,
   setUnauthorizedHandler,
 } from '../../services/api/admin.js'
@@ -18,6 +20,7 @@ import {
   SIGNED_IN_STATUSES,
   authErrorReason,
   isIdle,
+  normalizeRecoveryCode,
   normalizeTotpCode,
   safeQrCode,
   signInErrorReason,
@@ -265,8 +268,34 @@ export function AdminSessionProvider({ children }) {
         return {}
       },
 
-      /** Démarre l'enrôlement TOTP : QR code (SVG) et clé à saisir à la main. */
-      async startEnrollment() {
+      /**
+       * Téléphone perdu : un code de secours fait retirer la clé TOTP par
+       * l'API. La session est relue : un Administrateur doit alors activer
+       * une nouvelle clé (écran d'activation).
+       */
+      async recoverWithCode(rawCode) {
+        const code = normalizeRecoveryCode(rawCode)
+        if (!code) return { error: 'invalid' }
+        try {
+          const { remaining } = await redeemRecoveryCode(code)
+          // Le facteur retiré côté serveur disparaît de la session au rafraîchissement.
+          await authRef.current.refreshSession()
+          await resolve()
+          return { remaining }
+        } catch (error) {
+          if (error instanceof AdminUnauthorizedError) return {}
+          const status = error?.response?.status
+          return { error: status === 429 ? 'rate-limited' : status === 400 ? 'invalid' : 'failed' }
+        }
+      },
+
+      /**
+       * Démarre l'enrôlement TOTP : QR code (SVG) et clé à saisir à la main.
+       * rotate : régénération depuis « Mon compte » ; l'ancienne clé reste
+       * active jusqu'à la vérification de la nouvelle (nom distinct exigé
+       * par Supabase pour deux facteurs du même compte).
+       */
+      async startEnrollment({ rotate = false } = {}) {
         const auth = authRef.current
         // Un enrôlement abandonné laisse un facteur non vérifié : on le retire.
         const { data: factors } = await auth.mfa.listFactors()
@@ -277,7 +306,7 @@ export function AdminSessionProvider({ children }) {
         }
         const { data, error } = await auth.mfa.enroll({
           factorType: 'totp',
-          friendlyName: 'PIWÈT SANTE AYITI',
+          friendlyName: rotate ? `PIWÈT SANTE AYITI ${new Date().toISOString().slice(0, 19)}` : 'PIWÈT SANTE AYITI',
           issuer: 'PIWÈT SANTE AYITI',
         })
         const qrCode = safeQrCode(data?.totp?.qr_code)
@@ -285,11 +314,19 @@ export function AdminSessionProvider({ children }) {
         return { factorId: data.id, qrCode, secret: String(data.totp.secret ?? '') }
       },
 
-      async confirmEnrollment(factorId, rawCode) {
+      async confirmEnrollment(factorId, rawCode, { rotate = false } = {}) {
         const code = normalizeTotpCode(rawCode)
         if (!code) return { error: 'invalid' }
         const { error } = await authRef.current.mfa.challengeAndVerify({ factorId, code })
         if (error) return { error: authErrorReason(error) === 'rate-limited' ? 'rate-limited' : 'invalid' }
+        if (rotate) {
+          // Nouvelle clé vérifiée (session aal2) : l'API retire les anciennes.
+          try {
+            await rotateTotpKey(factorId)
+          } catch {
+            return { error: 'rotate-failed' }
+          }
+        }
         await resolve()
         return {}
       },

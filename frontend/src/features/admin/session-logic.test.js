@@ -2,6 +2,7 @@ import {
   IDLE_TIMEOUT_MS,
   authErrorReason,
   isIdle,
+  normalizeRecoveryCode,
   normalizeTotpCode,
   safeQrCode,
   signInErrorReason,
@@ -51,6 +52,11 @@ describe('saisies et réponses Supabase', () => {
     expect(normalizeTotpCode('12345')).toBeNull()
     expect(normalizeTotpCode('12345a')).toBeNull()
     expect(normalizeTotpCode(undefined)).toBeNull()
+    expect(normalizeRecoveryCode(' abcd efgh-jkmn pqrs ')).toBe('ABCD-EFGH-JKMN-PQRS')
+    expect(normalizeRecoveryCode('ABCDEFGHJKMNPQRS')).toBe('ABCD-EFGH-JKMN-PQRS')
+    expect(normalizeRecoveryCode('ABCD-EFGH-JKMN')).toBeNull()
+    expect(normalizeRecoveryCode('ABCD-EFGH-JKMN-PQR!')).toBeNull()
+    expect(normalizeRecoveryCode(null)).toBeNull()
   })
 
   it('QR code : image SVG en data URL seulement', () => {

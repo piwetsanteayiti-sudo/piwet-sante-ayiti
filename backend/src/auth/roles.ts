@@ -26,7 +26,10 @@ export const MFA_REQUIRED_ROLES: readonly AdminRole[] = ['admin'];
 
 /**
  * Route accessible à un Administrateur dont la session n'a pas encore validé
- * la double authentification (aal1). Réservé à GET /admin/me, qui permet au
- * frontend de savoir qu'il doit demander le code MFA.
+ * la double authentification (aal1). Réservé à :
+ * - GET /admin/me, qui permet au frontend de savoir qu'il doit demander le
+ *   code MFA ;
+ * - POST /admin/me/mfa/recovery, qui permet d'utiliser un code de secours
+ *   quand le téléphone TOTP est perdu (débit limité).
  */
 export const MfaOptional = () => SetMetadata(MFA_OPTIONAL_KEY, true);

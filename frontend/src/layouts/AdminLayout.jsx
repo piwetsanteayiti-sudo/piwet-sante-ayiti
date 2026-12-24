@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { I18nextProvider, useTranslation } from 'react-i18next'
 import { Link, Outlet, useLocation } from 'react-router'
 import { AdminSessionProvider } from '../features/admin/AdminSessionProvider.jsx'
@@ -57,23 +57,50 @@ function LanguageChoice() {
   )
 }
 
+/**
+ * Menu latéral. Sur petit écran (≤ 48rem), la liste est repliée derrière un
+ * bouton « Menu » qui rappelle la page courante ; elle se replie à chaque
+ * navigation. Sur grand écran, le bouton est masqué et la liste toujours visible.
+ */
 function AdminNav({ role }) {
   const { t } = useTranslation()
   const { pathname } = useLocation()
+  const listId = useId()
+  const [open, setOpen] = useState(false)
+  const [openedAt, setOpenedAt] = useState(pathname)
+  // Navigation : la liste se replie (ajustement d'état pendant le rendu).
+  if (openedAt !== pathname) {
+    setOpenedAt(pathname)
+    setOpen(false)
+  }
+
+  const items = menuForRole(role).map((item) => {
+    const base = item.match ?? item.path
+    const active = item.end ? pathname === item.path : pathname === base || pathname.startsWith(`${base}/`)
+    return { ...item, active }
+  })
+  const current = items.find((item) => item.active)
+
   return (
-    <nav className="admin-nav" aria-label={t('nav.label')}>
-      <ul>
-        {menuForRole(role).map((item) => {
-          const base = item.match ?? item.path
-          const active = item.end ? pathname === item.path : pathname === base || pathname.startsWith(`${base}/`)
-          return (
-            <li key={item.key}>
-              <Link to={item.path} aria-current={active ? 'page' : undefined}>
-                {t(`nav.${item.key}`)}
-              </Link>
-            </li>
-          )
-        })}
+    <nav className="admin-nav" aria-label={t('nav.label')} data-open={open}>
+      <button
+        type="button"
+        className="admin-nav__toggle"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span className="admin-nav__toggle-label">{t('nav.menu')}</span>
+        {current && <span className="admin-nav__current">{t(`nav.${current.key}`)}</span>}
+      </button>
+      <ul id={listId}>
+        {items.map((item) => (
+          <li key={item.key}>
+            <Link to={item.path} aria-current={item.active ? 'page' : undefined}>
+              {t(`nav.${item.key}`)}
+            </Link>
+          </li>
+        ))}
       </ul>
     </nav>
   )

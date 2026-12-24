@@ -54,6 +54,7 @@ const RESTRICT: Record<string, [string, string][]> = {
 
 /** Colonnes uniques simulées (code 23505 en cas de doublon). */
 const UNIQUE: Record<string, string[][]> = {
+  mfa_recovery_codes: [['profile_id', 'code_hash']],
   pages: [['slug']],
   expertise_domains: [['slug']],
   services: [['slug']],
@@ -133,7 +134,10 @@ export class MemoryDb {
     }
     switch (query.op) {
       case 'insert':
-        return this.write(query, () => [this.insert(query.table, query.payload!)]);
+        return this.write(query, () => {
+          const payloads = query.rows ?? [query.payload!];
+          return payloads.map((payload) => this.insert(query.table, payload));
+        });
       case 'update':
         return this.write(query, () => {
           const matched = this.match(query);
@@ -478,6 +482,7 @@ export class MemoryDb {
         if (op === 'gte') return actual !== null && actual !== undefined && String(actual as string) >= String(value as string);
         if (op === 'ilike') return typeof actual === 'string' && likeToRegExp(String(value)).test(actual);
         if (op === 'not.is') return actual !== null && actual !== undefined;
+        if (op === 'is') return value === null ? actual === null || actual === undefined : actual === value;
         throw new Error(`Filtre non simulé : ${op}`);
       }),
     );

@@ -52,6 +52,15 @@ export function normalizeTotpCode(value) {
   return /^\d{6}$/.test(code) ? code : null
 }
 
+/**
+ * Code de secours : 16 lettres ou chiffres, tirets et espaces ignorés, casse
+ * libre. Renvoyé au format de l'API (ABCD-EFGH-JKMN-PQRS), sinon null.
+ */
+export function normalizeRecoveryCode(value) {
+  const code = String(value ?? '').toUpperCase().replace(/[\s-]/g, '')
+  return /^[A-Z0-9]{16}$/.test(code) ? code.match(/.{4}/g).join('-') : null
+}
+
 /** Le QR code renvoyé par Supabase est une image SVG en data URL : rien d'autre n'est affiché. */
 export function safeQrCode(value) {
   return typeof value === 'string' && value.startsWith('data:image/svg+xml') ? value : null
