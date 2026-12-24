@@ -1,4 +1,4 @@
-import { Link, useParams, useSearchParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
 import { PageBanner } from '../components/PageBanner.jsx'
@@ -16,6 +16,7 @@ import {
 import '../components/search/search.css'
 import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
+import { useHydratedSearchParams } from '../hooks/useHydratedSearchParams.js'
 import { T } from '../i18n/T.jsx'
 import { fetchSearch } from '../services/api/content.js'
 import { PageMeta } from '../components/seo/PageMeta.jsx'
@@ -32,8 +33,7 @@ export default function SearchPage() {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const [searchParams] = useSearchParams()
-  const { q, type, page } = readSearchParams(searchParams)
+  const { q, type, page } = readSearchParams(useHydratedSearchParams())
   const searchable = isSearchable(q)
 
   const result = useApiResource(

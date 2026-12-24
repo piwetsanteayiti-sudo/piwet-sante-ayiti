@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useParams, useSearchParams } from 'react-router'
+import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { EmptyState, ErrorState, LoadingState } from '../components/AsyncState.jsx'
 import { PageBanner } from '../components/PageBanner.jsx'
@@ -12,6 +12,7 @@ import { PAGE_SIZE, readFilters } from '../components/publications/publication-f
 import '../components/publications/publications.css'
 import { isLocale, localizedPath } from '../config/site.js'
 import { useApiResource } from '../hooks/useApiResource.js'
+import { useHydratedSearchParams } from '../hooks/useHydratedSearchParams.js'
 import { T } from '../i18n/T.jsx'
 import { fetchPublications } from '../services/api/content.js'
 import { PageMeta } from '../components/seo/PageMeta.jsx'
@@ -30,8 +31,7 @@ export default function PublicationsPage() {
   const { t } = useTranslation()
   const { lang } = useParams()
   const locale = isLocale(lang) ? lang : 'fr'
-  const [searchParams] = useSearchParams()
-  const filters = readFilters(searchParams)
+  const filters = readFilters(useHydratedSearchParams())
   const result = useApiResource(
     (signal) => fetchPublications({ locale, ...filters, limit: PAGE_SIZE }, { signal }),
     [locale, filters.category, filters.year, filters.q, filters.page],
