@@ -21,7 +21,7 @@ Les adresses de préproduction dépendent des noms choisis à la création des p
 
 Les secrets sont saisis **uniquement** dans les tableaux de bord de Supabase, Render et Vercel, jamais dans Git ni dans une conversation.
 
-1. **Supabase** : créer le projet en région `us-east-1`, puis suivre le § 1. Noter l'adresse du projet, la clé **publique** (`publishable`) et la clé `service_role` (secrète, pour Render seulement).
+1. **Supabase** : créer le projet en région `us-east-1`, puis suivre le § 1 (sans oublier d'**exposer le schéma `private`**, étape 3). Noter l'adresse du projet, la clé **publique** (`publishable`) et la clé `service_role` (secrète, pour Render seulement).
 2. **Render** : *New* → *Blueprint*, choisir le dépôt GitHub ; Render lit `render.yaml`. Saisir les trois valeurs demandées :
    - `SUPABASE_URL` : adresse du projet Supabase ;
    - `SUPABASE_SERVICE_ROLE_KEY` : clé `service_role` ;
@@ -40,19 +40,22 @@ Les secrets sont saisis **uniquement** dans les tableaux de bord de Supabase, Re
 
 ## 1. Base de données (Supabase)
 
-1. Appliquer les migrations de `supabase/migrations/` **dans l'ordre**, de `0001` à la dernière (`0015` au 23/12/2026).
+1. Appliquer les migrations de `supabase/migrations/` **dans l'ordre**, de `0001` à la dernière (`0016` au 23/12/2026). Avec la CLI : `npx supabase link --project-ref <projet>`, puis `npx supabase db push --remote` (essai à blanc d'abord avec `--dry-run`).
 2. Exécuter `supabase/policies/rls/99_verifications.sql` : **chaque requête doit renvoyer zéro ligne**.
-3. Créer le premier compte Administrateur : [premier-administrateur.md](../05-architecture-securite/auth-rbac/premier-administrateur.md).
-4. Supabase Auth, sur le projet hébergé :
+3. **Exposer le schéma `private` à l'API REST** : *Project Settings → Data API → Exposed schemas*, ajouter `private` à `public` et `graphql_public`, puis enregistrer. C'est l'équivalent, sur le projet hébergé, de `api.schemas` dans `supabase/config.jsonc` (réglage local, non transmis par `db push`).
+   - **Pourquoi** : l'API NestJS lit dans ce schéma les profils d'administration, le journal d'audit, les messages de contact et les inscrits à l'infolettre (`.schema('private')` de supabase-js, avec la clé `service_role`). Sans ce réglage, toute route qui en dépend répond 500 : c'est le cas de `GET /api/v1/admin/me`, et donc de toute connexion à `/admin`.
+   - **Sans risque pour le public** : `anon` et `authenticated` n'ont aucun droit `USAGE` sur `private` (migration 0001 ; contrôle 6 de `99_verifications.sql`). Une lecture avec la clé publique répond `permission denied for schema private`.
+4. Créer le premier compte Administrateur : [premier-administrateur.md](../05-architecture-securite/auth-rbac/premier-administrateur.md).
+5. Supabase Auth, sur le projet hébergé :
    - inscriptions fermées (`enable_signup: false`), mots de passe de 12 caractères au moins (déjà réglé dans `supabase/config.jsonc` pour le local) ;
    - adresses de redirection : l'adresse publique du site suivie de `/admin` ;
    - SMTP de l'institution pour les invitations et les réinitialisations ;
    - double authentification TOTP activée.
-5. Planifier les purges, par exemple une fois par mois :
+6. Planifier les purges, par exemple une fois par mois :
    - `select private.purge_contact_messages();` (messages de plus de 24 mois) ;
    - `select private.purge_audit_logs();` (journal de plus de 12 mois) ;
    - `select private.purge_newsletter_subscribers();` (infolettre : désabonnés depuis plus de 30 jours, inscriptions jamais confirmées depuis plus de 7 jours).
-6. Régler un délai maximal d'exécution sur le rôle utilisé par l'API (par exemple `alter role service_role set statement_timeout = '5s';`), après avoir vérifié qu'il convient aux écrans d'administration.
+7. Régler un délai maximal d'exécution sur le rôle utilisé par l'API (par exemple `alter role service_role set statement_timeout = '5s';`), après avoir vérifié qu'il convient aux écrans d'administration.
 
 ## 2. API NestJS (`backend/`)
 

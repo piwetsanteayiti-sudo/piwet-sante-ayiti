@@ -9,6 +9,7 @@ Aucune inscription libre n'existe (`enable_signup = false`). Le premier compte A
 
 | Réglage | Valeur |
 |---|---|
+| Project Settings → Data API → Exposed schemas | `public`, `graphql_public` **et `private`**. L'API lit `private.admin_profiles` par l'API REST : sans ce schéma, `GET /api/v1/admin/me` répond 500 et aucune connexion n'aboutit. `anon` et `authenticated` n'ont aucun droit sur `private`. Voir [deploiement.md](../../02-architecture-systeme/deploiement.md) § 1. |
 | Authentication → Sign In / Providers → Email | Activé ; **« Allow new users to sign up » désactivé** |
 | Authentication → Multi-Factor | **TOTP activé** (inscription et vérification). L'API refuse un Administrateur sans jeton `aal2`. |
 | Authentication → URL Configuration → Site URL | Origine publique du site, par exemple `https://<domaine>` |
