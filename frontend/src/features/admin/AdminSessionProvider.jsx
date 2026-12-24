@@ -290,6 +290,21 @@ export function AdminSessionProvider({ children }) {
       },
 
       /**
+       * Annulation d'un enrôlement : retire la clé en attente qu'il a créée,
+       * et elle seule (identifiant renvoyé par enroll ; une clé vérifiée n'est
+       * jamais visée). Un échec est sans conséquence : la clé non vérifiée ne
+       * permet pas de se connecter et le prochain enrôlement la retire.
+       */
+      async cancelEnrollment(factorId) {
+        if (!factorId) return
+        try {
+          await authRef.current.mfa.unenroll({ factorId })
+        } catch {
+          // Sans effet sur la session.
+        }
+      },
+
+      /**
        * Démarre l'enrôlement TOTP : QR code (SVG) et clé à saisir à la main.
        * rotate : régénération depuis « Mon compte » ; l'ancienne clé reste
        * active jusqu'à la vérification de la nouvelle (nom distinct exigé
