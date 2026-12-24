@@ -1,6 +1,6 @@
 import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PASSWORD_MIN_LENGTH } from './session-logic.js'
+import { PASSWORD_MIN_LENGTH, missingPasswordClasses } from './session-logic.js'
 import { useAdminSession } from './useAdminSession.js'
 
 /**
@@ -181,13 +181,21 @@ export function SetPasswordScreen() {
   const session = useAdminSession()
   const [password, setPassword] = useState('')
   const [confirm, setConfirm] = useState('')
+  const [missing, setMissing] = useState([])
   const form = useSubmit(() => {
     if (password.length < PASSWORD_MIN_LENGTH) return { error: 'too-short' }
+    const absent = missingPasswordClasses(password)
+    setMissing(absent)
+    if (absent.length) return { error: 'missing' }
     if (password !== confirm) return { error: 'mismatch' }
     return session.setPassword(password)
   })
   const localErrors = { 'too-short': 'password.tooShort', mismatch: 'password.mismatch' }
   const errorKey = form.error && (localErrors[form.error] ?? ERROR_KEYS.password[form.error] ?? 'password.failed')
+  const errorMessage =
+    form.error === 'missing'
+      ? t('password.missing', { list: missing.map((name) => t(`password.classes.${name}`)).join(', ') })
+      : errorKey && t(errorKey)
 
   return (
     <AuthCard title={t(session.linkType === 'invite' ? 'password.titleInvite' : 'password.titleRecovery')}>
@@ -212,7 +220,7 @@ export function SetPasswordScreen() {
           value={confirm}
           onChange={(e) => setConfirm(e.target.value)}
         />
-        <FormError message={errorKey && t(errorKey)} />
+        <FormError message={errorMessage} />
         <button type="submit" className="button-cta" disabled={form.pending}>
           {t('password.submit')}
         </button>

@@ -79,8 +79,15 @@
     "titleRecovery": "Nouveau mot de passe",
     "new": "Nouveau mot de passe",
     "confirm": "Confirmer le mot de passe",
-    "hint": "12 caractères au minimum.",
+    "hint": "12 caractères au minimum, avec au moins une minuscule, une majuscule, un chiffre et un symbole (lettres sans accent).",
     "tooShort": "Le mot de passe doit contenir au moins 12 caractères.",
+    "missing": "Il manque au mot de passe : {{list}}.",
+    "classes": {
+      "lower": "une minuscule",
+      "upper": "une majuscule",
+      "digit": "un chiffre",
+      "symbol": "un symbole (! ? - _ @ # …)"
+    },
     "mismatch": "Les deux mots de passe ne sont pas identiques.",
     "weak": "Ce mot de passe est refusé : choisissez-en un plus solide.",
     "same": "Choisissez un mot de passe différent de l’ancien.",
