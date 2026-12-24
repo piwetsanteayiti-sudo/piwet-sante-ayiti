@@ -152,15 +152,4 @@
   font-size: 1.15rem;
 }
 
-.catalog-cta {
-  max-width: 48rem;
-  margin-block: var(--space-8);
-  padding: var(--space-6);
-  border-radius: var(--radius);
-  background: var(--color-green-light);
-}
-
-.catalog-cta h2 {
-  margin-top: 0;
-  font-size: 1.35rem;
-}
+/* Appel à l'action des fiches : composant commun ContactCta (../ContactCta.css). */

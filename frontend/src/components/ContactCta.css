@@ -1,0 +1,14 @@
+/* Appel à l'action final vers le contact (§ 10.4) — même rendu que celui des
+   fiches expertise et service. */
+.contact-cta {
+  max-width: 48rem;
+  margin-block: var(--space-8);
+  padding: var(--space-6);
+  border-radius: var(--radius);
+  background: var(--color-green-light);
+}
+
+.contact-cta h2 {
+  margin-top: 0;
+  font-size: 1.35rem;
+}

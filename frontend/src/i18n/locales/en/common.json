@@ -137,6 +137,9 @@
     "readMore": "Learn more",
     "ctaText": "Our team will get back to you to discuss your needs and how we can support you."
   },
+  "contactCta": {
+    "title": "A question or a project?"
+  },
   "expertise": {
     "lead": "Multidisciplinary expertise to strengthen the Haitian health system.",
     "empty": "Our areas of expertise will be published soon.",

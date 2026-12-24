@@ -5,6 +5,7 @@ import { useApiResource } from '../../hooks/useApiResource.js'
 import { T } from '../../i18n/T.jsx'
 import { EmptyState, ErrorState, LoadingState } from '../AsyncState.jsx'
 import { Breadcrumb } from '../Breadcrumb.jsx'
+import { ContactCta } from '../ContactCta.jsx'
 import { PageBanner } from '../PageBanner.jsx'
 import { RichText } from '../RichText.jsx'
 import { contentLang } from '../institution/content-lang.js'
@@ -63,6 +64,7 @@ export function CatalogListPage({ kind, initial = null }) {
             ))}
           </ul>
         )}
+        <ContactCta locale={locale} />
       </div>
     </>
   )
@@ -126,17 +128,7 @@ export function CatalogDetailPage({ kind, initial = null }) {
             <RichText html={data.description} className="rich-text" lang={lang} />
           </article>
 
-          <section className="catalog-cta" aria-labelledby="catalog-cta-title">
-            <h2 id="catalog-cta-title">
-              <T k={`${config.i18n}.ctaTitle`} />
-            </h2>
-            <p>
-              <T k="catalog.ctaText" />
-            </p>
-            <Link to={localizedPath(locale, 'contact')} className="button-cta">
-              <T k="header.contactCta" />
-            </Link>
-          </section>
+          <ContactCta locale={locale} titleKey={`${config.i18n}.ctaTitle`} />
 
           <p>
             <Link to={listPath} className="link-arrow">

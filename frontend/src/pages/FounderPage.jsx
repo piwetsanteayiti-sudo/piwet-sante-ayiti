@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ErrorState, LoadingState } from '../components/AsyncState.jsx'
 import { Breadcrumb } from '../components/Breadcrumb.jsx'
+import { ContactCta } from '../components/ContactCta.jsx'
 import { RichText } from '../components/RichText.jsx'
 import portrait640 from '../assets/fondateur-portrait-640.webp'
 import { FounderPortrait } from '../components/institution/FounderCard.jsx'
@@ -112,6 +113,8 @@ function FounderProfile({ founder, locale }) {
             </a>
           </p>
         )}
+
+        <ContactCta locale={locale} />
       </div>
     </article>
   )

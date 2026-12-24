@@ -137,6 +137,9 @@
     "readMore": "Aprann plis",
     "ctaText": "Ekip nou an ap reponn ou pou etidye bezwen ou yo ak fason nou ka akonpaye w."
   },
+  "contactCta": {
+    "title": "Ou gen yon kesyon, yon pwojè?"
+  },
   "expertise": {
     "lead": "Yon ekspètiz miltidisiplinè nan sèvis ranfòsman sistèm sante ayisyen an.",
     "empty": "Domèn ekspètiz yo ap pibliye byento.",

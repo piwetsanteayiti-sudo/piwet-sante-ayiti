@@ -136,6 +136,8 @@ describe('AboutPage (§ 6.1)', () => {
       'Notre mission',
       'Notre vision',
       'Nos valeurs',
+      // Appel à l'action final vers le contact (§ 10.4, ANO-02).
+      'Une question, un projet ?',
     ])
     expect(within(screen.getByRole('region', { name: 'Nos valeurs' })).getAllByRole('listitem')).toHaveLength(2)
     // Gouvernance et nature non publiées : masquées ; fondateur jamais présenté ici (page dédiée).

@@ -1,6 +1,7 @@
 import { useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { ErrorState, LoadingState } from '../components/AsyncState.jsx'
+import { ContactCta } from '../components/ContactCta.jsx'
 import { PageBanner } from '../components/PageBanner.jsx'
 import { RichText } from '../components/RichText.jsx'
 import { GovernanceChart } from '../components/institution/GovernanceChart.jsx'
@@ -152,6 +153,10 @@ function AboutContent({ about, locale }) {
           </div>
         </section>
       )}
+
+      <div className="container">
+        <ContactCta locale={locale} />
+      </div>
     </>
   )
 }
