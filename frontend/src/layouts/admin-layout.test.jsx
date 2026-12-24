@@ -349,6 +349,21 @@ describe('AdminLayout : langue et compte', () => {
     expect(document.querySelector('.admin-shell').getAttribute('lang')).toBe('ht')
   })
 
+  it('Mon compte : Annuler retire la clé en attente, et elle seule', async () => {
+    fake.auth = createFakeAuth({ session: { access_token: 'jeton-test' } })
+    mockApi({ role: 'editor' })
+    const user = userEvent.setup()
+    renderAdmin('/admin/compte')
+    await user.click(await screen.findByRole('button', { name: 'Activer' }))
+    expect(await screen.findByLabelText('Code à 6 chiffres')).toBeTruthy()
+    fake.auth.mfa.unenroll.mockClear()
+    await user.click(screen.getByRole('button', { name: 'Annuler' }))
+    expect(fake.auth.mfa.unenroll).toHaveBeenCalledTimes(1)
+    expect(fake.auth.mfa.unenroll).toHaveBeenCalledWith({ factorId: 'facteur-1' })
+    expect(screen.queryByLabelText('Code à 6 chiffres')).toBeNull()
+    expect(screen.getByRole('button', { name: 'Activer' })).toBeTruthy()
+  })
+
   it('Mon compte : l’Éditeur peut activer la double authentification', async () => {
     fake.auth = createFakeAuth({ session: { access_token: 'jeton-test' } })
     mockApi({ role: 'editor' })
