@@ -42,6 +42,10 @@ describe('Tableau de bord', () => {
     const pagesRow = within(table).getByRole('row', { name: /^Pages/ })
     expect(within(pagesRow).getAllByRole('cell').map((c) => c.textContent)).toEqual(['2', '0', '8', '1', '11', '2'])
     expect(screen.getByText('Contenus à compléter : 3')).toBeTruthy()
+    // Le tableau défile sur petit écran sans contenir de lien : sa zone reçoit le focus (WCAG 2.1.1).
+    const region = screen.getByRole('group', { name: 'Contenus par statut' })
+    expect(region.getAttribute('tabindex')).toBe('0')
+    expect(region.contains(table)).toBe(true)
     // Pas de bloc messages : l'API ne l'envoie qu'à l'Administrateur.
     expect(screen.queryByText('Messages de contact')).toBeNull()
   })

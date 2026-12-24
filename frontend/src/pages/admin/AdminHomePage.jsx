@@ -98,7 +98,8 @@ export default function AdminHomePage() {
 
           <section aria-labelledby="dashboard-content">
             <h2 id="dashboard-content">{t('dashboard.content')}</h2>
-            <div className="admin-table-wrap">
+            {/* Zone défilante sur petit écran, sans lien : focalisable pour défiler au clavier (WCAG 2.1.1). */}
+            <div className="admin-table-wrap" tabIndex={0} role="group" aria-labelledby="dashboard-content">
               <table className="admin-table">
                 <thead>
                   <tr>

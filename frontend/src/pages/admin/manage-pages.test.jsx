@@ -310,6 +310,10 @@ describe('Journal d’audit', () => {
     expect(screen.getByText('<img src=x onerror=alert(1)>')).toBeTruthy()
     expect(document.querySelector('img')).toBeNull()
     expect(screen.queryByRole('button', { name: /Supprimer|Modifier/ })).toBeNull()
+    // Tableau sans lien, défilant sur petit écran : sa zone reçoit le focus (WCAG 2.1.1).
+    const region = screen.getByRole('group', { name: 'Journal d’audit' })
+    expect(region.getAttribute('tabindex')).toBe('0')
+    expect(within(region).getByRole('table')).toBeTruthy()
   })
 
   it('filtres : valeurs contrôlées, période convertie en bornes ISO', async () => {
